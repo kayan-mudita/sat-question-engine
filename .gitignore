@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.netlify/
+.env*.local
+.DS_Store
+out/
+__pycache__/
+*.pyc
+.venv/

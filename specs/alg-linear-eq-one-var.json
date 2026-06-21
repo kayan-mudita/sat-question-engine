@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "id": "alg-linear-eq-one-var",
+    "subsection": "Linear Equations in One Variable",
+    "domain": "Algebra",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 65,
+    "scope_guard": "single-variable linear equations and their word/modeling dress. No systems, no quadratics, no graphs.",
+    "item_code_prefix": "LEOV"
+  },
+  "difficulty": {
+    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "levers": [
+      { "name": "Steps (operations)", "score_0": "1 op", "score_1": "2-3 ops", "score_2": "4+ ops" },
+      { "name": "Abstraction", "score_0": "concrete numeric solve for x", "score_1": "find-expression OR one literal constant OR load-bearing fractions", "score_2": "two literal constants / literal+condition / multi-component model" },
+      { "name": "Framing", "score_0": "bare equation", "score_1": "single-relationship word or translate", "score_2": "multi-quantity word, table, modeling paragraph" },
+      { "name": "Planted trap (verification-forcing)", "score_0": "none / weak filler", "score_1": "strong PU (x-trap on find-expression) or adjacent-reading AC", "score_2": "other-solution-type AC needing dual-condition check, or disguised identity/contradiction" },
+      { "name": "Shortcut availability (inverse)", "score_0": "fully back-sub + Desmos able", "score_1": "partial (find-expression / SPR numeric)", "score_2": "shortcut-resistant (literal no/inf, model, interpret)" }
+    ],
+    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "overrides": [
+      { "condition": "resolves to an identity or contradiction", "action": "floor at Hard" },
+      { "condition": "key requires a degenerate-condition insight (equal numerators, unequal denominators => numerator 0)", "action": "floor at Hard" },
+      { "condition": "literal item with two simultaneous conditions (coefficient AND constant)", "action": "floor at Hard" },
+      { "condition": "intended-hard but scores <=6 and fully Desmos/back-sub cheatable", "action": "convert to SPR / find-expression / literal, or accept lower tier" }
+    ]
+  },
+  "type_taxonomy": [
+    { "tag": "find-expression", "weight_pct": 22, "per_batch_20": "4-5", "definition": "solve for an EXPRESSION (e.g. find 3x+8 given 3x-8=7), not the variable", "shell_ref": "find-expression" },
+    { "tag": "word-setup", "weight_pct": 12, "per_batch_20": "2", "definition": "scenario yielding total T, fixed k, rate r, count n; solve for a count", "shell_ref": "word-setup" },
+    { "tag": "model-equation", "weight_pct": 11, "per_batch_20": "2", "definition": "pick the equation modeling a scenario (no solve)", "shell_ref": "model-equation" },
+    { "tag": "solve-distribute", "weight_pct": 8, "per_batch_20": "1-2", "definition": "distribute then collect to solve", "shell_ref": "solve-distribute" },
+    { "tag": "solve-basic", "weight_pct": 6, "per_batch_20": "1", "definition": "ax+b=c, solve for x", "shell_ref": "solve-basic" },
+    { "tag": "translate", "weight_pct": 6, "per_batch_20": "1", "definition": "translate a phrase to an expression", "shell_ref": "translate" },
+    { "tag": "solution-count", "weight_pct": 6, "per_batch_20": "1", "definition": "how many solutions", "shell_ref": "solution-count" },
+    { "tag": "literal-infinite", "weight_pct": 6, "per_batch_20": "1", "definition": "choose constant giving infinitely many solutions", "shell_ref": "literal-infinite" },
+    { "tag": "solve-fractional", "weight_pct": 5, "per_batch_20": "1", "definition": "fractional-coefficient solve", "shell_ref": "solve-fractional" },
+    { "tag": "literal-nosol", "weight_pct": 5, "per_batch_20": "1", "definition": "choose constant giving no solution", "shell_ref": "literal-nosol" },
+    { "tag": "solve-varboth", "weight_pct": 3, "per_batch_20": "0-1", "definition": "variable on both sides", "shell_ref": "solve-varboth" },
+    { "tag": "word-rate", "weight_pct": 3, "per_batch_20": "0-1", "definition": "drain/removal rate then total time", "shell_ref": "word-rate" },
+    { "tag": "interpret", "weight_pct": 3, "per_batch_20": "0-1", "definition": "meaning of a coefficient in context (pure reading)", "shell_ref": "interpret" },
+    { "tag": "equivalent", "weight_pct": 2, "per_batch_20": "0-1", "definition": "which equation is equivalent", "shell_ref": "equivalent" },
+    { "tag": "reciprocal", "weight_pct": 2, "per_batch_20": "0-1", "definition": "solve then take a reciprocal-ish expression", "shell_ref": "reciprocal" },
+    { "tag": "percent-chain", "weight_pct": 2, "per_batch_20": "0-1", "definition": "reverse successive discounts; best approximates", "shell_ref": "percent-chain" }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial understanding - stops a step early / answers the adjacent quantity",
+      "AC": "attractive confusion - a number from the stimulus, or the answer to the adjacent concept",
+      "OO": "opposite operation - sign / inverse-op slip",
+      "OC": "overcomplicated/miscalc - arithmetic slip, out-of-order op, or doing too much"
+    },
+    "per_tier_proportions": {
+      "easy": { "PU": 11, "AC": 19, "OO": 31, "OC": 39 },
+      "medium": { "PU": 19, "AC": 25, "OO": 7, "OC": 49 },
+      "hard": { "PU": 25, "AC": 13, "OO": 13, "OC": 50 }
+    },
+    "design_implication": "To make a HARD item, lean on PU (find-expression x-trap) and high-ceiling AC (offer the other-solution-type value forcing a verification step). OO and OC do not carry difficulty."
+  },
+  "shells": [
+    { "tag": "solve-basic", "formats": ["MC"], "params": "int a,b,c; a|(c-b); key>0", "stem_template": "What value of x satisfies ax + b = c?", "key": "x=(c-b)/a", "distractors": { "PU": "c-b", "OO": "(c+b)/a", "OC": "c/a - b" } },
+    { "tag": "solve-distribute", "formats": ["MC"], "params": "a(x+p)=b(x+q); a!=b; key int", "stem_template": "a(x+p)=b(x+q). What is the value of x?", "key": "x=(bq-ap)/(a-b)", "distractors": { "PU": "solves a(x+p)=bx+q", "OO": "sign flip -> (bq+ap)/(a-b)", "OC": "stops at coeff step" } },
+    { "tag": "solve-varboth", "formats": ["MC"], "params": "ax+b=cx+d; a!=c; key int", "stem_template": "What value of x is the solution to ax+b=cx+d?", "key": "x=(d-b)/(a-c)", "distractors": { "PU": "d-b", "OO": "(b-d)/(a-c)", "OC": "(d+b)/(a-c)" } },
+    { "tag": "solve-fractional", "formats": ["MC", "SPR"], "params": "(1/m)x-(1/n)x=c; clean key", "stem_template": "If (1/m)x - (1/n)x = c, what is x?", "key": "x=c*mn/(n-m)", "distractors": { "PU": "combines denominators wrongly", "OO": "sign on (n-m)", "OC": "drops common denominator" } },
+    { "tag": "find-expression", "formats": ["MC", "SPR"], "params": "given ax+b=c; ask E=k(ax+b)+t; ensure E(x*)!=x*", "stem_template": "If ax+b=c, what is the value of [E]?", "key": "E at x*=(c-b)/a", "distractors": { "PU": "x* itself (signature x-trap)", "AC": "c (given RHS)", "OC": "ax*=c-b (intermediate)" } },
+    { "tag": "translate", "formats": ["MC"], "params": "flat F, rate R, count u", "stem_template": "...flat fee $F plus $R per item. Expression for total cost of u items?", "key": "Ru+F", "distractors": { "AC": "Fu+R (swap roles)", "OC": "(R+F)u (fuse)", "OO": "Ru-F" } },
+    { "tag": "word-setup", "formats": ["MC", "SPR"], "params": "total T, fixed k, rate r, count n", "stem_template": "[scenario] ... how many [n]?", "key": "n=(T-k)/r", "distractors": { "PU": "T-k or T/r", "OO": "(T+k)/r", "OC": "T/r - k" } },
+    { "tag": "word-rate", "formats": ["MC"], "params": "start S; after t0 -> R0; target Rt", "stem_template": "[drain/remove] ... total hours when Rt remain?", "key": "t=(S-Rt)/rate, rate=(S-R0)/t0", "distractors": { "PU": "(R0-Rt)/rate (omits t0)", "OC": "S/rate (ignores target)", "AC": "t0 (restates checkpoint)" } },
+    { "tag": "model-equation", "formats": ["MC"], "params": "N total; A=m*n; C=n; B=fixed f", "stem_template": "...[A] is m times the number n of [C]; f of [B]; N total. Which equation?", "key": "(m+1)n+f=N", "distractors": { "PU": "m*n+f=N (forgets n items)", "OC": "literal-paste (len x count)", "AC": "(m+1)n=N (drops f)" } },
+    { "tag": "interpret", "formats": ["MC"], "params": "linear model with term beta*x", "stem_template": "...best interpretation of [beta*x]?", "key": "correct contextual quantity", "distractors": { "AC": "per-unit (drops x)", "OO": "revenue<->cost swap", "OC": "wrong sign/variable" } },
+    { "tag": "solution-count", "formats": ["MC"], "params": "build identity / contradiction / unique", "stem_template": "How many solutions does [E] have?", "key": "per construction", "distractors": { "OC": "Exactly two (impossible)", "AC": "adjacent (None<->Infinite)", "PU": "Exactly one (default)" } },
+    { "tag": "literal-infinite", "formats": ["MC", "SPR"], "params": "A*x+B=k(x+d); set B=A*d", "stem_template": "...[k] is a constant. If infinitely many solutions, value of k?", "key": "k=A", "distractors": { "AC": "B/d (other-condition value)", "PU": "inner coeff if unexpanded", "OC": "sign/arith" } },
+    { "tag": "literal-nosol", "formats": ["MC", "SPR"], "params": "A*x+B=k*x+C; B!=C fixed", "stem_template": "...[k] is a constant. If NO solution, value of k?", "key": "k=A", "distractors": { "AC": "value giving infinite solutions", "PU": "unexpanded inner coeff", "OC": "sign/arith" } },
+    { "tag": "equivalent", "formats": ["MC"], "params": "ax+b=c; g=gcd(a,b,c)", "stem_template": "Which is equivalent to ax+b=c?", "key": "(a/g)x+b/g=c/g", "distractors": { "PU": "divides only some terms", "OO": "divides one side only", "OC": "subtracts instead of divides" } },
+    { "tag": "reciprocal", "formats": ["SPR", "MC"], "params": "x/m=v; ask m'/x", "stem_template": "If x/m=v, what is m'/x?", "key": "m'/(m*v)", "distractors": { "PU": "x=m*v", "AC": "m'/v (skips solving x)", "OC": "m*v/m' (inverted)" } },
+    { "tag": "percent-chain", "formats": ["MC"], "params": "final F after d1 then d2", "stem_template": "...$F after d1 then d2 off. Best approx of original?", "key": "F/((1-d1)(1-d2))", "distractors": { "PU": "F/(1-d1) (one discount)", "AC": "F*(1+d1+d2) (additive)", "OC": "F/(1-d1-d2)" } }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "72:28",
+    "difficulty_mix": "22:49:29",
+    "spr_placement": "cluster SPR in Medium (~70%); sparse in Easy; reserve in Hard for literal/decimal items",
+    "constraints": [
+      "exactly 4 options A-D and exactly one key (MC); one accepted value plus equivalent griddable forms (SPR)",
+      "no graphs, no systems, no non-linear content",
+      "commas in stems (24,000); never in gridded SPR keys; $ in stems only"
+    ],
+    "default_blueprint": "20 items: 14 MC / 6 SPR; E4/M10/H6; SPR mostly Medium; types per weights (find-expression x4-5, word-setup x2, model-equation x2, literal x2, solution-count x1, rest sprinkled)"
+  },
+  "phrasing_library": [
+    "What value of x satisfies the equation [eq]?",
+    "What value of x is the solution to the given equation?",
+    "What is the value of [expression]?",
+    "If [eq], what is the value of [expression]?",
+    "Which of the following is equivalent to [eq]?",
+    "How many solutions does the equation [eq] have?",
+    "In the given equation, [k] is a constant. If the equation has infinitely many solutions, what is the value of [k]?",
+    "In the given equation, [b] is a constant. If the equation has no solution, what is the value of [b]?",
+    "Which equation represents this situation?",
+    "Which of the following best approximates ...?",
+    "Which statement is the best interpretation of [beta*x] in this context?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift, do not purify it.",
+    "translate/model-equation may use perimeter/area framing where an area expression is a tempting distractor",
+    "percent-chain 'best approximates' => key is the rounded value, not exact",
+    "model-equation count-collapse keeps a literal-paste distractor even though structurally silly",
+    "interpret items are pure reading (no computation) - keep them all-AC",
+    "solution-count pools include an impossible 'Exactly two/three' as the auto-OC"
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "more than one correct option, or a distractor equal to the key",
+    "ungriddable SPR keys (mixed numbers, units, symbols, over-length fractions, ambiguous repeating decimals)",
+    "graphs, systems, non-linear, multi-variable solving",
+    "find-expression where the asked expression equals x",
+    "commas/$/units inside gridded keys"
+  ],
+  "verification_rules": [
+    { "id": "solve-independent", "applies_to": "all", "check": "recompute the answer from the stem alone; assert == stated key", "on_fail": "regenerate" },
+    { "id": "distractor-audit", "applies_to": "MC", "check": "each distractor != key (no duplicate-value leak) and no distractor is also correct under any reasonable reading", "on_fail": "regenerate" },
+    { "id": "find-expression-trap", "applies_to": "find-expression", "check": "assert E(x*) != x* AND x* appears among options (MC)", "on_fail": "regenerate" },
+    { "id": "literal-single-condition", "applies_to": "literal-infinite", "check": "exactly one constant value meets the condition; other-solution-type value present as distractor and does NOT satisfy asked condition", "on_fail": "regenerate" },
+    { "id": "solution-count-resolve", "applies_to": "solution-count", "check": "re-expand both sides; assert resolves to intended identity/contradiction/unique; an 'Exactly two/three' OC option exists", "on_fail": "regenerate" },
+    { "id": "ordering", "applies_to": "MC", "check": "numeric options monotone; expression/equation options parallel", "on_fail": "repair" },
+    { "id": "griddability", "applies_to": "SPR", "check": "key real; fits 5/6 char limit; no units/symbols/commas; long fraction -> clean decimal; rounding unambiguous; list accepted forms", "on_fail": "regenerate" },
+    { "id": "shortcut-audit", "applies_to": "all", "check": "rate back-sub & Desmos resistance; if intended-hard but fully cheatable, escalate (SPR/find-expression/literal) or re-tier", "on_fail": "flag" },
+    { "id": "rubric-tier", "applies_to": "all", "check": "score 5 levers (+overrides); assert output tier == slot target tier", "on_fail": "flag" }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. LEOV-001" },
+    { "field": "type_tag" }, { "field": "format", "notes": "MC or SPR" }, { "field": "tier" },
+    { "field": "stem" }, { "field": "option_A" }, { "field": "option_B" }, { "field": "option_C" }, { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR value" }, { "field": "spr_accepted_forms" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 22, "medium_pct": 49, "hard_pct": 29 },
+    "format_split": "47 MC / 18 SPR; SPR ~72% Medium, 2 Easy, 3 Hard",
+    "anchors": [
+      "8x=88 -> 0 -> Easy",
+      "5p+180=250 -> 1 -> Easy",
+      "find 2n-1 from 2n/5=10 -> 4 -> Medium (trap is reporting 50)",
+      "two-literal infinite-solution -> 7 -> Hard",
+      "percent-chain w/ table -> 8 -> Hard",
+      "a/3=a/13 -> 4 + override -> Hard"
+    ],
+    "hard_engines": [
+      "two-condition literal (coefficient AND constant) - offer other-solution-type value as AC",
+      "count-collapse modeling - offer partial-collapse PU and literal-paste OC",
+      "degenerate solution-count (identity/contradiction/numerator-zero) - prefer non-graph framing",
+      "multi-step word/percent - bury one component as the dominant trap"
+    ]
+  }
+}

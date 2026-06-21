@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sat-engine/specpack.schema.json",
+  "title": "SpecPack",
+  "description": "Canonical machine-readable generation spec for one SAT subsection. The engine is spec-agnostic: it reads any valid SpecPack + params and produces verified items.",
+  "type": "object",
+  "required": ["meta", "difficulty", "type_taxonomy", "distractor_archetypes", "shells", "fidelity", "phrasing_library", "verification_rules", "calibration"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "subsection", "domain", "test", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "stable slug, e.g. alg-linear-eq-one-var" },
+        "subsection": { "type": "string" },
+        "domain": { "type": "string", "enum": ["Algebra", "Advanced Math", "Geometry and Trigonometry", "Problem-Solving and Data Analysis", "Reading and Writing"] },
+        "test": { "type": "string", "enum": ["Math", "Reading and Writing"] },
+        "version": { "type": "string" },
+        "source_corpus_size": { "type": "integer", "minimum": 0 },
+        "scope_guard": { "type": "string", "description": "one line: what is in/out of this subsection" },
+        "item_code_prefix": { "type": "string", "description": "e.g. LEOV for item_ids" }
+      }
+    },
+    "difficulty": {
+      "type": "object",
+      "required": ["tier_bands", "levers", "score_to_tier"],
+      "additionalProperties": false,
+      "properties": {
+        "tier_bands": {
+          "type": "object",
+          "required": ["easy", "medium", "hard"],
+          "properties": {
+            "easy": { "type": "string", "description": "p-value band, e.g. 'p >= 0.70'" },
+            "medium": { "type": "string" },
+            "hard": { "type": "string" }
+          }
+        },
+        "levers": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["name", "score_0", "score_1", "score_2"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "score_0": { "type": "string" },
+              "score_1": { "type": "string" },
+              "score_2": { "type": "string" }
+            }
+          }
+        },
+        "score_to_tier": {
+          "type": "object",
+          "required": ["easy_max", "medium_max", "max_possible"],
+          "properties": {
+            "easy_max": { "type": "integer" },
+            "medium_max": { "type": "integer" },
+            "max_possible": { "type": "integer" }
+          },
+          "description": "sum <= easy_max => Easy; <= medium_max => Medium; else Hard"
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["condition", "action"],
+            "properties": {
+              "condition": { "type": "string" },
+              "action": { "type": "string", "description": "e.g. 'floor at Hard'" }
+            }
+          }
+        }
+      }
+    },
+    "type_taxonomy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tag", "weight_pct", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "tag": { "type": "string" },
+          "weight_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "per_batch_20": { "type": "string", "description": "e.g. '4-5'" },
+          "definition": { "type": "string" },
+          "tier_range": { "type": "string" },
+          "shell_ref": { "type": "string", "description": "tag of a shell in shells[]" }
+        }
+      }
+    },
+    "distractor_archetypes": {
+      "type": "object",
+      "required": ["definitions", "per_tier_proportions"],
+      "additionalProperties": false,
+      "properties": {
+        "definitions": {
+          "type": "object",
+          "description": "archetype code -> meaning",
+          "additionalProperties": { "type": "string" }
+        },
+        "per_tier_proportions": {
+          "type": "object",
+          "required": ["easy", "medium", "hard"],
+          "description": "tier -> {archetype: percent}",
+          "properties": {
+            "easy": { "type": "object", "additionalProperties": { "type": "number" } },
+            "medium": { "type": "object", "additionalProperties": { "type": "number" } },
+            "hard": { "type": "object", "additionalProperties": { "type": "number" } }
+          }
+        },
+        "design_implication": { "type": "string" }
+      }
+    },
+    "shells": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tag", "formats", "stem_template", "key", "distractors"],
+        "additionalProperties": false,
+        "properties": {
+          "tag": { "type": "string" },
+          "formats": { "type": "array", "items": { "type": "string", "enum": ["MC", "SPR"] } },
+          "params": { "type": "string", "description": "params + constraints in prose" },
+          "stem_template": { "type": "string" },
+          "key": { "type": "string", "description": "key formula/derivation, built FIRST" },
+          "distractors": {
+            "type": "object",
+            "description": "archetype code -> error-path formula",
+            "additionalProperties": { "type": "string" }
+          }
+        }
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "required": ["mc_spr_ratio", "difficulty_mix"],
+      "additionalProperties": false,
+      "properties": {
+        "mc_spr_ratio": { "type": "string", "description": "e.g. '72:28'" },
+        "difficulty_mix": { "type": "string", "description": "E:M:H, e.g. '22:49:29'" },
+        "spr_placement": { "type": "string" },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "default_blueprint": { "type": "string", "description": "default 20-slot plan in prose" }
+      }
+    },
+    "phrasing_library": { "type": "array", "items": { "type": "string" } },
+    "skill_boundary_policy": { "type": "array", "items": { "type": "string" } },
+    "avoid_list": { "type": "array", "items": { "type": "string" } },
+    "verification_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "applies_to", "check"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "applies_to": { "type": "string", "description": "'all' or a type_tag/format" },
+          "check": { "type": "string", "description": "what to assert in code" },
+          "on_fail": { "type": "string", "enum": ["regenerate", "repair", "flag"] }
+        }
+      }
+    },
+    "output_schema": {
+      "type": "array",
+      "items": { "type": "object", "required": ["field"], "properties": { "field": { "type": "string" }, "notes": { "type": "string" } } }
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["tier_distribution"],
+      "additionalProperties": false,
+      "properties": {
+        "tier_distribution": {
+          "type": "object",
+          "required": ["easy_pct", "medium_pct", "hard_pct"],
+          "properties": {
+            "easy_pct": { "type": "number" },
+            "medium_pct": { "type": "number" },
+            "hard_pct": { "type": "number" }
+          }
+        },
+        "format_split": { "type": "string" },
+        "anchors": { "type": "array", "items": { "type": "string" } },
+        "hard_engines": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
