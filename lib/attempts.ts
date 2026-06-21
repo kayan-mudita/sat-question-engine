@@ -38,12 +38,18 @@ export async function listAttempts(org: string): Promise<Attempt[]> {
 }
 
 // Normalize an SPR answer for comparison (mirror grid rules loosely).
-export function answerMatches(format: "MC" | "SPR", key: string, accepted: string | undefined, given: string): boolean {
+export function answerMatches(format: "MC" | "SPR", key: unknown, accepted: unknown, given: unknown): boolean {
   if (given == null) return false;
-  if (format === "MC") return given.trim().toUpperCase() === String(key).trim().toUpperCase();
+  const g0 = String(given);
+  if (format === "MC") return g0.trim().toUpperCase() === String(key).trim().toUpperCase();
   const norm = (s: string) => s.replace(/\s+/g, "").replace(/^\+/, "");
-  const forms = [key, ...(accepted ? accepted.split(/[;,]/) : [])].map((s) => norm(String(s)));
-  const g = norm(given);
+  const acceptedList = Array.isArray(accepted)
+    ? accepted.map((x) => String(x))
+    : accepted != null
+      ? String(accepted).split(/[;,]/)
+      : [];
+  const forms = [String(key), ...acceptedList].map((s) => norm(String(s)));
+  const g = norm(g0);
   if (forms.includes(g)) return true;
   // numeric equality fallback
   const gv = toNum(g);

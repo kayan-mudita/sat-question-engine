@@ -31,6 +31,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "missing bank_id or answers" }, { status: 400 });
   }
 
+  try {
   const bank = await getBank(s.org, bank_id);
   if (!bank) return NextResponse.json({ error: "bank not found" }, { status: 404 });
 
@@ -69,6 +70,9 @@ export async function POST(req: NextRequest) {
   await recordAttempt(attempt);
 
   return NextResponse.json({ total, correct, per_item });
+  } catch (e: any) {
+    return NextResponse.json({ error: e?.message || "attempt failed" }, { status: 500 });
+  }
 }
 
 // ---------------------------------------------------------------------------

@@ -85,7 +85,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     ``,
     sp.meta.test === "Reading and Writing"
-      ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text). The stem is the question about it. Options are A–D, exactly one correct. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.`
+      ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text). The stem is the question about it. EVERY item MUST be format "MC" with options A–D and exactly one correct — never SPR. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.`
       : `Do NOT wrap standalone plain integers, units, or currency in $...$ — only wrap genuine math (fractions, exponents, variables, equations, symbols).`,
     ``,
     `Return ONLY a JSON array. Each element:`,
