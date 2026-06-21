@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "id": "rw-words-in-context",
+    "subsection": "Words in Context",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 0,
+    "scope_guard": "vocabulary-in-context: choose the word/phrase that best completes the text, or determine the meaning of a word as used. Short passage + 4 options, exactly one best. No grammar, no rhetoric.",
+    "item_code_prefix": "WIC"
+  },
+  "difficulty": {
+    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "levers": [
+      { "name": "Word/concept frequency", "score_0": "high-frequency everyday word", "score_1": "mid-tier academic word", "score_2": "low-frequency or word with a shifted secondary sense" },
+      { "name": "Passage complexity", "score_0": "1-2 plain sentences, concrete", "score_1": "moderate, one abstract idea", "score_2": "dense/abstract, scholarly or older register" },
+      { "name": "Context-clue distance", "score_0": "clue in the same clause", "score_1": "clue elsewhere in the sentence", "score_2": "clue requires synthesizing the whole passage / a contrast cue" },
+      { "name": "Distractor closeness", "score_0": "distractors clearly wrong register/meaning", "score_1": "one near-synonym that misses the precise sense", "score_2": "two+ defensible-looking words; only one fits the exact contextual nuance" },
+      { "name": "Best-of-good nuance", "score_0": "one obviously correct", "score_1": "elimination needed", "score_2": "all four plausible; the answer is the most precise, not merely acceptable" }
+    ],
+    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "overrides": [
+      { "condition": "all four options are real synonyms and only connotation/precision separates them", "action": "floor at Hard" },
+      { "condition": "the determining clue is a contrast/except cue easily missed", "action": "floor at Medium" }
+    ]
+  },
+  "type_taxonomy": [
+    { "tag": "fill-blank-precise", "weight_pct": 60, "per_batch_20": "12", "definition": "Choose the word that most logically/precisely completes the blank in the text.", "shell_ref": "fill-blank" },
+    { "tag": "meaning-as-used", "weight_pct": 30, "per_batch_20": "6", "definition": "What does the word [X] most nearly mean as used in the text?", "shell_ref": "meaning-as-used" },
+    { "tag": "fill-blank-academic", "weight_pct": 10, "per_batch_20": "2", "definition": "Fill-the-blank in a dense scholarly passage with a low-frequency academic word.", "shell_ref": "fill-blank" }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "OPP": "opposite or contrary meaning to the correct sense",
+      "NEAR": "near-synonym that misses the precise contextual sense (wrong connotation/degree)",
+      "REG": "wrong register/part-of-speech or tonally off",
+      "ASSOC": "word associated with the passage topic but wrong meaning in the blank"
+    },
+    "per_tier_proportions": {
+      "easy": { "OPP": 33, "REG": 34, "ASSOC": 33 },
+      "medium": { "NEAR": 33, "OPP": 22, "ASSOC": 22, "REG": 23 },
+      "hard": { "NEAR": 67, "ASSOC": 22, "OPP": 11 }
+    },
+    "design_implication": "Hard items live on the NEAR archetype: 2-3 real synonyms where only one matches the exact contextual nuance. Easy items use clearly-wrong register/opposite words."
+  },
+  "shells": [
+    { "tag": "fill-blank", "formats": ["MC"], "params": "1-3 sentence passage with a single blank; one correct precise word; 3 distractors by archetype", "stem_template": "Which choice completes the text with the most logical and precise word or phrase?", "key": "the word matching the exact contextual sense", "distractors": { "NEAR": "near-synonym wrong connotation/degree", "OPP": "opposite sense", "ASSOC": "topic-associated but wrong meaning" } },
+    { "tag": "meaning-as-used", "formats": ["MC"], "params": "passage containing a polysemous word; ask its meaning as used", "stem_template": "As used in the text, what does the word \"[X]\" most nearly mean?", "key": "the sense active in this context", "distractors": { "NEAR": "another real definition of the word, not the one in use", "ASSOC": "a meaning suggested by the topic", "OPP": "a contrary sense" } }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "25:50:25",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A-D, exactly one best answer",
+      "passage is short (1-4 sentences for WIC); self-contained; no outside knowledge required",
+      "options are single words or short phrases, parallel in form",
+      "answer is the MOST precise choice, not merely an acceptable one"
+    ],
+    "default_blueprint": "20 items: all MC; E5/M10/H5; ~12 fill-blank-precise, 6 meaning-as-used, 2 academic"
+  },
+  "phrasing_library": [
+    "Which choice completes the text with the most logical and precise word or phrase?",
+    "As used in the text, what does the word \"[X]\" most nearly mean?",
+    "Which choice completes the text with the most logical and precise word or phrase? ____"
+  ],
+  "skill_boundary_policy": [
+    "WIC is meaning/precision only — never test grammar, punctuation, or rhetoric here.",
+    "Keep passages topic-varied (science, humanities, social science, literature) like the real test.",
+    "The blank's answer must be defensible from the passage alone."
+  ],
+  "avoid_list": [
+    "two genuinely-correct options",
+    "answers requiring outside/specialized knowledge",
+    "obscure words with no context clue",
+    "None/All of the above"
+  ],
+  "verification_rules": [
+    { "id": "single-best", "applies_to": "all", "check": "exactly one option is fully supported by the passage's context clue; the other three each fail for a nameable reason", "on_fail": "regenerate" },
+    { "id": "clue-present", "applies_to": "all", "check": "the passage contains a clue that determines the answer without outside knowledge", "on_fail": "regenerate" },
+    { "id": "parallel-options", "applies_to": "MC", "check": "all four options are the same part of speech / parallel form", "on_fail": "repair" },
+    { "id": "near-archetype-hard", "applies_to": "fill-blank-academic", "check": "at least one distractor is a true near-synonym that misses the precise sense", "on_fail": "regenerate" }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. WIC-001" },
+    { "field": "type_tag" }, { "field": "format", "notes": "MC" }, { "field": "tier" },
+    { "field": "passage" }, { "field": "stem" }, { "field": "option_A" }, { "field": "option_B" }, { "field": "option_C" }, { "field": "option_D" },
+    { "field": "key", "notes": "letter A-D" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 25, "medium_pct": 50, "hard_pct": 25 },
+    "format_split": "100% MC",
+    "anchors": [
+      "high-frequency word, clue in same clause -> Easy",
+      "mid academic word, clue elsewhere in sentence -> Medium",
+      "three real synonyms, only one fits the connotation -> Hard"
+    ],
+    "hard_engines": [
+      "synonym cluster — 2-3 valid-seeming words, decide by precise connotation/degree",
+      "contrast-cue — a 'but/however/unlike' signal flips the needed sense",
+      "academic register — low-frequency word in a dense passage"
+    ]
+  }
+}

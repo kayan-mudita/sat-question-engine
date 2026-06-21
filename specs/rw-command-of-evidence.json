@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "id": "rw-command-of-evidence",
+    "subsection": "Command of Evidence",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 136,
+    "scope_guard": "Command of Evidence: select the quotation, finding, or data point that best supports or weakens a specific claim in the passage. Two sub-formats — Textual (literary/research quotation) and Quantitative (table, bar chart, line graph with numeric data). All MC, no SPR.",
+    "item_code_prefix": "COE"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Claim complexity",
+        "score_0": "Claim is a simple, direct factual assertion with one testable component",
+        "score_1": "Claim has two components or a conditional ('if X, then Y') requiring both to be addressed",
+        "score_2": "Claim involves a nuanced relationship (direction + magnitude, necessary-but-not-sufficient, or a 'weaken' task where the negation must be precise)"
+      },
+      {
+        "name": "Evidence source complexity",
+        "score_0": "Quotation or data point directly restates the claim in slightly different words; minimal interpretation needed",
+        "score_1": "Evidence requires one inferential step to connect it to the claim (e.g., reading a trend rather than a value)",
+        "score_2": "Evidence requires comparing across multiple rows/columns/series or evaluating a 'necessary but not sufficient' structure"
+      },
+      {
+        "name": "Figure reading demand (quantitative items)",
+        "score_0": "Single bar or single cell read; no cross-referencing required",
+        "score_1": "Comparison across two conditions or two time points in the same series",
+        "score_2": "Multi-series comparison, proportional reasoning, or identification of a pattern across three or more data points"
+      },
+      {
+        "name": "Distractor plausibility",
+        "score_0": "Three distractors are clearly off: wrong direction, obviously wrong column, or completely unrelated to the claim",
+        "score_1": "One distractor is partially accurate (addresses the topic but misses the precise claim component)",
+        "score_2": "Two or more distractors are partially accurate; correct answer depends on precise match to ALL components of the claim"
+      },
+      {
+        "name": "Task polarity",
+        "score_0": "Support task; correct answer directly confirms the claim",
+        "score_1": "Support task with a nuanced claim; correct answer must address a specific component, not just the topic",
+        "score_2": "Weaken task; correct answer must undermine — not merely fail to support — the claim, and distractors include irrelevant true statements"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "task is 'weaken' rather than 'support'",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "figure has three or more data series requiring cross-comparison",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "claim includes a necessary-but-not-sufficient structure",
+        "action": "floor at Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "textual-quotation-support",
+      "weight_pct": 28,
+      "per_batch_20": "5-6",
+      "definition": "Passage makes an assertion about a literary work or scholarly text. Stem: 'Which quotation from [work] most effectively illustrates the claim?' Options are four verbatim or near-verbatim excerpts; correct option directly demonstrates the stated characteristic.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "textual-quotation"
+    },
+    {
+      "tag": "quantitative-support-complete",
+      "weight_pct": 32,
+      "per_batch_20": "6-7",
+      "definition": "Passage ends with a blank. Stem: 'Which choice most effectively uses data from the [graph/table] to complete the text?' Options are data descriptions; correct option cites the data point(s) that directly support the passage's conclusion.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "quantitative-complete"
+    },
+    {
+      "tag": "quantitative-support-describe",
+      "weight_pct": 18,
+      "per_batch_20": "3-4",
+      "definition": "Passage states a conclusion or hypothesis. Stem: 'Which choice best describes data from the [graph/table] that support the [conclusion/hypothesis]?' Options describe patterns in the figure; correct option identifies the data pattern that aligns with the stated claim.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "quantitative-describe"
+    },
+    {
+      "tag": "finding-hypothesis-support",
+      "weight_pct": 13,
+      "per_batch_20": "2-3",
+      "definition": "Passage describes a finding or hypothesis. Stem: 'Which finding, if true, would most directly support [the claim / conclusion / hypothesis]?' Options are hypothetical findings; correct option is the specific finding that would confirm the stated mechanism or pattern.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "finding-support"
+    },
+    {
+      "tag": "finding-hypothesis-weaken",
+      "weight_pct": 9,
+      "per_batch_20": "1-2",
+      "definition": "Passage states an explanation or hypothesis. Stem: 'Which finding, if true, would most directly weaken [the hypothesis / explanation / claim]?' Correct option is the finding that specifically undermines — not merely fails to confirm — the stated explanation.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "finding-weaken"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "WRONG-TARGET": "Addresses the passage topic but not the specific claim component being tested; 'true but irrelevant to this claim'",
+      "WRONG-DIRECTION": "For quantitative items: describes the opposite trend or relationship from what the data show or the claim requires",
+      "MISREAD": "For quantitative items: cites a real data value or row/column but misattributes it (wrong condition, wrong group, wrong time point)",
+      "TOO-SPECIFIC": "Addresses a narrower sub-case than the claim requires; correct for a sub-group but not for the claim as stated",
+      "CONTRADICTS-CLAIM": "Directly opposes the claim; for support tasks this fails immediately; most useful at Easy tier as an obvious wrong answer",
+      "PARTIAL-SUPPORT": "Addresses one component of a two-part claim but misses the second component; most dangerous distractor at Hard tier",
+      "TANGENTIAL-QUOTE": "For textual items: the quotation mentions the character/subject but illustrates a different trait or action than the one claimed"
+    },
+    "per_tier_proportions": {
+      "easy": { "CONTRADICTS-CLAIM": 34, "WRONG-TARGET": 33, "MISREAD": 33 },
+      "medium": { "WRONG-TARGET": 34, "PARTIAL-SUPPORT": 22, "MISREAD": 22, "WRONG-DIRECTION": 22 },
+      "hard": { "PARTIAL-SUPPORT": 45, "WRONG-TARGET": 33, "TOO-SPECIFIC": 22 }
+    },
+    "design_implication": "Hard items cluster on PARTIAL-SUPPORT: two or three options that each get half of the claim right but fail on the second component. The correct answer is the only option that satisfies ALL components of the claim. Easy items include at least one CONTRADICTS-CLAIM distractor."
+  },
+  "shells": [
+    {
+      "tag": "textual-quotation",
+      "formats": ["MC"],
+      "params": "Passage (3-6 sentences) makes an assertion about a character trait, authorial technique, or scholarly position. Four quotation options from the named work; correct option directly demonstrates the asserted trait/technique. Options are verbatim excerpts of roughly equal length.",
+      "stem_template": "Which quotation from [work title] most effectively illustrates the claim?",
+      "key": "the excerpt that directly and specifically demonstrates the trait or position stated in the passage — not merely related to the subject",
+      "distractors": {
+        "TANGENTIAL-QUOTE": "excerpt from the same work about the same character/subject but showing a different trait",
+        "WRONG-TARGET": "excerpt about a different character or aspect not relevant to the stated claim",
+        "PARTIAL-SUPPORT": "excerpt that partially illustrates the claim but omits or contradicts the key qualifier",
+        "CONTRADICTS-CLAIM": "excerpt that directly contradicts the stated trait (Easy tier)"
+      }
+    },
+    {
+      "tag": "quantitative-complete",
+      "formats": ["MC"],
+      "params": "Passage ends with a blank sentence whose completion requires citing specific data from the accompanying figure (bar chart, line graph, or table). Correct option cites the precise data point(s) that complete the logical statement. Options are parallel prose descriptions of data.",
+      "stem_template": "Which choice most effectively uses data from the [graph / table] to complete the text?",
+      "key": "the option that accurately reads the relevant data point(s) from the figure and logically completes the stated sentence",
+      "distractors": {
+        "MISREAD": "cites a real data point but from the wrong row, column, or series",
+        "WRONG-DIRECTION": "describes the opposite pattern (e.g., 'higher' when the data show 'lower')",
+        "WRONG-TARGET": "accurately describes data from the figure but for a condition irrelevant to the blank",
+        "PARTIAL-SUPPORT": "partially correct but omits a second required comparison"
+      }
+    },
+    {
+      "tag": "quantitative-describe",
+      "formats": ["MC"],
+      "params": "Passage states a conclusion or hypothesis about data. Accompanying figure (bar chart, line graph, or table) provides the data. Stem asks which data description supports the stated claim. Correct option identifies the data pattern that aligns with the conclusion.",
+      "stem_template": "Which choice best describes data from the [graph / table] that support [the researchers' conclusion / the student's assertion / the claim]?",
+      "key": "the option that accurately describes the specific data pattern (trend, comparison, or magnitude) that is consistent with the passage's stated conclusion",
+      "distractors": {
+        "WRONG-DIRECTION": "describes a real pattern in the figure but in the opposite direction from what the claim requires",
+        "MISREAD": "describes data accurately but from the wrong condition or series",
+        "WRONG-TARGET": "describes a true data pattern from the figure that is irrelevant to the specific claim",
+        "PARTIAL-SUPPORT": "describes part of the supporting pattern but omits the second required comparison"
+      }
+    },
+    {
+      "tag": "finding-support",
+      "formats": ["MC"],
+      "params": "Passage presents a hypothesis, claim, or mechanism. Stem proposes four hypothetical findings; correct option is the specific finding that would confirm the stated mechanism — not merely the topic.",
+      "stem_template": "Which finding, if true, would most directly support [the researchers' claim / the hypothesis / the team's conclusion]?",
+      "key": "the hypothetical finding that confirms the specific causal mechanism, direction, or necessary condition stated in the passage",
+      "distractors": {
+        "WRONG-TARGET": "confirms something true about the topic but not the specific mechanism claimed",
+        "PARTIAL-SUPPORT": "confirms one component of the claim but not the component that distinguishes the hypothesis",
+        "CONTRADICTS-CLAIM": "a finding that would actually weaken the claim",
+        "TOO-SPECIFIC": "confirms the claim only for a narrow sub-case that doesn't generalize to the claim as stated"
+      }
+    },
+    {
+      "tag": "finding-weaken",
+      "formats": ["MC"],
+      "params": "Passage presents an explanation or hypothesis. Stem asks which hypothetical finding would most directly weaken it. Correct option targets the specific mechanism — not just fails to support, but actively undermines.",
+      "stem_template": "Which finding, if true, would most directly weaken [the hypothesis / the potential explanation / the claim]?",
+      "key": "the finding that specifically undermines the proposed mechanism or necessary condition — not merely an unrelated true fact",
+      "distractors": {
+        "WRONG-TARGET": "would weaken a different hypothesis about the same topic, not this one",
+        "IRRELEVANT-TRUE": "a true finding about the subject that neither supports nor weakens the specific claim",
+        "PARTIAL-WEAKEN": "weakens an adjacent claim but not the core mechanism stated",
+        "CONTRADICTS-WEAKEN": "a finding that would actually support the hypothesis"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "20:45:35",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A-D, exactly one best answer",
+      "quantitative items must include an accompanying figure description (bar chart, line graph, or table) in the item stem",
+      "options for quantitative items must be prose descriptions of data, parallel in grammatical form",
+      "options for textual items must be direct quotations of roughly equal length",
+      "for weaken tasks, the correct answer must actively undermine — not merely fail to support — the stated claim",
+      "figures may be of kind 'table', 'bar_chart', or 'line_graph'; no figures required for textual-quotation or finding items"
+    ],
+    "default_blueprint": "20 items: all MC; E4/M9/H7; ~6 quantitative-complete, 5-6 textual-quotation, 3-4 quantitative-describe, 2-3 finding-support, 1-2 finding-weaken"
+  },
+  "phrasing_library": [
+    "Which quotation from [work] most effectively illustrates the claim?",
+    "Which choice most effectively uses data from the graph to complete the text?",
+    "Which choice most effectively uses data from the table to complete the text?",
+    "Which choice best describes data from the graph that support [the researchers' conclusion / the student's assertion]?",
+    "Which choice best describes data from the table that support [the researchers' conclusion]?",
+    "Which finding, if true, would most directly support the researchers' claim?",
+    "Which finding, if true, would most directly weaken the [hypothesis / potential explanation]?",
+    "Which quotation from [work] most effectively illustrates the [author's / scholar's / student's] claim?",
+    "Which choice uses data from the [graph / table] to most effectively illustrate the claim?",
+    "Which statement, if true, would most directly support the claim in the underlined sentence?"
+  ],
+  "skill_boundary_policy": [
+    "COE tests the ability to identify supporting or weakening evidence — not main idea, vocabulary, grammar, or rhetorical structure.",
+    "Quantitative items require a figure; without a figure description, they cannot be generated or scored correctly.",
+    "Textual quotation items require a named literary or scholarly work and four plausible excerpts.",
+    "The claim in the passage must be specific enough that only one of the four evidence options is the best match.",
+    "Do not use figures for textual-quotation or finding-support/weaken items — those types are text-only."
+  ],
+  "avoid_list": [
+    "two genuinely co-correct evidence options",
+    "quantitative options that simply re-describe the passage text without engaging the figure",
+    "weaken tasks where the correct answer merely 'fails to support' rather than actively undermines",
+    "textual quotation items where all four quotes are from different works",
+    "figures with unlabeled axes or ambiguous legends",
+    "None/All of the above"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-best-evidence",
+      "applies_to": "all",
+      "check": "exactly one option satisfies ALL components of the stated claim; each distractor fails for a nameable reason (wrong-target, wrong-direction, misread, partial-support, tangential-quote, etc.)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "figure-accuracy",
+      "applies_to": "quantitative-support-complete quantitative-support-describe",
+      "check": "all four options are accurate descriptions of the figure's actual data; no option invents data values not present in the figure",
+      "on_fail": "repair"
+    },
+    {
+      "id": "weaken-not-merely-irrelevant",
+      "applies_to": "finding-hypothesis-weaken",
+      "check": "the correct answer actively undermines the stated mechanism or necessary condition; it cannot merely be an unrelated fact",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "quotation-parallel-length",
+      "applies_to": "textual-quotation-support",
+      "check": "all four quotation options are of roughly equal length (within 50% of each other in word count) to prevent length from signaling the answer",
+      "on_fail": "repair"
+    },
+    {
+      "id": "claim-specificity",
+      "applies_to": "all",
+      "check": "the passage claim is specific enough that a reasoned reader could reject three of the four options by referring only to the claim and the evidence",
+      "on_fail": "regenerate"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. COE-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC" },
+    { "field": "tier" },
+    { "field": "figure_type", "notes": "none | table | bar_chart | line_graph" },
+    { "field": "passage" },
+    { "field": "figure_description", "notes": "structured description of the figure data if figure_type != none" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A-D" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 20, "medium_pct": 45, "hard_pct": 35 },
+    "format_split": "100% MC",
+    "anchors": [
+      "Simple bar chart with two bars, passage claims one condition is higher; correct answer reads the taller bar directly → Easy",
+      "Line graph with two series, passage claims one group increased more steeply; correct answer requires comparing slopes across both series → Medium",
+      "Table with 4 rows and 3 columns, claim involves necessary-but-not-sufficient condition; correct answer must cite two cells and their relationship → Hard",
+      "Textual quotation: passage asserts a character trait with a strong qualifier ('exaggerated'); correct quote must show both the behavior AND the excess → Hard"
+    ],
+    "hard_engines": [
+      "two-component claim — correct answer must satisfy both components; distractors each satisfy only one",
+      "weaken polarity — correct answer must undermine the mechanism; distractors are irrelevant truths or topic-adjacent misses",
+      "multi-series cross-reference — correct answer requires reading and comparing across three or more data points in the figure",
+      "qualifier precision — claim uses 'most,' 'primarily,' or 'only'; correct evidence must address that degree of exclusivity"
+    ]
+  }
+}

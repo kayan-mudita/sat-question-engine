@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "id": "rw-text-structure-purpose",
+    "subsection": "Text Structure and Purpose",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 62,
+    "scope_guard": "TSP: determine the main purpose of a whole text OR the function of an underlined portion OR the overall structure of a text. Passages are 3-8 sentences, drawn from literary, scientific, historical, and social-science sources. All MC; no grammar or vocabulary testing.",
+    "item_code_prefix": "TSP"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70 (SAT score ~ 340-430)",
+      "medium": "p 0.45-0.69 (SAT score ~ 431-510)",
+      "hard": "p 0.20-0.44 (SAT score ~ 511-560)"
+    },
+    "levers": [
+      {
+        "name": "Passage complexity",
+        "score_0": "plain declarative sentences, one clear main idea, concrete subject matter (e.g. a historical achievement, a simple scientific finding)",
+        "score_1": "moderate density with one abstract claim or embedded qualification; reader must track a thesis and supporting example",
+        "score_2": "dense prose with nested arguments, scholarly register, multiple stakeholders or positions, or literary/poetic ambiguity"
+      },
+      {
+        "name": "Author intent / purpose explicitness",
+        "score_0": "author's purpose is stated or near-stated (passage opens with a thesis or clear topic sentence)",
+        "score_1": "purpose must be inferred from the pattern of details; no single sentence announces it",
+        "score_2": "purpose requires reconciling a concession, a contrast, or an ironic/figurative layer with the overall thrust"
+      },
+      {
+        "name": "Structural move count",
+        "score_0": "single-move structure (describe X; or give example of Y)",
+        "score_1": "two-move structure (introduce claim + elaborate; or present context + finding)",
+        "score_2": "three-or-more-move structure (e.g., present observation, rule out alternatives, propose explanation; or introduce figure, describe key work, situate its significance)"
+      },
+      {
+        "name": "Distractor plausibility",
+        "score_0": "three distractors each introduce a clearly untrue element (wrong character, wrong direction, wrong scope)",
+        "score_1": "one distractor is a near-miss that captures a real detail but misstates the scope or direction (too broad / too narrow)",
+        "score_2": "two or more distractors are defensible partial readings; distinguishing requires tracking the entire passage, not one sentence"
+      },
+      {
+        "name": "Local-function inference distance",
+        "score_0": "the underlined portion's role is signaled by an adjacent logical connector (for example, however, thus, such as)",
+        "score_1": "role requires tracking the underlined portion against the surrounding paragraph without an explicit connector",
+        "score_2": "role can only be determined by understanding how the underlined portion sets up or qualifies ideas that appear later in the passage"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "passage is literary (fiction or poetry) and the purpose question requires inferring tone, mood, or characterization rather than stated thesis",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "overall-structure question with three or more distinct rhetorical moves (e.g., present observation → contrast → propose explanation)",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "local-function question where the underlined portion plays a concessive or ironic role that contradicts a surface reading",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "passage is a dense scholarly or philosophical argument (two or more embedded qualifications, specialist register)",
+        "action": "floor at Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "main-purpose",
+      "weight_pct": 55,
+      "per_batch_20": "11",
+      "definition": "Identify the primary purpose or main point of the entire passage. Answer is the one choice that correctly names what the author is doing (describing, arguing, illustrating, presenting, conveying) and accurately characterizes the passage's subject and scope.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "main-purpose"
+    },
+    {
+      "tag": "local-function",
+      "weight_pct": 30,
+      "per_batch_20": "6",
+      "definition": "Describe the function of an underlined sentence, phrase, question, or set of lines within the text as a whole. The underlined portion is a structural unit: it may introduce, define, illustrate, qualify, contrast, elaborate, exemplify, or conclude. The correct answer names that structural role accurately.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "local-function"
+    },
+    {
+      "tag": "overall-structure",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "Describe the rhetorical or organizational structure of the entire text, typically as a two- or three-part sequence of moves (e.g., 'presents a finding, then explains its significance'). Correct answer accurately captures each move in the correct order.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "overall-structure"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "SCOPE": "Correct subject, wrong scope — too broad (names a topic the passage only touches on) or too narrow (names a single detail as if it were the whole purpose)",
+      "DIR": "Wrong direction — reverses or inverts the author's stance (e.g., says 'argue against' when the passage argues for; says 'challenge' when the passage supports)",
+      "INTRUDE": "Introduces content not present in the passage — an action, comparison, motive, or claim the passage never makes",
+      "PARTIAL": "Captures a real element of the passage but misrepresents it as the whole or primary purpose; a partial truth that is nonetheless wrong as a complete answer",
+      "SEQUENCE": "For structure/local-function items: correctly identifies the moves but puts them in the wrong order, or assigns a move to the wrong part of the text"
+    },
+    "per_tier_proportions": {
+      "easy": {
+        "INTRUDE": 40,
+        "DIR": 30,
+        "SCOPE": 30
+      },
+      "medium": {
+        "SCOPE": 35,
+        "PARTIAL": 30,
+        "INTRUDE": 20,
+        "DIR": 15
+      },
+      "hard": {
+        "PARTIAL": 45,
+        "SCOPE": 30,
+        "SEQUENCE": 15,
+        "INTRUDE": 10
+      }
+    },
+    "design_implication": "Easy items distract with clearly wrong direction or invented content. Hard items distract with PARTIAL answers — true statements about the passage that nonetheless misrepresent scope, emphasis, or completeness. SEQUENCE distractors appear only in overall-structure and local-function items at Hard tier."
+  },
+  "shells": [
+    {
+      "tag": "main-purpose",
+      "formats": ["MC"],
+      "params": "Passage: 3–8 sentences from a literary, scientific, historical, or social-science source. The passage has a single dominant communicative purpose (to describe, to illustrate, to argue, to present, to convey). Passage must be fully self-contained. Correct option accurately names the purpose verb and subject. All four options share a parallel verb-phrase structure (e.g., 'To [verb] [noun phrase]').",
+      "stem_template": "Which choice best states the main purpose of the text?",
+      "key": "The option that correctly identifies what the author is primarily doing (the PURPOSE VERB — describe, illustrate, argue, present, convey, portray, demonstrate) AND correctly characterizes the subject and scope of the passage without overstating or understating.",
+      "distractors": {
+        "SCOPE": "Option names the correct general topic but oversimplifies (e.g., 'discuss Price's career' when the text is specifically about her recognition and influence) or introduces an adjacent but absent focus",
+        "DIR": "Option inverts the author's stance (e.g., 'argue that X is insufficient' when the text supports X)",
+        "INTRUDE": "Option introduces a comparison, motive, or action the passage never makes (e.g., 'compare X to Y' when no comparison appears)",
+        "PARTIAL": "Option accurately describes one part of the text but treats that part as the whole purpose (e.g., 'describe the musical styles that inspired Price's symphonies' — real in the passage, but not the main purpose)"
+      }
+    },
+    {
+      "tag": "local-function",
+      "formats": ["MC"],
+      "params": "Passage: 3–8 sentences. One portion is underlined (a sentence, a clause, a phrase, a rhetorical question, a set of poetic lines). The underlined portion plays a clear structural role: e.g., provides context, introduces a term, gives an example, presents a contrasting prior view, limits or qualifies the preceding claim, answers a preceding question, elaborates on a character detail. Correct option names that specific role.",
+      "stem_template": "Which choice best describes the function of the underlined [sentence / portion / phrase / question / lines] in the text as a whole?",
+      "key": "The option that correctly names the structural role of the underlined portion relative to its surroundings AND accurately characterizes the content of that role (e.g., 'It provides context that clarifies the significance of the information that follows').",
+      "distractors": {
+        "INTRUDE": "Assigns a role the underlined portion does not play (e.g., says it 'defines a term' when it actually provides an example; or says it 'criticizes a view' when it simply contrasts)",
+        "PARTIAL": "Correctly identifies the rhetorical act (e.g., 'emphasizes') but misdirects it (e.g., 'emphasizes the surprising nature of the findings' when the underlined portion emphasizes scale, not surprise)",
+        "SCOPE": "Correctly names the subject but misstates the scope (e.g., says the underlined portion 'summarizes previous research' when it actually introduces a single specific example)",
+        "SEQUENCE": "Correctly characterizes the role but misidentifies its direction (e.g., says it sets up what follows, when it actually elaborates on what precedes)"
+      }
+    },
+    {
+      "tag": "overall-structure",
+      "formats": ["MC"],
+      "params": "Passage: 4–8 sentences with a discernible two- or three-part rhetorical structure. Each part performs a distinct move: introduction of claim or phenomenon, qualification or contrast, elaboration or resolution, illustration. Correct option describes each move accurately and in order. Distractors introduce wrong moves, wrong ordering, or wrong direction for one of the parts.",
+      "stem_template": "Which choice best describes the overall structure of the text?",
+      "key": "The option that accurately labels each rhetorical move in the passage in correct sequence, using precise verbs (describes, presents, introduces, argues, illustrates, explains, contrasts, qualifies). The option must be comprehensive — it must not omit a major move.",
+      "distractors": {
+        "SEQUENCE": "Reverses the order of two moves (e.g., says 'explains significance then describes the finding' when the text does the reverse)",
+        "DIR": "Correctly identifies one move but inverts the second (e.g., 'argues that X is flawed, then concedes X is useful' when the text does the opposite)",
+        "INTRUDE": "Introduces a move the text does not perform (e.g., 'proposes a solution' when the text only identifies a problem)",
+        "PARTIAL": "Captures only one of two or three moves (e.g., 'It introduces an artist and describes his paintings' — omitting that the text also explains why the work is significant)"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "25:50:25",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A–D, exactly one best answer",
+      "all options are parallel in structure (all begin with 'To [verb]...' for purpose items; all begin with 'It [verb]...' for local-function items; all use a two-part sequential description for structure items)",
+      "passage is fully self-contained — no outside knowledge required",
+      "no figures or tables — text only",
+      "literary passages may be excerpted from novels, memoirs, or poems; informational passages from science, history, or social science",
+      "underlined portion for local-function items is always grammatically complete (a full sentence, a full clause, or a clearly bounded phrase)",
+      "correct answer is the MOST accurate and complete description, not merely an acceptable one"
+    ],
+    "default_blueprint": "20 items: all MC; E5/M10/H5; ~11 main-purpose, 6 local-function, 3 overall-structure. Topic spread: ~6 science/nature, ~6 humanities/literature, ~5 history/social science, ~3 arts/culture."
+  },
+  "phrasing_library": [
+    "Which choice best states the main purpose of the text?",
+    "What choice best describes the main purpose of the text?",
+    "Which choice best describes the overall structure of the text?",
+    "Which choice best describes the overall purpose of the text?",
+    "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "Which choice best describes the function of the underlined portion in the text as a whole?",
+    "Which choice best describes the function of the underlined phrase in the text as a whole?",
+    "Which choice best describes the function of the underlined question in the text as a whole?",
+    "Which choice best describes the function of the underlined lines in the text as a whole?",
+    "Which choice best states the function of the underlined sentence in the overall structure of the text?",
+    "Which choice best states the function of the [first / third] sentence in the overall structure of the text?"
+  ],
+  "skill_boundary_policy": [
+    "TSP tests what the author is doing rhetorically, not what the text means semantically — keep purpose verbs functional (describe, illustrate, argue, present, portray, convey, demonstrate, question, qualify, contrast).",
+    "Do not test vocabulary meaning, grammar, or punctuation in this subsection.",
+    "Do not test whether the student knows external facts about the subject — all required information must be present in the passage.",
+    "Local-function items must have a single unambiguous underlined portion; do not underline the entire passage or a single isolated word.",
+    "Overall-structure items must have a passage with at least two distinct discernible rhetorical moves; single-move passages belong in main-purpose items.",
+    "Passage topics must be varied across batches: science, history, social science, and literature/arts should each appear."
+  ],
+  "avoid_list": [
+    "stems that test reading comprehension of facts ('According to the passage...') rather than rhetorical function",
+    "passages requiring prior knowledge of the subject to identify the author's purpose",
+    "four options all beginning with the same verb (artificially narrows distractor variety)",
+    "options with hedged language like 'somewhat' or 'partially' that make all choices defensible",
+    "passages shorter than 3 sentences (insufficient rhetorical structure to classify)",
+    "underlined portions consisting of a single isolated word (no structural function to assess)",
+    "None/All of the above",
+    "figures, charts, or tables — TSP is text-only"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-best-purpose",
+      "applies_to": "main-purpose",
+      "check": "Exactly one option correctly names the purpose verb AND accurately characterizes the scope and subject of the passage. Each distractor fails on at least one of: wrong verb, wrong scope, wrong subject, introduced content, inverted stance.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "purpose-verb-present",
+      "applies_to": "main-purpose",
+      "check": "All four options begin with 'To [infinitive verb]...' and are grammatically parallel.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "local-function-identifiable",
+      "applies_to": "local-function",
+      "check": "The underlined portion plays a role that can be named without ambiguity (e.g., provides an example, introduces a term, presents a contrasting prior view, answers the preceding question). The correct option names that role accurately.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "structure-moves-accurate",
+      "applies_to": "overall-structure",
+      "check": "The correct option's description of each move matches the passage text. Each distractor introduces at least one inaccurate move description, wrong ordering, or invented move.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-outside-knowledge",
+      "applies_to": "all",
+      "check": "A reader with zero background knowledge of the passage's topic can identify the correct answer using only the passage text.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "parallel-options",
+      "applies_to": "MC",
+      "check": "All four options share the same grammatical structure. For purpose/function items: all start with 'To [verb]...' or 'It [verb]...'. For structure items: all describe a two-part or three-part sequence in parallel form.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "distractor-nameable-failure",
+      "applies_to": "all",
+      "check": "Each of the three wrong options fails for a specific nameable reason (wrong direction, wrong scope, introduces absent content, or partial truth mistaken for the whole). No distractor should be defensible as a valid second-best answer.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "tier-match",
+      "applies_to": "all",
+      "check": "Lever scores sum to a value consistent with the assigned tier (easy ≤3, medium 4–6, hard 7–10). Literary and three-move-structure items must meet override floors.",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. TSP-001" },
+    { "field": "type_tag", "notes": "main-purpose | local-function | overall-structure" },
+    { "field": "format", "notes": "MC" },
+    { "field": "tier", "notes": "Easy | Medium | Hard" },
+    { "field": "passage", "notes": "full passage text; underlined portion marked with [U]...[/U] if applicable" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A–D" },
+    { "field": "distractor_archetypes", "notes": "map of letter -> archetype code for wrong options" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 25,
+      "medium_pct": 50,
+      "hard_pct": 25
+    },
+    "format_split": "100% MC",
+    "anchors": [
+      "short biographical passage with one clear purpose verb in the opening sentence, plain distractors that introduce absent comparisons or wrong actions → Easy (scores ~340–430)",
+      "scientific research passage requiring inference of purpose from method + finding pattern, one near-miss distractor that correctly names the topic but misstates scope → Medium (scores ~431–510)",
+      "dense scholarly or literary passage, three-move structure, two defensible-looking distractors that each capture a real element but mischaracterize emphasis or completeness → Hard (scores ~511–560)"
+    ],
+    "hard_engines": [
+      "literary/poetic passage requiring tone and characterization inference (function of underlined figurative language)",
+      "three-move overall structure (phenomenon → rule out alternatives → propose explanation; or prior view → contrast → current synthesis)",
+      "concessive local function — underlined portion grants a partial truth before the passage overturns it, making 'challenge/criticize' and 'support/elaborate' both tempting",
+      "dense research passage where purpose is 'present a study that addresses an unresolved question' but distractors offer 'describe findings that challenge a previously held view' or 'compare two methodologies'"
+    ]
+  }
+}

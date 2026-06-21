@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "id": "rw-rhetorical-synthesis",
+    "subsection": "Rhetorical Synthesis",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 89,
+    "scope_guard": "Given a bulleted list of student notes on a topic, choose the option that best uses the relevant notes to accomplish a stated rhetorical goal. Tests selection and synthesis of information, NOT grammar or transitions.",
+    "item_code_prefix": "RS"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Goal specificity",
+        "score_0": "goal identifies one specific, concrete sub-topic that maps directly to one or two bullet points (e.g., 'specify the location of Ctesiphon'; 'describe the wok's shape')",
+        "score_1": "goal identifies a relationship (similarity / difference / advantage / achievement) that requires comparing or combining two or more bullet points",
+        "score_2": "goal requires the student to present an overview, narrative arc, or generalization that must synthesize multiple bullets AND exclude distracting details; OR goal uses audience-aware framing (e.g., 'to an audience already familiar with X') that changes which bullets are relevant"
+      },
+      {
+        "name": "Bullet-to-answer mapping clarity",
+        "score_0": "the correct answer can be traced to a single bullet or two directly adjacent bullets; no combination required",
+        "score_1": "the correct answer combines information from two bullets that are not adjacent; one step of inference or paraphrase is needed",
+        "score_2": "the correct answer synthesizes three or more bullets, requires non-trivial paraphrase, or must correctly select among three bullets while ignoring two others"
+      },
+      {
+        "name": "Distractor-goal alignment plausibility",
+        "score_0": "wrong options use bullet content clearly irrelevant to the stated goal (e.g., goal asks about location, wrong option gives date of founding)",
+        "score_1": "one wrong option uses bullet content that is topically relevant but does not accomplish the stated goal (right topic, wrong emphasis)",
+        "score_2": "two or three wrong options use bullet content relevant to the topic AND partially address the goal; discrimination requires precise goal-matching"
+      },
+      {
+        "name": "Audience/purpose modifier",
+        "score_0": "no audience modifier in the goal; student simply identifies which bullet content matches the stated descriptive goal",
+        "score_1": "goal specifies an audience (e.g., 'to a new audience', 'to an audience already familiar with X'); student must include/exclude background framing accordingly",
+        "score_2": "goal specifies both audience AND a rhetorical purpose (e.g., 'present the study's findings to an audience already familiar with thermal inversions'); both constraints must be satisfied simultaneously to eliminate all distractors"
+      },
+      {
+        "name": "Note-set size and complexity",
+        "score_0": "4–5 bullets, all clearly relevant to the goal; answer is drawn from 1–2 bullets",
+        "score_1": "5–6 bullets; 1–2 bullets are irrelevant to the goal and act as distractors; answer draws from 2–3 bullets",
+        "score_2": "6–7 bullets with multiple cross-cutting themes; several bullets are plausible-looking distractors; the correct synthesis is the only one that includes the right bullets AND excludes the misleading ones"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "goal contains both an audience modifier AND a purpose modifier (e.g., 'present the study's findings to an audience already familiar with [concept]')",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "goal asks to 'make and support a generalization' — requires student to identify a claim + evidence synthesis",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "goal asks to use a direct quotation from the notes to accomplish the goal — student must correctly attribute and contextualize the quote",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "specify-detail",
+      "weight_pct": 30,
+      "per_batch_20": "6",
+      "definition": "Goal asks the student to specify, identify, or describe one concrete attribute of the topic (a location, a date, a name, a physical property, a number). Answer draws from 1–2 bullets that directly contain that attribute. Most common and accessible goal type.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "specify-detail-shell"
+    },
+    {
+      "tag": "emphasize-similarity",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "Goal asks the student to emphasize a similarity between two entities/events described in the notes. Answer must name both entities and the shared property. Wrong options typically describe only one entity, describe a difference instead, or omit the shared attribute.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "similarity-shell"
+    },
+    {
+      "tag": "emphasize-difference",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "Goal asks the student to emphasize a difference between two entities/events. Answer must name both entities and the contrasting attributes. Wrong options typically describe only one side, describe a similarity, or omit the key contrasting detail.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "difference-shell"
+    },
+    {
+      "tag": "introduce-subject",
+      "weight_pct": 12,
+      "per_batch_20": "2-3",
+      "definition": "Goal asks the student to introduce a person, work, or concept to a specified audience. Answer must include identifying information (who/what + key defining attribute) appropriate to the audience. Audience-aware framing changes which bullets to include/exclude.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "introduce-shell"
+    },
+    {
+      "tag": "present-findings",
+      "weight_pct": 13,
+      "per_batch_20": "2-3",
+      "definition": "Goal asks the student to present a study's results, findings, or conclusions (or the aim and methodology of a study). Answer must correctly represent the outcome or purpose without conflating it with the method. Wrong options typically describe the methodology instead of the findings, or vice versa.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "findings-shell"
+    },
+    {
+      "tag": "generalize-support",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Goal asks the student to 'make and support a generalization' — the answer must state a general claim AND provide a specific supporting example or data point drawn from the notes. Wrong options typically state only the general claim, only the example, or state an unsupported generalization.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "generalize-shell"
+    },
+    {
+      "tag": "overview-explain",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "Goal asks the student to provide an overview, explanation, or summary of a multi-part concept or process. Answer must synthesize the key components without omitting the most important defining attribute or adding content not in the notes.",
+      "tier_range": "Hard",
+      "shell_ref": "overview-shell"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+      "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+      "OV": "Over-scope — combines too many bullets, introducing bullet content irrelevant or distracting from the stated goal; technically true but does not most effectively accomplish the goal",
+      "IE": "Inverted-Emphasis — the option puts background/contextual information in the main clause and the goal-relevant content in a subordinate position, reversing the required emphasis"
+    },
+    "per_tier_proportions": {
+      "easy": { "OG": 55, "PE": 30, "OV": 15 },
+      "medium": { "OG": 30, "PE": 35, "OV": 20, "IE": 15 },
+      "hard": { "PE": 35, "IE": 35, "OV": 20, "OG": 10 }
+    },
+    "design_implication": "Easy items are discriminated by goal-relevance alone (OG distractors are obviously off-target). Hard items require fine discrimination between options that all use relevant bullets: IE distractors bury the goal-relevant content in a subordinate clause; PE distractors omit exactly the one detail the goal specifies. Never write a distractor that introduces content not present in the bullet list."
+  },
+  "shells": [
+    {
+      "tag": "specify-detail-shell",
+      "formats": ["MC"],
+      "params": "Notes: 4–6 bullets on a single topic (person, place, object, organism, process). Goal: 'The student wants to [specify/identify/describe] [one concrete attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?' Correct answer: exactly the bullet(s) that contain the target attribute, synthesized into a single clear sentence. Typical bullet count for answer: 1–2. Topic breadth: science, history, arts equally common.",
+      "stem_template": "The student wants to [specify/identify/describe] [concrete attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "Select bullet(s) that directly state the target attribute; compose a sentence where that attribute is in the main clause; omit bullets that address a different attribute. KEY RULE: the goal-relevant detail must be in the MAIN clause, not a subordinate phrase.",
+      "distractors": {
+        "OG": "Sentence drawn from bullets that describe a different attribute of the topic (e.g., goal is location → distractor gives date of founding)",
+        "PE": "Sentence that mentions the correct attribute but embeds it in a subordinate clause while centering on a different bullet (e.g., 'X, which has [target attribute], is…' with the main claim being something else)",
+        "OV": "Sentence that combines the goal-relevant bullet with 1–2 additional bullets not needed for the stated goal, making the response unfocused"
+      }
+    },
+    {
+      "tag": "similarity-shell",
+      "formats": ["MC"],
+      "params": "Notes: 6–8 bullets describing two entities (A and B), each with its own attribute set. One attribute is shared. Goal: 'The student wants to emphasize a similarity between [A] and [B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?' Correct answer: names both entities and states the shared attribute.",
+      "stem_template": "The student wants to emphasize a similarity between [Entity A] and [Entity B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "Identify the bullet(s) describing the attribute shared by both entities; compose a sentence naming both entities with the shared attribute in subject/main position. The sentence must not describe a difference between the two.",
+      "distractors": {
+        "OG": "Sentence describing only one of the two entities (omits the comparative element entirely)",
+        "PE": "Sentence that names both entities but focuses on a difference rather than a similarity, or names both but omits the specific shared attribute",
+        "IE": "Sentence where the similarity is embedded in a subordinate clause and the main clause makes a different point about one entity"
+      }
+    },
+    {
+      "tag": "difference-shell",
+      "formats": ["MC"],
+      "params": "Notes: 6–8 bullets on two entities (A and B) with mostly parallel structure but one key difference. Goal: 'The student wants to emphasize a difference between [A] and [B].' Correct answer: names both entities and states the contrasting attributes in parallel structure. Wrong options confuse the direction of contrast or describe only one entity.",
+      "stem_template": "The student wants to emphasize a difference between [Entity A] and [Entity B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "Identify the bullets that describe the contrasting attributes of A and B; compose a sentence with parallel contrast structure (e.g., 'A does X, while B does Y'). The direction of contrast must be accurate — do not swap the attributes.",
+      "distractors": {
+        "OG": "Sentence describing only one entity (fails to provide comparison)",
+        "PE": "Sentence that describes a similarity rather than the difference, or describes the correct difference but with swapped/inverted entities",
+        "IE": "Sentence where the contrasting detail is in a relative clause and the main clause makes a general background statement about both entities"
+      }
+    },
+    {
+      "tag": "introduce-shell",
+      "formats": ["MC"],
+      "params": "Notes: 5–7 bullets on a person or work, with varying levels of detail (background facts, defining achievements, specific works). Goal specifies an audience: either 'a new audience' (include defining background) or 'an audience already familiar with [concept X]' (skip the definition of X; focus on specifics). Correct answer calibrates its background information to the specified audience.",
+      "stem_template": "The student wants to introduce [subject] to [audience specification]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "If audience = 'new': include who/what + defining attribute + most notable achievement. If audience = 'already familiar with X': skip the definition of X; lead with specifics not already known. In both cases, the most distinctive/notable information per the notes goes in the main clause.",
+      "distractors": {
+        "OG": "Sentence that describes a minor detail or background fact without establishing the subject's identity or key achievement",
+        "PE": "Sentence that includes the correct person/work but omits the defining attribute specified in the goal (e.g., goal asks for most-known achievement, option describes education background)",
+        "IE": "Sentence where the defining information is in a subordinate clause and a less important fact is in the main clause",
+        "OV": "Sentence that accurately includes too many details from the notes, making the introduction unfocused rather than efficiently accomplishing the introduction goal"
+      }
+    },
+    {
+      "tag": "findings-shell",
+      "formats": ["MC"],
+      "params": "Notes: 5–7 bullets describing a study — includes who conducted it, the methodology, and the findings/results. Goal specifies either (a) 'present the study's findings/results' OR (b) 'present the study's aim and methodology' OR (c) 'present the study's findings to an audience already familiar with [concept].' Correct answer matches exactly what the goal requests and does not confuse findings with method.",
+      "stem_template": "The student wants to [present the findings / present the aim and methodology / present the findings to an audience familiar with X]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "If goal = findings: center on what the study found/concluded, not how it was conducted. If goal = aim+method: center on what the study set out to do and how, not on the results. If goal = findings to familiar audience: omit definition of the familiar concept; begin with the finding itself.",
+      "distractors": {
+        "OG": "Sentence describing the methodology when goal is findings, or findings when goal is methodology",
+        "PE": "Sentence that states the correct finding but omits the key result statistic or qualifier that distinguishes the finding",
+        "IE": "Sentence where the finding is in a subordinate clause and methodological background is in the main clause",
+        "OV": "Sentence that correctly states the finding but also includes irrelevant background bullets not needed for the stated goal"
+      }
+    },
+    {
+      "tag": "generalize-shell",
+      "formats": ["MC"],
+      "params": "Notes: 5–7 bullets mixing general background and specific examples/data. Goal: 'The student wants to make and support a generalization about [topic].' Correct answer: (1) states a general claim derived from the notes AND (2) provides a specific supporting example or data point from the notes in the same sentence. Both elements are required.",
+      "stem_template": "The student wants to make and support a generalization about [topic]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "Compose a sentence that states a general claim (derivable from background bullets) and immediately supports it with a specific example or data point (from detail bullets). Neither the claim alone nor the example alone accomplishes this goal.",
+      "distractors": {
+        "OG": "Sentence that states only the specific example without the general claim, or a general claim without support",
+        "PE": "Sentence that makes a generalization but uses the wrong bullet as support — the example does not actually demonstrate the generalization",
+        "IE": "Sentence where the generalization is in a subordinate clause and the example is in the main clause, reversing the logical hierarchy",
+        "OV": "Sentence that combines multiple examples without ever articulating the general claim they support"
+      }
+    },
+    {
+      "tag": "overview-shell",
+      "formats": ["MC"],
+      "params": "Notes: 6–8 bullets describing a multi-part concept, process, or theory. Goal: 'The student wants to provide an overview / explain [concept].' Correct answer synthesizes the most essential defining bullets into a coherent summary sentence. Wrong options either omit the defining element, over-include peripheral details, or misstate the concept.",
+      "stem_template": "The student wants to provide an overview of [concept] / explain what [concept] is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "key": "Identify the bullets that define the essential features of the concept; synthesize into one sentence that covers what the concept IS and its most important property or purpose. Do not include procedural or biographical bullets unless they are the defining feature.",
+      "distractors": {
+        "OG": "Sentence focused on one peripheral bullet (e.g., who invented the concept) rather than what the concept is",
+        "PE": "Sentence that describes only one component of the multi-part concept, omitting one or more essential elements",
+        "OV": "Sentence that lists too many details from the bullets without an overarching claim",
+        "IE": "Sentence where the definitional claim is embedded in a relative clause and a minor detail is in the main clause"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "25:50:25",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A–D, exactly one that most effectively accomplishes the stated goal",
+      "all four options must use only information present in the bullet notes — no option may introduce outside facts",
+      "the bulleted note-list is the 'passage'; it is always introduced by 'While researching a topic, a student has taken the following notes:'",
+      "all bullet content must be factually accurate; topics span science, history, arts, and social science",
+      "each item has exactly one stated goal in the prompt; the goal uses one of the canonical phrasings in the phrasing library",
+      "no option may be grammatically incorrect; all four options must be complete, well-formed sentences",
+      "the correct answer must use the minimum necessary bullets — it should not be longer or more complex than needed to accomplish the goal",
+      "Hard items must include at least one IE (Inverted-Emphasis) or PE (Partial-Evidence) distractor that uses bullet content directly relevant to the goal"
+    ],
+    "default_blueprint": "20 items: all MC; E5/M10/H5; ~6 specify-detail, 3 similarity, 3 difference, 2-3 introduce, 2-3 findings, 1-2 generalize, 1-2 overview; topic mix: ~7 science/nature, ~6 history/social studies, ~7 arts/culture"
+  },
+  "phrasing_library": [
+    "The student wants to [specify/describe/identify] [attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to emphasize a similarity between [A] and [B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to emphasize a difference between [A] and [B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to introduce [subject] to an audience unfamiliar with [subject/field]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to introduce [subject] to an audience already familiar with [concept]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to present the study's findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to present the study's findings to an audience already familiar with [concept]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to present [subject]'s aim and methodology. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to make and support a generalization about [topic]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to provide an overview of [concept]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to explain [what concept is / what process does]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to use a quotation to [emphasize / explain / support]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "Which choice most effectively uses information from the given sentences to [accomplish stated goal]?",
+    "The student wants to [compare / contrast] [A] with [B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "The student wants to define the term [X] and provide an example. Which choice most effectively uses relevant information from the notes to accomplish these goals?"
+  ],
+  "skill_boundary_policy": [
+    "Rhetorical Synthesis tests selection and synthesis of content from notes — never grammar, punctuation, or transition logic (that is Standard English Conventions / Transitions).",
+    "The 'passage' is always the bulleted note list, not a prose paragraph; no prose-passage items belong in this spec.",
+    "The goal must be achievable using ONLY the bullet content provided; no outside knowledge required or rewarded.",
+    "Options must not introduce information beyond the bullets — any option that adds an outside fact is automatically invalid.",
+    "Audience-aware goals ('to an audience already familiar with X') are a distinct Hard sub-type; they require correct judgment about what counts as background to omit.",
+    "Items testing quotation use (when the notes contain a quoted passage) are valid and Medium–Hard; the correct answer integrates the quote with attribution, not just states it.",
+    "Do not test whether the student prefers longer or shorter sentences; length of option does not determine correctness — goal-relevance does."
+  ],
+  "avoid_list": [
+    "two options that both accomplish the stated goal equally well (must have exactly one most effective answer)",
+    "options that introduce facts not present in the bullet list",
+    "goals that are not accomplishable from the given bullet list (the notes must contain enough information to meet the goal)",
+    "bullet lists with fewer than 4 bullets or more than 8 bullets",
+    "goals phrased so vaguely that any of the four options could be argued to accomplish them",
+    "all four options consisting of verbatim strings of bullet points without synthesis or paraphrase",
+    "distractor options that are grammatically incorrect",
+    "items where the correct answer requires outside knowledge about the topic to confirm"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-best-goal",
+      "applies_to": "all",
+      "check": "exactly one of the four options most effectively accomplishes the stated goal using the notes; each of the other three fails for a nameable reason (OG, PE, OV, or IE as defined in distractor archetypes)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "bullets-only",
+      "applies_to": "all",
+      "check": "every factual claim in every option (all four A–D) can be traced to at least one bullet in the note list; no option introduces outside information",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "goal-derivable",
+      "applies_to": "all",
+      "check": "the correct goal-relevant bullet(s) are identifiable from the note list; the goal is achievable without external knowledge",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "main-clause-emphasis",
+      "applies_to": "all",
+      "check": "in the correct answer, the goal-relevant content appears in the main clause (not buried in a relative clause, prepositional phrase, or subordinate clause)",
+      "on_fail": "repair"
+    },
+    {
+      "id": "distractor-type-coverage",
+      "applies_to": "all",
+      "check": "the three wrong options include at least two different archetype types (OG, PE, OV, IE); never all three from the same archetype",
+      "on_fail": "repair"
+    },
+    {
+      "id": "hard-tier-ie-or-pe",
+      "applies_to": "present-findings overview-explain generalize-support introduce-subject",
+      "check": "Hard-tier items include at least one IE or PE distractor that uses the same bullet(s) as the correct answer but accomplishes the goal less effectively",
+      "on_fail": "repair"
+    },
+    {
+      "id": "audience-modifier-consistency",
+      "applies_to": "introduce-subject present-findings",
+      "check": "when the goal specifies an audience already familiar with concept X, the correct answer does not waste words defining X; wrong options that redundantly define X are valid PE or OV distractors",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. RS-001" },
+    { "field": "type_tag", "notes": "one of: specify-detail | emphasize-similarity | emphasize-difference | introduce-subject | present-findings | generalize-support | overview-explain" },
+    { "field": "format", "notes": "MC" },
+    { "field": "tier", "notes": "Easy | Medium | Hard" },
+    { "field": "notes_passage", "notes": "bulleted list introduced by 'While researching a topic, a student has taken the following notes:'" },
+    { "field": "stem", "notes": "the full goal statement + 'Which choice most effectively uses relevant information from the notes to accomplish this goal?'" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A–D" },
+    { "field": "key_bullets_used", "notes": "which bullet numbers (1-indexed) the correct answer draws from" },
+    { "field": "distractor_archetypes", "notes": "label each wrong option: OG | PE | OV | IE" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 25,
+      "medium_pct": 50,
+      "hard_pct": 25
+    },
+    "format_split": "100% MC",
+    "anchors": [
+      "Goal = 'specify location of X'; answer draws from a single bullet naming the location; other three options describe date, size, or membership → Easy (e.g., RS1 1.9: specify location of Ctesiphon → 'D. Ctesiphon... was located near present-day Baghdad, Iraq.')",
+      "Goal = 'emphasize a similarity'; answer correctly names both entities with shared property in main clause; one distractor describes only one entity (OG), one describes a difference (PE), one embeds similarity in subordinate clause (IE) → Medium (e.g., RS1 1.11: Beard/Jones both improved existing designs)",
+      "Goal = 'present study's findings to audience familiar with thermal inversions'; correct answer skips definition of thermal inversion and leads with the finding (heat-absorbing metals correlation); wrong options either define thermal inversion (PE for familiar audience) or give methodology instead of finding (OG) → Hard (e.g., RS3 3.7)",
+      "Goal = 'make and support a generalization'; correct answer states general claim AND provides specific data; wrong options give only the claim or only the example → Medium (e.g., RS3 3.11: nissologists' definitions → 'D. Nissologists' different definitions can result in huge disparities...')",
+      "Goal = 'introduce to new audience'; correct answer names who+defining attribute+achievement; IE distractor buries 'best known for' in subordinate clause → Hard (e.g., RS2 2.36: Soo Sunny Park/Unwoven Light)"
+    ],
+    "hard_engines": [
+      "audience-aware framing — goal specifies 'audience already familiar with X': correct answer omits the definition of X; wrong options include it (PE/OV); requires knowing what counts as 'familiar background'",
+      "IE trap — wrong option uses exactly the right bullets but buries the goal-relevant content in a relative clause ('X, which [goal-relevant detail], is…'); correct answer puts it in the main clause",
+      "synthesis gap — goal requires combining 3+ bullets; wrong options each draw from 1–2 bullets that feel plausibly relevant; only the multi-bullet synthesis is complete",
+      "compare-with-precision — similarity/difference goals with notes that contain multiple attributes of two entities; student must identify WHICH shared or contrasting attribute the goal targets, not just that the two entities exist",
+      "quotation integration — notes contain a direct quote; goal asks to use it; correct answer correctly attributes and contextualizes it; wrong options quote without context, misattribute, or bury the quote"
+    ]
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "meta": {
+    "id": "rw-boundaries",
+    "subsection": "Boundaries",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 88,
+    "scope_guard": "Sentence-boundary punctuation only: choosing the mark (comma, semicolon, colon, em-dash, period, or no mark) that correctly joins or separates clauses and phrases. Also includes: relative-clause punctuation (restrictive vs nonrestrictive), parenthetical/appositive punctuation, and word order in embedded/indirect questions after a colon. No grammar rules (verb tense, SVA, pronoun) — those belong to Form/Structure/Sense.",
+    "item_code_prefix": "BND"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70 (approx SAT score ≤ 310)",
+      "medium": "p 0.45-0.69 (approx SAT score 311–345)",
+      "hard": "p 0.20-0.44 (approx SAT score 346+)"
+    },
+    "levers": [
+      {
+        "name": "Rule transparency",
+        "score_0": "single clear rule (comma before coordinating conjunction joining two independent clauses; period to end a sentence); rule name is widely taught",
+        "score_1": "moderately obscure rule (semicolon between independent clauses; colon to introduce a list/explanation; nonrestrictive clause comma)",
+        "score_2": "subtle or compound rule (em-dash for parenthetical interruption; correctly balanced paired dashes; colon-then-declarative vs colon-then-question word order; no punctuation where comma would be wrong)"
+      },
+      {
+        "name": "Sentence complexity",
+        "score_0": "two short, clearly demarcated independent clauses or simple main + short appositive",
+        "score_1": "one clause contains an embedded phrase, participial, or appositive that could be confused with a second independent clause",
+        "score_2": "long passage with multiple embedded modifiers, parenthetical asides, or a list that obscures clause boundaries; relative clause inside an already-complex NP"
+      },
+      {
+        "name": "Distractor trap proximity",
+        "score_0": "distractors use clearly incorrect punctuation (period creating obvious fragment, bare comma splice that is obviously wrong)",
+        "score_1": "one distractor could pass a surface reading (e.g. comma-before-but looks grammatical; semicolon where comma needed looks official)",
+        "score_2": "two or more distractors pass surface reading; only careful clause-parsing distinguishes the key (e.g. comma vs no-mark for restrictive clause; semicolon vs colon for introduction; paired-dash balance)"
+      },
+      {
+        "name": "Coordinator / conjunction type",
+        "score_0": "FANBOYS coordinator explicitly present and unambiguous (and, but, so, or)",
+        "score_1": "conjunctive adverb present (however, though, according to) that looks like a coordinator but requires a different mark",
+        "score_2": "no explicit coordinator — boundary must be inferred from clause independence; or a tricky correlative / subordinator that changes punctuation rule"
+      },
+      {
+        "name": "Number of competing valid-seeming options",
+        "score_0": "only one option follows any plausible rule; three are obviously wrong",
+        "score_1": "two options look plausible; one correct, one wrong-mark that shares the general idea (e.g. comma vs semicolon both join clauses)",
+        "score_2": "three options follow some punctuation convention but only one is conventionally correct given the exact clause structure; requires elimination of two near-misses"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item requires correctly resolving paired em-dashes (open dash in passage, choose correct close) — student must parse double-dash structure",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item turns on indirect-question word order after a colon (e.g. 'how will X be affected' vs 'will X be affected') — involves both punctuation AND syntax",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item hinges on restrictive vs. nonrestrictive distinction where both readings are semantically plausible",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "all four options differ only in punctuation mark, not in any word, and two marks both legally separate two sentences (e.g. period vs semicolon with capitalization difference is the only tell)",
+        "action": "floor at Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "comma-coordinator",
+      "weight_pct": 22,
+      "per_batch_20": "4-5",
+      "definition": "Two independent clauses joined by a FANBOYS coordinator (and, but, so, yet, or, nor, for). The blank falls between the last word of the first clause and the coordinator. Key = 'word, CONJ'. Distractors omit the comma (comma splice risk reversed — missing comma before conjunction), use a semicolon before the coordinator (wrong), or use no punctuation at all. Most common pattern in the corpus.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "comma-coordinator"
+    },
+    {
+      "tag": "semicolon-join",
+      "weight_pct": 14,
+      "per_batch_20": "2-3",
+      "definition": "Two independent clauses with no coordinator; the correct join is a semicolon. Distractors include comma splice (comma only — wrong), period + capitalized fragment (creates fragment), and comma + conjunctive adverb without semicolon. Moderately difficult because students conflate semicolons with colons.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "semicolon-join"
+    },
+    {
+      "tag": "colon-introduce",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "An independent clause is followed by a list, example, or explanation. Key = colon after the complete introductory clause. Distractors: semicolon (wrong — doesn't introduce), comma (too weak), no punctuation (run-on). Hard variant: after the colon the options differ in word order (declarative vs inverted-question syntax).",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "colon-introduce"
+    },
+    {
+      "tag": "no-punctuation",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "The blank requires NO punctuation mark — inserting any mark would interrupt a necessary syntactic connection (e.g. verb-object bond, restrictive relative clause with 'that', preposition-NP unit, or item in a compound that shares a verb). Distractors offer comma, semicolon, or colon. The trap is that the sentence looks long/complex and students feel compelled to add a mark.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "no-punctuation"
+    },
+    {
+      "tag": "em-dash-parenthetical",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "A parenthetical interruption or amplifying aside is set off by em-dash(es). Either: (A) single dash — completing a set already opened in the passage, where the student must recognize the open dash and close it; or (B) a single dash introducing an elaboration at the end of the sentence. Distractors: comma (too weak for the strong interruption), semicolon (wrong here), no punctuation (misses the separation). Double-dash balance is Hard.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "em-dash-parenthetical"
+    },
+    {
+      "tag": "nonrestrictive-clause",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "A nonrestrictive (non-essential) relative clause or appositive that describes but does not identify the noun must be set off by commas. Key = comma before/after the clause. Distractors: no comma (treating the clause as restrictive), semicolon (wrong), comma + different coordinator (changes meaning). The restrictive-vs-nonrestrictive decision is the core challenge.",
+      "tier_range": "Medium",
+      "shell_ref": "nonrestrictive-clause"
+    },
+    {
+      "tag": "period-new-sentence",
+      "weight_pct": 9,
+      "per_batch_20": "1-2",
+      "definition": "The blank ends one sentence and the following sentence continues independently. Key = period (or period + capitalized pronoun/noun). Distractors: comma (comma splice), semicolon (plausible but wrong when the second element starts as a new independent topic with a capital), no punctuation (run-on). Often Easy when the split is obvious; Medium when both a period and semicolon seem viable.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "period-new-sentence"
+    },
+    {
+      "tag": "indirect-question-syntax",
+      "weight_pct": 7,
+      "per_batch_20": "1",
+      "definition": "After an introduction (especially a colon or a phrase like 'asks a central question:'), the embedded question must follow declarative word order (subject-verb), not interrogative inversion (verb-subject). Key: declarative syntax (e.g., 'how the traditions will be affected.'). Distractors use inverted syntax ('will the traditions be affected?') or add a question mark on a declarative. Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "indirect-question-syntax"
+    },
+    {
+      "tag": "list-comma-separator",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Items in a list are separated by commas; the blank falls between a list item and the next. Distinction: semicolons separate list items only when the items themselves contain commas. Distractors: semicolons (wrong for simple lists), no punctuation, or colon mid-list (wrong). Often Easy but Medium when items are long and contain embedded commas.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "list-comma-separator"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+      "RUN-ON": "Uses no punctuation at all to join what should be separated — a fused sentence",
+      "OVERMARK": "Uses a stronger mark than the syntax requires (semicolon or colon where only a comma is needed; semicolon before a coordinator; period that creates a fragment)",
+      "WRONG-MARK": "Uses the correct category of mark strength but the wrong specific mark for the construction (semicolon where colon is needed; colon where semicolon is needed; dash where comma suffices)",
+      "FRAGMENT": "Punctuation that breaks a necessary syntactic bond, creating a dependent clause or phrase masquerading as a sentence (period after a subordinate clause; period that strands a 'which' clause)",
+      "INVERT": "In indirect-question contexts: uses interrogative word order and/or a question mark where declarative syntax is required"
+    },
+    "per_tier_proportions": {
+      "easy": {
+        "COMMA-SPLICE": 45,
+        "RUN-ON": 25,
+        "OVERMARK": 20,
+        "FRAGMENT": 10
+      },
+      "medium": {
+        "WRONG-MARK": 35,
+        "COMMA-SPLICE": 30,
+        "OVERMARK": 20,
+        "RUN-ON": 15
+      },
+      "hard": {
+        "WRONG-MARK": 40,
+        "INVERT": 20,
+        "OVERMARK": 20,
+        "COMMA-SPLICE": 20
+      }
+    },
+    "design_implication": "Easy items pair an obvious COMMA-SPLICE trap (comma alone between two ICs) with a RUN-ON (no punctuation). Medium items elevate WRONG-MARK traps — the student sees a plausible-looking semicolon-before-coordinator or a colon where a semicolon belongs. Hard items rely on WRONG-MARK subtlety (comma vs no-mark for a restrictive clause; semicolon vs colon for an introduction) and INVERT (wrong word order in indirect questions). FRAGMENT distractors appear when a period or semicolon would strand a dependent clause."
+  },
+  "shells": [
+    {
+      "tag": "comma-coordinator",
+      "formats": [
+        "MC"
+      ],
+      "params": "Two ICs joined by a FANBOYS coordinator. The blank fills the gap between IC1's last word and the coordinator. Options offer: (key) 'word, CONJ'; (COMMA-SPLICE) 'word, [no conj]' or comma misplaced; (OVERMARK) 'word; CONJ' (semicolon before coordinator is wrong); (RUN-ON) 'word CONJ' (no comma). Pick coordinator from context (additive=and; contrast=but; result=so). Do NOT use 'however' as coordinator — it is conjunctive adverb and belongs in semicolon-join.",
+      "key": "last word of IC1 + comma + coordinator (e.g. 'fibers, but')",
+      "distractors": {
+        "OVERMARK": "semicolon before the coordinator (e.g. 'fibers; but') — wrong, semicolons do not precede FANBOYS",
+        "COMMA-SPLICE": "comma with no coordinator (e.g. 'fibers,') creating a splice or a fragment after",
+        "RUN-ON": "no punctuation and no coordinator (e.g. 'fibers') creating a fused sentence"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "semicolon-join",
+      "formats": [
+        "MC"
+      ],
+      "params": "Two independent clauses, no FANBOYS coordinator. Key = semicolon. Passage context makes clear both clauses are complete independent thoughts. Avoid using 'however' or 'according to' as test word (those belong to conjunctive-adverb subtype). Options: semicolon (key), comma (COMMA-SPLICE), period + lowercase (FRAGMENT because second 'sentence' continues lower-case), no punctuation (RUN-ON).",
+      "key": "last word of IC1 + semicolon (e.g. 'asteroids; several')",
+      "distractors": {
+        "COMMA-SPLICE": "comma only (e.g. 'asteroids, several') — fuses two ICs with only a comma",
+        "WRONG-MARK": "colon (e.g. 'asteroids: several') — colon requires the first clause to introduce the second, not merely precede it",
+        "FRAGMENT": "period with the second clause starting lowercase (e.g. 'asteroids. several') — creates an uncapitalized non-sentence"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "colon-introduce",
+      "formats": [
+        "MC"
+      ],
+      "params": "An independent introductory clause followed by a list, explanation, or elaboration. Key = colon after the complete intro clause. Hard variant: options differ in whether what follows the blank is a declarative clause or an inverted question. Standard options: colon (key), semicolon (WRONG-MARK — cannot introduce), comma (COMMA-SPLICE variant — too weak for introduction), no punctuation (RUN-ON).",
+      "key": "last word of intro clause + colon (e.g. 'libraries: train')",
+      "distractors": {
+        "WRONG-MARK": "semicolon (e.g. 'libraries; train') — semicolons join, do not introduce",
+        "COMMA-SPLICE": "comma (e.g. 'libraries, train') — comma before a list is acceptable only after a verb like 'such as'; after an IC it is too weak",
+        "RUN-ON": "no punctuation (e.g. 'libraries train') — fused"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "no-punctuation",
+      "formats": [
+        "MC"
+      ],
+      "params": "The blank falls within a syntactic bond that must not be broken: between a verb and its direct object, within a restrictive relative clause introduced by 'that', between a preposition and its NP, or within a compound predicate sharing a subject. Any inserted mark would create an incorrect interruption. Distractors insert comma (most common trap), semicolon (OVERMARK), or colon (WRONG-MARK).",
+      "key": "word with no following punctuation mark (e.g. 'appreciate the')",
+      "distractors": {
+        "COMMA-SPLICE": "comma inserted between verb and object or within restrictive clause (e.g. 'appreciate, the') — creates an unneeded pause that violates the bond",
+        "OVERMARK": "semicolon splitting the syntactic unit (e.g. 'appreciate; the') — creates a fragment",
+        "WRONG-MARK": "colon (e.g. 'appreciate: the') — colon requires complete IC before it, not a mid-clause break"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "em-dash-parenthetical",
+      "formats": [
+        "MC"
+      ],
+      "params": "Variant A (single open dash in passage): the passage already contains an em-dash opening a parenthetical; the blank must close it with another em-dash. Variant B (single terminal dash): the blank introduces a dash before a terminal elaboration. Options: dash (key); comma (WRONG-MARK — too weak for the strong interruption intended by dashes); semicolon (OVERMARK — wrong position); no punctuation (RUN-ON). For Variant A, the key includes the closing dash + following word.",
+      "key": "em-dash (e.g. 'system—analyzing') or closing-dash (e.g. 'system— [next word]')",
+      "distractors": {
+        "WRONG-MARK": "comma instead of dash (e.g. 'system, analyzing') — grammatically passable in some readings but not balanced with the passage's open dash",
+        "OVERMARK": "semicolon (e.g. 'system; analyzing') — semicolon cannot appear inside a paired-dash parenthetical",
+        "RUN-ON": "no punctuation (e.g. 'system analyzing') — leaves the interruption unset"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "nonrestrictive-clause",
+      "formats": [
+        "MC"
+      ],
+      "params": "A relative clause (who/which/that) or appositive describes but does not identify the noun — it is removable without changing the sentence's core meaning. Key = comma before the relative word. Distractors: no comma (treats clause as restrictive); semicolon before 'which' (OVERMARK — wrong, semicolon cannot introduce a relative clause); period stranding the clause (FRAGMENT). Distinguish: 'which' is always nonrestrictive; 'that' is always restrictive (no comma needed for 'that' clauses — those appear in no-punctuation type).",
+      "key": "noun + comma + relative word (e.g. 'Act, which')",
+      "distractors": {
+        "RUN-ON": "no comma — treats 'which' clause as if it were restrictive (e.g. 'Act which') — wrong because 'which' clauses are nonrestrictive",
+        "OVERMARK": "semicolon before 'which' (e.g. 'Act; which') — a semicolon cannot introduce a subordinate relative clause",
+        "FRAGMENT": "period before 'which' (e.g. 'Act. Which') — strands the relative clause as a fragment"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "period-new-sentence",
+      "formats": [
+        "MC"
+      ],
+      "params": "A complete independent thought must end before a second, genuinely new independent sentence begins. Key = the completing word + period (capitalization of next word is then set). Options include: period (key); comma (COMMA-SPLICE — joins two ICs with only a comma); semicolon (plausible WRONG-MARK when both are independent but content contrast is strong enough to warrant full stop); no punctuation (RUN-ON). Hard version: semicolon is also grammatical and the distinction requires recognizing a stronger rhetorical boundary.",
+      "key": "last word of first sentence + period (e.g. 'classroom.')",
+      "distractors": {
+        "COMMA-SPLICE": "comma only (e.g. 'classroom,') — fuses two ICs without a coordinator",
+        "WRONG-MARK": "semicolon (e.g. 'classroom;') — grammatically plausible but contextually the content break warrants a period",
+        "RUN-ON": "no punctuation (e.g. 'classroom') — fully fused"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "indirect-question-syntax",
+      "formats": [
+        "MC"
+      ],
+      "params": "The blank follows a colon (or a nominal clause setup) and must complete an embedded indirect question using declarative word order (subject before verb) rather than interrogative inversion (auxiliary before subject). Key = declarative word order + period. Distractors invert the subject-auxiliary order and/or add a question mark. All four options typically contain the same words but in different arrangements or with/without '?'. Always Hard.",
+      "key": "embedded clause in declarative order (e.g. 'will Umuofia\\'s traditions be affected.' with 'how' triggering subject-first: 'how Umuofia\\'s traditions will be affected.')",
+      "distractors": {
+        "INVERT": "declarative order but adds '?' (e.g. 'Umuofia\\'s traditions will be affected?') — wrong punctuation for an embedded statement",
+        "FRAGMENT": "inverted order without '?' (e.g. 'will Umuofia\\'s traditions be affected.') — inverted syntax in a declarative context"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "list-comma-separator",
+      "formats": [
+        "MC"
+      ],
+      "params": "Three or more items in a list. The blank falls between two of the items. Key = comma between items. If items themselves contain commas, the correct separator upgrades to semicolon (rare Hard variant). Distractors: no punctuation (RUN-ON within list); semicolon between simple items (OVERMARK); colon mid-list (WRONG-MARK — colons do not separate list items).",
+      "key": "list-item word + comma (e.g. 'libraries, train')",
+      "distractors": {
+        "OVERMARK": "semicolon between simple list items that contain no internal commas (e.g. 'libraries; train') — unnecessary overmark",
+        "RUN-ON": "no punctuation between list items (e.g. 'libraries train') — fused list",
+        "WRONG-MARK": "colon between two list items (e.g. 'libraries: train') — colons introduce lists, not separate items within them"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "20:50:30",
+    "spr_placement": "none — R&W Boundaries is all multiple choice",
+    "constraints": [
+      "exactly 4 options A-D, exactly one correct; options differ ONLY in the punctuation mark (and occasionally word order for indirect-question type) — the words in every option are identical except for the mark inserted",
+      "passage is a complete self-contained sentence or 2–3 sentences with a single blank; no figures",
+      "the blank is always the ONLY edit; the rest of the passage is correct as given",
+      "options must be parallel in form: all end at the same word, with the only variation being the mark (comma / semicolon / colon / dash / period / nothing) appended to the fill-in word",
+      "never include 'none of the above' or 'all of the above'",
+      "the passage topic should vary across science, history, social science, literature — match corpus breadth",
+      "the key must be unambiguously derivable from clause analysis alone, without any outside knowledge"
+    ],
+    "default_blueprint": "20 items: all MC; E4 / M10 / H6; ~4-5 comma-coordinator, 2-3 semicolon-join, 2 colon-introduce, 2 no-punctuation, 2 em-dash-parenthetical, 2 nonrestrictive-clause, 1-2 period-new-sentence, 1 indirect-question-syntax, 1 list-comma-separator"
+  },
+  "phrasing_library": [
+    "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "Which choice completes the text so that it conforms to the conventions of Standard English? (sole stem phrasing used across entire Boundaries corpus — do not vary)"
+  ],
+  "skill_boundary_policy": [
+    "Boundaries tests PUNCTUATION and SENTENCE STRUCTURE only — do not test verb tense, subject-verb agreement, pronoun case, or modifier placement here; those belong to Form/Structure/Sense.",
+    "The 'no-punctuation' type is as common as marked-boundary types — do not omit it; generating only 'add a mark' items creates a biased pool.",
+    "Options should differ ONLY in the punctuation (or word order for indirect-question type) — same words, different marks. This is the defining format of Boundaries items.",
+    "Nonrestrictive 'which' clauses always require a comma; never test 'that' clauses here (those are restrictive and require no comma — they generate no-punctuation items instead).",
+    "The indirect-question-syntax type (word order after a colon) is rare (~7%) but important — always Hard; include ~1 per 20-item set.",
+    "Em-dash parenthetical items often have an open dash already present in the passage; the student must recognize the need to close it. Include this context clue accurately when constructing stems.",
+    "Semicolons before FANBOYS coordinators are ALWAYS wrong — this is the OVERMARK trap for comma-coordinator items; include it reliably."
+  ],
+  "avoid_list": [
+    "testing grammar rules (tense, SVA, pronoun) — not a Boundaries item",
+    "options where more than one is conventionally correct",
+    "options where the words differ (only the punctuation mark may vary, except in indirect-question-syntax type where word order also varies)",
+    "apostrophe/possessive choices (belongs to Form/Structure/Sense)",
+    "options that are identical except for spelling or capitalization of content words (not a boundary issue)",
+    "'None of the above' or 'All of the above'",
+    "passages that require outside knowledge to parse the clause structure",
+    "semicolon before a FANBOYS coordinator as the correct key (always wrong in Standard English)",
+    "comma + semicolon mixed in same option (not a real punctuation choice)"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-correct-mark",
+      "applies_to": "all",
+      "check": "Parse the full sentence with the key inserted; confirm it is a complete, conventionally correct sentence. Parse each distractor; confirm each is conventionally incorrect for a named reason (COMMA-SPLICE, RUN-ON, OVERMARK, WRONG-MARK, FRAGMENT, or INVERT). Exactly one option passes.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "clause-parse",
+      "applies_to": "all",
+      "check": "Identify whether each clause adjacent to the blank is independent (has a subject and a finite verb) or dependent. Confirm the chosen mark is appropriate for the specific IC-IC, IC-DC, or IC-phrase relationship.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "options-words-identical",
+      "applies_to": "all",
+      "check": "For all types except indirect-question-syntax: assert that all four option strings share the same words and differ only in the punctuation mark appended to the fill-in word. For indirect-question-syntax: assert options are the same words in different orders ± '?'.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "no-punctuation-type-check",
+      "applies_to": "no-punctuation",
+      "check": "Confirm that inserting any of the three distractor marks into the blank creates a grammatically incorrect interruption of a syntactic bond. Confirm the no-mark key does NOT create a comma splice or run-on (i.e., the elements on both sides are not both independent clauses).",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "indirect-question-word-order",
+      "applies_to": "indirect-question-syntax",
+      "check": "Confirm that the key uses declarative word order (subject before finite verb) and ends with a period. Confirm all distractors use interrogative inversion (auxiliary before subject) and/or a question mark.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "em-dash-balance",
+      "applies_to": "em-dash-parenthetical",
+      "check": "If the passage already contains an opening em-dash, confirm the key closes it with another em-dash. Confirm the parenthetical between the dashes is a complete removable unit and the sentence reads correctly with it removed.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "nonrestrictive-vs-restrictive",
+      "applies_to": "nonrestrictive-clause",
+      "check": "Confirm the relative clause uses 'which' (nonrestrictive) or a clearly non-identifying 'who'. Confirm the clause is removable without changing the core meaning. Confirm the no-comma distractor would be wrong because 'which' is never restrictive.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-archetype-coverage",
+      "applies_to": "MC",
+      "check": "Each item's three distractors must collectively cover at least two distinct archetype codes. No two distractors may commit the identical error for the identical reason.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "tier-lever-score",
+      "applies_to": "all",
+      "check": "Score the 5 levers (0-2 each, sum 0-10); apply overrides. Assert computed tier matches the target slot tier.",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    {
+      "field": "item_id",
+      "notes": "e.g. BND-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "from type_taxonomy"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy / Medium / Hard"
+    },
+    {
+      "field": "passage",
+      "notes": "full passage text with blank marked as ______"
+    },
+    {
+      "field": "stem",
+      "notes": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A-D"
+    }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 20,
+      "medium_pct": 50,
+      "hard_pct": 30
+    },
+    "format_split": "100% MC across all 88 corpus items",
+    "anchors": [
+      "Corpus 1.2 (score 324, Medium): 'fibers, but' — two ICs, contrast coordinator; levers: rule transparent (0), two clear ICs (0), one near-miss comma distractor (1), FANBOYS explicit (0), two options look plausible (1) = sum 2 → Easy/Low-Medium; calibrated Medium by corpus score",
+      "Corpus 1.4 (score 321, Medium): 'advance;' — two ICs no coordinator; levers: moderately obscure semicolon (1), two clear ICs (0), wrong-mark colon distractor plausible (1), no coordinator (1), two options look plausible (1) = sum 4 → Medium",
+      "Corpus 1.18 (score 321, Medium): indirect question after colon 'How will Umuofia's traditions be affected.' — word-order issue added; levers: subtle compound rule (2), embedded syntax (2), three near-miss distractors (2), no coordinator (1), three plausible options (2) = sum 9 → Hard by override",
+      "Corpus 3.17 (score 352, Hard): paired em-dash 'system—analyzing'; levers: subtle paired dash (2), complex sentence (2), three near-miss options (2), no coordinator (1), three plausible (2) = sum 9 → Hard by override",
+      "Corpus 1.1 (score 299, Easy): 'not, aerobic' — modifier after dash; levers: clear comma rule (0), short clause (0), distractors obviously wrong (0), no coordinator (0), one option correct (0) = sum 0 → Easy",
+      "Corpus 2.8 (score 348, Hard): 'ones; even so,' — conjunctive adverb 'even so' requires semicolon before, comma after; subtle WRONG-MARK traps = Hard"
+    ],
+    "hard_engines": [
+      "Engine 1 — Indirect-question word order: after 'how/whether + [stem]', the embedded clause requires subject-verb (declarative) order, not auxiliary-first (interrogative). Students default to interrogative inversion. Corpus instances: 1.18, 1.24, 1.28, 1.30, 2.17, 3.1.",
+      "Engine 2 — Paired em-dash balance: an open dash already in the passage must be closed by another dash at the blank; the student must recognize the paired structure. Comma or semicolon distractors look plausible without reading the full sentence. Corpus instances: 3.17, 3.18, 3.19, 2.8.",
+      "Engine 3 — WRONG-MARK near-misses (semicolon vs colon): both join two independent units; the distinction (introduce vs join) requires knowing that a colon's left side must be a complete IC that sets up the right side. Corpus instances: 3.26, 3.27, 2.15, 1.25.",
+      "Engine 4 — Conjunctive adverb trap: 'however', 'according to', 'though' look like coordinators but require a semicolon BEFORE and a comma AFTER (or a new sentence). The comma-only COMMA-SPLICE trap looks grammatical to many students. Corpus instances: 3.5, 3.6, 3.7, 2.12, 2.27.",
+      "Engine 5 — Restrictive vs nonrestrictive in a long complex sentence: the relative clause is buried inside a long NP; students struggle to determine whether the clause is essential (no comma) or non-essential (comma). Corpus instances: 3.34, 1.17, 1.32, 2.26."
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "id": "rw-transitions",
+    "subsection": "Transitions",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 75,
+    "scope_guard": "Select the single transition word/phrase that most logically connects two adjacent sentences or clauses in a short passage. The blank is always mid-passage; no grammar or mechanics tested.",
+    "item_code_prefix": "TRN"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Relationship transparency",
+        "score_0": "logical relationship between the two segments is unambiguous and stated explicitly in the passage (e.g., 'First... Next...' signals sequence; 'but' signals contrast already present)",
+        "score_1": "relationship requires inference from one clear signal word or phrase embedded in the passage",
+        "score_2": "relationship requires synthesizing the semantic content of both segments with no explicit signal; relationship is subtle (e.g., concession-within-support, elaboration-that-narrows)"
+      },
+      {
+        "name": "Distractor plausibility",
+        "score_0": "three wrong options belong to clearly different relationship classes (e.g., contrast vs. cause vs. example when answer is sequence)",
+        "score_1": "one wrong option belongs to the same broad relationship class as the answer (e.g., 'As a result' when answer is 'For this reason' — both causal); the others are clearly wrong",
+        "score_2": "two or more wrong options are plausible given a partial or surface reading; only full passage comprehension eliminates them"
+      },
+      {
+        "name": "Passage length and density",
+        "score_0": "two short, concrete sentences; relationship between them is obvious",
+        "score_1": "two or three sentences; moderate abstraction; one subordinate clause complicates surface reading",
+        "score_2": "three or more sentences or a long complex sentence; blank appears after multi-clause setup; the relationship spans more than two ideas"
+      },
+      {
+        "name": "Transition word frequency",
+        "score_0": "answer is a high-frequency transition (However, Therefore, For example, As a result, Next)",
+        "score_1": "answer is a mid-frequency transition (By contrast, Specifically, In addition, Furthermore, Finally)",
+        "score_2": "answer is a lower-frequency or nuanced transition (Nevertheless, Granted, Indeed, Fittingly, Alternatively, Likewise) OR two options share the same broad class and only directionality or degree distinguishes the key"
+      },
+      {
+        "name": "Blank position sensitivity",
+        "score_0": "blank is at the start of a new sentence after a sentence-ending period; the new sentence begins a new idea cleanly",
+        "score_1": "blank is at the start of a sentence but the preceding sentence contains a qualifying clause that must be parsed to determine direction",
+        "score_2": "blank is mid-sentence (after a semicolon or comma mid-clause) requiring the student to match transition type to the syntactic structure as well as the logical relationship"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "two options share the same relationship class (e.g., both causal: 'For this reason' and 'As a result') and only subtle directionality or register distinguishes the correct one",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "the passage contains a concession or an ironic reversal that a surface reading would miss",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "blank is inside a semicolon clause and the preceding clause contains an apparent counterargument",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "contrast",
+      "weight_pct": 28,
+      "per_batch_20": "5-6",
+      "definition": "The sentence after the blank contradicts, qualifies, or moves opposite to the sentence before it. Correct answers: However, By contrast, Nevertheless, On the other hand, Yet, But, Though, Granted, Conversely, All the same, That said.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "contrast-shell"
+    },
+    {
+      "tag": "example",
+      "weight_pct": 20,
+      "per_batch_20": "4",
+      "definition": "The sentence after the blank gives a specific instance, illustration, or supporting detail for the claim in the sentence before it. Correct answers: For example, For instance, Specifically, In particular, To illustrate.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "example-shell"
+    },
+    {
+      "tag": "elaboration-addition",
+      "weight_pct": 22,
+      "per_batch_20": "4-5",
+      "definition": "The sentence after the blank adds information consistent with, or building on, the sentence before it without introducing contrast. Correct answers: In addition, Furthermore, Moreover, Additionally, Also, In fact, Indeed, What's more.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "elaboration-shell"
+    },
+    {
+      "tag": "cause-effect",
+      "weight_pct": 18,
+      "per_batch_20": "3-4",
+      "definition": "The sentence after the blank presents a result, consequence, or conclusion that follows from the preceding sentence. Correct answers: As a result, Therefore, Thus, Hence, Consequently, Accordingly, For this reason.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "cause-effect-shell"
+    },
+    {
+      "tag": "sequence-temporal",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "The sentence after the blank presents the next step, a later event, or a temporal continuation of a process already underway. Correct answers: Next, Then, Subsequently, Afterward, Later, Eventually, Finally, Earlier (for flashback).",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "sequence-shell"
+    },
+    {
+      "tag": "concession-restatement",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "The sentence after the blank restates the preceding idea in different terms, or acknowledges it while pivoting. Correct answers: In other words, That is, Fittingly, With this in mind, To that end.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "concession-shell"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "WD": "Wrong Direction — transition from the correct relationship class but with opposite polarity (e.g., 'Similarly' when contrast is needed; 'However' when elaboration is needed)",
+      "WC": "Wrong Class — transition from an entirely different logical relationship class (e.g., 'For example' when cause-effect is needed)",
+      "NS": "Near-Synonym — transition from the same class as the key but with wrong degree, register, or syntactic fit (e.g., 'In conclusion' instead of 'As a result' in a mid-passage cause slot; 'Likewise' instead of 'In addition' where additive elaboration is needed but parallel-listing is not signaled)",
+      "SP": "Sequence Placeholder — a temporal or enumerative transition inserted where a logical relationship transition is needed (e.g., 'First,' 'Afterward,' 'Meanwhile' in a contrast or cause-effect slot)"
+    },
+    "per_tier_proportions": {
+      "easy": { "WC": 60, "WD": 30, "SP": 10 },
+      "medium": { "WC": 40, "WD": 35, "NS": 15, "SP": 10 },
+      "hard": { "WD": 40, "NS": 40, "WC": 20 }
+    },
+    "design_implication": "Easy items use WC distractors (clearly different relationship classes). Hard items are dominated by WD and NS — two options feel logically possible; only the precise passage relationship eliminates them. NS distractors appear most at Hard because they belong to the same class as the key but misfit the strength, register, or direction. SP distractors (temporal/sequence words in non-sequence slots) appear at all tiers as a consistent foil."
+  },
+  "shells": [
+    {
+      "tag": "contrast-shell",
+      "formats": ["MC"],
+      "params": "Passage: sentence A states claim/fact X; sentence B (begun by blank) states a fact that contradicts, qualifies, or undercuts X. Blank at start of sentence B. Correct key is a contrast marker. Typical Easy: 'X is true. _____ Y is the opposite.' Typical Hard: passage appears to build on X but then pivots; surface reading suggests elaboration.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Identify the directional relationship: sentence B moves opposite to or qualifies sentence A → select contrast marker (However / By contrast / Nevertheless / Conversely / That said / Granted / Though / Yet / On the other hand / All the same)",
+      "distractors": {
+        "WD": "Elaboration or cause-effect marker that would imply sentence B continues or results from sentence A (e.g., 'In addition,' 'As a result,' 'Therefore')",
+        "WC": "Example marker that implies sentence B illustrates sentence A (e.g., 'For example,' 'For instance')",
+        "NS": "Contrast marker of wrong register or degree for the passage (e.g., 'On the contrary' when the pivot is a soft qualification, not a full contradiction; 'In fact' used as intensifier when a genuine contra-signal is needed)"
+      }
+    },
+    {
+      "tag": "example-shell",
+      "formats": ["MC"],
+      "params": "Passage: sentence A makes a general claim; sentence B (begun by blank) provides a specific case, instance, or supporting detail. Correct key is an example marker. Easy: the word 'example' or 'such as' already appears near the blank. Hard: the general claim in sentence A is abstract; the student must infer that sentence B is particularizing it.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Sentence B is a specific instance of the general claim in sentence A → select example marker (For example / For instance / Specifically / In particular / To illustrate)",
+      "distractors": {
+        "WD": "Addition or elaboration marker implying sentence B expands rather than illustrates (e.g., 'In addition,' 'Furthermore,' 'Moreover')",
+        "WC": "Contrast marker implying sentence B contradicts sentence A (e.g., 'However,' 'By contrast')",
+        "NS": "Cause-effect marker implying sentence B results from sentence A rather than exemplifying it (e.g., 'As a result,' 'Therefore')"
+      }
+    },
+    {
+      "tag": "elaboration-shell",
+      "formats": ["MC"],
+      "params": "Passage: sentence A states claim/fact X; sentence B adds information consistent with X (not an example, not a result, not a contrast). Easy: sentence B explicitly adds a new parallel fact. Hard: sentence B appears to contrast superficially but on close reading reinforces and extends A; or sentence B uses 'In fact' to intensify, not contradict.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Sentence B adds compatible, consistent information to sentence A → select addition/elaboration marker (In addition / Furthermore / Moreover / Additionally / In fact / Indeed / What's more / Also)",
+      "distractors": {
+        "WD": "Contrast marker implying sentence B opposes sentence A (e.g., 'However,' 'Nevertheless,' 'By contrast')",
+        "WC": "Cause-effect marker implying sentence B is a consequence of sentence A (e.g., 'As a result,' 'Therefore')",
+        "NS": "Example marker implying sentence B illustrates rather than adds to sentence A (e.g., 'For example,' 'Specifically')"
+      }
+    },
+    {
+      "tag": "cause-effect-shell",
+      "formats": ["MC"],
+      "params": "Passage: sentence A describes a condition, action, or event; sentence B (begun by blank) states the outcome, consequence, or logical conclusion that follows. Easy: the causal chain is explicit ('because X, then Y'). Hard: the causal relationship is inferential; one distractor is a near-synonym from the same class (e.g., 'Hence' vs. 'Therefore'); another distractor is a contrast marker.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Sentence B is the consequence or conclusion of sentence A → select cause-effect marker (As a result / Therefore / Thus / Consequently / Hence / Accordingly / For this reason)",
+      "distractors": {
+        "WD": "Contrast marker implying sentence B contradicts rather than follows from sentence A (e.g., 'However,' 'Nevertheless')",
+        "WC": "Example marker implying sentence B illustrates sentence A (e.g., 'For example,' 'Specifically')",
+        "NS": "Elaboration marker from same class at wrong register or a sequence marker (e.g., 'In addition' when cause-effect is needed; 'Then' which implies time rather than logical consequence)"
+      }
+    },
+    {
+      "tag": "sequence-shell",
+      "formats": ["MC"],
+      "params": "Passage: describes a multi-step process or chronological series; sentence A is one step/event; sentence B (begun by blank) is the immediately next step or a later/earlier event in that series. Easy: 'First... Next... Finally' pattern is explicit. Medium: only 'Then' or 'Subsequently' or 'Earlier' is signaled by the chronological order of facts.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Sentence B is the temporally or procedurally next (or prior) step after sentence A → select sequence marker (Next / Then / Subsequently / Afterward / Later / Eventually / Finally / Earlier)",
+      "distractors": {
+        "WD": "Contrast marker that implies sentence B contradicts rather than continues sentence A (e.g., 'By contrast,' 'Similarly' — both wrong class)",
+        "WC": "Cause-effect marker that implies logical consequence rather than temporal sequence (e.g., 'As a result,' 'Therefore')",
+        "NS": "Addition marker that adds information without indicating procedural order (e.g., 'In addition,' 'Furthermore')"
+      }
+    },
+    {
+      "tag": "concession-shell",
+      "formats": ["MC"],
+      "params": "Passage: sentence A acknowledges a qualification, apparent counterpoint, or prior context; sentence B (begun by blank) either restates the idea in other terms OR pivots to the main point ('with this in mind', 'to that end', 'fittingly'). Most common at Medium–Hard. Distinguish from contrast: here sentence B does NOT oppose sentence A — it responds purposefully to it.",
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "Sentence B responds purposefully to or rephrases sentence A without contradicting it → select restatement/purpose/fittingness marker (In other words / That is / Fittingly / With this in mind / To that end / Indeed)",
+      "distractors": {
+        "WD": "Contrast marker implying sentence B opposes sentence A (e.g., 'However,' 'By contrast') — wrong because sentence B is responsive, not opposing",
+        "WC": "Example marker (e.g., 'For example') — wrong because sentence B is not an illustration",
+        "NS": "Cause-effect or addition marker that misses the restatement/purpose nuance (e.g., 'As a result,' 'In addition')"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "25:50:25",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A–D, exactly one best transition; all options are transition words/phrases followed by a comma (parallel form)",
+      "the passage is 2–5 sentences, self-contained, no outside knowledge required",
+      "the blank always appears at the START of a sentence or clause (sentence-initial position or after a semicolon); never inside a noun phrase",
+      "the passage covers topics across science, history, arts, and social science (never exclusively one topic domain per 20-item batch)",
+      "no transition word may appear as both the correct answer in one item and a distractor in another item within the same 20-item batch",
+      "Hard items must have at least one NS or WD distractor from the same relationship class as the answer",
+      "Easy items may not include an NS distractor; all three wrong options must be from clearly different relationship classes"
+    ],
+    "default_blueprint": "20 items: all MC; E5/M10/H5; ~6 contrast, 4 example, 4-5 elaboration, 3-4 cause-effect, 1-2 sequence, 1 concession; topic mix: ~6 science/nature, ~5 history/social studies, ~5 arts/culture, ~4 general"
+  },
+  "phrasing_library": [
+    "Which choice completes the text with the most logical transition?",
+    "Which choice completes the text with the most logical transition?",
+    "Which choice completes the text with the most logical transition?"
+  ],
+  "skill_boundary_policy": [
+    "Transitions tests logical relationship only — never grammar, punctuation, or vocabulary meaning.",
+    "The blank is always a transition word/phrase slot, never a content word slot (that is Words in Context).",
+    "Do not test rhetorical effectiveness of the passage as a whole (that is Rhetorical Synthesis).",
+    "All four options must be grammatically valid in the slot; the error is always logical, never syntactic.",
+    "Passage topic must be varied across batches: science, history, arts, social science — avoid repeating the same domain twice in a row.",
+    "The transition in the correct answer must be derivable purely from the passage text, never from outside knowledge about the topic."
+  ],
+  "avoid_list": [
+    "two logically correct transitions in the same item (must have exactly one best)",
+    "passages where the logical relationship is ambiguous even after careful reading",
+    "transition options that differ only in spelling/casing (e.g., 'In other words' vs. 'in other words')",
+    "blank placed at the start of the very first sentence of the passage",
+    "content-heavy or technical passages where understanding the topic overrides understanding the logical relationship",
+    "three or more options from the same relationship class in one item",
+    "sequence transitions (Next, Then, Finally) as distractors in items where the passage has no temporal/procedural structure"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-best-relation",
+      "applies_to": "all",
+      "check": "exactly one of the four options correctly names the logical relationship between the two passage segments at the blank; the other three each fail for a nameable reason (wrong direction, wrong class, wrong register/degree)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "relation-derivable",
+      "applies_to": "all",
+      "check": "the logical relationship (contrast / example / elaboration / cause-effect / sequence / concession) is derivable from the passage text alone, without topic knowledge",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "parallel-form",
+      "applies_to": "MC",
+      "check": "all four options are transition words/phrases in the same syntactic position (sentence-initial, followed by comma); none is a content word or full clause",
+      "on_fail": "repair"
+    },
+    {
+      "id": "distractor-class-check",
+      "applies_to": "all",
+      "check": "for Easy items: all three wrong options are from different relationship classes than the key; for Hard items: at least one wrong option is a NS or WD from the same relationship class as the key",
+      "on_fail": "repair"
+    },
+    {
+      "id": "no-topic-leak",
+      "applies_to": "all",
+      "check": "swapping the passage topic (e.g., replacing the science content with arts content keeping the same logical structure) does not change which answer is correct — the answer is purely about logical relationship",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "tier-lever-consistency",
+      "applies_to": "all",
+      "check": "sum of lever scores maps to the assigned tier per score_to_tier thresholds; Easy items score ≤3, Medium 4–6, Hard ≥7",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. TRN-001" },
+    { "field": "type_tag", "notes": "one of: contrast | example | elaboration-addition | cause-effect | sequence-temporal | concession-restatement" },
+    { "field": "format", "notes": "MC" },
+    { "field": "tier", "notes": "Easy | Medium | Hard" },
+    { "field": "passage", "notes": "2-5 sentences with a single blank (___) at the transition point" },
+    { "field": "stem", "notes": "Which choice completes the text with the most logical transition?" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A–D" },
+    { "field": "key_relation", "notes": "the logical relationship (e.g., contrast) and the specific transition word chosen" },
+    { "field": "distractor_archetypes", "notes": "label each wrong option: WD | WC | NS | SP" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 25,
+      "medium_pct": 50,
+      "hard_pct": 25
+    },
+    "format_split": "100% MC",
+    "anchors": [
+      "Short 2-sentence passage, explicit contradiction signal ('but'), options span all four relationship classes → Easy (e.g., 1.1: land bridge claim then radiocarbon finding challenges it → 'However')",
+      "3-sentence passage, causal chain stated but requires reading the full setup, one NS distractor in same class → Medium (e.g., 1.16: seal dive challenge passage → 'For this reason')",
+      "Multi-clause passage with surface-level elaboration appearance but actual contrast pivot; two plausible options in same class → Hard (e.g., 3.7: Al-Malaika traditional form passage → 'in fact' intensifier vs. contrast; 2.14: Ice Age passage → 'Nevertheless' vs. 'Moreover')",
+      "Sequence item with 'First... [blank]... Finally' frame, all other options are non-sequence → Easy (e.g., 1.8: loggerhead turtle nesting process → 'Next')",
+      "Concession-restatement with 'To that end' or 'Fittingly' where surface reading suggests example → Hard (e.g., 3.15: Peter Nazareth / Elvis anthology → 'To that end')"
+    ],
+    "hard_engines": [
+      "near-class collision — two options belong to the same broad relationship class; only passage directionality or degree separates them (e.g., 'However' vs. 'Nevertheless'; 'As a result' vs. 'For this reason')",
+      "surface-vs-deep reversal — passage appears at surface level to call for elaboration/addition but on deep reading requires contrast or concession",
+      "mid-clause blank — blank appears after a semicolon mid-sentence, requiring matching transition type to syntactic structure AND logical relationship simultaneously",
+      "nuanced-transition vocabulary — correct answer is a low-frequency marker (Granted, Fittingly, Alternatively, Indeed, Admittedly) that students may not know well enough to distinguish from near-synonyms"
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "id": "rw-form-structure-sense",
+    "subsection": "Form, Structure, and Sense",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 92,
+    "scope_guard": "Grammar of verb form/tense/agreement, pronoun reference/agreement, possessive apostrophe, modifier placement, and sentence logical subject. No punctuation, no vocabulary. Tested via a single blank in a short passage; exactly one option is conventionally correct in context.",
+    "item_code_prefix": "FSS"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70 (approx SAT score ≤ 310)",
+      "medium": "p 0.45-0.69 (approx SAT score 311–345)",
+      "hard": "p 0.20-0.44 (approx SAT score 346+)"
+    },
+    "levers": [
+      {
+        "name": "Rule domain",
+        "score_0": "present-tense state or simple past of a single clear subject (most frequent tense in corpus); or possessive with a single obvious owner",
+        "score_1": "tense coordination across multiple verbs or a temporal signal (by the time X, Y; after X, Y); or pronoun with two plausible antecedents",
+        "score_2": "participle vs finite verb form (dangling/absolute); subjunctive/conditional; sequence-of-tense in a complex multi-clause passage; singular collective-noun SVA; apostrophe on an irregular plural"
+      },
+      {
+        "name": "Clause / NP complexity",
+        "score_0": "simple subject is the immediately preceding noun; no intervening phrases",
+        "score_1": "subject is separated from the blank by a modifying phrase or relative clause; or the antecedent is in the previous sentence",
+        "score_2": "subject buried inside a long NP with a closer noun that is a distractor; or the logical subject of a participial phrase is not the sentence subject (dangling modifier); or multiple nested clauses"
+      },
+      {
+        "name": "Tense/time-signal clarity",
+        "score_0": "explicit date or temporal adverb anchors the tense (e.g. 'In 1959', 'currently', 'today')",
+        "score_1": "tense is inferrable from the surrounding passage but requires reading more than one sentence",
+        "score_2": "no explicit time signal; tense must be determined by the overall frame of the passage (historical narrative vs. general truth vs. future planning), which requires reading the whole passage"
+      },
+      {
+        "name": "Distractor similarity",
+        "score_0": "distractors use clearly different tenses or clearly wrong agreement (plural verb for singular subject)",
+        "score_1": "one distractor is in the same tense family but wrong aspect (simple vs perfect vs progressive)",
+        "score_2": "two or more distractors differ only in aspect, number, or participial vs finite form; requires knowing subtle rules (present perfect vs simple past; singular 'each' with plural list; 'its' vs 'it's')"
+      },
+      {
+        "name": "Sentence-structure item type",
+        "score_0": "standard 4-option MC with single word or short phrase options (verb form or pronoun)",
+        "score_1": "options are longer verb phrases or NP+verb combinations; or options include a participial phrase",
+        "score_2": "options are full clause rearrangements (dangling-modifier fix, logical-subject items, or absolute-phrase construction) — requires judging entire syntactic structure, not just a word"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item is a logical-subject or dangling-modifier type where all four options are complete clauses/phrases — student must judge entire syntactic structure",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "possessive apostrophe item where owner is irregular plural (e.g. 'peoples', 'authors') AND a possessive-of-a-possessive or plural-possessive trap is present",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "sequence-of-tense item where the blank's tense must be the past perfect (had + past participle) to correctly signal an earlier prior event in a historical passage",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "pronoun antecedent item where two prior nouns of the same gender/number are both grammatically possible antecedents",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "verb-tense",
+      "weight_pct": 40,
+      "per_batch_20": "8",
+      "definition": "Choose the verb form that correctly represents the tense/time frame established by the passage. Sub-types: (A) simple present for general/habitual truths and present-tense analysis; (B) simple past for completed historical actions anchored by a date or temporal phrase; (C) past perfect (had + pp) for an action that precedes another past event; (D) future or conditional for forward-looking statements; (E) present perfect (have/has + pp) for actions with current relevance. The single most frequent type in the corpus (~40%).",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "verb-tense"
+    },
+    {
+      "tag": "verb-form",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "Choose between a finite verb form and a non-finite form (gerund, infinitive, or past/present participle). The blank either completes a compound predicate (requiring finite form parallel to the first verb), fills a slot after 'and' (requiring the same form), or follows a noun requiring a participle modifier. Sub-type: absolute phrase or participial phrase where the logical subject of the participle must match the sentence subject.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "verb-form"
+    },
+    {
+      "tag": "subject-verb-agreement",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "Choose a verb form (singular vs plural) that agrees with the grammatical subject. Difficulty comes from: (A) a prepositional phrase between subject and verb that contains a closer but wrong-number noun (attraction error); (B) inverted sentence order where the subject follows the verb; (C) collective nouns ('each', 'every', 'one of') treated as singular; (D) compound subjects with 'or/nor'. The trap is always the noun closest to the blank, which differs in number from the true subject.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "subject-verb-agreement"
+    },
+    {
+      "tag": "pronoun-antecedent",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Choose the pronoun (or pronoun+verb contraction) that correctly refers to the intended antecedent in number, person, and form. Sub-types: (A) singular vs plural (its/their, it/they); (B) possessive vs contraction (its vs it's; their vs they're); (C) pronoun must refer to the last-mentioned referent unambiguously; (D) demonstrative pronoun selection (this/that/these/those) based on count and distance.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "pronoun-antecedent"
+    },
+    {
+      "tag": "possessive-apostrophe",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Choose the correct possessive form of a noun. Options test: (A) singular possessive (noun's) vs plural (nouns) vs plural possessive (nouns') vs wrong apostrophe placement; (B) irregular plurals (e.g. 'people's stories' vs 'peoples story's'); (C) possessive vs contraction (it's vs its). Always MC with four forms differing only in apostrophe presence/placement.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "possessive-apostrophe"
+    },
+    {
+      "tag": "logical-subject",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "The blank is a full clause or NP+verb that must supply the correct logical subject for a participial or absolute phrase already in the sentence. The participial phrase (e.g. 'Fortifying soil in arid ecosystems...') modifies the sentence subject, so the main clause must put the logical actor as its subject. Distractors use passive constructions, 'it', or a noun-heavy subject that is not the actor of the participle. Always Hard. This covers both dangling-modifier repair and absolute-phrase construction.",
+      "tier_range": "Hard",
+      "shell_ref": "logical-subject"
+    },
+    {
+      "tag": "modifier-placement",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Choose the option that correctly places a modifier (participial phrase, absolute phrase, or introductory clause) so it clearly and unambiguously modifies the intended noun. Options are rearrangements of the same content. The correct key puts the modified noun immediately after the comma following the modifying phrase, or provides the only version where the modifier is not dangling. Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "modifier-placement"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "VERB-TENSE": "Wrong tense — uses a different time frame than required by context (e.g. past where present is needed, present perfect where simple past is needed)",
+      "ASPECT": "Right tense family but wrong aspect — simple vs progressive vs perfect within the same time frame (e.g. 'was' vs 'was being' vs 'had been' vs 'has been' for a past action)",
+      "SVA": "Subject-verb agreement error — wrong number (plural verb for singular subject, or vice versa); often triggered by attraction to a nearby wrong-number noun",
+      "PRONOUN": "Wrong pronoun form — wrong number (their/its), wrong case (they/their), or confusion with a contraction (it's for its; they're for their)",
+      "APOSTROPHE": "Wrong possessive form — apostrophe missing, misplaced, or confused with plural (peoples vs people's; screws threads vs screw's threads)",
+      "NONFINITE": "Non-finite form used where a finite verb is required, or vice versa (gerund/infinitive/participle in a slot needing a tensed verb; or a finite verb in a participial slot)",
+      "DANGLE": "Dangling or misplaced modifier — options where the participial phrase's implied subject differs from the sentence subject"
+    },
+    "per_tier_proportions": {
+      "easy": {
+        "VERB-TENSE": 50,
+        "SVA": 30,
+        "PRONOUN": 20
+      },
+      "medium": {
+        "ASPECT": 35,
+        "VERB-TENSE": 25,
+        "PRONOUN": 20,
+        "APOSTROPHE": 20
+      },
+      "hard": {
+        "ASPECT": 30,
+        "NONFINITE": 25,
+        "DANGLE": 25,
+        "APOSTROPHE": 20
+      }
+    },
+    "design_implication": "Easy items use clearly wrong tenses (present where past is needed, future where present is needed) and number errors. Medium items elevate ASPECT traps (simple past vs past perfect; simple present vs present perfect) that require knowing whether the event is completed or has current relevance. Hard items add NONFINITE traps (gerund/infinitive vs finite verb in compound predicates) and DANGLE traps (logical-subject items where passive constructions look grammatical). APOSTROPHE traps appear at Medium-Hard with irregular or compound possessives."
+  },
+  "shells": [
+    {
+      "tag": "verb-tense",
+      "formats": [
+        "MC"
+      ],
+      "params": "Passage establishes a time frame via a date, temporal adverb, or surrounding verbs. The blank is the main verb (or auxiliary+verb) of a clause. Four options: (key) the tense required by context; (VERB-TENSE) a clearly wrong time frame (e.g. future for a completed past event); (ASPECT) same tense family, wrong aspect (e.g. simple past vs past perfect; present vs present perfect); (ASPECT or SVA) same tense, wrong number or progressive form. Example params: historical passage anchored by '1959' → key = simple past ('debuted'); distractors = simple present, present perfect, past progressive.",
+      "key": "Verb form matching the time frame established by the passage's temporal anchor and surrounding tense (e.g. 'measures' for a present-tense passage; 'was' for a historical passage with a date)",
+      "distractors": {
+        "VERB-TENSE": "opposite time frame (e.g. 'will have measured' for a present-tense context; 'are' for a historical past context)",
+        "ASPECT": "progressive or perfect progressive where simple is required (e.g. 'have been measuring' for a present-state verb; 'would have measured' for a simple conditional)"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "verb-form",
+      "formats": [
+        "MC"
+      ],
+      "params": "The blank must complete a compound predicate (and + same form as first verb) or fill a non-finite slot after a verb of perception/causation/intent. Variant A (compound predicate): first verb is past tense → key is past tense parallel form (not gerund or infinitive). Variant B (participial): subject performs the action described by an 'and [past-participle]' — key is past participle. Variant C (infinitive): after a purpose/intent verb → key is infinitive ('to + verb'). Four options offer the same verb in four forms: bare infinitive, gerund, past-tense finite, past participle.",
+      "key": "The form that completes the syntactic structure: parallel finite verb for compound predicate (e.g. 'suspended'); past participle for perfect/passive slot (e.g. 'placed'); bare infinitive for purpose/intent (e.g. 'to join')",
+      "distractors": {
+        "NONFINITE": "infinitive ('to suspend') where parallel past tense is required",
+        "ASPECT": "wrong finite form — perfect instead of simple (e.g. 'to have suspended') or progressive ('suspending') in a non-progressive slot"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "subject-verb-agreement",
+      "formats": [
+        "MC"
+      ],
+      "params": "True grammatical subject differs in number from the closest preceding noun. Options: singular (key or distractor) vs plural, ± auxiliary (is/are, was/were, has/have). Variant A: prepositional phrase between subject and blank contains a closer noun of different number. Variant B: collective noun subject ('each', 'one of', 'every') requires singular. Variant C: inverted word order (e.g. 'Among the things that _____ are the X...'). Options offer the same verb in singular and plural, present and past, 4 forms.",
+      "key": "Verb agreeing in number with the true grammatical subject, ignoring intervening phrases (e.g. 'is' for 'The alga species [Chlorella vulgaris]'; 'was' for 'Every last second...')",
+      "distractors": {
+        "SVA": "collective-noun error: plural verb for 'each/every + plural NP' subject (e.g. 'were' for 'every last second')",
+        "ASPECT": "singular form but wrong tense (e.g. 'has been' when 'is' is correct for a general truth)"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "pronoun-antecedent",
+      "formats": [
+        "MC"
+      ],
+      "params": "A pronoun must refer clearly and correctly to its antecedent. Sub-types: (A) its vs their vs it's vs they're (number + form); (B) this/that/these/those selection based on count and distance; (C) she/he/they disambiguation when multiple prior nouns are present. Options are 4 pronouns or pronoun-verb contractions that differ in number, person, or possessive vs contraction form.",
+      "key": "The pronoun that correctly matches the antecedent in number and form and unambiguously refers to the intended referent (e.g. 'its' for a singular inanimate antecedent; 'she' for a single named female subject; 'it' for a singular process noun)",
+      "distractors": {
+        "PRONOUN": "wrong demonstrative count (e.g. 'those' for a singular concept; 'these' for a plural distant concept)"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "possessive-apostrophe",
+      "formats": [
+        "MC"
+      ],
+      "params": "The blank requires the correct possessive form. Options offer four variations: (key) singular possessive (noun's) or plural possessive (nouns'); (APOSTROPHE) plural no apostrophe (nouns); (APOSTROPHE) wrong apostrophe placement (noun's for a plural owner; nouns' for a singular owner); (APOSTROPHE) wrong possessive of wrong noun in a compound (possessive on the wrong word). Example: 'screw's threads' (singular owner) vs 'screws' threads'' (impossible) vs 'screws' threads' (wrong apostrophe after plural) vs 'screws threads'' (wrong word possessivized).",
+      "key": "Correct possessive form: singular owner → noun's; regular plural owner → nouns'; irregular plural owner → noun's (e.g. 'people's', 'author's')",
+      "distractors": {
+        "APOSTROPHE": "unnecessary apostrophe on a plain plural (e.g. 'people's story's' — double apostrophe; or 'peoples story's' — apostrophe only on non-possessive word)"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "logical-subject",
+      "formats": [
+        "MC"
+      ],
+      "params": "A participial or absolute introductory phrase is already in the sentence (or the blank is positioned after a comma following such a phrase). The blank must supply a main clause whose grammatical subject is the logical actor of the participial phrase. Options are 4 full clause variants: (key) active clause with correct logical subject; (DANGLE) passive construction where the grammatical subject is not the actor; (DANGLE) 'it was' or 'there was' construction that obscures the actor; (DANGLE) subject that is not the one performing the participial action. Always Hard. Example: 'Fortifying soil in arid ecosystems against erosion, _____ [key: 'these crusts reduce global dust emissions'].'",
+      "key": "Main clause whose grammatical subject is the logical actor of the modifying phrase; active voice preferred; the actor performs the action described by the participial/absolute phrase",
+      "distractors": {
+        "DANGLE": "wrong noun as subject: a noun from a different sentence or clause that is not the logical actor of the modifying phrase"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "modifier-placement",
+      "formats": [
+        "MC"
+      ],
+      "params": "A modifying phrase (participial, absolute, or introductory clause) must immediately precede or follow the noun it modifies. Options are rearrangements of the same words/clauses. Key: the arrangement where the modifier immediately precedes its noun (or immediately follows it with a comma). Distractors create dangling situations or place the modifier far from its noun. Hard — requires parsing the entire option as a sentence.",
+      "key": "The clause arrangement where the modified noun appears directly after the modifying phrase and comma (e.g. 'Knowing that X, the researchers theorize that moths...')",
+      "distractors": {
+        "DANGLE": "modifier split from its noun by intervening clause or NP",
+        "NONFINITE": "participial phrase positioned where it creates ambiguity about which noun it modifies"
+      },
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "20:48:32",
+    "spr_placement": "none — R&W Form/Structure/Sense is all multiple choice",
+    "constraints": [
+      "exactly 4 options A-D, exactly one correct; options for verb-tense/form/SVA items are parallel grammatical forms of the same verb; options for pronoun/possessive items are 4 variants of the same word; options for logical-subject/modifier items are full clause rearrangements",
+      "passage is self-contained (1-4 sentences); the blank is the only edit",
+      "no punctuation tested here — if the distinction requires choosing a mark, it belongs to Boundaries",
+      "exactly one option is conventionally correct per Standard English grammar rules",
+      "passage topic varies: science, history, social science, literature — match corpus breadth",
+      "the key must be derivable from the passage alone; no outside knowledge required"
+    ],
+    "default_blueprint": "20 items: all MC; E4 / M10 / H6; ~8 verb-tense, 3 verb-form, 2 subject-verb-agreement, 2 pronoun-antecedent, 2 possessive-apostrophe, 2 logical-subject, 1 modifier-placement"
+  },
+  "phrasing_library": [
+    "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "Which choice completes the text so that it conforms to the conventions of Standard English? (sole stem phrasing used across entire Form/Structure/Sense corpus — do not vary)"
+  ],
+  "skill_boundary_policy": [
+    "FSS tests GRAMMAR only — verb form/tense, SVA, pronoun, possessive apostrophe, and modifier placement. Do not test punctuation here (belongs to Boundaries) or word choice/meaning (belongs to Words in Context).",
+    "The logical-subject type is distinct: all four options are full clauses differing in which noun is the subject; it is NOT a verb-tense item. Include ~2 per 20-item set; always Hard.",
+    "Verb-tense is the dominant type (~40%); do not under-represent it. Within verb-tense, the most common Hard engine is aspect confusion (simple past vs past perfect; present vs present perfect) rather than outright wrong tense.",
+    "The corpus shows that 'its' vs 'their' vs 'it's' vs 'they're' is a recurring pronoun sub-type; include it reliably and at Medium difficulty.",
+    "Possessive-apostrophe items should always offer four options differing in apostrophe presence AND placement — not just present/absent.",
+    "SVA attraction error (closer noun of wrong number) is the core SVA mechanism; always include a nearby noun that would attract the wrong verb form.",
+    "Participial/modifier items must anchor the correct option by placing the logical actor of the participle as the sentence's grammatical subject in an active-voice main clause."
+  ],
+  "avoid_list": [
+    "testing punctuation in this spec — send those to Boundaries",
+    "testing word meaning or precision — that belongs to Words in Context",
+    "two genuinely correct options",
+    "options where only spelling or formatting differs (not a grammar issue)",
+    "'None/All of the above'",
+    "passages requiring outside knowledge to determine the correct form",
+    "gerunds vs infinitives where both are grammatically and idiomatic-ally acceptable (no clear rule distinguishes them in context)",
+    "options that are identical except for a comma (would make this a Boundaries item)",
+    "possessive apostrophe items where all four options are recognizably wrong forms (must have exactly one correct)"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-correct",
+      "applies_to": "all",
+      "check": "Read the full passage with the key inserted; confirm it is grammatically correct by Standard English rules. Insert each distractor; confirm each is grammatically incorrect for a named reason (VERB-TENSE, ASPECT, SVA, PRONOUN, APOSTROPHE, NONFINITE, or DANGLE). Exactly one option passes.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "verb-tense-anchor",
+      "applies_to": "verb-tense",
+      "check": "Identify the temporal anchor (date, adverb, or surrounding tense pattern) that determines the required tense. Confirm the key matches this anchor. Confirm at least one distractor is the same verb in a different tense family (not merely a different aspect of the same family).",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "sva-true-subject",
+      "applies_to": "subject-verb-agreement",
+      "check": "Identify the true grammatical subject (ignoring prepositional phrases and relative clauses that intervene). Confirm the key verb agrees with the true subject in number. Confirm at least one distractor agrees with a nearby wrong-number noun (the attraction trap).",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "pronoun-antecedent-check",
+      "applies_to": "pronoun-antecedent",
+      "check": "Identify the intended antecedent. Confirm the key pronoun matches the antecedent in number, person, and form (possessive vs contraction). Confirm all three distractors fail to match on at least one dimension.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "possessive-form-check",
+      "applies_to": "possessive-apostrophe",
+      "check": "Identify the owner (singular or plural, regular or irregular). Confirm key form is correct (singular: noun's; regular plural: nouns'; irregular plural: noun's). Confirm the four options collectively test at least three distinct error types (missing apostrophe, wrong word, wrong placement, etc.).",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "logical-subject-check",
+      "applies_to": "logical-subject",
+      "check": "Identify the participial/absolute phrase and its implied actor. Confirm that in the key option the actor is the grammatical subject of the main clause in an active voice construction. Confirm at least two distractors use passive voice or a dummy subject (it/there) that demotes the actor.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "modifier-placement-check",
+      "applies_to": "modifier-placement",
+      "check": "Confirm that in the key option the noun being modified appears immediately after the modifying phrase and its comma. Confirm all distractors place the wrong noun immediately after the comma (dangling) or separate modifier from noun.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-punctuation-bleed",
+      "applies_to": "all",
+      "check": "Confirm the distinction between options is purely grammatical (verb form, number, pronoun form, possessive) and NOT a punctuation difference. If the only difference is a comma or semicolon, the item belongs to Boundaries.",
+      "on_fail": "flag"
+    },
+    {
+      "id": "distractor-archetype-coverage",
+      "applies_to": "MC",
+      "check": "Each item's three distractors must use at least two distinct archetype codes. No two distractors may commit the identical error for the identical reason.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "tier-lever-score",
+      "applies_to": "all",
+      "check": "Score the 5 levers (0-2 each, sum 0-10); apply overrides. Assert computed tier matches the target slot tier.",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    {
+      "field": "item_id",
+      "notes": "e.g. FSS-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "from type_taxonomy"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy / Medium / Hard"
+    },
+    {
+      "field": "passage",
+      "notes": "full passage text with blank marked as ______"
+    },
+    {
+      "field": "stem",
+      "notes": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A-D"
+    }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 20,
+      "medium_pct": 48,
+      "hard_pct": 32
+    },
+    "format_split": "100% MC across all 92 corpus items",
+    "anchors": [
+      "Corpus FSS1 1.4 (score 296, Easy): 'Farouk El-Baz… was part of the team' — simple past for a historical figure anchored by '1960s'; levers: clear rule (0), simple subject (0), explicit date (0), clearly wrong tenses in distractors (0), 4 options differ obviously (0) = sum 0 → Easy",
+      "Corpus FSS1 1.1 (score 324, Medium): 'This tool _____ economic potential' — present tense for a general tool; distractors include 'had measured' and 'would have measured'; levers: rule clear (0), simple clause (0), no explicit temporal signal forces reading (1), one near-miss 'would have' (1), standard 4-option verb pool (0) = sum 2 → Easy/Medium",
+      "Corpus FSS1 1.5 (score 321, Medium): 'You _____ more about obsidian… in a later chapter' — future 'will learn' required by forward reference 'in a later chapter'; distractors include 'had learned'; levers: rule clear (0), simple (0), explicit future signal (0), one near-miss 'have learned' (1), standard (0) = sum 1 → Easy/Medium",
+      "Corpus FSS2 2.12 (score 348, Hard): 'historians have praised it, noting that Lincoln _____ his rivals' talents' — present perfect required by 'have praised...noting'; levers: subtle aspect (2), embedded relative (1), no explicit time (2), 'has leveraged' vs 'leveraged' near-miss (2), standard 4-option (0) = sum 7 → Hard",
+      "Corpus FSS3 3.14 (score 419, Hard): logical-subject item with participial 'Knowing that flying insects keep their backs pointed toward sunlight during the day, _____'; all 4 options are full clauses; key must put 'the researchers' as subject in active voice; levers: override → Hard",
+      "Corpus FSS3 3.5 (score 323, Medium): dangling-modifier repair 'Fortifying soil in arid ecosystems..., _____'; key = 'these crusts reduce global dust emissions'; other options use passive or 'it' constructions; levers: override → Hard (logical-subject override)",
+      "Corpus FSS1 1.16 (score 324, Medium): 'photographer's early photos' — singular possessive; distractors include 'photographers early photos' (no apostrophe) and 'photo's' (wrong word); levers: rule moderately obscure (1), simple NP (0), no time signal (0), two near-misses (1), standard (0) = sum 2 → Medium"
+    ],
+    "hard_engines": [
+      "Engine 1 — Aspect confusion (simple past vs present perfect vs past perfect): When a passage mixes historical narrative with 'noting that...' or 'historians have' framing, the blank must track whether the action is (a) completed and prior to another past action (past perfect: had + pp), (b) completed with present relevance (present perfect: have/has + pp), or (c) simply past (simple past: V-ed). Three of the four options look equally plausible. Corpus instances: FSS2 2.12, FSS3 3.10, FSS1 1.24, FSS2 2.8.",
+      "Engine 2 — Logical-subject (participial/absolute phrase): All four options are full clause rearrangements. Key requires the logical actor of the opening participial phrase to be the grammatical subject of the main clause in active voice. Passive constructions and dummy-it options look grammatical. Corpus instances: FSS3 3.5, FSS3 3.14, FSS3 3.15, FSS2 2.19, FSS3 3.21.",
+      "Engine 3 — SVA with attraction: A long prepositional phrase or relative clause between the true subject and the blank contains a more-salient noun of opposite number. Students write the verb to match the closer noun. Corpus instances: FSS2 2.13, FSS3 3.6, FSS2 2.16, FSS3 3.11.",
+      "Engine 4 — Irregular possessive + compound apostrophe: Possessive of an irregular plural ('people's'), a compound noun, or a proper name ending in 's' or 'z'; distractors test all four apostrophe variants. Corpus instances: FSS1 1.16, FSS1 1.36, FSS2 2.5, FSS2 2.14, FSS3 3.24, FSS3 3.28.",
+      "Engine 5 — Pronoun singular/plural with contraction trap: The antecedent is singular but the nearest noun is plural; or the possessive 'its' is needed but 'it's' is tempting. Corpus instances: FSS1 1.2, FSS1 1.10, FSS2 2.6, FSS3 3.4, FSS3 3.22."
+    ]
+  }
+}

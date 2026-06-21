@@ -84,9 +84,14 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Spread item types per the weights above.`,
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     ``,
+    sp.meta.test === "Reading and Writing"
+      ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text). The stem is the question about it. Options are A–D, exactly one correct. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.`
+      : `Do NOT wrap standalone plain integers, units, or currency in $...$ — only wrap genuine math (fractions, exponents, variables, equations, symbols).`,
+    ``,
     `Return ONLY a JSON array. Each element:`,
     `{ "item_id": "${sp.meta.item_code_prefix ?? "ITEM"}-NNN", "type_tag", "format": "MC"|"SPR", "tier": "Easy"|"Medium"|"Hard",`,
-    ` "stem" (LaTeX in $...$), "options": {"A","B","C","D"} (omit for SPR), "figure": {figure object} (only if needed),`,
+    sp.meta.test === "Reading and Writing" ? ` "passage" (the reading text), "stem" (the question),` : ` "stem" (LaTeX in $...$ for math),`,
+    ` "options": {"A","B","C","D"} (omit for SPR), "figure": {figure object} (only if needed),`,
     ` "optionFigures": {"A":{figure},...} (only for "which graph/figure?" items), "key": letter or value, "spr_accepted_forms" (SPR only),`,
     ` "rationale" (1-2 sentences), "qa": { "key_value", "distractor_archetypes": {"A":"KEY"|"PU"|"AC"|"OO"|"OC",...}, "rubric_score", "lever_scores", "resist_backsub", "resist_desmos" } }`,
     `No markdown, no prose outside the JSON array.`,

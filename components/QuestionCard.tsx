@@ -38,6 +38,12 @@ export function QuestionCard({
         <span className="ml-auto text-gray-600">{item.item_id}</span>
       </div>
 
+      {item.passage && (
+        <div className="mb-3 rounded-lg border border-line bg-ink/60 p-3 text-sm leading-relaxed text-gray-300">
+          <RichText>{item.passage}</RichText>
+        </div>
+      )}
+
       {item.figure && (
         <div className="my-2 flex justify-center">
           <Figure spec={item.figure} />

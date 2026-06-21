@@ -57,6 +57,7 @@ export interface Item {
   type_tag: string;
   format: Format;
   tier: Tier;
+  passage?: string;
   stem: string;
   options?: { A?: string; B?: string; C?: string; D?: string };
   optionFigures?: { A?: FigureSpec; B?: FigureSpec; C?: FigureSpec; D?: FigureSpec };

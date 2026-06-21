@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "id": "rw-central-ideas-details",
+    "subsection": "Central Ideas and Details",
+    "domain": "Reading and Writing",
+    "test": "Reading and Writing",
+    "version": "1.0",
+    "source_corpus_size": 67,
+    "scope_guard": "Central Ideas and Details: identify the main idea, a key supporting detail, the primary purpose, or what a passage most strongly suggests. Short passage + 4 MC options, exactly one best. No vocabulary, grammar, or rhetoric.",
+    "item_code_prefix": "CID"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Passage density",
+        "score_0": "1-3 plain sentences, single concrete claim, no hedging",
+        "score_1": "4-6 sentences, moderate abstraction, one qualifying clause",
+        "score_2": "7+ sentences or dense scholarly/literary prose; multiple embedded qualifications or contrasting perspectives"
+      },
+      {
+        "name": "Idea hierarchy clarity",
+        "score_0": "Main idea stated explicitly in topic or closing sentence",
+        "score_1": "Main idea implied; requires synthesis of two or more sentences",
+        "score_2": "Main idea emerges only from reconciling two contrasting viewpoints or a nuanced qualification that overturns a simpler reading"
+      },
+      {
+        "name": "Detail specificity trap",
+        "score_0": "No tempting detail; correct choice clearly operates at the passage level",
+        "score_1": "One vivid detail present that matches a distractor but is subordinate to the main idea",
+        "score_2": "Multiple concrete details; correct answer requires identifying which is central vs. illustrative"
+      },
+      {
+        "name": "Scope accuracy required",
+        "score_0": "Correct scope obvious; one answer is clearly too narrow, one too broad",
+        "score_1": "Two plausible-scope options; one contains an unsupported extension",
+        "score_2": "All four options are passage-plausible; correct answer depends on a key qualifier (e.g., 'primarily,' 'largely,' 'not merely')"
+      },
+      {
+        "name": "Passage genre",
+        "score_0": "Informational prose (science/social science summary), concrete subject",
+        "score_1": "Analytical prose (argument with nuance) or literary fiction excerpt",
+        "score_2": "Poetry or dense critical/scholarly prose where literal meaning requires interpretive inference"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "passage is poetry or requires reconciling two conflicting scholarly positions",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "stem asks 'most strongly suggests' rather than 'mainly discusses' or 'primarily about'",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "main-idea",
+      "weight_pct": 50,
+      "per_batch_20": "10",
+      "definition": "What is the text mainly about / what does the text primarily discuss? Passage is the unit; correct answer captures the overarching claim, not a detail.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "main-idea"
+    },
+    {
+      "tag": "specific-detail",
+      "weight_pct": 22,
+      "per_batch_20": "4-5",
+      "definition": "According to the text, which of the following is true about [X]? Tests retrieval of an explicit detail with distractors that misrepresent, over-generalize, or contradict.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "specific-detail"
+    },
+    {
+      "tag": "strong-suggestion",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "Based on the text, what does the [author / researcher / character] most strongly suggest? Passage implies rather than states; answer is the most defensible inference one step beyond the literal.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "strong-suggestion"
+    },
+    {
+      "tag": "purpose-function",
+      "weight_pct": 7,
+      "per_batch_20": "1",
+      "definition": "Which choice best describes the overall structure or primary purpose of the text? Answer characterizes the rhetorical function (e.g., 'presents a finding and explains its implications').",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "purpose-function"
+    },
+    {
+      "tag": "analogy-comparison",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "The author uses [X] as an example of / to illustrate [Y]. Tests whether the student recognizes how a specific element functions within the larger argument.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "analogy-comparison"
+    },
+    {
+      "tag": "supported-inference",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Which choice is most directly supported by the text? Requires selecting among four inferential steps, only one of which is textually anchored without over-reading.",
+      "tier_range": "Hard",
+      "shell_ref": "strong-suggestion"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "TOO-NARROW": "Captures only a single supporting detail, treating it as if it were the main claim; seductive when the detail is vivid or quantitative",
+      "TOO-BROAD": "Over-generalizes beyond what the passage establishes; adds a universal claim the text does not make",
+      "OUT-OF-SCOPE": "Introduces information that is adjacent to the topic but not discussed or supported in the passage",
+      "NEGATES": "Contradicts a central claim or key detail in the passage; most effective as a distractor at Easy tier",
+      "PARTIAL": "Correctly identifies part of the main idea but omits a crucial qualifier, the second perspective, or the hedging language"
+    },
+    "per_tier_proportions": {
+      "easy": { "NEGATES": 34, "TOO-BROAD": 33, "TOO-NARROW": 33 },
+      "medium": { "TOO-NARROW": 34, "PARTIAL": 33, "OUT-OF-SCOPE": 22, "TOO-BROAD": 11 },
+      "hard": { "PARTIAL": 45, "TOO-NARROW": 33, "OUT-OF-SCOPE": 22 }
+    },
+    "design_implication": "Hard items live on PARTIAL and TOO-NARROW: two answers that partially capture the passage but each omit a key qualification, while the correct answer handles the full nuance. Easy items include at least one NEGATES distractor as a clear wrong answer."
+  },
+  "shells": [
+    {
+      "tag": "main-idea",
+      "formats": ["MC"],
+      "params": "Passage 2-8 sentences covering one central claim with supporting detail. Correct answer states the overarching claim at the right scope — not a detail, not a generalization beyond the text.",
+      "stem_template": "Which choice best describes the main idea of the text?",
+      "key": "the option that captures the passage-level claim at the right scope — broad enough to cover the whole passage, narrow enough to not exceed it",
+      "distractors": {
+        "TOO-NARROW": "a vivid specific detail or finding from the passage stated as if it were the whole point",
+        "TOO-BROAD": "a generalization the passage would support only loosely, adding a claim the text does not make",
+        "PARTIAL": "an answer that correctly captures half the claim but omits the key qualifier, contrast, or conclusion",
+        "NEGATES": "an answer that contradicts the passage's stated or implied position (used mainly at Easy tier)"
+      }
+    },
+    {
+      "tag": "specific-detail",
+      "formats": ["MC"],
+      "params": "Passage contains an explicit claim about a named subject. Stem asks what the text says about that subject. Correct answer paraphrases the explicit statement accurately.",
+      "stem_template": "According to the text, [what is true about X / how does X work / what did researchers find about X]?",
+      "key": "faithful paraphrase of the explicitly stated fact or finding in the passage",
+      "distractors": {
+        "NEGATES": "directly contradicts the stated fact",
+        "OUT-OF-SCOPE": "true in general but not stated in this passage",
+        "TOO-NARROW": "applies only to a subset of the subject as described",
+        "TOO-BROAD": "over-extends the finding to cases the passage doesn't address"
+      }
+    },
+    {
+      "tag": "strong-suggestion",
+      "formats": ["MC"],
+      "params": "Passage implies a claim without stating it. Stem asks what the author 'most strongly suggests' or what is 'most directly supported.' Correct answer is the minimal defensible inference — one logical step from the text.",
+      "stem_template": "Based on the text, which choice most accurately describes what [the author / the passage] suggests about [X]?",
+      "key": "the inference one logical step beyond the explicit text, fully supported without over-reading",
+      "distractors": {
+        "OVER-INFERENCE": "goes two or more steps beyond what the text warrants; adds a causal or universal claim",
+        "PARTIAL": "captures only part of the suggestion and omits a key nuance",
+        "OUT-OF-SCOPE": "plausible in the real world but not supported by this passage",
+        "NEGATES": "contradicts or reverses the implied direction"
+      }
+    },
+    {
+      "tag": "purpose-function",
+      "formats": ["MC"],
+      "params": "Passage has a clear rhetorical structure (e.g., introduces a theory then challenges it; presents a phenomenon and explains it). Correct answer describes this structure accurately.",
+      "stem_template": "Which choice best describes the overall structure of the text?",
+      "key": "accurate characterization of the passage's rhetorical move in two parts (e.g., 'presents a finding and describes its implications')",
+      "distractors": {
+        "PARTIAL": "correctly names the first move but misdescribes the second",
+        "TOO-NARROW": "describes only a sentence or section, not the whole",
+        "OUT-OF-SCOPE": "names a rhetorical function the passage doesn't perform",
+        "NEGATES": "reverses the logical relationship between the parts"
+      }
+    },
+    {
+      "tag": "analogy-comparison",
+      "formats": ["MC"],
+      "params": "Passage uses an example, analogy, or comparison to illustrate a claim. Stem asks what the example is used to show.",
+      "stem_template": "In the text, the author mentions [X] primarily to [illustrate / support / contrast with / provide an example of] ______",
+      "key": "the specific claim or point the example is designed to support within the passage's argument",
+      "distractors": {
+        "TOO-NARROW": "limits the function to a local effect, missing the broader argumentative purpose",
+        "TOO-BROAD": "claims the example supports a thesis broader than the one in the passage",
+        "OUT-OF-SCOPE": "assigns a purpose the passage does not indicate",
+        "PARTIAL": "correct genre of function but wrong target claim"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "30:45:25",
+    "spr_placement": "none — R&W is all multiple choice",
+    "constraints": [
+      "exactly 4 options A-D, exactly one best answer",
+      "passage is self-contained (2-8 sentences for most types); no outside knowledge required",
+      "all distractors are passage-plausible — no obviously absurd choices",
+      "correct answer is the MOST accurate and complete choice, not merely a true statement",
+      "poetry passages and dual-perspective passages are Hard by default",
+      "options must not introduce information absent from the passage"
+    ],
+    "default_blueprint": "20 items: all MC; E6/M9/H5; ~10 main-idea, 4-5 specific-detail, 2 strong-suggestion, 1 purpose-function, 1 analogy-comparison, 1 supported-inference"
+  },
+  "phrasing_library": [
+    "Which choice best describes the main idea of the text?",
+    "Which choice best states the main idea of the text?",
+    "According to the text, which of the following is true about [X]?",
+    "Based on the text, what does [the author / the passage] most strongly suggest about [X]?",
+    "Which choice best describes the overall structure of the text?",
+    "Which choice most accurately states the main idea of the text?",
+    "What is the main purpose of the text?",
+    "Based on the text, which choice most accurately describes the author's claim about [X]?"
+  ],
+  "skill_boundary_policy": [
+    "CID tests comprehension of what the passage says or implies — not vocabulary choice, grammar, or rhetorical effectiveness.",
+    "The correct answer must be supportable from the passage alone; no outside knowledge of the topic should be needed.",
+    "Keep passage topics varied: science, social science, humanities, literary prose, and poetry, mirroring real test distribution.",
+    "Poetry and dense scholarly prose are legitimate passage types but should be flagged Hard in calibration."
+  ],
+  "avoid_list": [
+    "two genuinely co-correct main-idea answers",
+    "answers requiring outside knowledge of the topic",
+    "stems that test only literal recall of a single sentence (use specific-detail type instead)",
+    "passages longer than ~120 words for main-idea items",
+    "None/All of the above"
+  ],
+  "verification_rules": [
+    {
+      "id": "single-best",
+      "applies_to": "all",
+      "check": "exactly one option is fully and accurately supported by the passage; the other three each fail for a nameable reason (too-narrow, too-broad, out-of-scope, partial, or negates)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-outside-knowledge",
+      "applies_to": "all",
+      "check": "the correct answer can be selected by someone with zero background knowledge of the topic, relying solely on the passage text",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "scope-check",
+      "applies_to": "main-idea",
+      "check": "correct answer covers the full passage (not just one sentence) without adding a claim the passage does not make",
+      "on_fail": "repair"
+    },
+    {
+      "id": "detail-not-main",
+      "applies_to": "main-idea",
+      "check": "no distractor correctly restates the passage-level main idea — each distractor must be wrong for a distinct, nameable reason",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "inference-minimal",
+      "applies_to": "strong-suggestion",
+      "check": "the correct inference is exactly one logical step from the text; distractors that over-infer or under-infer are each wrong for a nameable reason",
+      "on_fail": "regenerate"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. CID-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC" },
+    { "field": "tier" },
+    { "field": "passage" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A-D" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 30, "medium_pct": 45, "hard_pct": 25 },
+    "format_split": "100% MC",
+    "anchors": [
+      "3-sentence informational passage, explicit main idea in opening sentence, TOO-NARROW and NEGATES distractors → Easy",
+      "6-sentence passage with one contrastive clause ('however'), main idea requires synthesis of two sentences, one PARTIAL distractor → Medium",
+      "Dense scholarly prose or poetry, main idea only inferrable from reconciling two contrasting positions, three PARTIAL distractors → Hard"
+    ],
+    "hard_engines": [
+      "dual-perspective reconciliation — passage presents two views; correct answer integrates both rather than privileging one",
+      "qualifier sensitivity — answer hinges on a single qualifying word ('primarily,' 'not merely,' 'in part') that distractors omit",
+      "genre difficulty — poetry or dense critical prose where the literal meaning requires interpretive unpacking before main-idea identification"
+    ]
+  }
+}
