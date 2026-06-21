@@ -29,7 +29,7 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
       ],
     }),
     // @ts-ignore Node/edge fetch timeout
-    signal: AbortSignal.timeout(55000),
+    signal: AbortSignal.timeout(85000),
   });
 
   if (!resp.ok) {

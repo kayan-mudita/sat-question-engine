@@ -1,5 +1,8 @@
 // Spec-agnostic prompt assembler. Turns any SpecPack + params into a generation prompt.
 import type { SpecPack } from "./specpack";
+import { FIGURE_SPEC_PROMPT } from "./figure-spec";
+
+const VISUAL_DOMAINS = ["Geometry and Trigonometry", "Problem-Solving and Data Analysis"];
 
 export interface GenParams {
   count: number;
@@ -58,6 +61,13 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     sp.skill_boundary_policy?.length ? `\n# SKILL-BOUNDARY POLICY\n${sp.skill_boundary_policy.map((p) => `- ${p}`).join("\n")}` : "",
     sp.avoid_list?.length ? `\n# AVOID\n${sp.avoid_list.map((p) => `- ${p}`).join("\n")}` : "",
     ``,
+    `# FORMATTING (REQUIRED)`,
+    `- Write ALL math in LaTeX inside $...$ — e.g. $\\frac{2n}{5}=10$, $x^{2}-3x$, $\\sqrt{x}$, $\\leq$, $\\pi r^2$. Never leave bare ^, _, or a/b fractions in prose. Currency stays plain ($5, never $\\$5$).`,
+    VISUAL_DOMAINS.includes(sp.meta.domain)
+      ? `- This is a VISUAL subsection. Emit a structured "figure" for every item that references a diagram, graph, table, or data display (most items here). Do NOT describe the figure in prose — emit the figure object.`
+      : `- Emit a "figure" object ONLY when an item genuinely needs a diagram/graph/number line.`,
+    FIGURE_SPEC_PROMPT,
+    ``,
     `# SELF-CHECK each item before emitting`,
     ...sp.verification_rules.map((r) => `- (${r.applies_to}) ${r.check}`),
   ].filter(Boolean).join("\n");
@@ -72,12 +82,13 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Target tier counts: Easy ${targetEasy}, Medium ${targetMed}, Hard ${targetHard}.`,
     `Target formats: about ${targetMC} MC, ${params.count - targetMC} SPR (cluster SPR in Medium per spec).`,
     `Spread item types per the weights above.`,
-    params.include_rationale ? `Include a concise worked "rationale" for each item (teacher view).` : `Include a one-line "rationale".`,
+    `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     ``,
     `Return ONLY a JSON array. Each element:`,
     `{ "item_id": "${sp.meta.item_code_prefix ?? "ITEM"}-NNN", "type_tag", "format": "MC"|"SPR", "tier": "Easy"|"Medium"|"Hard",`,
-    ` "stem", "options": {"A","B","C","D"} (omit for SPR), "key": letter or value, "spr_accepted_forms" (SPR only),`,
-    ` "rationale", "qa": { "key_value", "distractor_archetypes": {"A":"KEY"|"PU"|"AC"|"OO"|"OC",...}, "rubric_score", "lever_scores", "resist_backsub", "resist_desmos" } }`,
+    ` "stem" (LaTeX in $...$), "options": {"A","B","C","D"} (omit for SPR), "figure": {figure object} (only if needed),`,
+    ` "optionFigures": {"A":{figure},...} (only for "which graph/figure?" items), "key": letter or value, "spr_accepted_forms" (SPR only),`,
+    ` "rationale" (1-2 sentences), "qa": { "key_value", "distractor_archetypes": {"A":"KEY"|"PU"|"AC"|"OO"|"OC",...}, "rubric_score", "lever_scores", "resist_backsub", "resist_desmos" } }`,
     `No markdown, no prose outside the JSON array.`,
   ].filter(Boolean).join("\n");
 

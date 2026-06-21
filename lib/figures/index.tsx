@@ -1,0 +1,1269 @@
+/**
+ * lib/figures/index.tsx
+ * Deterministic SVG/HTML figure renderer for the SAT Question Engine.
+ * Renders on a white card so figures look like a real test (dark on white).
+ */
+
+"use client";
+
+import React from "react";
+import type {
+  FigureSpec,
+  FunctionGraph,
+  GeometryFigure,
+  DataPlot,
+  DataTable,
+  NumberLine,
+  Pt,
+  PointRef,
+} from "../figure-spec";
+
+// ---------------------------------------------------------------------------
+// Shared constants & helpers
+// ---------------------------------------------------------------------------
+
+const W = 360;
+const H = 260;
+const PAD = 36; // padding inside SVG canvas
+
+function clamp(v: number, lo: number, hi: number) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+/** Wrap any renderer in a white rounded card with optional title/alt */
+function FigureCard({
+  title,
+  alt,
+  children,
+}: {
+  title?: string;
+  alt?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <figure
+      aria-label={alt}
+      style={{
+        display: "inline-flex",
+        flexDirection: "column",
+        alignItems: "center",
+        background: "#ffffff",
+        borderRadius: 12,
+        padding: "12px 16px",
+        boxShadow: "0 2px 12px rgba(0,0,0,0.18)",
+        margin: 0,
+      }}
+    >
+      {alt && (
+        <span
+          style={{
+            position: "absolute",
+            width: 1,
+            height: 1,
+            overflow: "hidden",
+            clip: "rect(0,0,0,0)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {alt}
+        </span>
+      )}
+      {children}
+      {title && (
+        <figcaption
+          style={{
+            marginTop: 6,
+            fontSize: 12,
+            color: "#444",
+            fontFamily: "serif",
+            textAlign: "center",
+          }}
+        >
+          {title}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Small error box rendered when a spec is malformed */
+function FigureUnavailable({ reason }: { reason?: string }) {
+  return (
+    <div
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: W,
+        height: 60,
+        background: "#fff8f8",
+        border: "1px solid #f99",
+        borderRadius: 8,
+        color: "#a00",
+        fontSize: 12,
+        fontFamily: "sans-serif",
+        padding: "0 12px",
+        boxSizing: "border-box",
+      }}
+    >
+      figure unavailable{reason ? `: ${reason}` : ""}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Coordinate mapping helpers
+// ---------------------------------------------------------------------------
+
+/** Map a data x-value into SVG pixel space */
+function scaleX(x: number, xRange: [number, number], svgW: number, pad: number) {
+  return pad + ((x - xRange[0]) / (xRange[1] - xRange[0])) * (svgW - 2 * pad);
+}
+
+/** Map a data y-value into SVG pixel space (flips: math y-up → SVG y-down) */
+function scaleY(y: number, yRange: [number, number], svgH: number, pad: number) {
+  return svgH - pad - ((y - yRange[0]) / (yRange[1] - yRange[0])) * (svgH - 2 * pad);
+}
+
+// ---------------------------------------------------------------------------
+// 1. FunctionGraph
+// ---------------------------------------------------------------------------
+
+function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
+  const { xRange, yRange, functions = [], points = [], segments = [], showGrid = true } = spec;
+  if (xRange[0] >= xRange[1] || yRange[0] >= yRange[1]) {
+    return <FigureUnavailable reason="invalid ranges" />;
+  }
+
+  const svgW = W;
+  const svgH = H;
+  const pad = PAD;
+
+  const sx = (x: number) => scaleX(x, xRange, svgW, pad);
+  const sy = (y: number) => scaleY(y, yRange, svgH, pad);
+
+  // Grid lines
+  const gridLines: React.ReactNode[] = [];
+  if (showGrid) {
+    const xSpan = xRange[1] - xRange[0];
+    const ySpan = yRange[1] - yRange[0];
+    const xStep = niceStep(xSpan / 8);
+    const yStep = niceStep(ySpan / 8);
+
+    for (
+      let gx = Math.ceil(xRange[0] / xStep) * xStep;
+      gx <= xRange[1] + xStep * 0.01;
+      gx += xStep
+    ) {
+      const gxv = Math.round(gx * 1e8) / 1e8;
+      if (gxv < xRange[0] || gxv > xRange[1]) continue;
+      const px = sx(gxv);
+      gridLines.push(
+        <line key={`gx${gxv}`} x1={px} y1={pad} x2={px} y2={svgH - pad} stroke="#e0e0e0" strokeWidth={1} />
+      );
+      if (Math.abs(gxv) > 0.001) {
+        gridLines.push(
+          <text key={`gxt${gxv}`} x={px} y={svgH - pad + 14} textAnchor="middle" fontSize={9} fill="#666">
+            {formatTick(gxv)}
+          </text>
+        );
+      }
+    }
+    for (
+      let gy = Math.ceil(yRange[0] / yStep) * yStep;
+      gy <= yRange[1] + yStep * 0.01;
+      gy += yStep
+    ) {
+      const gyv = Math.round(gy * 1e8) / 1e8;
+      if (gyv < yRange[0] || gyv > yRange[1]) continue;
+      const py = sy(gyv);
+      gridLines.push(
+        <line key={`gy${gyv}`} x1={pad} y1={py} x2={svgW - pad} y2={py} stroke="#e0e0e0" strokeWidth={1} />
+      );
+      if (Math.abs(gyv) > 0.001) {
+        gridLines.push(
+          <text key={`gyt${gyv}`} x={pad - 4} y={py + 3} textAnchor="end" fontSize={9} fill="#666">
+            {formatTick(gyv)}
+          </text>
+        );
+      }
+    }
+  }
+
+  // Axes with arrows
+  const axisColor = "#333";
+  const arrowSize = 6;
+  const axes: React.ReactNode[] = [];
+
+  const yCross = clamp(sy(0), pad, svgH - pad);
+  axes.push(
+    <line key="xaxis" x1={pad} y1={yCross} x2={svgW - pad} y2={yCross} stroke={axisColor} strokeWidth={1.5} />
+  );
+  axes.push(
+    <polygon
+      key="xarrow"
+      points={`${svgW - pad},${yCross} ${svgW - pad - arrowSize},${yCross - arrowSize / 2} ${svgW - pad - arrowSize},${yCross + arrowSize / 2}`}
+      fill={axisColor}
+    />
+  );
+  axes.push(
+    <text key="xlabel" x={svgW - pad + 10} y={yCross + 4} fontSize={11} fill={axisColor} fontStyle="italic">
+      x
+    </text>
+  );
+
+  const xCross = clamp(sx(0), pad, svgW - pad);
+  axes.push(
+    <line key="yaxis" x1={xCross} y1={svgH - pad} x2={xCross} y2={pad} stroke={axisColor} strokeWidth={1.5} />
+  );
+  axes.push(
+    <polygon
+      key="yarrow"
+      points={`${xCross},${pad} ${xCross - arrowSize / 2},${pad + arrowSize} ${xCross + arrowSize / 2},${pad + arrowSize}`}
+      fill={axisColor}
+    />
+  );
+  axes.push(
+    <text key="ylabel" x={xCross + 4} y={pad - 6} fontSize={11} fill={axisColor} fontStyle="italic">
+      y
+    </text>
+  );
+
+  // Function curves
+  const COLORS = ["#1a7abf", "#c0392b", "#27ae60", "#8e44ad", "#e67e22"];
+  const curves: React.ReactNode[] = [];
+  functions.forEach((fn, fi) => {
+    try {
+      const compiled = compileMathExpr(fn.expr);
+      if (!compiled) return;
+
+      const N = 400;
+      const xStep = (xRange[1] - xRange[0]) / N;
+      const pathParts: string[] = [];
+      let prevValid = false;
+
+      for (let i = 0; i <= N; i++) {
+        const xv = xRange[0] + i * xStep;
+        let yv: number;
+        try {
+          yv = compiled(xv);
+        } catch {
+          prevValid = false;
+          continue;
+        }
+        const yMargin = (yRange[1] - yRange[0]) * 0.05;
+        if (!isFinite(yv) || yv < yRange[0] - yMargin || yv > yRange[1] + yMargin) {
+          prevValid = false;
+          continue;
+        }
+        const px = sx(xv);
+        const py = sy(yv);
+        if (!prevValid) {
+          pathParts.push(`M ${px.toFixed(2)} ${py.toFixed(2)}`);
+        } else {
+          pathParts.push(`L ${px.toFixed(2)} ${py.toFixed(2)}`);
+        }
+        prevValid = true;
+      }
+
+      if (pathParts.length > 0) {
+        const color = fn.color ?? COLORS[fi % COLORS.length];
+        curves.push(
+          <path
+            key={`fn${fi}`}
+            d={pathParts.join(" ")}
+            fill="none"
+            stroke={color}
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+        if (fn.label) {
+          const labelX = xRange[1] - (xRange[1] - xRange[0]) * 0.05;
+          let labelY: number;
+          try {
+            labelY = compiled(labelX);
+          } catch {
+            labelY = yRange[1];
+          }
+          if (isFinite(labelY) && labelY >= yRange[0] && labelY <= yRange[1]) {
+            curves.push(
+              <text key={`fnl${fi}`} x={sx(labelX) + 4} y={sy(labelY) - 4} fontSize={10} fill={color} fontStyle="italic">
+                {fn.label}
+              </text>
+            );
+          }
+        }
+      }
+    } catch {
+      // skip malformed expression
+    }
+  });
+
+  // Segments
+  const segElems: React.ReactNode[] = segments.map((seg, si) => (
+    <g key={`seg${si}`}>
+      <line
+        x1={sx(seg.from[0])}
+        y1={sy(seg.from[1])}
+        x2={sx(seg.to[0])}
+        y2={sy(seg.to[1])}
+        stroke="#555"
+        strokeWidth={1.5}
+      />
+      {seg.label && (
+        <text
+          x={(sx(seg.from[0]) + sx(seg.to[0])) / 2 + 4}
+          y={(sy(seg.from[1]) + sy(seg.to[1])) / 2 - 4}
+          fontSize={10}
+          fill="#333"
+        >
+          {seg.label}
+        </text>
+      )}
+    </g>
+  ));
+
+  // Points
+  const ptElems: React.ReactNode[] = points.map((pt, pi) => (
+    <g key={`pt${pi}`}>
+      <circle
+        cx={sx(pt.x)}
+        cy={sy(pt.y)}
+        r={4}
+        fill={pt.open ? "#fff" : "#1a7abf"}
+        stroke="#1a7abf"
+        strokeWidth={1.5}
+      />
+      {pt.label && (
+        <text x={sx(pt.x) + 6} y={sy(pt.y) - 6} fontSize={10} fill="#333">
+          {pt.label}
+        </text>
+      )}
+    </g>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {gridLines}
+        {axes}
+        {curves}
+        {segElems}
+        {ptElems}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 2. Geometry
+// ---------------------------------------------------------------------------
+
+interface ResolvedPoint {
+  x: number;
+  y: number;
+}
+
+function resolvePointRef(ref: PointRef, pointsMap: Map<string, ResolvedPoint>): ResolvedPoint | null {
+  if (Array.isArray(ref)) {
+    const pt = ref as Pt;
+    return { x: pt[0], y: pt[1] };
+  }
+  return pointsMap.get(ref as string) ?? null;
+}
+
+function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
+  const { points = [], segments = [], polygons = [], circles = [], angles = [], labels = [] } = spec;
+
+  const pointsMap = new Map<string, ResolvedPoint>();
+  for (const p of points) {
+    pointsMap.set(p.id, { x: p.x, y: p.y });
+  }
+
+  // Collect all coordinates for auto-fit
+  const allCoords: ResolvedPoint[] = [];
+  for (const p of points) allCoords.push({ x: p.x, y: p.y });
+  for (const seg of segments) {
+    const a = resolvePointRef(seg.from, pointsMap);
+    const b = resolvePointRef(seg.to, pointsMap);
+    if (a) allCoords.push(a);
+    if (b) allCoords.push(b);
+  }
+  for (const poly of polygons) {
+    for (const pr of poly.points) {
+      const p = resolvePointRef(pr, pointsMap);
+      if (p) allCoords.push(p);
+    }
+  }
+  for (const circ of circles) {
+    const c = resolvePointRef(circ.center, pointsMap);
+    if (c) {
+      allCoords.push({ x: c.x - circ.r, y: c.y - circ.r });
+      allCoords.push({ x: c.x + circ.r, y: c.y + circ.r });
+    }
+  }
+  for (const lbl of labels) allCoords.push({ x: lbl.x, y: lbl.y });
+
+  const svgW = W;
+  const svgH = H;
+  const pad = PAD + 8;
+
+  let xMin = 0, xMax = 1, yMin = 0, yMax = 1;
+  if (allCoords.length > 0) {
+    xMin = Math.min(...allCoords.map((c) => c.x));
+    xMax = Math.max(...allCoords.map((c) => c.x));
+    yMin = Math.min(...allCoords.map((c) => c.y));
+    yMax = Math.max(...allCoords.map((c) => c.y));
+  }
+  if (xMin === xMax) { xMin -= 1; xMax += 1; }
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+
+  const xRange: [number, number] = [xMin, xMax];
+  const yRange: [number, number] = [yMin, yMax];
+
+  const sx = (x: number) => scaleX(x, xRange, svgW, pad);
+  // y flipped: math coords y-up → SVG y-down
+  const sy = (y: number) => scaleY(y, yRange, svgH, pad);
+
+  // Polygons (filled, drawn first)
+  const polyElems: React.ReactNode[] = polygons.map((poly, pi) => {
+    const pts = poly.points
+      .map((pr) => resolvePointRef(pr, pointsMap))
+      .filter((p): p is ResolvedPoint => p !== null);
+    if (pts.length < 2) return null;
+    const d =
+      pts.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(" ") + " Z";
+    return (
+      <path
+        key={`poly${pi}`}
+        d={d}
+        fill={poly.fill ?? "rgba(173,216,230,0.3)"}
+        stroke="#2c5f8a"
+        strokeWidth={1.5}
+      />
+    );
+  });
+
+  // Circles
+  const circleElems: React.ReactNode[] = circles.map((circ, ci) => {
+    const c = resolvePointRef(circ.center, pointsMap);
+    if (!c) return null;
+    const rPx = (circ.r / (xRange[1] - xRange[0])) * (svgW - 2 * pad);
+    return (
+      <g key={`circ${ci}`}>
+        <circle
+          cx={sx(c.x)}
+          cy={sy(c.y)}
+          r={rPx}
+          fill="rgba(173,216,230,0.15)"
+          stroke="#2c5f8a"
+          strokeWidth={1.5}
+        />
+        {circ.label && (
+          <text x={sx(c.x) + rPx * 0.7 + 4} y={sy(c.y) - rPx * 0.7 - 4} fontSize={11} fill="#333">
+            {circ.label}
+          </text>
+        )}
+      </g>
+    );
+  });
+
+  // Segments with optional tick marks for congruence
+  const segElems: React.ReactNode[] = segments.map((seg, si) => {
+    const a = resolvePointRef(seg.from, pointsMap);
+    const b = resolvePointRef(seg.to, pointsMap);
+    if (!a || !b) return null;
+    const ax = sx(a.x), ay = sy(a.y), bx = sx(b.x), by = sy(b.y);
+    const mx = (ax + bx) / 2, my = (ay + by) / 2;
+    const len = Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
+    const ang = Math.atan2(by - ay, bx - ax);
+
+    const tickElems: React.ReactNode[] = [];
+    if (seg.ticks && len > 0) {
+      for (let t = 0; t < seg.ticks; t++) {
+        const offset = (t - (seg.ticks - 1) / 2) * 6;
+        const tx = mx + offset * Math.cos(ang);
+        const ty = my + offset * Math.sin(ang);
+        tickElems.push(
+          <line
+            key={`tick${si}_${t}`}
+            x1={tx - 5 * Math.sin(ang)}
+            y1={ty + 5 * Math.cos(ang)}
+            x2={tx + 5 * Math.sin(ang)}
+            y2={ty - 5 * Math.cos(ang)}
+            stroke="#333"
+            strokeWidth={1.5}
+          />
+        );
+      }
+    }
+
+    return (
+      <g key={`gseg${si}`}>
+        <line
+          x1={ax}
+          y1={ay}
+          x2={bx}
+          y2={by}
+          stroke="#222"
+          strokeWidth={1.5}
+          strokeDasharray={seg.dashed ? "6,4" : undefined}
+        />
+        {tickElems}
+        {seg.label && (
+          <text x={mx + 6} y={my - 6} fontSize={11} fill="#333">
+            {seg.label}
+          </text>
+        )}
+      </g>
+    );
+  });
+
+  // Angle marks (right-angle square or arc)
+  const angleElems: React.ReactNode[] = angles.map((angSpec, ai) => {
+    const atP = resolvePointRef(angSpec.at, pointsMap);
+    const fromP = resolvePointRef(angSpec.from, pointsMap);
+    const toP = resolvePointRef(angSpec.to, pointsMap);
+    if (!atP || !fromP || !toP) return null;
+
+    const atX = sx(atP.x), atY = sy(atP.y);
+    const fromX = sx(fromP.x), fromY = sy(fromP.y);
+    const toX = sx(toP.x), toY = sy(toP.y);
+
+    const a1 = Math.atan2(fromY - atY, fromX - atX);
+    const a2 = Math.atan2(toY - atY, toX - atX);
+    const r = 14;
+
+    let markElem: React.ReactNode;
+    if (angSpec.right) {
+      const d1x = Math.cos(a1) * r, d1y = Math.sin(a1) * r;
+      const d2x = Math.cos(a2) * r, d2y = Math.sin(a2) * r;
+      markElem = (
+        <polyline
+          points={`${atX + d1x},${atY + d1y} ${atX + d1x + d2x},${atY + d1y + d2y} ${atX + d2x},${atY + d2y}`}
+          fill="none"
+          stroke="#222"
+          strokeWidth={1.2}
+        />
+      );
+    } else {
+      const x1 = atX + r * Math.cos(a1), y1 = atY + r * Math.sin(a1);
+      const x2 = atX + r * Math.cos(a2), y2 = atY + r * Math.sin(a2);
+      const sweep = (a2 - a1 + 2 * Math.PI) % (2 * Math.PI);
+      const largeArc = sweep > Math.PI ? 1 : 0;
+      const sweepFlag = sweep <= Math.PI ? 1 : 0;
+      markElem = (
+        <path
+          d={`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} ${sweepFlag} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
+          fill="none"
+          stroke="#222"
+          strokeWidth={1.2}
+        />
+      );
+    }
+
+    const midAng = (a1 + a2) / 2;
+    const labelR = r + 14;
+    return (
+      <g key={`anggrp${ai}`}>
+        {markElem}
+        {angSpec.label && (
+          <text
+            x={atX + labelR * Math.cos(midAng)}
+            y={atY + labelR * Math.sin(midAng)}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={10}
+            fill="#333"
+          >
+            {angSpec.label}
+          </text>
+        )}
+      </g>
+    );
+  });
+
+  // Named points
+  const ptElems: React.ReactNode[] = points.map((p, pi) => (
+    <g key={`gpt${pi}`}>
+      <circle cx={sx(p.x)} cy={sy(p.y)} r={3} fill="#222" />
+      {p.label && (
+        <text x={sx(p.x) + 6} y={sy(p.y) - 5} fontSize={11} fontWeight="600" fill="#222">
+          {p.label}
+        </text>
+      )}
+    </g>
+  ));
+
+  // Extra free labels
+  const lblElems: React.ReactNode[] = labels.map((lbl, li) => (
+    <text key={`lbl${li}`} x={sx(lbl.x)} y={sy(lbl.y)} fontSize={11} fill="#333" textAnchor="middle">
+      {lbl.text}
+    </text>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {polyElems}
+        {circleElems}
+        {segElems}
+        {angleElems}
+        {ptElems}
+        {lblElems}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 3. DataPlot
+// ---------------------------------------------------------------------------
+
+function DataPlotRenderer({ spec }: { spec: DataPlot }) {
+  switch (spec.type) {
+    case "scatter":
+    case "line":
+      return <ScatterLinePlot spec={spec} />;
+    case "bar":
+    case "histogram":
+      return <BarPlot spec={spec} />;
+    case "dot":
+      return <DotPlot spec={spec} />;
+    case "box":
+      return <BoxPlot spec={spec} />;
+    default: {
+      const _exhaustive: never = spec.type;
+      return <FigureUnavailable reason={`unknown type: ${_exhaustive}`} />;
+    }
+  }
+}
+
+function ScatterLinePlot({ spec }: { spec: DataPlot }) {
+  const pts = spec.points ?? [];
+  if (pts.length === 0) return <FigureUnavailable reason="no points" />;
+
+  const svgW = W, svgH = H;
+  const padL = PAD + 14, padR = PAD, padT = PAD - 10, padB = PAD + 14;
+
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  let xMin = Math.min(...xs), xMax = Math.max(...xs);
+  let yMin = Math.min(...ys), yMax = Math.max(...ys);
+
+  const xPad = (xMax - xMin) * 0.1 || 1;
+  const yPad = (yMax - yMin) * 0.1 || 1;
+  xMin -= xPad; xMax += xPad;
+  yMin -= yPad; yMax += yPad;
+
+  const sx = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * (svgW - padL - padR);
+  const sy = (y: number) => svgH - padB - ((y - yMin) / (yMax - yMin)) * (svgH - padT - padB);
+
+  const dots = pts.map((p, i) => (
+    <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r={3.5} fill="#1a7abf" />
+  ));
+
+  let linePath: React.ReactNode = null;
+  if (spec.type === "line" && pts.length > 1) {
+    const sorted = [...pts].sort((a, b) => a.x - b.x);
+    const d = sorted
+      .map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`)
+      .join(" ");
+    linePath = <path d={d} fill="none" stroke="#1a7abf" strokeWidth={2} />;
+  }
+
+  let bestFitLine: React.ReactNode = null;
+  const bf = spec.bestFit;
+  if (bf) {
+    const doLine = bf === true || (typeof bf === "object" && bf.type === "line");
+    const curveExpr = typeof bf === "object" && bf.type === "curve" ? bf.expr : undefined;
+
+    if (doLine && pts.length >= 2) {
+      const { m, b } = leastSquaresLine(pts);
+      bestFitLine = (
+        <line
+          x1={sx(xMin)} y1={sy(m * xMin + b)}
+          x2={sx(xMax)} y2={sy(m * xMax + b)}
+          stroke="#c0392b" strokeWidth={1.5} strokeDasharray="6,3"
+        />
+      );
+    } else if (curveExpr) {
+      const compiled = compileMathExpr(curveExpr);
+      if (compiled) {
+        const N = 200;
+        const step = (xMax - xMin) / N;
+        const parts: string[] = [];
+        for (let i = 0; i <= N; i++) {
+          const xv = xMin + i * step;
+          let yv: number;
+          try { yv = compiled(xv); } catch { continue; }
+          if (!isFinite(yv)) continue;
+          parts.push(`${i === 0 ? "M" : "L"} ${sx(xv).toFixed(1)} ${sy(yv).toFixed(1)}`);
+        }
+        if (parts.length > 0) {
+          bestFitLine = (
+            <path d={parts.join(" ")} fill="none" stroke="#c0392b" strokeWidth={1.5} strokeDasharray="6,3" />
+          );
+        }
+      }
+    }
+  }
+
+  const axes = plotAxes(
+    svgW, svgH, padL, padR, padT, padB,
+    xMin, xMax, yMin, yMax, sx, sy,
+    spec.xLabel, spec.yLabel
+  );
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {axes}
+        {linePath}
+        {dots}
+        {bestFitLine}
+      </svg>
+    </FigureCard>
+  );
+}
+
+function BarPlot({ spec }: { spec: DataPlot }) {
+  const bars = spec.bars ?? [];
+  if (bars.length === 0) return <FigureUnavailable reason="no bars" />;
+
+  const svgW = W, svgH = H;
+  const padL = PAD + 14, padR = 12, padT = 20, padB = PAD + 14;
+
+  const maxVal = Math.max(...bars.map((b) => b.value));
+  const yMax = maxVal * 1.15 || 1;
+  const yMin = 0;
+  const sy = (y: number) => svgH - padB - ((y - yMin) / (yMax - yMin)) * (svgH - padT - padB);
+
+  const availW = svgW - padL - padR;
+  const barW = (availW / bars.length) * 0.7;
+  const gap = (availW / bars.length) * 0.3;
+
+  const barElems: React.ReactNode[] = bars.map((bar, i) => {
+    const bx = padL + i * (availW / bars.length) + gap / 2;
+    const topY = sy(bar.value);
+    const botY = sy(0);
+    return (
+      <g key={i}>
+        <rect x={bx} y={topY} width={barW} height={botY - topY} fill="#1a7abf" opacity={0.8} />
+        <text x={bx + barW / 2} y={svgH - padB + 12} textAnchor="middle" fontSize={9} fill="#333">
+          {bar.label}
+        </text>
+        <text x={bx + barW / 2} y={topY - 3} textAnchor="middle" fontSize={9} fill="#333">
+          {bar.value}
+        </text>
+      </g>
+    );
+  });
+
+  const yTicks = niceTickValues(yMin, yMax, 5);
+  const yTickElems: React.ReactNode[] = yTicks.map((v, i) => (
+    <g key={i}>
+      <line x1={padL - 4} y1={sy(v)} x2={padL} y2={sy(v)} stroke="#666" strokeWidth={1} />
+      <text x={padL - 6} y={sy(v) + 3} textAnchor="end" fontSize={9} fill="#666">
+        {formatTick(v)}
+      </text>
+    </g>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        <line x1={padL} y1={padT} x2={padL} y2={svgH - padB} stroke="#333" strokeWidth={1.5} />
+        <line x1={padL} y1={svgH - padB} x2={svgW - padR} y2={svgH - padB} stroke="#333" strokeWidth={1.5} />
+        {yTickElems}
+        {barElems}
+        {spec.xLabel && (
+          <text x={(padL + svgW - padR) / 2} y={svgH - 2} textAnchor="middle" fontSize={10} fill="#555">
+            {spec.xLabel}
+          </text>
+        )}
+        {spec.yLabel && (
+          <text
+            x={10}
+            y={(padT + svgH - padB) / 2}
+            textAnchor="middle"
+            fontSize={10}
+            fill="#555"
+            transform={`rotate(-90, 10, ${(padT + svgH - padB) / 2})`}
+          >
+            {spec.yLabel}
+          </text>
+        )}
+      </svg>
+    </FigureCard>
+  );
+}
+
+function DotPlot({ spec }: { spec: DataPlot }) {
+  const vals = spec.values ?? [];
+  if (vals.length === 0) return <FigureUnavailable reason="no values" />;
+
+  const svgW = W, svgH = H;
+  const padL = PAD, padR = PAD, padB = PAD + 4;
+
+  const sorted = [...vals].sort((a, b) => a - b);
+  const xMin = sorted[0], xMax = sorted[sorted.length - 1];
+  const xRange: [number, number] = [xMin - 0.5, xMax + 0.5];
+
+  const sx = (x: number) => scaleX(x, xRange, svgW, PAD);
+  const axisY = svgH - padB;
+
+  const dotR = 5;
+  const dotElems: React.ReactNode[] = [];
+  const counted = new Map<number, number>();
+  for (const v of vals) {
+    const stackIdx = counted.get(v) ?? 0;
+    counted.set(v, stackIdx + 1);
+    const cx = sx(v);
+    const cy = axisY - dotR - stackIdx * (dotR * 2 + 2) - 2;
+    dotElems.push(
+      <circle key={`${v}_${stackIdx}`} cx={cx} cy={cy} r={dotR} fill="#1a7abf" opacity={0.8} />
+    );
+  }
+
+  const step = niceStep((xMax - xMin) / 8) || 1;
+  const ticks: React.ReactNode[] = [];
+  for (let t = Math.ceil(xMin / step) * step; t <= xMax + step * 0.01; t += step) {
+    const tv = Math.round(t * 1e8) / 1e8;
+    if (tv < xMin || tv > xMax) continue;
+    ticks.push(
+      <g key={tv}>
+        <line x1={sx(tv)} y1={axisY} x2={sx(tv)} y2={axisY + 5} stroke="#333" strokeWidth={1} />
+        <text x={sx(tv)} y={axisY + 16} textAnchor="middle" fontSize={10} fill="#333">
+          {formatTick(tv)}
+        </text>
+      </g>
+    );
+  }
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        <line x1={padL} y1={axisY} x2={svgW - padR} y2={axisY} stroke="#333" strokeWidth={1.5} />
+        {ticks}
+        {dotElems}
+        {spec.xLabel && (
+          <text x={svgW / 2} y={svgH - 2} textAnchor="middle" fontSize={10} fill="#555">
+            {spec.xLabel}
+          </text>
+        )}
+      </svg>
+    </FigureCard>
+  );
+}
+
+function BoxPlot({ spec }: { spec: DataPlot }) {
+  const vals = spec.values ?? [];
+  if (vals.length < 2) return <FigureUnavailable reason="need at least 2 values for box plot" />;
+
+  const sorted = [...vals].sort((a, b) => a - b);
+  const q1 = quantile(sorted, 0.25);
+  const median = quantile(sorted, 0.5);
+  const q3 = quantile(sorted, 0.75);
+  const minV = sorted[0];
+  const maxV = sorted[sorted.length - 1];
+
+  const svgW = W, svgH = H;
+  const padL = PAD, padR = PAD, padT = 30, padB = PAD + 14;
+
+  const spread = maxV - minV;
+  const xRange: [number, number] = [
+    minV - spread * 0.15 - 0.5,
+    maxV + spread * 0.15 + 0.5,
+  ];
+  const sx = (x: number) => scaleX(x, xRange, svgW, PAD);
+
+  const boxMid = (padT + svgH - padB) / 2;
+  const boxH = (svgH - padT - padB) * 0.4;
+
+  const xTicks = niceTickValues(xRange[0], xRange[1], 6);
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {/* Whiskers */}
+        <line x1={sx(minV)} y1={boxMid} x2={sx(q1)} y2={boxMid} stroke="#333" strokeWidth={1.5} />
+        <line x1={sx(q3)} y1={boxMid} x2={sx(maxV)} y2={boxMid} stroke="#333" strokeWidth={1.5} />
+        {/* Whisker caps */}
+        <line x1={sx(minV)} y1={boxMid - boxH / 2} x2={sx(minV)} y2={boxMid + boxH / 2} stroke="#333" strokeWidth={1.5} />
+        <line x1={sx(maxV)} y1={boxMid - boxH / 2} x2={sx(maxV)} y2={boxMid + boxH / 2} stroke="#333" strokeWidth={1.5} />
+        {/* IQR box */}
+        <rect
+          x={sx(q1)}
+          y={boxMid - boxH / 2}
+          width={sx(q3) - sx(q1)}
+          height={boxH}
+          fill="rgba(173,216,230,0.5)"
+          stroke="#333"
+          strokeWidth={1.5}
+        />
+        {/* Median line */}
+        <line
+          x1={sx(median)} y1={boxMid - boxH / 2}
+          x2={sx(median)} y2={boxMid + boxH / 2}
+          stroke="#c0392b" strokeWidth={2}
+        />
+        {/* Axis */}
+        <line x1={padL} y1={svgH - padB} x2={svgW - padR} y2={svgH - padB} stroke="#333" strokeWidth={1.5} />
+        {xTicks.map((v, i) => (
+          <g key={i}>
+            <line x1={sx(v)} y1={svgH - padB} x2={sx(v)} y2={svgH - padB + 5} stroke="#666" strokeWidth={1} />
+            <text x={sx(v)} y={svgH - padB + 16} textAnchor="middle" fontSize={9} fill="#666">
+              {formatTick(v)}
+            </text>
+          </g>
+        ))}
+        {spec.xLabel && (
+          <text x={svgW / 2} y={svgH - 2} textAnchor="middle" fontSize={10} fill="#555">
+            {spec.xLabel}
+          </text>
+        )}
+        {/* Five-number summary labels */}
+        {([
+          { v: minV, label: "Min" },
+          { v: q1, label: "Q1" },
+          { v: median, label: "Med" },
+          { v: q3, label: "Q3" },
+          { v: maxV, label: "Max" },
+        ] as { v: number; label: string }[]).map(({ v, label }, i) => (
+          <g key={i}>
+            <text x={sx(v)} y={boxMid - boxH / 2 - 14} textAnchor="middle" fontSize={8} fill="#666">
+              {label}
+            </text>
+            <text x={sx(v)} y={boxMid - boxH / 2 - 4} textAnchor="middle" fontSize={8} fill="#444">
+              {formatTick(v)}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 4. DataTable
+// ---------------------------------------------------------------------------
+
+function DataTableRenderer({ spec }: { spec: DataTable }) {
+  const { headers, rows, caption } = spec;
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <div style={{ fontFamily: "serif", fontSize: 13, color: "#111" }}>
+        {caption && (
+          <div
+            style={{ marginBottom: 6, fontStyle: "italic", textAlign: "center", fontSize: 12 }}
+          >
+            {caption}
+          </div>
+        )}
+        <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 200 }}>
+          <thead>
+            <tr>
+              {headers.map((h, i) => (
+                <th
+                  key={i}
+                  style={{
+                    border: "1px solid #bbb",
+                    padding: "4px 10px",
+                    background: "#e8eef5",
+                    fontWeight: "700",
+                    textAlign: "center",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, ri) => (
+              <tr key={ri} style={{ background: ri % 2 === 0 ? "#fff" : "#f5f8fc" }}>
+                {row.map((cell, ci) => (
+                  <td
+                    key={ci}
+                    style={{
+                      border: "1px solid #bbb",
+                      padding: "4px 10px",
+                      textAlign: typeof cell === "number" ? "right" : "left",
+                    }}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </FigureCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 5. NumberLine
+// ---------------------------------------------------------------------------
+
+function NumberLineRenderer({ spec }: { spec: NumberLine }) {
+  const { min, max, step, points = [], segments = [] } = spec;
+  if (min >= max) return <FigureUnavailable reason="min >= max" />;
+
+  const svgW = W;
+  const svgH = 80;
+  const padL = PAD, padR = PAD;
+  const axisY = svgH / 2 + 4;
+
+  const sx = (x: number) => padL + ((x - min) / (max - min)) * (svgW - padL - padR);
+
+  const tickStep = step ?? niceStep((max - min) / 8);
+  const tickElems: React.ReactNode[] = [];
+  for (let t = Math.ceil(min / tickStep) * tickStep; t <= max + tickStep * 0.01; t += tickStep) {
+    const tv = Math.round(t * 1e8) / 1e8;
+    if (tv < min || tv > max) continue;
+    tickElems.push(
+      <g key={tv}>
+        <line x1={sx(tv)} y1={axisY - 5} x2={sx(tv)} y2={axisY + 5} stroke="#333" strokeWidth={1} />
+        <text x={sx(tv)} y={axisY + 18} textAnchor="middle" fontSize={10} fill="#333">
+          {formatTick(tv)}
+        </text>
+      </g>
+    );
+  }
+
+  const segElems: React.ReactNode[] = segments.map((seg, si) => (
+    <g key={si}>
+      <line x1={sx(seg.from)} y1={axisY} x2={sx(seg.to)} y2={axisY} stroke="#1a7abf" strokeWidth={3} />
+      <circle
+        cx={sx(seg.from)} cy={axisY} r={5}
+        fill={seg.openFrom ? "#fff" : "#1a7abf"}
+        stroke="#1a7abf" strokeWidth={2}
+      />
+      <circle
+        cx={sx(seg.to)} cy={axisY} r={5}
+        fill={seg.openTo ? "#fff" : "#1a7abf"}
+        stroke="#1a7abf" strokeWidth={2}
+      />
+    </g>
+  ));
+
+  const ptElems: React.ReactNode[] = points.map((pt, pi) => (
+    <g key={pi}>
+      <circle
+        cx={sx(pt.x)} cy={axisY} r={5}
+        fill={pt.open ? "#fff" : "#c0392b"}
+        stroke="#c0392b" strokeWidth={2}
+      />
+      {pt.label && (
+        <text x={sx(pt.x)} y={axisY - 10} textAnchor="middle" fontSize={10} fill="#c0392b">
+          {pt.label}
+        </text>
+      )}
+    </g>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        <line x1={padL} y1={axisY} x2={svgW - padR} y2={axisY} stroke="#333" strokeWidth={1.5} />
+        {/* Arrowheads */}
+        <polygon
+          points={`${svgW - padR},${axisY} ${svgW - padR - 7},${axisY - 3} ${svgW - padR - 7},${axisY + 3}`}
+          fill="#333"
+        />
+        <polygon
+          points={`${padL},${axisY} ${padL + 7},${axisY - 3} ${padL + 7},${axisY + 3}`}
+          fill="#333"
+        />
+        {tickElems}
+        {segElems}
+        {ptElems}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Main Figure component
+// ---------------------------------------------------------------------------
+
+export function Figure({ spec }: { spec: FigureSpec }) {
+  try {
+    switch (spec.kind) {
+      case "function_graph":
+        return <FunctionGraphRenderer spec={spec} />;
+      case "geometry":
+        return <GeometryRenderer spec={spec} />;
+      case "data_plot":
+        return <DataPlotRenderer spec={spec} />;
+      case "table":
+        return <DataTableRenderer spec={spec} />;
+      case "number_line":
+        return <NumberLineRenderer spec={spec} />;
+      default: {
+        const _exhaustive: never = spec;
+        void _exhaustive;
+        return <FigureUnavailable />;
+      }
+    }
+  } catch {
+    return <FigureUnavailable />;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Pure math / utility helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Compile a mathjs-style expression (using ^ for power) into a JS function.
+ * Falls back gracefully: returns null if the expression is invalid.
+ */
+function compileMathExpr(expr: string): ((x: number) => number) | null {
+  try {
+    const js = expr
+      .replace(/\^/g, "**")
+      .replace(/\bsqrt\b/g, "Math.sqrt")
+      .replace(/\babs\b/g, "Math.abs")
+      .replace(/\bsin\b/g, "Math.sin")
+      .replace(/\bcos\b/g, "Math.cos")
+      .replace(/\btan\b/g, "Math.tan")
+      .replace(/\bexp\b/g, "Math.exp")
+      .replace(/\blog\b/g, "Math.log")
+      .replace(/\bln\b/g, "Math.log")
+      .replace(/\bpi\b/gi, "Math.PI")
+      // Replace bare `e` only when it is a standalone token (not part of Math.exp etc.)
+      .replace(/(?<![A-Za-z0-9_.])e(?![A-Za-z0-9_.])/g, "Math.E");
+
+    // eslint-disable-next-line no-new-func
+    const fn = new Function("x", `"use strict"; return (${js});`) as (x: number) => number;
+    // Validate with a probe call
+    const probe = fn(1);
+    if (typeof probe !== "number") return null;
+    return fn;
+  } catch {
+    return null;
+  }
+}
+
+function niceStep(roughStep: number): number {
+  if (roughStep <= 0) return 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+  const norm = roughStep / mag;
+  if (norm <= 1) return mag;
+  if (norm <= 2) return 2 * mag;
+  if (norm <= 5) return 5 * mag;
+  return 10 * mag;
+}
+
+function niceTickValues(min: number, max: number, targetCount: number): number[] {
+  const step = niceStep((max - min) / targetCount);
+  const ticks: number[] = [];
+  for (let t = Math.ceil(min / step) * step; t <= max + step * 0.01; t += step) {
+    const tv = Math.round(t * 1e8) / 1e8;
+    if (tv >= min && tv <= max) ticks.push(tv);
+  }
+  return ticks;
+}
+
+function formatTick(v: number): string {
+  if (Number.isInteger(v)) return String(v);
+  return String(Math.round(v * 100) / 100);
+}
+
+function leastSquaresLine(pts: { x: number; y: number }[]): { m: number; b: number } {
+  const n = pts.length;
+  const sumX = pts.reduce((s, p) => s + p.x, 0);
+  const sumY = pts.reduce((s, p) => s + p.y, 0);
+  const sumXY = pts.reduce((s, p) => s + p.x * p.y, 0);
+  const sumX2 = pts.reduce((s, p) => s + p.x * p.x, 0);
+  const denom = n * sumX2 - sumX * sumX;
+  if (Math.abs(denom) < 1e-10) return { m: 0, b: sumY / n };
+  const m = (n * sumXY - sumX * sumY) / denom;
+  const b = (sumY - m * sumX) / n;
+  return { m, b };
+}
+
+function quantile(sorted: number[], q: number): number {
+  const pos = q * (sorted.length - 1);
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] * (hi - pos) + sorted[hi] * (pos - lo);
+}
+
+/** Shared axis + gridline renderer for scatter/line plots */
+function plotAxes(
+  svgW: number,
+  svgH: number,
+  padL: number,
+  padR: number,
+  padT: number,
+  padB: number,
+  xMin: number,
+  xMax: number,
+  yMin: number,
+  yMax: number,
+  sx: (x: number) => number,
+  sy: (y: number) => number,
+  xLabel?: string,
+  yLabel?: string
+): React.ReactNode {
+  const xTicks = niceTickValues(xMin, xMax, 6);
+  const yTicks = niceTickValues(yMin, yMax, 5);
+
+  return (
+    <g>
+      <line x1={padL} y1={svgH - padB} x2={svgW - padR} y2={svgH - padB} stroke="#333" strokeWidth={1.5} />
+      <line x1={padL} y1={padT} x2={padL} y2={svgH - padB} stroke="#333" strokeWidth={1.5} />
+      {xTicks.map((v, i) => (
+        <g key={`xt${i}`}>
+          <line x1={sx(v)} y1={padT} x2={sx(v)} y2={svgH - padB} stroke="#f0f0f0" strokeWidth={1} />
+          <line x1={sx(v)} y1={svgH - padB} x2={sx(v)} y2={svgH - padB + 4} stroke="#666" strokeWidth={1} />
+          <text x={sx(v)} y={svgH - padB + 14} textAnchor="middle" fontSize={9} fill="#666">
+            {formatTick(v)}
+          </text>
+        </g>
+      ))}
+      {yTicks.map((v, i) => (
+        <g key={`yt${i}`}>
+          <line x1={padL} y1={sy(v)} x2={svgW - padR} y2={sy(v)} stroke="#f0f0f0" strokeWidth={1} />
+          <line x1={padL - 4} y1={sy(v)} x2={padL} y2={sy(v)} stroke="#666" strokeWidth={1} />
+          <text x={padL - 6} y={sy(v) + 3} textAnchor="end" fontSize={9} fill="#666">
+            {formatTick(v)}
+          </text>
+        </g>
+      ))}
+      {xLabel && (
+        <text x={(padL + svgW - padR) / 2} y={svgH - 2} textAnchor="middle" fontSize={10} fill="#555">
+          {xLabel}
+        </text>
+      )}
+      {yLabel && (
+        <text
+          x={10}
+          y={(padT + svgH - padB) / 2}
+          textAnchor="middle"
+          fontSize={10}
+          fill="#555"
+          transform={`rotate(-90, 10, ${(padT + svgH - padB) / 2})`}
+        >
+          {yLabel}
+        </text>
+      )}
+    </g>
+  );
+}

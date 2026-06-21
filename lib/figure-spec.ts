@@ -1,0 +1,74 @@
+// FigureSpec — the structured, model-emittable, deterministically-renderable description
+// of a question figure. The generator outputs these; lib/figures renders them to SVG/HTML.
+// Math precision matters, so figures are drawn from coordinates/specs, NOT AI images.
+
+export type Pt = [number, number];
+export type PointRef = string | Pt; // an id from points[] or a literal [x,y]
+
+export interface FunctionGraph {
+  kind: "function_graph";
+  title?: string;
+  alt?: string;
+  xRange: [number, number];
+  yRange: [number, number];
+  functions?: { expr: string; color?: string; label?: string }[]; // expr in x, mathjs syntax e.g. "x^2-2*x-3"
+  points?: { x: number; y: number; label?: string; open?: boolean }[];
+  segments?: { from: Pt; to: Pt; label?: string }[];
+  showGrid?: boolean;
+}
+
+export interface GeometryFigure {
+  kind: "geometry";
+  title?: string;
+  alt?: string;
+  points?: { id: string; x: number; y: number; label?: string }[];
+  segments?: { from: PointRef; to: PointRef; label?: string; ticks?: number; dashed?: boolean }[];
+  polygons?: { points: PointRef[]; label?: string; fill?: string }[];
+  circles?: { center: PointRef; r: number; label?: string }[];
+  angles?: { at: PointRef; from: PointRef; to: PointRef; label?: string; right?: boolean }[];
+  labels?: { x: number; y: number; text: string }[];
+}
+
+export interface DataPlot {
+  kind: "data_plot";
+  type: "scatter" | "line" | "bar" | "dot" | "histogram" | "box";
+  title?: string;
+  alt?: string;
+  xLabel?: string;
+  yLabel?: string;
+  points?: { x: number; y: number }[];        // scatter / line
+  bars?: { label: string; value: number }[];  // bar / histogram
+  values?: number[];                          // dot plot / box plot (raw values)
+  bestFit?: boolean | { type: "line" | "curve"; expr?: string };
+}
+
+export interface DataTable {
+  kind: "table";
+  title?: string;
+  alt?: string;
+  headers: string[];
+  rows: (string | number)[][];
+  caption?: string;
+}
+
+export interface NumberLine {
+  kind: "number_line";
+  title?: string;
+  alt?: string;
+  min: number;
+  max: number;
+  step?: number;
+  points?: { x: number; open?: boolean; label?: string }[];
+  segments?: { from: number; to: number; openFrom?: boolean; openTo?: boolean }[];
+}
+
+export type FigureSpec = FunctionGraph | GeometryFigure | DataPlot | DataTable | NumberLine;
+
+// Compact description injected into the generation prompt so the model can emit valid figures.
+export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders deterministically (do NOT describe figures in prose when one is needed — emit the structured figure). Choose one kind:
+- function_graph: { "kind":"function_graph", "xRange":[-10,10], "yRange":[-10,10], "functions":[{"expr":"x^2-2*x-3"}], "points":[{"x":1,"y":-4,"label":"vertex"}], "showGrid":true }  (expr uses x, mathjs syntax: ^, *, /, sqrt(), abs())
+- geometry: { "kind":"geometry", "points":[{"id":"A","x":0,"y":0,"label":"A"},{"id":"B","x":4,"y":0,"label":"B"},{"id":"C","x":0,"y":3,"label":"C"}], "segments":[{"from":"A","to":"B"},{"from":"B","to":"C"},{"from":"C","to":"A"}], "angles":[{"at":"A","from":"B","to":"C","right":true}] }  (also: circles:[{"center":"O","r":5}], polygons, labels)
+- data_plot: { "kind":"data_plot", "type":"scatter", "xLabel":"Time","yLabel":"Mass", "points":[{"x":1,"y":2}], "bestFit":true }  (type: scatter|line|bar|dot|histogram|box; bar/histogram use "bars":[{"label":"A","value":5}]; dot/box use "values":[1,2,2,3])
+- table: { "kind":"table", "headers":["","Yes","No","Total"], "rows":[["Male",12,8,20],["Total",20,15,35]], "caption":"Survey results" }  (use for two-way probability tables and data tables)
+- number_line: { "kind":"number_line", "min":-5, "max":5, "points":[{"x":2,"open":true}], "segments":[{"from":2,"to":5,"openFrom":true}] }
+Every figure also gets an "alt" string (text description for accessibility/print). Only include a figure when the item genuinely needs one (geometry, graphs, scatterplots, data displays, two-way tables). Keep coordinates clean.`;

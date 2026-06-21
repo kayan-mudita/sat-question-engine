@@ -10,7 +10,7 @@ export const maxDuration = 60;
 
 // Per-request chunk cap. The client loops to reach larger totals. Keeps each
 // serverless invocation short enough to finish before the platform timeout.
-const CHUNK_CAP = 5;
+const CHUNK_CAP = 3;
 
 function jsonLine(obj: unknown) {
   return new TextEncoder().encode("\n" + JSON.stringify(obj) + "\n");

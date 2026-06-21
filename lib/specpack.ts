@@ -1,6 +1,7 @@
 // Canonical SpecPack + Item types. Mirrors schema/specpack.schema.json.
 import fs from "fs";
 import path from "path";
+import type { FigureSpec } from "./figure-spec";
 
 export type Tier = "Easy" | "Medium" | "Hard";
 export type Format = "MC" | "SPR";
@@ -58,8 +59,10 @@ export interface Item {
   tier: Tier;
   stem: string;
   options?: { A?: string; B?: string; C?: string; D?: string };
+  optionFigures?: { A?: FigureSpec; B?: FigureSpec; C?: FigureSpec; D?: FigureSpec };
   key: string;
   spr_accepted_forms?: string;
+  figure?: FigureSpec;
   rationale?: string;
   qa?: QA;
 }
