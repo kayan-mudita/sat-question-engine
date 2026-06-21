@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { loadSpecPack, type Item } from "@/lib/specpack";
 import { assemblePrompt, type GenParams } from "@/lib/prompt";
-import { generateJSON, extractJSONArray } from "@/lib/anthropic";
+import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
 import { verifyBatch } from "@/lib/verify";
 import { addUsage, getUsage, recordRun } from "@/lib/store";
 
@@ -24,8 +24,8 @@ export async function POST(req: NextRequest) {
   if (used + n > session.limit) {
     return NextResponse.json({ error: `monthly limit reached (${used}/${session.limit})` }, { status: 429 });
   }
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return NextResponse.json({ error: "Server missing ANTHROPIC_API_KEY — set it in Netlify env." }, { status: 503 });
+  if (!hasKey()) {
+    return NextResponse.json({ error: "Server missing OPENROUTER_API_KEY — set it in Netlify env." }, { status: 503 });
   }
 
   const params: GenParams = {

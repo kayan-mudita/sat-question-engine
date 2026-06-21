@@ -1,31 +1,48 @@
-// Anthropic client. Generation runs on Sonnet (cheap execution tier); model overridable via env.
-import Anthropic from "@anthropic-ai/sdk";
+// LLM client. Generation runs through OpenRouter (OpenAI-compatible) on a Claude Sonnet model.
+// Kept this filename/exports so callers are unchanged.
 
-export const GEN_MODEL = process.env.SAT_GEN_MODEL || "claude-sonnet-4-6";
+export const GEN_MODEL = process.env.SAT_GEN_MODEL || "anthropic/claude-sonnet-4.6";
+const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
 
-export function getClient(): Anthropic {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-  return new Anthropic({ apiKey });
+export function hasKey(): boolean {
+  return !!(process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY);
 }
 
 export async function generateJSON(system: string, user: string, maxTokens = 16000): Promise<string> {
-  const client = getClient();
-  const resp = await client.messages.create({
-    model: GEN_MODEL,
-    max_tokens: maxTokens,
-    system,
-    messages: [{ role: "user", content: user }],
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
+
+  const resp = await fetch(OR_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://sat-question-engine.netlify.app",
+      "X-Title": "SAT Question Engine",
+    },
+    body: JSON.stringify({
+      model: GEN_MODEL,
+      max_tokens: maxTokens,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+    }),
+    // @ts-ignore Node/edge fetch timeout
+    signal: AbortSignal.timeout(55000),
   });
-  const text = resp.content
-    .filter((b): b is Anthropic.TextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("");
+
+  if (!resp.ok) {
+    const body = await resp.text().catch(() => "");
+    throw new Error(`OpenRouter ${resp.status}: ${body.slice(0, 300)}`);
+  }
+  const data = (await resp.json()) as { choices?: { message?: { content?: string } }[] };
+  const text = data.choices?.[0]?.message?.content ?? "";
+  if (!text) throw new Error("OpenRouter returned empty content");
   return text;
 }
 
 export function extractJSONArray(text: string): unknown[] {
-  // tolerate code fences / stray prose
   let t = text.trim();
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) t = fence[1].trim();

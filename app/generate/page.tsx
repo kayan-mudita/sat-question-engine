@@ -37,6 +37,12 @@ export default function GeneratePage() {
           difficulty_mix: { easy, medium, hard },
         }),
       });
+      const ct = r.headers.get("content-type") || "";
+      if (!ct.includes("application/json")) {
+        const t = await r.text().catch(() => "");
+        setErr(r.status === 504 ? "Generation timed out — try a smaller batch." : `Server error (${r.status}). ${t.slice(0, 120)}`);
+        return;
+      }
       const d = await r.json();
       if (!r.ok) { setErr(d.error || "failed"); return; }
       setItems(d.items || []);
