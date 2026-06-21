@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToastHost } from "@/components/Toast";
 
 export const metadata: Metadata = {
   title: "SAT Question Engine",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
               <nav className="flex items-center gap-4 text-sm text-gray-300">
                 <Link href="/generate" className="hover:text-white">Generate</Link>
+                <Link href="/builder" className="hover:text-white">Builder</Link>
                 <Link href="/library" className="hover:text-white">Library</Link>
                 <Link href="/dashboard" className="hover:text-white">Dashboard</Link>
                 <Link href="/account" className="hover:text-white">Account</Link>
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </header>
           <main className="mx-auto max-w-6xl px-5 py-6">{children}</main>
+          <ToastHost />
         </div>
       </body>
     </html>

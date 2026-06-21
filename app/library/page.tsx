@@ -157,6 +157,8 @@ export default function Library() {
                 >
                   {exporting[b.id] ? "Exporting…" : "Export XLSX"}
                 </button>
+                <a className="btn-ghost text-xs" href={`/worksheet?bank=${encodeURIComponent(b.id)}&edition=student`} target="_blank" rel="noreferrer">Worksheet</a>
+                <a className="btn-ghost text-xs" href={`/worksheet?bank=${encodeURIComponent(b.id)}&edition=teacher`} target="_blank" rel="noreferrer">Teacher PDF</a>
                 {isOpen && (
                   <button
                     className="btn-ghost text-xs"

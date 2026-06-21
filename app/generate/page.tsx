@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { QuestionCard, type CardActions } from "@/components/QuestionCard";
+import { SubsectionPicker } from "@/components/SubsectionPicker";
+import { QuestionSkeleton } from "@/components/Skeleton";
+import { toast } from "@/components/Toast";
 import type { Item } from "@/lib/specpack";
+
+interface Preset { id: string; name: string; subsection_id?: string; count: number; mc: number; easy: number; hard: number; }
 
 interface SpecMeta { id: string; subsection: string; domain: string; status: string; }
 
@@ -33,13 +38,29 @@ export default function GeneratePage() {
   const [err, setErr] = useState("");
   const [progress, setProgress] = useState("");
   const [meta, setMeta] = useState<{ passed: number; total: number; subsection: string } | null>(null);
+  const [savedPresets, setSavedPresets] = useState<Preset[]>([]);
 
   useEffect(() => {
     fetch("/api/specs").then((r) => r.json()).then((d) => {
       setSpecs(d.specs || []);
       if (d.specs?.[0]) setSel(d.specs[0].id);
     });
+    fetch("/api/presets").then((r) => r.json()).then((d) => setSavedPresets(d.presets || [])).catch(() => {});
   }, []);
+
+  async function savePreset() {
+    const name = prompt("Preset name:", `${selMeta?.subsection || "Custom"} ${count}Q`);
+    if (!name) return;
+    const p: Preset = { id: "", name, subsection_id: sel, count, mc, easy, hard };
+    const r = await fetch("/api/presets", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(p) });
+    if (r.ok) { const d = await r.json(); setSavedPresets((prev) => [...prev, d.preset || { ...p, id: String(Date.now()) }]); toast("Preset saved", "ok"); }
+    else toast("Couldn't save preset", "err");
+  }
+
+  function applyPreset(p: { mc: number; easy: number; hard: number; count: number; subsection_id?: string }) {
+    setMc(p.mc); setEasy(p.easy); setHard(p.hard); setCount(p.count);
+    if (p.subsection_id) setSel(p.subsection_id);
+  }
 
   const medium = Math.max(0, 100 - easy - hard);
   const selMeta = specs.find((s) => s.id === sel);
@@ -131,7 +152,13 @@ export default function GeneratePage() {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ name, subsection_id: sel, items: toSave, params: { count, mc, easy, medium, hard } }),
     });
-    alert(r.ok ? "Saved to Library." : "Save failed.");
+    toast(r.ok ? `Saved ${toSave.length} to Library` : "Save failed", r.ok ? "ok" : "err");
+  }
+
+  function openWorksheet(edition: "student" | "teacher" | "key") {
+    const toUse = starred.size ? items.filter((i) => starred.has(i.item_id)) : items;
+    sessionStorage.setItem("worksheet_items", JSON.stringify({ items: toUse, subsection: meta?.subsection || selMeta?.subsection || "Practice set" }));
+    window.open(`/worksheet?src=session&edition=${edition}`, "_blank");
   }
 
   function exportFile(fmt: "xlsx" | "csv") {
@@ -140,36 +167,35 @@ export default function GeneratePage() {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ items: toExport, format: fmt, subsection: meta?.subsection }),
     }).then(async (r) => {
-      if (!r.ok) { alert(`${fmt} export failed`); return; }
+      if (!r.ok) { toast(`${fmt} export failed`, "err"); return; }
       const blob = await r.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a"); a.href = url; a.download = `${sel}.${fmt}`; a.click();
       URL.revokeObjectURL(url);
+      toast(`Exported ${fmt}`, "ok");
     });
   }
-
-  const byDomain = specs.reduce<Record<string, SpecMeta[]>>((acc, s) => { (acc[s.domain] ??= []).push(s); return acc; }, {});
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
       <aside className="card p-4 h-fit lg:sticky lg:top-4 space-y-4">
         <div>
           <label className="label">Subsection</label>
-          <select className="input" value={sel} onChange={(e) => setSel(e.target.value)}>
-            {Object.entries(byDomain).map(([dom, list]) => (
-              <optgroup key={dom} label={dom}>
-                {list.map((s) => <option key={s.id} value={s.id}>{s.subsection}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <SubsectionPicker specs={specs} value={sel} onChange={setSel} />
           {selMeta && <p className={`text-xs mt-1 ${domainColor[selMeta.domain] ?? "text-gray-500"}`}>{selMeta.domain}</p>}
         </div>
 
         <div>
-          <label className="label">Presets</label>
+          <div className="flex items-center justify-between">
+            <label className="label">Presets</label>
+            <button className="text-xs text-gray-500 hover:text-white" onClick={savePreset}>+ save</button>
+          </div>
           <div className="flex flex-wrap gap-1">
             {PRESETS.map((p) => (
-              <button key={p.name} className="btn-ghost text-xs" onClick={() => { setMc(p.mc); setEasy(p.easy); setHard(p.hard); setCount(p.count); }}>{p.name}</button>
+              <button key={p.name} className="btn-ghost text-xs" onClick={() => applyPreset(p)}>{p.name}</button>
+            ))}
+            {savedPresets.map((p) => (
+              <button key={p.id} className="btn-ghost text-xs text-accent" onClick={() => applyPreset(p)} title={p.subsection_id}>{p.name}</button>
             ))}
           </div>
         </div>
@@ -210,9 +236,10 @@ export default function GeneratePage() {
               <input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> answer key
             </label>
             <button className="btn-ghost" disabled={!items.length} onClick={saveBank}>Save{starred.size ? ` (${starred.size})` : ""}</button>
+            <button className="btn-ghost" disabled={!items.length} onClick={() => openWorksheet("student")}>Worksheet</button>
+            <button className="btn-ghost" disabled={!items.length} onClick={() => openWorksheet("teacher")}>Teacher PDF</button>
             <button className="btn-ghost" disabled={!items.length} onClick={() => exportFile("xlsx")}>xlsx</button>
             <button className="btn-ghost" disabled={!items.length} onClick={() => exportFile("csv")}>csv</button>
-            <button className="btn-ghost" disabled={!items.length} onClick={() => window.print()}>print</button>
           </div>
         )}
 
@@ -227,7 +254,7 @@ export default function GeneratePage() {
 
         <div className="space-y-3">
           {shown.map((it, i) => <QuestionCard key={it.item_id} item={it} index={i} showAnswer={showAnswers} actions={actions(it)} />)}
-          {loading && <div className="card p-6 text-center text-gray-500 animate-pulse">Generating & verifying…</div>}
+          {loading && <QuestionSkeleton />}
         </div>
       </section>
     </div>
