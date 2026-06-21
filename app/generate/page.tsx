@@ -16,6 +16,7 @@ export default function GeneratePage() {
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
+  const [progress, setProgress] = useState("");
   const [meta, setMeta] = useState<{ passed: number; total: number; subsection: string } | null>(null);
 
   useEffect(() => {
@@ -27,28 +28,48 @@ export default function GeneratePage() {
 
   const medium = Math.max(0, 100 - easy - hard);
 
+  // The server caps each request to a small chunk; loop until we reach `count`.
+  async function generateChunk(want: number): Promise<{ items: Item[]; subsection: string; error?: string }> {
+    const r = await fetch("/api/generate", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard } }),
+    });
+    // response is keepalive-streamed text ending in a JSON line
+    const text = await r.text();
+    const line = text.trim().split("\n").map((l) => l.trim()).filter(Boolean).pop() || "";
+    let d: any;
+    try { d = JSON.parse(line); }
+    catch { return { items: [], subsection: "", error: r.status === 504 ? "Timed out — try again." : `Server error (${r.status})` }; }
+    if (d.ok === false || d.error) return { items: [], subsection: "", error: d.error || "failed" };
+    return { items: d.items || [], subsection: d.subsection };
+  }
+
   async function generate() {
-    setLoading(true); setErr(""); setItems([]); setMeta(null);
+    setLoading(true); setErr(""); setItems([]); setMeta(null); setProgress("");
+    const CHUNK = 5;
+    let all: Item[] = [];
+    let subsection = "";
     try {
-      const r = await fetch("/api/generate", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          subsection_id: sel, count, mc_pct: mc,
-          difficulty_mix: { easy, medium, hard },
-        }),
-      });
-      const ct = r.headers.get("content-type") || "";
-      if (!ct.includes("application/json")) {
-        const t = await r.text().catch(() => "");
-        setErr(r.status === 504 ? "Generation timed out — try a smaller batch." : `Server error (${r.status}). ${t.slice(0, 120)}`);
-        return;
+      let remaining = count;
+      while (remaining > 0) {
+        const want = Math.min(CHUNK, remaining);
+        setProgress(`Generating ${all.length + 1}–${all.length + want} of ${count}…`);
+        const res = await generateChunk(want);
+        if (res.error) { if (!all.length) { setErr(res.error); } break; }
+        subsection = res.subsection || subsection;
+        // renumber sequentially across chunks
+        const base = all.length;
+        res.items.forEach((it, i) => (it.item_id = `${(it.item_id.split("-")[0] || "ITEM")}-${String(base + i + 1).padStart(3, "0")}`));
+        all = [...all, ...res.items];
+        setItems([...all]);
+        remaining -= want;
       }
-      const d = await r.json();
-      if (!r.ok) { setErr(d.error || "failed"); return; }
-      setItems(d.items || []);
-      setMeta({ passed: d.passed, total: d.total, subsection: d.subsection });
-    } catch (e: any) { setErr(e.message); }
-    finally { setLoading(false); }
+      if (all.length) {
+        const passed = all.filter((it) => it.qa?.verify_pass !== false).length;
+        setMeta({ passed, total: all.length, subsection });
+      }
+    } catch (e: any) { if (!all.length) setErr(e.message); }
+    finally { setLoading(false); setProgress(""); }
   }
 
   async function saveBank() {
@@ -118,6 +139,7 @@ export default function GeneratePage() {
         <button className="btn-primary w-full" disabled={loading || !sel} onClick={generate}>
           {loading ? "Generating…" : "Generate"}
         </button>
+        {loading && progress && <p className="text-gray-400 text-xs">{progress}</p>}
         {err && <p className="text-bad text-xs">{err}</p>}
       </aside>
 
