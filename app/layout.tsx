@@ -20,6 +20,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <nav className="flex items-center gap-4 text-sm text-gray-300">
                 <Link href="/generate" className="hover:text-white">Generate</Link>
                 <Link href="/library" className="hover:text-white">Library</Link>
+                <Link href="/dashboard" className="hover:text-white">Dashboard</Link>
+                <Link href="/account" className="hover:text-white">Account</Link>
                 <form action="/api/auth/logout" method="post">
                   <button className="text-gray-500 hover:text-white">Sign out</button>
                 </form>
