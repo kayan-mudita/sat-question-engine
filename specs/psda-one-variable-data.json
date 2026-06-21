@@ -1,0 +1,546 @@
+{
+  "meta": {
+    "id": "psda-one-variable-data",
+    "subsection": "One-Variable Data: Distributions and Measures of Center and Spread",
+    "domain": "Problem-Solving and Data Analysis",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 47,
+    "scope_guard": "Single-variable descriptive statistics: mean, median, mode, range, standard deviation (conceptual only), and effects of adding/removing/shifting values. No regression, no two-variable correlation, no probability calculation.",
+    "item_code_prefix": "OVDA"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Data representation",
+        "score_0": "raw list or simple 2-col table (value, count/row)",
+        "score_1": "bar graph / dot plot / box plot / frequency table with 4+ rows",
+        "score_2": "dual histograms, combined-dataset table, or symbolic frequency table with parameter a"
+      },
+      {
+        "name": "Operation required",
+        "score_0": "direct read or single arithmetic step (sum/n for small n)",
+        "score_1": "locate middle value after sorting, or compute mean requiring 3+ add steps, or solve for one unknown",
+        "score_2": "back-solve removed value, weighted-mean combine, or find x given mean constraint + verify median constraint"
+      },
+      {
+        "name": "Conceptual layer",
+        "score_0": "pure compute/read (no concept trap)",
+        "score_1": "skew/outlier effect on mean vs median, OR what-can/cannot-be-calculated, OR ordering mean/median/mode",
+        "score_2": "shift/symmetric-operation effect on SD vs mean vs median; what-must-be-true from group means only; median position reasoning across partitioned groups"
+      },
+      {
+        "name": "Context loading",
+        "score_0": "bare list or minimal label",
+        "score_1": "real-world context with one relevant row/column to locate",
+        "score_2": "dual-group context requiring separate calculations and comparison OR two-statement true/false"
+      },
+      {
+        "name": "Planted trap (verification-forcing)",
+        "score_0": "none / weak filler",
+        "score_1": "median-for-mean swap, mode-as-median AC, or confuse range with max",
+        "score_2": "outlier-correction leaves range/SD unchanged; shift-all preserves range/SD but changes mean/median; mean of means fallacy for combined datasets"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item requires reasoning about what MUST be true given only group means (no individual data)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item requires comparing SD from visual histogram shape without computing",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item involves symmetric transformation (add k to values > median, subtract k from values < median) and asks about SD",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "median position reasoning with partitioned groups (tank A < 5 oz, B 5-13, C > 13 — which values possible for median of all)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "intended-hard but data values are small enough to fully enumerate on Desmos",
+        "action": "convert to SPR or add symbolic frequency parameter"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "graph-read",
+      "weight_pct": 19,
+      "per_batch_20": "3-4",
+      "definition": "Read a single value or compute a simple difference directly from a bar graph, dot plot, or box plot. No statistics formula needed — pure data lookup or bar-height subtraction.",
+      "tier_range": "Easy",
+      "shell_ref": "graph-read"
+    },
+    {
+      "tag": "mean-list",
+      "weight_pct": 13,
+      "per_batch_20": "2-3",
+      "definition": "Compute the mean of a small explicit list or simple table. Sum all values, divide by count. Sometimes SPR.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "mean-list"
+    },
+    {
+      "tag": "median-list",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "Find the median of an explicitly listed (or implicitly sortable) dataset. Even-n datasets require averaging two middle values.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "median-list"
+    },
+    {
+      "tag": "back-solve-removed",
+      "weight_pct": 9,
+      "per_batch_20": "1-2",
+      "definition": "Given mean of n values and mean of n-1 values after one is removed (or changed), back-solve for the removed/changed value. Key formula: removed = n*old_mean - (n-1)*new_mean.",
+      "tier_range": "Medium",
+      "shell_ref": "back-solve-removed"
+    },
+    {
+      "tag": "outlier-effect",
+      "weight_pct": 9,
+      "per_batch_20": "1-2",
+      "definition": "Determine which statistical measures (mean, median, range, SD) change or stay the same when one extreme value is corrected, added, or removed. Conceptual reasoning — no heavy computation.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "outlier-effect"
+    },
+    {
+      "tag": "compare-distributions",
+      "weight_pct": 9,
+      "per_batch_20": "1-2",
+      "definition": "Compare two distributions (tables, histograms, box plots) and evaluate true/false statements about their means, medians, or ranges. Often two-statement Roman-numeral format.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "compare-distributions"
+    },
+    {
+      "tag": "shift-constant-effect",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Add or subtract a constant k to all values in a dataset; determine effect on mean, median, range, and SD. Range and SD are unchanged; mean and median shift by k.",
+      "tier_range": "Hard",
+      "shell_ref": "shift-constant-effect"
+    },
+    {
+      "tag": "sd-reasoning",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Compare standard deviations of two distributions shown as histograms or summary tables. No computation — reason from spread/concentration of the distribution visually.",
+      "tier_range": "Hard",
+      "shell_ref": "sd-reasoning"
+    },
+    {
+      "tag": "mean-equality-solve",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Given two datasets where the means are stated to be equal, solve for a missing value x in one dataset.",
+      "tier_range": "Medium",
+      "shell_ref": "mean-equality-solve"
+    },
+    {
+      "tag": "weighted-mean-combine",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Combine two datasets of sizes n1, n2 and means mu1, mu2 into one combined mean: (n1*mu1 + n2*mu2)/(n1+n2). Never the simple average of the two means.",
+      "tier_range": "Hard",
+      "shell_ref": "weighted-mean-combine"
+    },
+    {
+      "tag": "mean-median-mode-order",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "From a skewed or outlier-laden dataset (often frequency table), determine the correct ordering of mean, median, and mode (e.g., mode < median < mean for right-skewed).",
+      "tier_range": "Hard",
+      "shell_ref": "mean-median-mode-order"
+    },
+    {
+      "tag": "what-can-be-calculated",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "Given only aggregate summary info (e.g., n students sold T total items), determine which statistic CAN be computed. Mean = T/n; median/mode/max/min cannot.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "what-can-be-calculated"
+    },
+    {
+      "tag": "median-position-reasoning",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "Use positional logic (n values, median is position (n+1)/2) with grouped or partitioned data to determine which interval the median falls in or what values are possible for the median.",
+      "tier_range": "Hard",
+      "shell_ref": "median-position-reasoning"
+    },
+    {
+      "tag": "not-equal-stat",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "Given a data set where three of {mean, median, mode, range} share the same value, identify the one that differs. Requires computing all four.",
+      "tier_range": "Medium",
+      "shell_ref": "not-equal-stat"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)",
+      "AC": "attractive confusion — uses a number visible in the stimulus that is not the answer (e.g., picks the mode when asked for median, picks an individual group mean when asked for combined)",
+      "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
+      "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row"
+    },
+    "per_tier_proportions": {
+      "easy": { "PU": 15, "AC": 45, "RV": 30, "OC": 10 },
+      "medium": { "PU": 25, "AC": 25, "RV": 20, "OC": 30 },
+      "hard": { "PU": 35, "AC": 20, "RV": 15, "OC": 30 }
+    },
+    "design_implication": "Easy items live on AC (plausible nearby numbers from the display) and RV (median-for-mean swap). Hard items load on PU: stopping before the conceptual insight (e.g., assuming shifted data changes range, or that group means alone determine individual ordering). OC errors (arithmetic slips) carry minimal difficulty — use sparingly as the obvious wrong answer."
+  },
+  "shells": [
+    {
+      "tag": "graph-read",
+      "formats": ["MC"],
+      "params": "bar graph with k categories; target bar height V_target; distractor bars V_a, V_b; question asks for count of one category OR difference between two",
+      "stem_template": "The bar graph shows [context]. [Question about a specific bar value OR 'how many more X than Y']?",
+      "key": "V_target (direct read) OR V_target1 - V_target2 (difference)",
+      "distractors": {
+        "AC": "V of the tallest bar (confuse 'most' with the target)",
+        "RV": "sum of two bars (confuse total with single category)",
+        "OC": "off-by-one bar read (adjacent bar value)"
+      }
+    },
+    {
+      "tag": "mean-list",
+      "formats": ["MC", "SPR"],
+      "params": "n values v_1..v_n (n = 5-11); sum S = sum(v_i); key = S/n; key is integer or clean decimal",
+      "stem_template": "[List of n values shown inline or in table]. What is the mean of the data shown?",
+      "key": "S/n",
+      "distractors": {
+        "AC": "median(sorted list) — classic median-for-mean swap",
+        "PU": "S/(n-1) — off-by-one denominator",
+        "OC": "arithmetic slip in sum → wrong quotient"
+      }
+    },
+    {
+      "tag": "median-list",
+      "formats": ["MC", "SPR"],
+      "params": "n values (n odd preferred for Easy; n even for Medium requiring average of middle two); list may be unsorted in stem",
+      "stem_template": "[List of n values shown inline or sorted in table]. What is the median of the data shown?",
+      "key": "middle value after sorting (odd n), or average of two middle values (even n)",
+      "distractors": {
+        "AC": "mean of the list — mean-for-median swap",
+        "PU": "lower of the two middle values (even-n) instead of their average",
+        "OC": "median of unsorted list by index without sorting"
+      }
+    },
+    {
+      "tag": "back-solve-removed",
+      "formats": ["MC", "SPR"],
+      "params": "n players/items with original mean mu_0; after removing highest (or changing one value), new mean mu_1 with n-1 items; removed value R = n*mu_0 - (n-1)*mu_1",
+      "stem_template": "The mean [statistic] of [n] [items] was [mu_0]. After [the highest/one specific value] was removed, the mean of the remaining [n-1] [items] became [mu_1]. What was the [removed value]?",
+      "key": "R = n*mu_0 - (n-1)*mu_1",
+      "distractors": {
+        "PU": "mu_0 - mu_1 (raw difference of means, ignores group sizes)",
+        "AC": "n*mu_0 - n*mu_1 = n*(mu_0-mu_1) (wrong: subtracts from n instead of n-1)",
+        "OC": "(n-1)*mu_0 - (n-1)*mu_1 (misidentifies which mean multiplies which n)"
+      }
+    },
+    {
+      "tag": "outlier-effect",
+      "formats": ["MC"],
+      "params": "dataset of n values; one value is an error and is corrected to be lower (or an outlier is removed); ask which of {mean, median, range, SD} is unchanged",
+      "stem_template": "The [statistic(s)] for [n] [items] were computed. [The lowest/highest] value was found to actually be [delta] [lower/higher] than reported. Which of the following [value/measure] remains unchanged when the [corrected/actual] value is used?",
+      "key": "Range (if minimum corrected lower: range increases; if maximum corrected lower: range decreases — but median stays same when correction is to a non-middle value AND n is large enough). For 'lowest value corrected lower': median and SD unchanged if n is large.",
+      "distractors": {
+        "AC": "Mean — students expect mean to be resistant",
+        "RV": "Range — confuse with SD",
+        "PU": "Median — correct only when correction does not cross middle; trap is that students assume median always stays"
+      }
+    },
+    {
+      "tag": "compare-distributions",
+      "formats": ["MC"],
+      "params": "two groups A and B with data in tables, box plots, or given summary stats; two statements I and II about mean/median comparisons; answer options: I only / II only / I and II / Neither",
+      "stem_template": "The [table/box plot] summarizes [variable] for [group A] and [group B]. Which of the following statements [is/are] true? I. [mean/median of A] [>/</=] [mean/median of B]. II. [mean/median of A] [>/</=] [mean/median of B].",
+      "key": "Compute or read both measures for both groups; evaluate each statement independently",
+      "distractors": {
+        "AC": "Accept statement that holds for mean but not median (or vice versa)",
+        "PU": "Treat 'I and II' as correct without computing the second statement",
+        "RV": "Confuse which group has larger value; swap A and B"
+      }
+    },
+    {
+      "tag": "shift-constant-effect",
+      "formats": ["MC"],
+      "params": "dataset A with n values; dataset B = A + k (add constant k to every value); k > 0 integer; ask which of {median, mean, range, SD} changes or stays same, or compare median(B) to median(A) and range(B) to range(A)",
+      "stem_template": "Data set A has [n] values [shown in dot plot / listed]. Data set B is created by [adding k / subtracting k] to each of the values in data set A. Which of the following correctly compares the [medians and ranges / means and SDs] of data sets A and B?",
+      "key": "median(B) = median(A) + k; range(B) = range(A); SD(B) = SD(A); mean(B) = mean(A) + k",
+      "distractors": {
+        "AC": "median(B) > median(A) AND range(B) > range(A) — wrong: range unchanged",
+        "PU": "median(B) = median(A) — wrong: median shifts with constant shift",
+        "RV": "mean unchanged but range changes — inverts the correct properties"
+      }
+    },
+    {
+      "tag": "sd-reasoning",
+      "formats": ["MC"],
+      "params": "two histograms with same x-axis range showing distributions that differ in spread (one concentrated near center, one bimodal/spread out); no numbers required",
+      "stem_template": "The histograms summarize the distributions of [variable] for [company/group A] and [company/group B]. Which statement best compares the standard deviations?",
+      "key": "The group with more concentrated/peaked histogram has lower SD; the more spread/bimodal group has higher SD",
+      "distractors": {
+        "AC": "SD of A equals SD of B (ignore visual spread difference)",
+        "PU": "Not enough information to compare (over-hedge)",
+        "OC": "Confuse higher frequency peak = higher SD (larger bar = more spread)"
+      }
+    },
+    {
+      "tag": "mean-equality-solve",
+      "formats": ["MC", "SPR"],
+      "params": "dataset A: n values, sum S_A known; dataset B: same n values except one unknown x; mean(A) = mean(B) constraint; solve x = n*mean(A) - (S_B minus x terms)",
+      "stem_template": "Data set A: [v_1, v_2, ..., v_n]. Data set B: [w_1, w_2, ..., w_{n-1}, x]. Data set A and data set B each contain [n] numbers. If the mean of data set A is equal to the mean of data set B, what is the value of x?",
+      "key": "x = sum(A) - sum(B without x)",
+      "distractors": {
+        "AC": "mean(A) itself (confuse the asked quantity with the shared mean)",
+        "PU": "sum(A)/n - sum(B without x) (off by factor n)",
+        "OC": "arithmetic slip in sum of B"
+      }
+    },
+    {
+      "tag": "weighted-mean-combine",
+      "formats": ["MC", "SPR"],
+      "params": "group 1: n1 objects, mean mu1; group 2: n2 objects, mean mu2; combined mean = (n1*mu1 + n2*mu2)/(n1+n2)",
+      "stem_template": "Data set A consists of [n1] objects and has a mean of [mu1]. Data set B consists of [n2] objects and has a mean of [mu2]. Data set C consists of the [n1+n2] objects from data sets A and B. What is the mean of data set C?",
+      "key": "(n1*mu1 + n2*mu2)/(n1+n2)",
+      "distractors": {
+        "AC": "(mu1 + mu2)/2 — mean-of-means fallacy (ignores unequal group sizes)",
+        "PU": "mu1 or mu2 (picks the larger/smaller group mean)",
+        "OC": "(n1*mu1 + n2*mu2)/(n1+n2) computed with arithmetic slip"
+      }
+    },
+    {
+      "tag": "mean-median-mode-order",
+      "formats": ["MC"],
+      "params": "frequency table with right-skew (low-value mode, outlier on high end inflating mean); compute mean = weighted sum / total_n; median = middle value by cumulative frequency; mode = most frequent value",
+      "stem_template": "The [table/list] shows the [distribution/ages] of [n] [subjects]. Which of the following gives the correct order of the mean, median, and mode?",
+      "key": "mode < median < mean (right-skewed) OR mode = median < mean if near-symmetric with one outlier",
+      "distractors": {
+        "AC": "mode < mean < median (wrong: conflates mean and median positions for right skew)",
+        "PU": "median < mode < mean (miscomputes median position from frequency table)",
+        "RV": "mean < mode < median (left-skew assumption)"
+      }
+    },
+    {
+      "tag": "what-can-be-calculated",
+      "formats": ["MC"],
+      "params": "scenario: n individuals produced total T of something; only n and T known (no individual values); ask which stat can be derived",
+      "stem_template": "[Context: n [people] [did/made/sold] a total of T [items].] Which of the following can be calculated from this information?",
+      "key": "The average (mean) = T/n; median/mode/max/min cannot be determined from only n and T",
+      "distractors": {
+        "AC": "Median — students think median = mean for symmetric distributions",
+        "PU": "Greatest value — students assume max = T if n=1 (wrong for n>1)",
+        "RV": "Mode — most common value requires individual distribution"
+      }
+    },
+    {
+      "tag": "median-position-reasoning",
+      "formats": ["MC"],
+      "params": "N total values partitioned into groups by range (group A: values < L, group B: L <= values <= U, group C: values > U) with counts n_A, n_B, n_C; median is at position ceil(N/2); ask which values could be the median",
+      "stem_template": "[Context partitions N items into 3 groups by size/weight ranges.] Which of the following could be the [median] of the [variable] of these [N] [items]?",
+      "key": "Median position = ceil(N/2); if position falls inside group B, only values in [L,U] are possible medians",
+      "distractors": {
+        "AC": "A value from group A (below L) — plausible only if median position <= n_A",
+        "PU": "A value from group C (above U) — requires median position > n_A + n_B",
+        "OC": "Boundary value L or U exactly — treats boundary as median without checking position"
+      }
+    },
+    {
+      "tag": "not-equal-stat",
+      "formats": ["MC"],
+      "params": "small dataset (5 values) where mean = median = mode but range differs, OR where range = mode but mean differs; ask which is NOT equal to target value V",
+      "stem_template": "The [variable] was recorded for each of [n] days. The data are shown below. [table of n values]. Over this [n]-day period, which of the following is NOT equal to [V]?",
+      "key": "The one statistic (mean / median / mode / range) that differs from V",
+      "distractors": {
+        "AC": "Median — computed without sorting",
+        "PU": "Mode — misidentified most-frequent value",
+        "RV": "Range — confused with max or IQR"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "79:21",
+    "difficulty_mix": "40:38:22",
+    "spr_placement": "SPR concentrates in Medium (mean-list, median-list, back-solve-removed, mean-equality-solve, weighted-mean-combine); Hard SPR for back-solve-with-constraint and weighted-mean-combine; Easy SPR for simple mean-list",
+    "constraints": [
+      "exactly 4 options A-D and exactly one key per MC item",
+      "bar graph and dot plot items must describe the axis label, scale, and category labels in stem; box plot items must note whisker/box boundaries",
+      "frequency table stems must specify total n when it is used in computing median position",
+      "no two-variable statistics (correlation, scatter plots, regression lines)",
+      "no probability distributions or theoretical distributions",
+      "mean/median/SD are computed conceptually — no calculator-dependent formula required for SD",
+      "SPR keys must be integers or clean decimals fitting 5-character grid; no fractions with repeating decimals as SPR keys",
+      "commas in large numbers in stems (e.g., 2,500); never in SPR answer keys"
+    ],
+    "default_blueprint": "20 items: 16 MC / 4 SPR; E8/M8/H4; types per weights: graph-read x3-4, mean-list x2-3, median-list x2, back-solve-removed x1-2, outlier-effect x1-2, compare-distributions x1-2, shift-constant x1, sd-reasoning x1, mean-equality-solve x1, weighted-mean x1, mean-median-mode-order x0-1, what-can-be-calc x0-1"
+  },
+  "phrasing_library": [
+    "What is the mean of the data shown?",
+    "What is the median of the [n] data values shown?",
+    "What is the range of [variable] for the [n] [periods/items]?",
+    "What was the mean [variable] during the [period]?",
+    "Which of the following correctly compares the means of data set A and data set B?",
+    "Which of the following statements about the means and medians of data set A and data set B is true?",
+    "Which of the following can be calculated from this information?",
+    "Which of the following gives the correct order of the mean, median, and mode?",
+    "Which statement best compares the standard deviations of [group A] and [group B]?",
+    "Which of the following correctly compares the medians and ranges of data sets A and B?",
+    "Which of the following is NOT equal to [V]?",
+    "Which of the following could be the median of the [variable] of these [N] [items]?",
+    "What was the [highest/removed] [value]?",
+    "How many [more/fewer] [items] [were/are] in [group X] than [group Y]?",
+    "If the mean of data set A is equal to the mean of data set B, what is the value of x?",
+    "What is the mean, in [units], of data set C?",
+    "Which of the following must be less for data set F than for data set G?",
+    "Which of the following statements must be true?",
+    "How much greater is the mean of the set of data than the median?",
+    "What value remains unchanged if the four values are reported using the corrected [measurement]?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift: Easy items (40%) are heavy, reflecting many direct-read and simple-compute items in real SAT pools.",
+    "Bar graph / dot plot items are direct-read (Easy) unless the question asks for a derived stat (mean, median) from the graph — then Medium.",
+    "Box plot items are Medium: student must identify median as the line inside the box, not visually estimate the mean.",
+    "Frequency table items with symbolic parameters (e.g., frequencies a, 2a, 3a) are Hard: student must simplify algebraically.",
+    "SD items are always conceptual (spread comparison) — never require computing variance formula. Lock at Hard.",
+    "What-must-be-true items with only group means given (no individual values) are Hard: cannot infer individual ordering or group median from mean alone.",
+    "Shift-constant items: adding k to ALL values shifts mean and median by k, leaves range and SD unchanged — this is the canonical insight tested.",
+    "Weighted-mean-combine items: the common wrong answer is (mu1+mu2)/2; always include it as the AC distractor.",
+    "Back-solve-removed is Medium regardless of computation size — the algebra is the barrier, not difficulty of arithmetic.",
+    "Not-equal-stat items (which statistic differs from the rest) require computing all four measures; Medium tier.",
+    "Avoid dot plots where individual value placement cannot be described unambiguously in text; use 'dot plot with values listed on x-axis and stacked dots representing frequency'."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items (use 'NOT equal to' framing already in corpus, which is acceptable)",
+    "items requiring two-variable statistics (regression slope, correlation coefficient, r-squared)",
+    "items requiring computing standard deviation by formula (variance = sum of squared deviations)",
+    "probability or sampling distribution questions",
+    "histograms or box plots where scale is ambiguous or unlabeled",
+    "SPR keys that are fractions (e.g., 1/5) — convert to decimal 0.2 and verify griddability",
+    "mean-of-means fallacy exposed only through computation on large datasets where the error is negligible",
+    "items where mode is undefined (all values distinct) unless the question explicitly acknowledges this"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "recompute the key from the stem data alone using the stated formula; assert computed value == stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "each distractor != key (no duplicate-value leak); no distractor is coincidentally correct under any reasonable reading of the stem",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "weighted-mean-trap",
+      "applies_to": "weighted-mean-combine",
+      "check": "assert (mu1+mu2)/2 != key AND (mu1+mu2)/2 appears as a distractor option",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "shift-range-invariant",
+      "applies_to": "shift-constant-effect",
+      "check": "assert range(shifted) == range(original) AND SD(shifted) == SD(original); verify key answer encodes these invariants correctly",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "back-solve-consistency",
+      "applies_to": "back-solve-removed",
+      "check": "assert (sum of remaining n-1 values + key) == n * original_mean; i.e., n*mu_0 - key == (n-1)*mu_1",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "median-position-check",
+      "applies_to": "median-list",
+      "check": "sort the listed values; assert key equals value at index floor(n/2) for odd n, or average of indices n/2-1 and n/2 for even n (0-indexed)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is real; fits 5/6 char limit (including decimal point); no units, symbols, or commas; fractions convert to decimals; assert rounding rule stated if non-terminating",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "ordering",
+      "applies_to": "MC",
+      "check": "numeric options in monotone order (ascending or descending); statement options parallel in structure",
+      "on_fail": "repair"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score 5 levers (+overrides); assert output tier matches slot target tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "sd-no-formula",
+      "applies_to": "sd-reasoning",
+      "check": "assert item requires no numerical SD computation; answer derivable from visual spread comparison alone",
+      "on_fail": "repair"
+    },
+    {
+      "id": "what-must-be-true-guard",
+      "applies_to": "compare-distributions",
+      "check": "if stem provides only group means (no individual values or distribution shape), assert that statements about individual ordering or group median are NOT in the key",
+      "on_fail": "regenerate"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. OVDA-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR numeric value" },
+    { "field": "spr_accepted_forms", "notes": "list equivalent forms e.g. [0.2, .2]" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 40,
+      "medium_pct": 38,
+      "hard_pct": 22
+    },
+    "format_split": "37 MC / 10 SPR; SPR ~60% Medium, 10% Easy, 30% Hard",
+    "anchors": [
+      "2,2,3,4,4,11 -> median=3 -> score 0 -> Easy (1.1 p=0.89)",
+      "bar-graph read of one bar height -> score 0-1 -> Easy (1.15,1.16,1.20,1.21)",
+      "10 students, 90 total -> mean=9 can be calculated, median cannot -> score 1 -> Easy-Medium (1.3)",
+      "mean of two 5-element datasets equal, solve x -> score 3 -> Medium (1.2)",
+      "which of {mean,median,range,SD} unchanged after outlier corrected lower -> score 4 -> Medium (2.7)",
+      "frequency table right-skewed, order mode<median<mean -> score 6 -> Hard (2.1)",
+      "histogram visual spread comparison -> SD reasoning -> score 6 -> Hard (2.12)",
+      "add k to all values in dot plot, compare median and range of new vs old -> score 6 -> Hard (2.13)",
+      "combined mean of two unequal groups (75 objects, 50 objects) -> weighted mean -> score 7 -> Hard (3.12)",
+      "symmetric asymmetric transformation preserves median but changes SD -> score 8 + override -> Hard (3.1)"
+    ],
+    "hard_engines": [
+      "shift-all-but-median: add k to values above median and subtract k from values below — SD changes but median stays; trap is assuming SD is invariant to non-uniform shift",
+      "what-must-be-true from means only: given team A mean < team B mean, CANNOT conclude individual ordering or median ordering — only that overlap exists",
+      "weighted-mean-combine: (n1*mu1+n2*mu2)/(n1+n2) vs (mu1+mu2)/2 — the mean-of-means fallacy is the dominant wrong answer",
+      "median-position-with-partitions: locate median position (17th of 33) inside the middle group; values from outer groups are impossible medians",
+      "SD-from-histogram-shape: concentrated (peaked) histogram has smaller SD than spread/bimodal one — pure visual reasoning, no numbers needed"
+    ]
+  }
+}

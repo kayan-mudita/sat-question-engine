@@ -1,0 +1,736 @@
+{
+  "meta": {
+    "id": "adv-equivalent-expressions",
+    "subsection": "Equivalent Expressions",
+    "domain": "Advanced Math",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 70,
+    "scope_guard": "algebraic manipulation and rewriting of expressions (polynomial operations, factoring, expansion, rational expressions, exponents/radicals, form-rewrites). No equation solving for x unless the answer is a constant extracted from an identity; no graphing; no systems of equations as the primary skill.",
+    "item_code_prefix": "EEAX"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Step count (operations to key)",
+        "score_0": "1-2 operations",
+        "score_1": "3 operations",
+        "score_2": "4+ operations"
+      },
+      {
+        "name": "Abstraction",
+        "score_0": "concrete integers",
+        "score_1": "one literal coefficient or one decimal/fraction",
+        "score_2": "fully symbolic / multiple literal letters / two or more variables with mixed exponents"
+      },
+      {
+        "name": "Hidden structure",
+        "score_0": "none — surface cues the operation (add, distribute, collect)",
+        "score_1": "one form to recognize (DOS, PST, quadratic-in-disguise, GCF pull)",
+        "score_2": "layered: a form then another (PST -> DOS; sub then expand; factor cubic = GCF then trinomial)"
+      },
+      {
+        "name": "Object friendliness",
+        "score_0": "small integers only",
+        "score_1": "fractions OR decimals (but rational and manageable)",
+        "score_2": "negative/rational exponents, nested radicals, irrational roots"
+      },
+      {
+        "name": "Stem framing",
+        "score_0": "'which is equivalent' with matchable expression key",
+        "score_1": "'find a value' — one derived step extracts a coefficient or constant",
+        "score_2": "multi-step derived value (rt, ab, a+b+c, a+b, smallest b) or conditional reasoning (which value of c, for what value of x)"
+      },
+      {
+        "name": "Planted near-miss trap",
+        "score_0": "none or only weak sign-flip foils",
+        "score_1": "one near-miss distractor (right method, one slip, clean final value)",
+        "score_2": "two or more near-miss distractors, or SPR removes all options (no-distractor difficulty)"
+      },
+      {
+        "name": "Verification required",
+        "score_0": "key obvious once computed; no trap",
+        "score_1": "best distractor rejected by re-reading the stem (wanted k not k^2, rt not r+t)",
+        "score_2": "best distractor rejected only by full re-derivation (near-miss OC lives at the plan level)"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 4,
+      "medium_max": 9,
+      "max_possible": 14
+    },
+    "overrides": [
+      {
+        "condition": "item is fully crackable by a single substitution x=1 that discriminates all options",
+        "action": "demote to Easy regardless of step count, unless distractors are collision-engineered (all share constant term, separate only at x>1)"
+      },
+      {
+        "condition": "natural key is irrational (sqrt, pi, etc.) on a value-extraction item",
+        "action": "force MC (cannot be SPR); score tier normally from rubric"
+      },
+      {
+        "condition": "item uses negative or rational exponents on two variables with multi-step bookkeeping",
+        "action": "floor at Hard (TEDIOUS-MULTIVAR / TEDIOUS-RADICAL suppresses shortcut)"
+      },
+      {
+        "condition": "item requires recognizing a telescoping or other named product pattern (e.g. (1-p)(1+p+...+p^n))",
+        "action": "floor at Hard regardless of low step count"
+      },
+      {
+        "condition": "SPR format (no options): never Easy; pushes a Medium-level skill into higher effective tier",
+        "action": "floor at Medium; may push to Hard if skill itself is Hard"
+      },
+      {
+        "condition": "coefficient-matching item requires expanding a product and solving a 2-equation system for ab",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "rational-expression item asks for product rt of numerator coefficients after combining over common denominator",
+        "action": "floor at Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "combine-like-terms",
+      "weight_pct": 14,
+      "per_batch_20": "3",
+      "definition": "add or subtract two polynomials term-by-term, including subtracting a polynomial (distributing a negative sign). Covers pure sums, differences, and sums of scalar multiples of like-variable polynomials.",
+      "tier_range": "Easy",
+      "shell_ref": "combine-like-terms"
+    },
+    {
+      "tag": "distribute-and-collect",
+      "weight_pct": 13,
+      "per_batch_20": "2-3",
+      "definition": "distribute a monomial or scalar outside parentheses, then collect like terms. Includes k(ax+b)+c patterns, 2(ab-3)+2 patterns, and distributing then subtracting a separate term. One-operation core, but sign discipline on the subtracted group produces easy near-misses.",
+      "tier_range": "Easy",
+      "shell_ref": "distribute-and-collect"
+    },
+    {
+      "tag": "multiply-monomials",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "multiply two or three monomials, applying exponent product rule. May involve two or three variables. Distractors add exponents instead of multiplying coefficients, or miss a variable.",
+      "tier_range": "Easy",
+      "shell_ref": "multiply-monomials"
+    },
+    {
+      "tag": "factor-gcf",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "pull a greatest common factor (monomial or polynomial GCF) from an expression. Includes cases where the GCF is a monomial like 8x or w, and the remaining factor has 2-3 terms. Key = GCF * reduced expression.",
+      "tier_range": "Easy",
+      "shell_ref": "factor-gcf"
+    },
+    {
+      "tag": "factor-trinomial-a1",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "factor a monic quadratic x^2 + bx + c into (x+p)(x+q) where pq=c and p+q=b. May appear as 'which is equivalent' (Easy-Medium border) or 'which is a factor' (Medium). Distractors collide at x=0 (all share constant c), separate at x=1.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "factor-trinomial-a1"
+    },
+    {
+      "tag": "factor-quadratic-form",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "factor a quartic or higher-degree polynomial by substituting u = x^2 (quadratic-in-disguise). Stimulus is x^4 + bx^2 + c; key is (x^2+p)(x^2+q). Fails at recognizing the substitution.",
+      "tier_range": "Medium",
+      "shell_ref": "factor-quadratic-form"
+    },
+    {
+      "tag": "perfect-square-trinomial",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "recognize and factor A^2x^2 + 2ABx + B^2 = (Ax+B)^2, or expand (a+b/2)^2. Includes multi-variable PST (4a^2+20ab+25b^2). Fails at not recognizing the structure or computing the cross term incorrectly.",
+      "tier_range": "Medium",
+      "shell_ref": "perfect-square-trinomial"
+    },
+    {
+      "tag": "difference-of-squares",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "factor A^2x^2 - B^2 into (Ax+B)(Ax-B). B may be irrational (e.g., sqrt(5)), which forces MC. Includes dos-via-reasoning items where the condition c=b^2 must be derived. Distractors confuse DOS with PST.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "difference-of-squares"
+    },
+    {
+      "tag": "factor-trinomial-a-gt-1",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "factor ax^2 + bx + c with a > 1 using the ac-method or guess-and-check. May present as 'rewrite in the form (2x-3)(x+k), find k' (value extraction, SPR) or 'which is a factor' (Roman-numeral legacy at ~1.4%).",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "factor-trinomial-a-gt-1"
+    },
+    {
+      "tag": "expand-and-combine",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "expand two or more binomial products and/or distribute negative-sign groups, then collect like terms. Includes (2x+5)^2 - (x-2) + 2(x+3) form and two-variable expansions. Decimal coefficients or two variables push into Hard.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "expand-and-combine"
+    },
+    {
+      "tag": "substitute-and-expand",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "given two expressions for p and v (or similar), substitute both into a target expression like pv - 2p + v and expand/collect. Multi-step plan with multiple stop points. Fails when a step is dropped mid-chain.",
+      "tier_range": "Hard",
+      "shell_ref": "substitute-and-expand"
+    },
+    {
+      "tag": "special-product-pattern",
+      "weight_pct": 1,
+      "per_batch_20": "0",
+      "definition": "recognize a named pattern such as (1-p)(1+p+p^2+...+p^n) = 1-p^(n+1). Near-zero arithmetic but requires recognizing the telescoping pattern; brute-force expansion is the trap. Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "special-product-pattern"
+    },
+    {
+      "tag": "coefficient-matching",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "expand a product (ax+m)(bx^2+cx+d) = given polynomial; match coefficients of specific degrees to set up and solve a small system; ask for ab or a single coefficient. Includes decimal-GCF factoring (0.36x^2+0.63x+1.17 = a(4x^2+7x+13)).",
+      "tier_range": "Hard",
+      "shell_ref": "coefficient-matching"
+    },
+    {
+      "tag": "rational-expression-simplify",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "factor numerator and denominator separately (may require factoring a cubic and a quadratic), cancel common linear factor, read off the simplified form or a coefficient. Domain restriction (x != h) must be stated.",
+      "tier_range": "Hard",
+      "shell_ref": "rational-expression-simplify"
+    },
+    {
+      "tag": "rational-expression-add-sub",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "combine two rational expressions over a common denominator, then extract a derived quantity (rt product of numerator coefficients after combining, or a+d from polynomial-division form). Sign discipline on subtraction is the key failure point.",
+      "tier_range": "Hard",
+      "shell_ref": "rational-expression-add-sub"
+    },
+    {
+      "tag": "polynomial-division",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "divide a polynomial by a linear factor (x-h) to get quotient + remainder/(x-h). Asks which expression is equivalent, or derives a+d from quotient plus remainder. Fails at the remainder term.",
+      "tier_range": "Hard",
+      "shell_ref": "polynomial-division"
+    },
+    {
+      "tag": "complete-the-square",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "rewrite x^2 + bx + c as (x+b/2)^2 + (c - (b/2)^2). Fails at sign of the constant adjustment. SPR-eligible when the vertex constant is a clean rational.",
+      "tier_range": "Hard",
+      "shell_ref": "complete-the-square"
+    },
+    {
+      "tag": "rational-exponents-radicals",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "simplify or rewrite expressions involving rational exponents and radicals: convert radicals to fractional exponents, add/multiply exponents using product/quotient rules, reduce fractions. Includes nested radical, cube-root forms, and two-variable negative-exponent distributions. TEDIOUS-RADICAL class — no clean test value.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "rational-exponents-radicals"
+    },
+    {
+      "tag": "rational-exponents-solve",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "given an equality between two radical/exponent expressions (e.g. sqrt(x^5)/cbrt(x^4) = x^(a/b)), solve for the rational exponent a/b. SPR-eligible when result is a rational fitting the grid. Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "rational-exponents-solve"
+    },
+    {
+      "tag": "perfect-square-then-dos",
+      "weight_pct": 1,
+      "per_batch_20": "0",
+      "definition": "two-stage: first recognize c^2+2cd+d^2 = (c+d)^2 = a^2 in the context of a larger expression, then factor x^2 - a^2 as a DOS. Two stacked structural insights. Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "perfect-square-then-dos"
+    },
+    {
+      "tag": "factor-cubic",
+      "weight_pct": 1,
+      "per_batch_20": "0",
+      "definition": "factor a cubic by first pulling GCF, then factoring the remaining quadratic trinomial. Stem asks for the smallest positive constant b in one of the linear factors. SPR format (no options to lean on). Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "factor-cubic"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "Partial Understanding — right idea applied incompletely: distributed to first term only; stopped at an intermediate form; factored GCF but left inner terms un-divided; reported k^2 not k; dropped a carried variable",
+      "AC": "Attractive Confusion — plausible result of confusing two similar quantities: DOS confused with PST; grabbed the wrong number lifted from the problem (the coefficient rather than the constant, or vice versa); right product wrong sum in trinomial pair; b/d instead of b+d",
+      "OO": "Opposite Operation — sign or operation flipped: subtracted when should add; (x-p)(x-q) when both roots are positive; negative exponent sign wrong; sign on remainder of polynomial division",
+      "OC": "Overcomplicated / Miscalculation — arithmetic slip or over-applied procedure; at Hard, takes the form of a near-miss (right method, one carried error, clean final-looking value) that is defeated only by re-deriving"
+    },
+    "per_tier_proportions": {
+      "easy": { "OC": 51, "PU": 20, "AC": 16, "OO": 13 },
+      "medium": { "OC": 38, "AC": 38, "PU": 17, "OO": 8 },
+      "hard": { "OC": 55, "PU": 18, "AC": 17, "OO": 11 }
+    },
+    "design_implication": "OC is the workhorse at every tier. At Hard, make OC a near-miss (right method, one carried error, clean final value — defeated only by re-deriving). AC spikes at Medium driven by value-extraction stems and DOS-vs-PST confusion pairs. OO is the floor across all tiers — a lone sign flip is too catchable to anchor Medium or Hard. To push an item into Hard: engineer a near-miss OC plus a second foil (AC or PU) so the distractor field survives one mid-chain error."
+  },
+  "shells": [
+    {
+      "tag": "combine-like-terms",
+      "formats": ["MC"],
+      "params": "polynomials P(x) and Q(x) with integer coefficients; operator s (+ or -); when s=minus distribute the negative sign across ALL terms of Q",
+      "stem_template": "Which of the following is equivalent to [P(x)] [s] [Q(x)]?",
+      "key": "termwise combination: (a1+s*a2)x^n + ... + (b1+s*b2)",
+      "distractors": {
+        "PU": "distribute sign only to first term of Q when s=minus (miss remaining terms)",
+        "OO": "flip sign on one like-pair coefficient",
+        "OC": "mis-align degrees — add unlike-degree coefficients (e.g. x^3 coeff + x^2 coeff)"
+      }
+    },
+    {
+      "tag": "distribute-and-collect",
+      "formats": ["MC"],
+      "params": "scalar k, inner polynomial (ax+b) or (ax^n+b), optional additive constant c outside; stim = k(ax+b)+c",
+      "stem_template": "Which of the following is equivalent to [k]([ax]+[b])+[c]? (or: 'equivalent to [expression]')",
+      "key": "k*a*x + (k*b + c)",
+      "distractors": {
+        "PU": "distribute k to first term only, add c to un-multiplied second: k*a*x + (b+c)",
+        "OO": "subtract c instead of add: k*a*x + (k*b - c)",
+        "OC": "multiply constant terms together as well: k*a*x + k*(b+c) or similar arithmetic slip on the constant"
+      }
+    },
+    {
+      "tag": "multiply-monomials",
+      "formats": ["MC"],
+      "params": "two or three monomials with integer coefficients and exponents; may use 2-3 variables; product coefficient = k1*k2(*k3)",
+      "stem_template": "Which of the following expressions is equivalent to ([k1][x^a][y^b])([k2][x^c][y^d])?",
+      "key": "(k1*k2) * x^(a+c) * y^(b+d)",
+      "distractors": {
+        "PU": "missing one variable's exponent (drop a power): k1*k2 * x^(a+c) only",
+        "OO": "multiply exponents instead of adding: k1*k2 * x^(a*c) * y^(b*d)",
+        "OC": "add coefficients instead of multiply: (k1+k2) * x^(a+c) * y^(b+d)"
+      }
+    },
+    {
+      "tag": "factor-gcf",
+      "formats": ["MC"],
+      "params": "expression G*t1 + G*t2 where G is a monomial GCF; t1, t2 are remaining terms after GCF extraction",
+      "stem_template": "Which of the following is equivalent to [G*t1 + G*t2]?",
+      "key": "G*(t1 + t2)",
+      "distractors": {
+        "PU": "factor GCF from only one term: G*t1 + G*t2 shown as G*(t1) + t2 or similar incomplete pull",
+        "AC": "choose wrong GCF (leading coefficient only, not full GCF): wrong_gcf*(wrong_inner)",
+        "OC": "GCF correct but arithmetic slip on inner term: G*(t1 +/- wrong constant)"
+      }
+    },
+    {
+      "tag": "factor-trinomial-a1",
+      "formats": ["MC", "SPR"],
+      "params": "monic quadratic x^2 + (p+q)x + pq; choose integer roots p, q (distinct signs or same sign); ensure all four options share the constant term pq (CRACK-x0COLL: collide at x=0, separate at x=1)",
+      "stem_template": "Which of the following is equivalent to [x^2 + bx + c]? (OR: 'which is a factor of [x^2+bx+c]?')",
+      "key": "(x+p)(x+q)",
+      "distractors": {
+        "OO": "(x-p)(x-q) — both signs flipped",
+        "AC": "(x+m)(x+n) where mn=pq but m+n != p+q — right product, wrong sum",
+        "AC_2": "(x-p)(x+q) — one sign flipped, appears to test the same root set"
+      }
+    },
+    {
+      "tag": "factor-quadratic-form",
+      "formats": ["MC"],
+      "params": "quartic x^4 + bx^2 + c where c = p*q and b = p+q with integer p, q; CRACK-x0COLL (all options share constant c, separate at x=1)",
+      "stem_template": "Which of the following is equivalent to the expression [x^4 + bx^2 + c]?",
+      "key": "(x^2+p)(x^2+q)",
+      "distractors": {
+        "AC": "(x^2+r)(x^2+s) where rs=c but r+s != b — same constant, wrong middle",
+        "OO": "(x^2-p)(x^2-q) — sign-swap on both",
+        "PU": "(x+p)(x+q) — factored as linear in x, treating x^4 as x^2 without substitution"
+      }
+    },
+    {
+      "tag": "perfect-square-trinomial",
+      "formats": ["MC"],
+      "params": "stimulus is (a + b/2)^2 form OR A^2x^2 + 2ABx + B^2; may use two literal variables (a, b)",
+      "stem_template": "Which of the following is equivalent to [A^2x^2 + 2ABx + B^2]? (OR: '(a + b/2)^2')",
+      "key": "(Ax+B)^2 expanded: A^2x^2 + 2ABx + B^2  (or collapsed to (Ax+B)^2 depending on stem form)",
+      "distractors": {
+        "PU": "dropped middle cross-term: a^2 + b^2/4 (forgot 2*(a)*(b/2) = ab)",
+        "OO": "wrong sign on cross term: a^2 - ab + b^2/4",
+        "AC": "cross term halved: a^2 + ab/2 + b^2/4 (divided middle by 2 instead of b/2)"
+      }
+    },
+    {
+      "tag": "difference-of-squares",
+      "formats": ["MC"],
+      "params": "A^2x^2 - B^2 where B may be irrational (sqrt(5)); if B irrational key must be MC; DOS-reasoning variant: x^2-c / (x-b) = x+b => c=b^2, ask which value of c",
+      "stem_template": "Which of the following is equivalent to [A^2x^2 - B^2]?  (OR for reasoning: 'which could be the value of c?')",
+      "key": "(Ax+B)(Ax-B)",
+      "distractors": {
+        "AC": "(Ax+B)^2 — PST confusion (both same sign)",
+        "AC_2": "(Ax-B)^2 — PST confusion, both negative",
+        "OO": "(Ax-B)(Ax-B) or wrong-sign pair"
+      }
+    },
+    {
+      "tag": "factor-trinomial-a-gt-1",
+      "formats": ["MC", "SPR"],
+      "params": "ax^2 + bx + c with a > 1 (e.g. 2x^2+5x-12); factor via ac-method; if stem asks 'find k in form (2x-3)(x+k)' -> SPR if k is rational integer; CRACK-x0COLL",
+      "stem_template": "The expression [ax^2+bx+c] can be rewritten in the form ([dx+e])(x+k), where k is a constant. What is the value of k?  (OR: 'Which of the following is equivalent to [ax^2+bx+c]?')",
+      "key": "k derived from ac-method: k = c/(dx*sign) after factoring",
+      "distractors": {
+        "PU": "treats a=1, returns integer-root pair ignoring the leading coefficient factor",
+        "AC": "right product, wrong split of the ac-term — plausible alternate pair",
+        "OO": "sign-swapped factor pair (both negative instead of one positive, one negative)"
+      }
+    },
+    {
+      "tag": "expand-and-combine",
+      "formats": ["MC"],
+      "params": "stimulus is a sum/difference of two products, e.g. (2x+5)^2 - (x-2) + 2(x+3); or two-variable form (x-11y)(2x-3y)-12y(-2x+3y); coefficients may be decimal for Hard variant",
+      "stem_template": "Which of the following is equivalent to the expression [complex-product expression]?",
+      "key": "full expansion and collection of all like terms across products and distributed groups",
+      "distractors": {
+        "PU": "forgot the 2mn middle term in the squared binomial (wrote (2x)^2+5^2 instead of 4x^2+20x+25)",
+        "OO": "wrong sign on a distributed negative group — one term's sign flipped",
+        "OC": "correct method but arithmetic slip on one coefficient (near-miss: right structure, wrong number)"
+      }
+    },
+    {
+      "tag": "substitute-and-expand",
+      "formats": ["MC"],
+      "params": "p = (linear expr in x), v = (linear expr in x); target = pv - 2p + v (or similar bilinear + linear combo); full simplification requires 3-4 steps",
+      "stem_template": "If p = [3x+4] and v = [x+5], which of the following is equivalent to [pv - 2p + v]?",
+      "key": "substitute both, expand product, collect all like terms: ax^2 + bx + c",
+      "distractors": {
+        "PU": "stopped after partial expansion (e.g. formed pv but did not distribute -2p or +v)",
+        "AC": "substituted only one of p or v, left the other symbolic",
+        "OC": "correct method but mis-collected one like-term coefficient (near-miss)"
+      }
+    },
+    {
+      "tag": "special-product-pattern",
+      "formats": ["MC"],
+      "params": "(1-p)(1+p+p^2+...+p^n) where n is 5 or 6; key is 1-p^(n+1); brute-force expansion is the trap; off-by-one exponent is the anchor near-miss",
+      "stem_template": "Which of the following is equivalent to [(1-p)(1+p+p^2+p^3+p^4+p^5+p^6)]?",
+      "key": "1 - p^(n+1) where n+1 = number of terms in the second factor",
+      "distractors": {
+        "OC": "1 - p^(n+2) — off-by-one exponent too large",
+        "OC_2": "1 - p^n — off-by-one exponent too small",
+        "OC_3": "1 - p^(n-1) — exponent two short"
+      }
+    },
+    {
+      "tag": "coefficient-matching",
+      "formats": ["MC", "SPR"],
+      "params": "product of two polynomials equals a given expanded polynomial; ask for a single coefficient, a product ab, or a sum a+b+c; decimal-GCF variant: decimal expr = a*(integer poly), find a",
+      "stem_template": "The equation [(ax+3)(5x^2-bx+4) = 20x^3-9x^2-2x+12] is true for all x, where a and b are constants. What is the value of ab?  (OR: 'The expression [0.36x^2+0.63x+1.17] can be rewritten as a(4x^2+7x+13), where a is a constant. What is the value of a?')",
+      "key": "match coefficients of each degree to form equations, solve the system for the unknowns, compute the asked quantity",
+      "distractors": {
+        "OC": "system solved correctly but final step wrong (multiplied a+b instead of a*b, or minor arith slip)",
+        "AC": "grabbed one of the visible coefficients from the stimulus as the answer (e.g. reported a=4 or b=3 without solving)",
+        "OC_2": "sign error in the coefficient equation from a mis-expanded cross term"
+      }
+    },
+    {
+      "tag": "rational-expression-simplify",
+      "formats": ["MC", "SPR"],
+      "params": "f(x)/g(x) where f is a cubic and g is quadratic, both sharing a common linear factor; domain restriction x != h needed; SPR-eligible when reduced form has a readable constant coefficient",
+      "stem_template": "Which of the following expressions is equivalent to [f(x)/g(x)], for x > [h]?",
+      "key": "factor numerator (GCF + trinomial) and denominator (trinomial), cancel common factor, read simplified form",
+      "distractors": {
+        "PU": "dropped a surviving factor after cancellation (partially canceled, left incomplete expression)",
+        "OO": "sign error on one of the factors in the denominator",
+        "OC": "term-by-term illegal cancellation (cancelled a term not a factor)"
+      }
+    },
+    {
+      "tag": "rational-expression-add-sub",
+      "formats": ["MC", "SPR"],
+      "params": "two fractions p/(x-h) + q/(x+k) or 4/(4x-5) - 1/(x+1); combine over common denominator (x-h)(x+k); result = (rx+t)/D; ask for product rt or simplified form; sign discipline on subtraction is the trap",
+      "stem_template": "[2/(x-2)] + [3/(x+5)] = (rx+t)/((x-2)(x+5)) is true for all x > 2, where r and t are positive constants. What is the value of rt?",
+      "key": "combine numerators over LCD: r*x + t by expanding and collecting; rt = product of those two constants",
+      "distractors": {
+        "OO": "subtracted instead of added (or vice versa) — wrong sign on one numerator term",
+        "OC": "r and t computed correctly but final step reports r+t instead of rt",
+        "PU": "added numerators and denominators naively (p+q)/(LCD) without common-denominator step"
+      }
+    },
+    {
+      "tag": "polynomial-division",
+      "formats": ["MC"],
+      "params": "dividend is degree-2 poly (x^2+bx+c) or degree-3, divisor is (x-h); ask which expression is equivalent (quotient + remainder/(x-h) form); or derive a+d from polynomial-division result",
+      "stem_template": "Which of the following expressions is equivalent to [(x^2-2x-5)/(x-3)]?",
+      "key": "long division: quotient Q(x) with remainder R; answer = Q(x) + R/(x-3)",
+      "distractors": {
+        "OC": "wrong quotient leading term from mis-dividing first coefficient",
+        "OC_2": "correct quotient but wrong remainder value",
+        "PU": "reported quotient only, forgot the remainder term entirely"
+      }
+    },
+    {
+      "tag": "complete-the-square",
+      "formats": ["MC", "SPR"],
+      "params": "x^2 + bx + c; half of b is b/2; constant adjustment is c - (b/2)^2; SPR-eligible if vertex constant is rational and grid-legal",
+      "stem_template": "Which of the following is equivalent to the expression [x^2 + 6x + 4]?",
+      "key": "(x + b/2)^2 + (c - (b/2)^2)",
+      "distractors": {
+        "OO": "wrong sign inside squared group: (x - b/2)^2 + (c - (b/2)^2)",
+        "OO_2": "correct squared group but wrong sign on constant: (x+b/2)^2 - (c - (b/2)^2)",
+        "OC": "half-then-square error: (x+b/2)^2 + c (forgot to subtract (b/2)^2 from constant)"
+      }
+    },
+    {
+      "tag": "rational-exponents-radicals",
+      "formats": ["MC", "SPR"],
+      "params": "expression involving cbrt(x^3*y^2), sqrt(16x^4y^8)/x^3, or product of radical-form expressions; TEDIOUS-RADICAL (verify at x=2,3 not 0/1); if two-variable negative-exponent distribution: TEDIOUS-MULTIVAR; SPR when reduced to clean rational exponent value",
+      "stem_template": "Which of the following expressions is equivalent to [cbrt(x^3*y^2)], where x > 0?  (OR: 'If x != 0, which of the following is equivalent to [sqrt(16x^4y^8)/x^3]?')",
+      "key": "convert all radicals to fractional exponents, apply product/quotient rule (add/subtract exponents), reduce fractions, re-render in target form",
+      "distractors": {
+        "OC": "wrong denominator when adding exponent fractions (e.g. 3/4 + 2/4 instead of 3/6 + 4/6)",
+        "AC": "multiplied exponents instead of added when applying product rule",
+        "PU": "wrong radical index on surviving factor (e.g. used square root instead of cube root)"
+      }
+    },
+    {
+      "tag": "rational-exponents-solve",
+      "formats": ["SPR"],
+      "params": "sqrt(x^a)/cbrt(x^b) = x^(p/q) for all positive x; solve for p/q as a rational number; ensure p/q is rational and fits grid (e.g. 7/6 -> '7/6' = 3 chars, grid-legal)",
+      "stem_template": "If [sqrt(x^5)/cbrt(x^4)] = x^(a/b) for all positive values of x, what is the value of a/b?",
+      "key": "x^(5/2) / x^(4/3) = x^(5/2 - 4/3) = x^(15/6 - 8/6) = x^(7/6); so a/b = 7/6",
+      "distractors": {
+        "PU": "dropped a layer (simplified only the numerator or denominator exponent, not both)",
+        "OO": "added exponents instead of subtracting in the quotient rule",
+        "OC": "common-denominator error when subtracting the fractional exponents"
+      }
+    },
+    {
+      "tag": "perfect-square-then-dos",
+      "formats": ["MC"],
+      "params": "stimulus contains c^2 + 2cd + d^2 as a sub-expression which simplifies to a^2 (where a = c+d); outer expression is x^2 - a^2 which factors as DOS",
+      "stem_template": "If a = c + d, which of the following is equivalent to the expression [x^2 - c^2 - 2cd - d^2]?",
+      "key": "collapse c^2+2cd+d^2 = (c+d)^2 = a^2, then x^2 - a^2 = (x+a)(x-a)",
+      "distractors": {
+        "AC": "(x+a)^2 — stopped at PST recognition, did not factor as DOS",
+        "AC_2": "(x-a)^2 — PST with wrong sign",
+        "OC": "x^2 - ax - a^2 — partial expansion error after the first recognition"
+      }
+    },
+    {
+      "tag": "factor-cubic",
+      "formats": ["SPR"],
+      "params": "cubic Gx^3 + Ax^2 + Bx; pull GCF = Gx (or 2x); remaining quadratic factors as trinomial with two positive integer roots; stem asks for smallest positive b in linear factor (x+b); SPR — no options",
+      "stem_template": "One of the factors of [2x^3 + 42x^2 + 208x] is x + b, where b is a positive constant. What is the smallest possible value of b?",
+      "key": "factor GCF first: 2x(x^2 + 21x + 104) = 2x(x+8)(x+13); smallest positive b = 8",
+      "distractors": {
+        "PU": "(SPR no options) — student skips GCF and tries to factor the cubic directly, reaching wrong inner roots",
+        "OC": "(SPR no options) — correct roots but reports larger root (13) not smallest (8)",
+        "AC": "(SPR no options) — reports the GCF coefficient (2) as the answer"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "87:13",
+    "difficulty_mix": "33:30:37",
+    "spr_placement": "never Easy; all 9 SPR items in Medium or Hard (5 Medium, 4 Hard). SPR types: coefficient-matching, factor-trinomial-a>1 (find-k), rational-exponents-solve, factor-cubic, rational-expression-simplify (read-coeff), complete-the-square (vertex constant). An equivalent-expression key cannot be gridded — always MC.",
+    "constraints": [
+      "exactly 4 options A-D, exactly one correct key (MC); single rational number grid-legal (SPR)",
+      "no equation solving for an unknown variable unless the answer is a constant extracted from an algebraic identity",
+      "no systems of equations, no graphing, no coordinate geometry",
+      "SPR keys must be rational and fit the grid: <=5 chars positive, <=6 chars negative; no irrational keys in SPR; irrational key (sqrt(6), pi) forces MC",
+      "MC equivalence items at Medium/Hard must engineer collision: all options share constant term (CRACK-x0COLL) or use objects with no clean test value (TEDIOUS-RADICAL/TEDIOUS-MULTIVAR), or move item to SPR",
+      "parallel option structure: all options same form type (all factored pairs, all expanded polynomials, all radical expressions); sorted ascending for numeric options",
+      "domain restriction must appear in stem when radicals (x>0), rational expressions (x!=-7), or rational exponents present",
+      "legacy Roman-numeral 'which is a factor' format (I/II only) at <=1 per 70 items (~1.4%); one such item observed in the corpus (3.20)",
+      "no 'None of the above'; no 'All of the above'; no negative-stem EXCEPT items"
+    ],
+    "default_blueprint": "20 items: 17 MC + 3 SPR; E:M:H = 7:6:7; skill coverage: linear/combine 4-5 (combine-like-terms + distribute-and-collect + multiply-monomials), factoring 4-5 (gcf + trinomial-a1 + trinomial-a>1 + DOS/PST), expansion 2-3 (expand-and-combine + substitute-or-special), rational-form rewrites 3-4 (coefficient-matching + polynomial-division + complete-the-square + rational-expression), exponents/radicals 2-3 (rational-exponents-radicals + solve); 0-1 legacy Roman-numeral; all items all-PASS on verification"
+  },
+  "phrasing_library": [
+    "Which of the following is equivalent to the given expression?",
+    "Which expression is equivalent to [X]?",
+    "Which of the following expressions is equivalent to [X]?",
+    "Which of the following is an equivalent form of [X]?",
+    "Which of the following is equivalent to the sum of [P] and [Q]?",
+    "Which of the following is a factor of the given expression?",
+    "Which of the following expressions is(are) a factor of [X]?",
+    "What is the value of [a]?",
+    "What is the value of [b]?",
+    "What is the value of [k]?",
+    "What is the value of [ab]?",
+    "What is the value of [a + b + c]?",
+    "What is the value of [a + d]?",
+    "What is the value of [a + b]?",
+    "What is the value of [rt]?",
+    "What is the smallest possible value of [b]?",
+    "The expression [X] can be rewritten as [form], where [a], [b], and [c] are constants. What is the value of [·]?",
+    "The equation [X] = [Y] is true for all x, where [a] and [b] are constants. What is the value of [ab]?",
+    "If [X] = x^(a/b) for all positive values of x, what is the value of a/b?",
+    "For what value of x is the given expression equivalent to [Y]?",
+    "If a = c + d, which of the following is equivalent to the expression [X]?",
+    "If [p = expr] and [v = expr], which of the following is equivalent to [pv - 2p + v]?",
+    "In the expression above, [b] and [c] are positive integers. If the expression is equivalent to x + b and x != b, which of the following could be the value of c?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift faithfully; do not purify or add off-skill content beyond the observed low rate.",
+    "Factor-trinomial-a>1 'find-k' items (e.g. 2x^2+5x-12 in form (2x-3)(x+k)) belong inside this subsection even though they involve a light form of equation solving — the primary skill is factoring.",
+    "Rational-exponents-solve items that compute x = rational_number from a radical equality belong here; do not migrate to nonlinear equations.",
+    "Polynomial-division items whose answer requires a+d (polynomial quotient + remainder coefficient) are legitimate here even though they produce a numeric key.",
+    "Decimal-coefficient expressions (0.36x^2+0.63x+1.17 = a(4x^2+7x+13)) belong to coefficient-matching type — use decimal as a difficulty lever, not noise.",
+    "Roman-numeral 'which is a factor' format is legacy; reproduce at corpus rate (~1.4% = <=1 per 70 items); do not over-produce.",
+    "Special-product-pattern (telescoping) and perfect-square-then-DOS are rare (<2% each) — generate only once per ~70 items to match source frequency.",
+    "Two-variable negative-exponent distribution over a binomial (item 2.16: (x^-6 y^3 z^5)(x^4 z^5 + y^8 z^-7)) fits rational-exponents-radicals type with TEDIOUS-MULTIVAR shortcut class.",
+    "Coefficient-matching with a composite derived value (ab, a+b+c, a+d) counts as Hard even if the individual coefficient extraction would be Medium, because the final step of combining derived values creates the plan-break opportunity."
+  ],
+  "avoid_list": [
+    "None of the above / All of the above / Both A and C type options",
+    "negative-stem EXCEPT items",
+    "more than one correct option; any distractor that simplifies to the same value as the key",
+    "irrational or expression-valued SPR keys; mixed numbers, units, symbols, or commas in gridded entries",
+    "a single substitution x=1 cracking a Medium or Hard equivalence MC item — engineer CRACK-x0COLL or use TEDIOUS-RADICAL/MULTIVAR or move to SPR",
+    "OO as the only distractor type on Medium or Hard items (too catchable; pair with OC near-miss)",
+    "broken option parallelism — all four MC options must share the same structural form",
+    "unsorted numeric options — sort ascending for any numeric or coefficient value set",
+    "gratuitous large arithmetic unless arithmetic load is the deliberate and explicit difficulty lever (faithful to corpus: a -419 middle coefficient is allowed only when it IS the lever as in 3.8)",
+    "Easy SPR items — all SPR must be Medium or Hard",
+    "over-producing Roman-numeral items beyond ~1 per 70",
+    "reproduce or closely paraphrase any of the 70 official source items"
+  ],
+  "verification_rules": [
+    {
+      "id": "independent-solve",
+      "applies_to": "all",
+      "check": "re-derive the key from the stimulus without reading the proposed key; for equivalence items use sympy simplify(stimulus - key)==0; for value items compute the numeric key independently and assert equality",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "unique-key-no-leak",
+      "applies_to": "MC",
+      "check": "for each distractor d: simplify(stimulus - d) != 0 (equivalence) or value(d) != key (value extraction); no distractor is also correct under any reasonable reading",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "substitution-divergence-map",
+      "applies_to": "MC",
+      "check": "evaluate stimulus and every option at x in {-2,-1,0,1,2,3} (and second variable if present); key must match at all points; each distractor must diverge at >=1 point; record first divergence x to certify shortcut-resistance class",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "shortcut-resistance",
+      "applies_to": "MC",
+      "check": "for Medium and Hard equivalence items: confirm all four options collide at x=0 (CRACK-x0COLL) OR no clean test value exists (TEDIOUS-RADICAL/MULTIVAR) OR item is value-extraction where substitution is the intended method (SUB-AS-METHOD); if a single x=1 test discriminates all options on a Medium/Hard item, demote tier or redesign",
+      "on_fail": "flag"
+    },
+    {
+      "id": "spr-griddability",
+      "applies_to": "SPR",
+      "check": "key is a rational number (not irrational, not an expression); shortest valid entry (fraction or truncated decimal) fits <=5 chars (positive) or <=6 chars (negative); list accepted forms (fraction and decimal equivalent if both grid-legal); no irrational, no mixed number, no symbol",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "option-ordering-parallelism",
+      "applies_to": "MC",
+      "check": "numeric options sorted ascending; expression options share identical structural form (all factored, all expanded, all radical); breaking parallelism leaks the key",
+      "on_fail": "repair"
+    },
+    {
+      "id": "domain-restriction-present",
+      "applies_to": "all",
+      "check": "if stimulus involves radicals (require x>0), rational expressions with denominators (require x != value), or rational exponents over non-positive domains, assert a domain clause is present in the stem or introduced with 'where x > 0'",
+      "on_fail": "repair"
+    },
+    {
+      "id": "archetype-audit",
+      "applies_to": "MC",
+      "check": "reproduce each distractor's declared error path computationally; confirm it yields that distractor value (the archetype label is real, not post-hoc); confirm per-tier archetype proportions across a batch hit target weights within 10pp",
+      "on_fail": "flag"
+    },
+    {
+      "id": "rubric-tier-match",
+      "applies_to": "all",
+      "check": "score all 7 knobs (0/1/2), sum; check overrides; assert assigned tier == slot target tier; reconcile any mismatch by trusting failure-layer read over raw step count; re-check after any parameter change",
+      "on_fail": "flag"
+    },
+    {
+      "id": "near-miss-hard-gate",
+      "applies_to": "hard",
+      "check": "for any item assigned Hard: confirm at least one distractor is a near-miss OC (right method, one carried error, clean final-looking value) that can be rejected only by re-deriving, not by recognizing the method or re-reading the stem",
+      "on_fail": "flag"
+    },
+    {
+      "id": "irrational-forces-mc",
+      "applies_to": "all",
+      "check": "if the natural answer is irrational (sqrt(6), pi, etc.), assert format = MC; SPR flag = FALSE",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "roman-numeral-budget",
+      "applies_to": "all",
+      "check": "count of Roman-numeral 'I/II only / Neither I nor II' items in any batch of 70 <= 1 (target ~1.4%)",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. EEAX-001" },
+    { "field": "skill_family", "notes": "one of: Linear Manipulation / Factoring / Multiplication-Expansion / Rational-Form-Rewrites / Exponents-Radicals" },
+    { "field": "type_tag", "notes": "one of the 21 type_taxonomy tags" },
+    { "field": "tier", "notes": "Easy / Medium / Hard" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "difficulty_score", "notes": "0-14 from 7-knob rubric" },
+    { "field": "p_band", "notes": ">=0.70 / 0.45-0.69 / 0.20-0.44" },
+    { "field": "stimulus", "notes": "expression or equation (plain text or LaTeX)" },
+    { "field": "stem" },
+    { "field": "domain_restriction", "notes": "e.g. x>0, x!=-7, or blank" },
+    { "field": "shortcut_class", "notes": "CRACK-x1 / CRACK-x0COLL / TEDIOUS-MULTIVAR / TEDIOUS-RADICAL / SUB-AS-METHOD / SPR-RESIST" },
+    { "field": "option_A", "notes": "MC only; blank for SPR" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC: letter A-D; SPR: the answer value" },
+    { "field": "key_canonical", "notes": "sympy-parseable form of the answer" },
+    { "field": "optA_arch", "notes": "PU / AC / OO / OC / KEY" },
+    { "field": "optB_arch" },
+    { "field": "optC_arch" },
+    { "field": "optD_arch" },
+    { "field": "spr_gridable", "notes": "TRUE / FALSE / NA" },
+    { "field": "grid_entry", "notes": "canonical SPR entry string or NA" },
+    { "field": "verify_status", "notes": "PASS or list of failed check IDs" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 33,
+      "medium_pct": 30,
+      "hard_pct": 37
+    },
+    "format_split": "61 MC + 9 SPR (87/13). SPR by tier: 0 Easy, 5 Medium, 4 Hard. SPR never Easy by rule. Equivalence-key items always MC (cannot grid an expression). Numeric-key types (coefficient-matching, find-k, rational-exp-solve, factor-cubic) are SPR-eligible.",
+    "anchors": [
+      "1.1 (x+5)+(2x-3) -> combine-like-terms -> score~0 -> Easy",
+      "1.7 2a^2(a+3) -> distribute-monomial -> score~1 -> Easy (term count=1, only risk is a slip)",
+      "1.14 add two polynomials (r^3+5r^2+7)+(r^2+8r+12) -> score~2 -> Easy (proof term-count != difficulty)",
+      "1.12 256w^2-676 -> DOS with non-obvious roots 16w,26 -> score~4 -> Medium (fails at recognition)",
+      "1.18 x^2+3x-40 -> factor-trinomial-a1 -> score~4 -> Medium (fails at root search)",
+      "2.15 2x^2+5x-12 = (2x-3)(x+k) find k -> SPR -> score~5 -> Medium (factor with leading coeff + select target)",
+      "2.11 x^2+6x+4 -> complete-the-square (x+3)^2-5 -> score~5 -> Medium/Hard border",
+      "3.3 2/(x-2)+3/(x+5) = (rx+t)/((x-2)(x+5)), find rt -> score~8 -> Hard (near-miss rt vs r+t)",
+      "2.9 x^2=a+b, y^2=a+c -> (x^2-y^2)^2 = (b-c)^2 -> score~9 -> Hard (insight cancellation then square)",
+      "2.17 (1-p)(1+p+p^2+p^3+p^4+p^5+p^6) -> 1-p^7 -> score~10 -> Hard (telescoping, near-zero arithmetic)",
+      "3.6 (x^2-c)/(x-b)=x+b => c=b^2; which value of c -> score~10 -> Hard (reasoning, near-zero computation)",
+      "3.1 (ax+3)(5x^2-bx+4)=20x^3-9x^2-2x+12, find ab -> score~11 -> Hard (expand + 2-eq system + multiply)"
+    ],
+    "hard_engines": [
+      "coefficient-matching with product ab: expand product -> match x^3 and x^2 coefficients -> solve system for a,b -> compute ab; near-miss OC = correct a,b but adds instead of multiplies",
+      "rational-expression-add asking rt: combine over LCD -> read r,t -> compute product; near-miss OC = r+t instead of rt",
+      "substitute-and-expand (pv-2p+v type): multi-stop chain; near-miss OC = stopped one step before final collection",
+      "rational-exponents-negative-two-variables: distribute x^-p y^q over binomial; TEDIOUS-MULTIVAR suppresses substitution; near-miss PU = dropped factor on one term",
+      "perfect-square-then-DOS: two stacked recognitions; near-miss AC = stopped at (x+a)^2 after first recognition, never reached DOS",
+      "rational-expression-simplify (cubic/quadratic): two factorings required; near-miss PU = dropped surviving linear factor after cancellation",
+      "special-product-pattern (telescoping): brute-force is the trap; off-by-one exponent OC is the plurality distractor",
+      "polynomial-division: quotient + remainder/(x-h); near-miss OC = correct quotient, wrong remainder sign or magnitude",
+      "coefficient-matching with decimal GCF: 0.36x^2+... = a(4x^2+...); recognition that a = 0.09; near-miss OC = grabbed 0.36 (the visible coefficient) as the answer"
+    ]
+  }
+}

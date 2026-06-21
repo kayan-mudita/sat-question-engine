@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "id": "adv-nonlinear-functions",
+    "subsection": "Nonlinear Functions",
+    "domain": "Advanced Math",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 110,
+    "scope_guard": "Function behavior: vertex/standard/factored/exponential form, intercepts/zeros, end behavior, transformations, graph/table matching. NOT nonlinear equation-solving for its own sake, no trig, no probability.",
+    "item_code_prefix": "NF"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Steps (structural recoveries, not arithmetic ops)",
+        "score_0": "1 operation — one substitution or one direct feature read",
+        "score_1": "2 ops — recover a hidden feature (factor, multiplier, vertex, meaning) then act",
+        "score_2": "3+ ops or a multi-stage chain (solve param → evaluate → interpret)"
+      },
+      {
+        "name": "Abstraction",
+        "score_0": "all numeric; base/exponent/coefficient are given constants",
+        "score_1": "numeric plus a rate/factor/unit that must be converted (percent→factor, months→years)",
+        "score_2": "literal parameters (a, b, c, r) in place of numbers; fully symbolic or unknown-direction"
+      },
+      {
+        "name": "Framing",
+        "score_0": "bare mathematical statement or equation, no context",
+        "score_1": "one light sentence of context (height, population, revenue) with a single mapping",
+        "score_2": "dense multi-sentence scenario; meaning must be extracted and mapped before computing"
+      },
+      {
+        "name": "Planted trap (distractor quality)",
+        "score_0": "no fluent trap; distractors are obvious Miscalculation or Opposite-Op of a simple step",
+        "score_1": "one fluent lure — a Partial-Understanding stop-early or an Attractive-Confusion grab of a visible number",
+        "score_2": "path-complete distractors — each finishes a rival fluent path; OR hidden unit conversion in exponent; OR Opposite-Op inversion; OR Neither/None/Zero closure requiring a general argument"
+      },
+      {
+        "name": "Verification demand",
+        "score_0": "answer is self-evident or plug-and-check trivial",
+        "score_1": "one verification check resolves it (back-substitute, graph-and-read in Desmos)",
+        "score_2": "answer resists estimation (large, fractional, sign-sensitive, negative-parameter flip); OR needs a must-be-true general argument; OR Desmos returns the wrong thing because the task is interpretive/structural"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item is fully Desmos-solvable (graph→read vertex/zero/intercept on a numeric function) regardless of lever score",
+        "action": "cap at Easy; re-engineer for Medium/Hard by adding literal parameters, interpret framing, or equivalent-form selection"
+      },
+      {
+        "condition": "unit conversion is buried in the exponent (annual→monthly, daily→2-day, per-100-units) with no surface cue",
+        "action": "floor at Hard regardless of lever sum"
+      },
+      {
+        "condition": "item requires solving a parameter first using a⁰=1 or an embedded-constant equation, then evaluating",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "Roman-numeral I/II/Neither item where the answer is 'Neither' and both statements require independent evaluation of a symbolic claim",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "reconstruct a quadratic from a symmetric table or two data points, then evaluate far from the data",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "intended-Hard item is fully Desmos/back-sub cheatable (numeric parameters, direct-value ask)",
+        "action": "convert to SPR or add literal parameter layer; do not label Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "interpret-coefficient",
+      "weight_pct": 12,
+      "per_batch_20": "2-3",
+      "definition": "identify the real-world meaning of a coefficient, initial value (N₀), or growth/decay base in a function model; no computation required beyond recognizing what x=0 gives or what the multiplier does per period",
+      "tier_range": "Medium",
+      "shell_ref": "interpret-coefficient"
+    },
+    {
+      "tag": "interpret-value",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "given f(k) ≈ V, identify the best contextual reading: k units after start, value ≈ V — distinguishing from 'increased by V' or 'V times prior'",
+      "tier_range": "Medium",
+      "shell_ref": "interpret-value"
+    },
+    {
+      "tag": "growth-decay-factor",
+      "weight_pct": 9,
+      "per_batch_20": "2",
+      "definition": "given a percent change per period, identify the correct base/factor (1+r or 1−r); or given a model, identify the percent change — one hidden recovery from percent to multiplier",
+      "tier_range": "Medium",
+      "shell_ref": "growth-decay-factor"
+    },
+    {
+      "tag": "exp-model-build",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "choose or write the correct exponential function modeling a scenario (initial value N₀, rate r, variable exponent); distractors confuse bare rate with factor, swap growth/decay, or misplace initial value",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "exp-model-build"
+    },
+    {
+      "tag": "yint-compute",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "given a polynomial or exponential equation, find the y-intercept by substituting x=0; key is the constant term or initial coefficient",
+      "tier_range": "Easy",
+      "shell_ref": "yint-compute"
+    },
+    {
+      "tag": "yint-read",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "read the y-intercept off a supplied graph; distractors offer the asymptote value, a coordinate swap, or a neighboring gridline value",
+      "tier_range": "Easy",
+      "shell_ref": "yint-read"
+    },
+    {
+      "tag": "eval-poly",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "evaluate a polynomial (quadratic or cubic) at a given numeric input; single substitution and simplification",
+      "tier_range": "Easy",
+      "shell_ref": "eval-poly"
+    },
+    {
+      "tag": "eval-exp",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "evaluate an exponential function c·bˣ at a given x; distractors drop the coefficient or treat the exponent as a factor",
+      "tier_range": "Easy",
+      "shell_ref": "eval-exp"
+    },
+    {
+      "tag": "vertex-roots",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "find the x-coordinate of the vertex (axis of symmetry) from the factored form (x+p)(x−q) by taking the midpoint of the two roots",
+      "tier_range": "Medium",
+      "shell_ref": "vertex-roots"
+    },
+    {
+      "tag": "vertex-form-read",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "read the vertex location or minimum/maximum value directly from a(x−h)²+k vertex form; key is h (location) or k (value); distractors confuse h with k or sign",
+      "tier_range": "Medium",
+      "shell_ref": "vertex-form-read"
+    },
+    {
+      "tag": "xint-factored",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "find an x-intercept from a factored polynomial — set a factor to zero; distractors offer wrong sign or the product of roots",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "xint-factored"
+    },
+    {
+      "tag": "interpret-yint",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "interpret what the y-intercept of a contextual model represents (level at start, x=0 condition); distractors confuse with minimum, endpoint, or rate",
+      "tier_range": "Medium",
+      "shell_ref": "interpret-yint"
+    },
+    {
+      "tag": "table-to-form",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "from a table of (x, y) values (e.g., geometric ratio or integer zeros), identify the matching function form; requires recovering the ratio or factoring from data",
+      "tier_range": "Medium",
+      "shell_ref": "table-to-form"
+    },
+    {
+      "tag": "form-to-graph",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "given a function equation, identify the correct graph; key discriminators are opening direction, vertex location, zeros, y-intercept, and asymptote",
+      "tier_range": "Medium",
+      "shell_ref": "form-to-graph"
+    },
+    {
+      "tag": "unit-scaling-exp",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "rewrite an exponential model given in one time unit into a different unit (annual→monthly, yearly→quarterly, per-2-days); the exponent must be scaled by dividing, not multiplying",
+      "tier_range": "Hard",
+      "shell_ref": "unit-scaling-exp"
+    },
+    {
+      "tag": "param-solve-eval",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "use a given condition (f(0)=p, f(k)=q, or a⁰=1) to solve for an unknown parameter, then evaluate the function at a new input; two-step with no surface cue on which step to do first",
+      "tier_range": "Hard",
+      "shell_ref": "param-solve-eval"
+    },
+    {
+      "tag": "equivalent-form",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "choose which equivalent algebraic rewrite displays a named feature (minimum value, y-intercept, a specific coefficient or base) as a literal constant; all options graph identically — Desmos-proof",
+      "tier_range": "Hard",
+      "shell_ref": "equivalent-form"
+    },
+    {
+      "tag": "three-point-solve",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "reconstruct a quadratic from a table with axis-of-symmetry structure (or three explicit points with d(0)=0); solve for coefficients, then evaluate at a far-out input — SPR preferred",
+      "tier_range": "Hard",
+      "shell_ref": "three-point-solve"
+    },
+    {
+      "tag": "decay-condition",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "given P=P₀(1+r)^y decreasing each period, identify the constraint on r; answer is an interval (−1<r<0), so MC only",
+      "tier_range": "Medium",
+      "shell_ref": "decay-condition"
+    },
+    {
+      "tag": "area-quadratic",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "DRIFT: rectangle/triangle area given as a product of linear dimensions; solve the resulting quadratic, pick the positive dimension — retained corpus drift, tagged drift",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "area-quadratic"
+    },
+    {
+      "tag": "geom-sequence",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "exponential/geometric process (bouncing ball, doubling bacteria); identify a value at a specific step or the step that reaches a target; off-by-one indexing is the core trap",
+      "tier_range": "Hard",
+      "shell_ref": "geom-sequence"
+    },
+    {
+      "tag": "param-condition",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "given structural constraints on a quadratic (opens up, vertex<0, symmetry axis fixed), test two statements (I: c<0; II: a≥1) and return I only / II only / I and II / Neither — Desmos-proof closed-set reasoning",
+      "tier_range": "Hard",
+      "shell_ref": "param-condition"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+      "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch",
+      "P": "Partial Understanding — stop a step early or apply a correct idea incompletely: return the rate not the factor, the x-coordinate not the y-value, the intermediate not the final answer",
+      "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer"
+    },
+    "per_tier_proportions": {
+      "easy": { "M": 45, "O": 21, "P": 18, "A": 15 },
+      "medium": { "M": 27, "O": 25, "P": 24, "A": 25 },
+      "hard": { "M": 41, "O": 30, "P": 19, "A": 10 }
+    },
+    "design_implication": "Opposite-Operation is the primary difficulty scaler: its share rises monotonically (21→25→30%). Hard items lean on path-complete Opposite-Op distractors (decay-for-growth, divide-for-multiply in exponent, Neither-for-I-only). Attractive-Confusion caps at Medium and collapses at Hard because derived answers leave no visible number to grab. Easy items are dominated by Miscalculation (the only failure mode is a slip). To push an item from Medium to Hard, add a structural inversion distractor; never rely on Attractive-Confusion alone above Medium."
+  },
+  "shells": [
+    {
+      "tag": "eval-exp",
+      "formats": ["MC"],
+      "params": "f(x)=c(b^x); a in {2,3}, c small int, x_ask in {2,3}; 4 distinct options",
+      "stem_template": "The function f is defined by f(x) = c(b^x). What is the value of f(a)?",
+      "key": "c * b^a",
+      "distractors": {
+        "P": "b^a (drop coefficient c)",
+        "M": "c * b * a (treat exponent as factor)",
+        "M2": "(c*b)^a (fuse coefficient into base)"
+      }
+    },
+    {
+      "tag": "eval-poly",
+      "formats": ["MC", "SPR"],
+      "params": "f(x)=x^n + k; n in {2,3}; x_ask small positive int; k>0; 4 distinct options",
+      "stem_template": "The function f is defined by f(x) = x^n + k. What is the value of f(a)?",
+      "key": "a^n + k",
+      "distractors": {
+        "M": "a*n + k (power as product)",
+        "O": "a^n - k (sign flip on constant)",
+        "M2": "(a+k)^n (absorb k into base)"
+      }
+    },
+    {
+      "tag": "yint-compute",
+      "formats": ["SPR", "MC"],
+      "params": "y = x^2 + k (or c*b^x with stated domain); ask y-int (0,y); key = k (or c); fits SPR char budget",
+      "stem_template": "The y-intercept of the graph of y = [equation] in the xy-plane is (0, y). What is the value of y?",
+      "key": "k (or c for exponential)",
+      "distractors": {
+        "P": "linear coefficient (e.g., the x-coefficient if standard form)",
+        "A": "one of the zeros of the function",
+        "M": "k - 1 (off-by-one slip)"
+      }
+    },
+    {
+      "tag": "yint-read",
+      "formats": ["MC", "SPR"],
+      "params": "graph of nonlinear function with y-int at integer; asymptote or nearby gridline available as trap; one clear integer crossing at x=0",
+      "stem_template": "The graph of the [exponential/polynomial] function f is shown, where y = f(x). The y-intercept of the graph is (0, y). What is the value of y?",
+      "key": "y-value where curve crosses x=0 axis",
+      "distractors": {
+        "O": "asymptote value (confuses with horizontal limit)",
+        "O2": "swapped coordinate — returns (y, 0) as if x-intercept",
+        "A": "nearest gridline integer (misread by one unit)"
+      }
+    },
+    {
+      "tag": "interpret-coefficient",
+      "formats": ["MC"],
+      "params": "f(x) = N0*(b)^x with x periods after anchor T; ask meaning of N0 or the base b; domain constraint given",
+      "stem_template": "The function f(x) = N0*(b)^x gives [context], where x is [unit] after [anchor T], and 0 <= x <= D. Which of the following is the best interpretation of the [number N0 / statement 'f(k) is approximately equal to V'] in this context?",
+      "key": "N0 = level at start (x=0), time T; or f(k)=V means V units at k periods after T",
+      "distractors": {
+        "P": "amount of increase per period (confuses level with change)",
+        "P2": "percent increase per period (confuses factor with rate)",
+        "A": "value at the endpoint x=D (grabs the visible end-value)"
+      }
+    },
+    {
+      "tag": "interpret-value",
+      "formats": ["MC"],
+      "params": "f(k) ≈ V in context; ask best interpretation; one option is 'k periods after start, value ≈ V'; traps are 'increased by V', 'V times prior', 'value is k'",
+      "stem_template": "The function f(x) = [model] gives [context]. What is the best interpretation of the statement 'f(k) is approximately equal to V' in this context?",
+      "key": "k [units] after [start], the [quantity] is approximately V",
+      "distractors": {
+        "O": "the quantity increased by V total — confuses level with net change",
+        "P": "the quantity is V times the prior period value — confuses factor with level",
+        "A": "it is k percent greater than the prior value — grabs k as a rate"
+      }
+    },
+    {
+      "tag": "interpret-yint",
+      "formats": ["MC"],
+      "params": "contextual quadratic or exponential y=f(x) where x=0 has a clear real-world meaning (time=0, months=0); y-int is NOT the minimum or endpoint",
+      "stem_template": "The [function/equation] models [context], where x is [quantity] and 0 <= x <= B. Which of the following is the best interpretation of the y-intercept of the graph of this equation in the xy-plane?",
+      "key": "the [output] at [x=0 condition, e.g. 'at the end of May 2012' or 'when motion started']",
+      "distractors": {
+        "A": "the minimum value of the function (vertex confusion)",
+        "A2": "the value at the other endpoint x=B",
+        "O": "the value is 0 at the start (inverts — puts the output at the input slot)"
+      }
+    },
+    {
+      "tag": "growth-decay-factor",
+      "formats": ["MC"],
+      "params": "scenario: changes by r% per period; r in {2,3,4,10,15,20,25}; factor = 1 ± r/100; options cover bare rate, 1+r, 1-r, and 1±r/100; growth vs decay sets the sign",
+      "stem_template": "The [context] changes by r% each [period]. Which of the following is the [base / value of a] in the function [f(x)=N0*a^x] that models this situation?",
+      "key": "1 + r/100 (growth) or 1 - r/100 (decay)",
+      "distractors": {
+        "P": "r/100 (bare rate, drops the '1 +')",
+        "O": "1 - r/100 when growth was intended (wrong direction)",
+        "M": "1 + r (misplaces decimal — treats 4 as 4.0 not 0.04)"
+      }
+    },
+    {
+      "tag": "exp-model-build",
+      "formats": ["MC"],
+      "params": "N0 given at t=0; r% change each period; ask which function; options vary initial value placement, factor direction, and exponent form",
+      "stem_template": "Which of the following functions models [context], where x is [unit] after [anchor] and [N0] is the [initial quantity]?",
+      "key": "N0*(1 ± r/100)^x",
+      "distractors": {
+        "P": "N0*(r/100)^x — uses bare rate as base (drops the '1 +')",
+        "O": "N0*(1 ∓ r/100)^x — growth when decay intended or vice versa",
+        "M": "initial value as base: N0^x (misidentifies structure)"
+      }
+    },
+    {
+      "tag": "xint-factored",
+      "formats": ["MC", "SPR"],
+      "params": "f(x)=(x+p)(x-q) or higher-degree factored form; ask 'an x-intercept' (either root acceptable for SPR); p,q positive integers; 4 distinct options",
+      "stem_template": "If the given function f is graphed in the xy-plane, where y = f(x), what is the x-coordinate of an x-intercept of the graph?",
+      "key": "-p or q (either root satisfies; for SPR, either accepted)",
+      "distractors": {
+        "O": "p (kept sign — sign-flip error on -p root)",
+        "A": "product p*q (grabs the product of roots as if the answer)",
+        "M": "p - q (difference of roots — arithmetic confusion)"
+      }
+    },
+    {
+      "tag": "vertex-roots",
+      "formats": ["MC", "SPR"],
+      "params": "f(x)=(x+p)(x-q); vertex x-coord = (q-p)/2; clean half-integer or integer; p,q distinct positive ints",
+      "stem_template": "The function f is defined by f(x) = (x+p)(x-q). For what value of x does f(x) reach its minimum [or maximum]?",
+      "key": "(q-p)/2 (midpoint of roots -p and q)",
+      "distractors": {
+        "M": "q - p (sum of |roots|, forgot to halve)",
+        "P": "one root: q (stop at finding a root, don't average)",
+        "O": "(p-q)/2 (wrong sign on the midpoint)"
+      }
+    },
+    {
+      "tag": "vertex-form-read",
+      "formats": ["MC"],
+      "params": "f(x) = a*(x-h)^2 + k; a<0 (max) or a>0 (min); ask for value of x giving max/min OR ask what vertex represents in context; h and k are integers",
+      "stem_template": "The function f is defined by f(x) = a*(x-h)^2 + k. [For what value of x does f(x) reach its maximum/minimum?] OR [Which is the best interpretation of the vertex of the graph of y=f(x)?]",
+      "key": "h (for location) or k (for value)",
+      "distractors": {
+        "A": "k when asked for location (confuses value with input)",
+        "A2": "-h when asked for location (wrong sign on h — ignores the subtraction convention)",
+        "A3": "a when asked for either (grabs the leading coefficient)"
+      }
+    },
+    {
+      "tag": "table-to-form",
+      "formats": ["MC"],
+      "params": "table with 3-4 rows showing geometric ratio r<1 (decay) OR integer zeros of a polynomial; options are c*(r^x), c*((1+r)^x), c*((r-1)^x), wrong-shift formula",
+      "stem_template": "The table above gives the values of the function f for some values of x. Which of the following equations could define f?",
+      "key": "c*(r^x) for geometric; (x-r1)(x-r2) for polynomial zeros",
+      "distractors": {
+        "O": "grow when decay shown — base > 1 when table shows decrease",
+        "M": "wrong exponent shift (x+1 instead of x)",
+        "A": "use y-values as zeros (confuses outputs with roots)"
+      }
+    },
+    {
+      "tag": "form-to-graph",
+      "formats": ["MC"],
+      "params": "f(x) = x^2 + k (or similar named form); options differ in opening direction, vertex position, number of zeros; one unique match",
+      "stem_template": "The function f is defined as shown. Which of the following graphs in the xy-plane could be the graph of y = f(x)?",
+      "key": "graph matching opening direction + y-intercept + zero count + vertex location",
+      "distractors": {
+        "O": "opens opposite direction",
+        "P": "correct opening but vertex at origin (drops k)",
+        "M": "V-shape / absolute-value graph (wrong function family)"
+      }
+    },
+    {
+      "tag": "unit-scaling-exp",
+      "formats": ["MC"],
+      "params": "M = M0*(b)^t where t in years; ask model for q quarters (4q = t) or m months (12*t = m); only dividing the exponent is correct",
+      "stem_template": "The function p(t) = [N]*(1.0r)^t models [context] t years after [anchor]. Which of the following functions best models this situation [m months / q quarters] after [anchor]?",
+      "key": "N*(1.0r)^(t/k) where k=12 for months, k=4 for quarters",
+      "distractors": {
+        "O": "N*(1.0r)^(k*t) — multiply not divide (the dominant trap; Opposite-Op on scaling direction)",
+        "P": "N*(1.0r/k)^t — scale the base coefficient not the exponent",
+        "M": "(N/k)*(1.0r)^t — scale the initial value instead"
+      }
+    },
+    {
+      "tag": "param-solve-eval",
+      "formats": ["SPR", "MC"],
+      "params": "h(x) = a^x + b; given h(0)=p (uses a^0=1 => b=p-1) AND a second constraint (e.g., h(1)=q or product a*b=r); solve for a then evaluate at new x; key is clean integer",
+      "stem_template": "The function h is defined by h(x) = a^x + b, where a and b are constants. The graph of y = h(x) passes through (0, p) and [second constraint]. What is the value of [a*b / h(k)]?",
+      "key": "b = p - 1 (from a^0=1); solve a from constraint; evaluate",
+      "distractors": {
+        "P": "stop at b — return p - 1 without finding a",
+        "M": "wrong branch for a (sign or arithmetic slip)",
+        "A": "product of the two given y-values (grabs visible numbers)"
+      }
+    },
+    {
+      "tag": "equivalent-form",
+      "formats": ["MC"],
+      "params": "y = B^(kx+m) or shifted exponential; ask which rewrite displays feature X (y-intercept, max-value coefficient, base for a sub-period) as a literal constant/coefficient; all options graph identically",
+      "stem_template": "Which of the following equivalent forms of the given equation displays the value of [feature] as a constant, a coefficient, or the base?",
+      "key": "the rewrite that isolates the named feature as a standalone literal",
+      "distractors": {
+        "O": "a different rewrite that buries the feature (correct algebra, wrong display)",
+        "M": "an algebra-slip rewrite (incorrect algebra, feature appears to be displayed but with a wrong value)",
+        "M2": "a third rewrite that exposes a different feature than the one asked"
+      }
+    },
+    {
+      "tag": "three-point-solve",
+      "formats": ["SPR"],
+      "params": "quadratic d(t) with d(0)=0 (or c=0) + two symmetric data points (t1, v1) and (2*t* - t1, v1) indicating axis; solve a and b; evaluate at far-out t_ask; key fits SPR budget",
+      "stem_template": "A [quadratic] function d is defined in terms of t, where [d(0)=0], and [d(t1)=v1, d(t2)=v2]. What is the total [quantity], in [units], [at t=t_ask]?",
+      "key": "solve c=0, use symmetry for vertex, find a from v1, evaluate d(t_ask)",
+      "distractors": {
+        "M": "ignore symmetry — use raw data values directly (sign error on a)",
+        "M2": "correct a but arithmetic slip in final evaluation",
+        "A": "nearby attractive round number from the data"
+      }
+    },
+    {
+      "tag": "decay-condition",
+      "formats": ["MC"],
+      "params": "P = P0*(1+r)^y; population decreasing by fixed percent each year; ask which interval r must satisfy",
+      "stem_template": "The population P of a certain city y years after [anchor] is modeled by P = P0*(1+r)^y, where r is a constant. If the population decreases by a fixed percent each year, which of the following must be true?",
+      "key": "-1 < r < 0",
+      "distractors": {
+        "O": "r < -1 (overcorrection — decay but too extreme, not a valid exponential)",
+        "O2": "0 < r < 1 (growth, not decay)",
+        "O3": "r > 1 (strong growth — opposite direction)"
+      }
+    },
+    {
+      "tag": "area-quadratic",
+      "formats": ["MC", "SPR"],
+      "params": "DRIFT: rectangle area A = L*W where L = W + k or L = 2W; solve quadratic, pick positive dimension; integer roots; one positive physical answer",
+      "stem_template": "A [rectangle/triangle] has [dimension relation]. If the [area] is [A] square [units], what is the [width/height], in [units]?",
+      "key": "positive root of the quadratic (negative root is physically invalid)",
+      "distractors": {
+        "P": "negative root (valid mathematically, invalid in context)",
+        "P2": "the other dimension (finds width when asked for length)",
+        "A": "the area value reused as a dimension"
+      }
+    },
+    {
+      "tag": "geom-sequence",
+      "formats": ["MC", "SPR"],
+      "params": "geometric process: start S0, ratio r (½ or 2); ask value between kth and (k+1)th step OR which step/day reaches target T; off-by-one indexing is the core engine",
+      "stem_template": "[Context: bouncing ball / doubling bacteria]. [What is the maximum height between the kth and (k+1)th bounce?] OR [On which day does the count reach T?]",
+      "key": "S0 * r^k (for value); 1 + log_{1/r}(S0/T) (for day, with index-1 start)",
+      "distractors": {
+        "P": "off-by-one: return S0*r^(k-1) or wrong day index",
+        "M": "wrong power of 2 / wrong ratio application",
+        "M2": "exponent/index confusion (swaps which quantity is the exponent)"
+      }
+    },
+    {
+      "tag": "param-condition",
+      "formats": ["MC"],
+      "params": "f(x)=ax^2+4x+c, opens upward (a>0), vertex at (h,k) with k<0, f(-9)=f(3) pins symmetry axis at x=-3 so h=-3 and a=determinate but not necessarily >=1; test I: c<0 and II: a>=1",
+      "stem_template": "In the given quadratic function, a and c are constants. The graph of y=f(x) is a parabola that opens upward and has a vertex at (h,k), where h and k are constants. If k<0 and [symmetry condition], which of the following must be true? I. c<0 II. a>=1 A. I only B. II only C. I and II D. Neither I nor II",
+      "key": "Neither I nor II (a is determinate but can be <1; c is h^2*a-... sign is undetermined)",
+      "distractors": {
+        "O": "I only (wrong — c sign is not pinned by vertex-below-x-axis alone)",
+        "O2": "II only (wrong — a is determinate but the constraint a>=1 is not guaranteed)",
+        "O3": "I and II (wrong — neither statement is necessarily true)"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "81:19",
+    "difficulty_mix": "15:57:27",
+    "spr_placement": "SPR concentrated in the harder tail: ~43% of SPR items are Hard vs ~24% of MC; cluster SPR in Hard (param-solve-eval, three-point-solve, factored-constant, geom-sequence); allow 1-2 SPR in Medium (yint-compute, vertex-formula, xint-factored); minimize SPR in Easy (1 only, e.g. eval-radical)",
+    "constraints": [
+      "exactly 4 options A–D with exactly one key for MC; one accepted numeric value (plus equivalent gridded forms) for SPR",
+      "no trig, no probability, no systems-solving as the primary task, no purely linear content",
+      "numeric options ordered ascending (or all descending); expression/equation options ordered by structural similarity",
+      "every variable/unit/domain defined in-stem; restricted domains stated explicitly (e.g., 0 <= x <= 10)",
+      "commas in displayed numbers (20,000) but never in SPR grid entries; no $ or units inside gridded keys",
+      "SPR keys must be single clean values: integer, short terminating decimal, or clean fraction; not a point, interval, irrational, or oversized (>5 char positive, >6 char with minus)",
+      "interpretation items use 'is approximately equal to' language per CB convention",
+      "Roman-numeral items: options must be 'I only / II only / I and II / Neither I nor II'",
+      "NOT/EXCEPT items: set in caps; exactly one option is the non-member",
+      "DRIFT items (area-quadratic, formula-quadratic, word-quadratic) must be tagged drift in strand field; do not purify them out"
+    ],
+    "default_blueprint": "22 items: 17 MC / 5 SPR; E5 / M11 / H6; strands: interpretation 4–5 items (spread across exp and vertex families), exponential modeling 4–5, intercepts/zeros 4, vertex/form 4, graph/table matching 2–3, unit-scaling or equivalent-form 1–2, drift 1. SPR placed at: 1 Easy (yint-compute or xint-factored), 2 Medium (vertex-formula or three-point boundary), 2 Hard (param-solve-eval + three-point-solve or geom-sequence). Per-tier distractor targets: Easy 15 slots ~ M7/O3/P3/A2; Medium 33 slots ~ M9/A8/O8/P8; Hard 18 slots ~ M7/O5/P4/A2."
+  },
+  "phrasing_library": [
+    "The function f is defined by f(x) = [equation].",
+    "For the function f defined above, what is the value of f([a])?",
+    "The function f is defined by the given equation.",
+    "The graph of y = f(x) is shown in the xy-plane.",
+    "Which of the following could be the graph of y = f(x)?",
+    "The [quadratic/exponential] function graphed above models [context].",
+    "What is the y-intercept of the graph shown?",
+    "The y-intercept of the graph of y = [equation] in the xy-plane is (0, y). What is the value of y?",
+    "If the given function f is graphed in the xy-plane, where y = f(x), what is the x-coordinate of an x-intercept of the graph?",
+    "For what value of x does f(x) reach its minimum [maximum]?",
+    "Which of the following is the best interpretation of the statement 'f([k]) is approximately equal to [V]' in this context?",
+    "Which of the following is the best interpretation of [the y-intercept / the number N0 / the vertex] of the graph in this context?",
+    "Which equation best represents this situation, where [variables defined]?",
+    "Which of the following functions models [context]?",
+    "Which of the following equivalent forms of the given equation displays the value of [feature] as a constant, a coefficient, or the base?",
+    "Which of the following must be true? [I. statement / II. statement] A. I only B. II only C. I and II D. Neither I nor II",
+    "Which of the following is NOT an x-intercept of the graph of the function in the xy-plane?",
+    "The table above gives [some/selected] values of x and their corresponding values of [f(x) / y]. Which of the following [equations/graphs] could represent the relationship?",
+    "According to the model, which of the following is closest to [quantity at time T]?",
+    "What is the minimum value of the given function?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift: area-quadratic, formula-quadratic (KE=½mv²), and word-quadratic (product of two ints) items appear in the source corpus at ~Med weight — include 1 per large batch and tag them 'drift'; do not purify.",
+    "Interpretation items are intrinsically Desmos-immune: Desmos returns the number but never its meaning; all four options must be plausible English readings of the same math statement — do not introduce a computation option.",
+    "Equivalent-form items: all four options must graph identically in Desmos so graphing gives no information; the discriminator is which form isolates the named feature as a literal constant.",
+    "Unit-scaling-exp: the only correct move is dividing the exponent (b^(t/k)); multiplying (b^(kt)) and scaling the base or coefficient are the standard wrong paths — all four must be structurally distinct.",
+    "Decay-condition answer is an interval, so it must stay MC; do not attempt SPR for interval answers.",
+    "Vertex-from-roots uses midpoint of roots, not sum; the 'sum without halving' distractor must be present (dominant P trap in corpus).",
+    "For geom-sequence items, define start-index precisely in the stem (dropped from height of H, bounces on hit); off-by-one is the primary engine.",
+    "Graph-description convention for figure-bearing items: label axes with units, mark O at origin, arrows on axes; asymptotes implied by curve behavior, not labeled.",
+    "Do not introduce new off-strand topics: no trigonometry, no statistics, no systems of equations as the main ask, no probability."
+  ],
+  "avoid_list": [
+    "Reproducing real published SAT items verbatim",
+    "None/All of the above; Both A and C; combined-letter options",
+    "Negative-stem EXCEPT items unless one option is explicitly the non-member (allowed with CAPS NOT)",
+    "More than one correct option or a distractor that equals the key after simplification",
+    "SPR with an ordered-pair, interval, inequality, irrational, non-real, or oversized answer",
+    "SPR with units, $, % or commas in the gridded value",
+    "SPR with a mixed-number answer (convert to improper fraction or decimal)",
+    "SPR for decay-condition (interval answer) or vertex-location (ordered-pair ask) items",
+    "Desmos-trivial items labeled Medium or Hard: any item where graphing and reading the feature takes <30 s on a numeric function must be re-engineered or labeled Easy",
+    "Attractive-Confusion-only Hard items: A-dominant distractors cap at Medium; Hard must have Opposite-Op or path-complete traps",
+    "Purifying the retained drift shells: area-quadratic/formula-quadratic/word-quadratic are authentic corpus content",
+    "New off-strand topics not in source: trig functions, probability, multi-variable linear systems, statistics",
+    "Student-facing worked solutions in any export",
+    "Unverified items: every item must pass blind-solve, key-match, distractor-trace, uniqueness, distinctness, SPR-grid, Desmos-resistance, tier, and surface-convention checks before shipping"
+  ],
+  "verification_rules": [
+    {
+      "id": "blind-solve",
+      "applies_to": "all",
+      "check": "independently re-solve from the stem without consulting the stated key; confirm computed answer equals the stated key value/letter",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-trace",
+      "applies_to": "MC",
+      "check": "for each distractor, trace the exact wrong path (name the error); confirm it matches the assigned archetype (M/O/P/A) and is a plausible end-state a student could reach; replace any no-path distractor",
+      "on_fail": "repair"
+    },
+    {
+      "id": "uniqueness",
+      "applies_to": "MC",
+      "check": "no distractor equals the key after simplification; no distractor is also correct under any reasonable reading of the stem; for 'an x-intercept' items, only one listed root is a valid answer or stem says 'an'",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distinctness",
+      "applies_to": "MC",
+      "check": "all four options are distinct after algebraic simplification",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "spr-grid-validity",
+      "applies_to": "SPR",
+      "check": "key is a single clean value; positive answer ≤5 chars, negative ≤6 chars including minus sign; not a pair/interval/irrational/complex; no unit/symbol/comma; accepted-answer set defined including equivalent fraction and rounded decimal forms",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "desmos-resistance",
+      "applies_to": "all",
+      "check": "can a student reach the key by graphing or typing the equation into Desmos in under 30 seconds? If yes and target tier >= Medium, re-engineer (add literal parameter, reframe as interpretation, convert to equivalent-form, or convert to SPR) or relabel Easy",
+      "on_fail": "flag"
+    },
+    {
+      "id": "tier-check",
+      "applies_to": "all",
+      "check": "score all five levers (0/1/2 each) and apply overrides; sum <= 3 must match Easy slot, 4-6 Medium, 7-10 Hard; if tier score and slot target disagree, re-examine Steps and Planted-trap levers first",
+      "on_fail": "flag"
+    },
+    {
+      "id": "option-ordering",
+      "applies_to": "MC",
+      "check": "numeric options monotone ascending; equation/expression options parallel in form and equal in visual length; no option is shape-isolated from the others",
+      "on_fail": "repair"
+    },
+    {
+      "id": "interpret-uniqueness",
+      "applies_to": "interpret-coefficient",
+      "check": "exactly one option is a true statement about the meaning of the named value in context; the other three are false readings (confuse level with change, factor with rate, input with output)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "roman-numeral-closure",
+      "applies_to": "param-condition",
+      "check": "each statement I and II is independently evaluated as T or F; the four options cover all four T/F combinations; the key is the correct T/F assignment; the 'Neither' distractor is reachable if a student conflates the two conditions",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "unit-scaling-exponent-only",
+      "applies_to": "unit-scaling-exp",
+      "check": "only dividing the exponent by k (b^(t/k)) is correct; confirm the O-distractor (multiply: b^(kt)) and P-distractor (scale base: (b/k)^t) are structurally distinct from the key and from each other",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "spr-accepted-forms",
+      "applies_to": "SPR",
+      "check": "for keys that are fractions, list the fraction form AND each acceptable truncated/rounded decimal; for repeating decimals, list both truncated and rounded versions; engine must accept all listed forms",
+      "on_fail": "repair"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. NF-001" },
+    { "field": "strand", "notes": "intercepts_zeros / vertex_form / exp_growth_decay / end_behavior_graph / transformations / drift" },
+    { "field": "type_tag", "notes": "taxonomy tag from type_taxonomy" },
+    { "field": "tier", "notes": "E / M / H" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "desmos_resistance", "notes": "LOW / MED / HIGH / VERY HIGH" },
+    { "field": "lever_score", "notes": "integer 0-10 (sum of five levers)" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "letter A-D for MC; dash for SPR" },
+    { "field": "key_value", "notes": "the correct value or expression" },
+    { "field": "accepted_answers", "notes": "SPR accepted set including fraction and rounded decimals; blank for MC" },
+    { "field": "archetype_map", "notes": "e.g. A=O; C=A; D=M — internal QA only, not student-facing" },
+    { "field": "verified", "notes": "Y once all verification_rules pass" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 15,
+      "medium_pct": 57,
+      "hard_pct": 27
+    },
+    "format_split": "89 MC / 21 SPR across the 110-item corpus; SPR skews hard (43% of SPR are Hard vs 24% of MC); for a single operational form rebalance to ~23% Easy / ~50% Medium / ~27% Hard",
+    "anchors": [
+      "f(x)=2(3^x), find f(2) → 18: levers 0/0/0/1/0 = 1 → Easy",
+      "f(x)=4+sqrt(x), find f(144) → 16: levers 0/0/0/1/0 = 1 → Easy",
+      "y-intercept of y=x^2+31 → 31: levers 0/0/0/0/0 = 0 → Easy",
+      "f(x)=270(0.1)^x, find f(0) → 270: levers 0/0/0/1/0 = 1 → Easy",
+      "4% annual increase → growth factor 1.04: levers 0/1/1/1/1 = 4 → Medium",
+      "f(x)=(x+9)(x-1), vertex x-coord → -4 (midpoint): levers 1/1/0/1/1 = 4 → Medium",
+      "interpret y-intercept of height-vs-time parabola → 'height when started': levers 0/0/1/1/1 = 3-4 → Medium",
+      "annual model p(t)=90000(1.06)^t per month: levers 1/2/1/2/1 = 7 → Hard",
+      "reconstruct quadratic from symmetric table, evaluate at 0: levers 2/1/1/1/2 = 7 → Hard",
+      "param-condition f(x)=ax^2+4x+c, Neither: levers 2/2/1/2/2 = 9 → Hard",
+      "unit-scaling '70% every 2 days': levers 1/1/1/2/1 = 6 → Medium/Hard boundary → Hard (override)",
+      "equivalent-form I/II Neither (3.15, 3.38): levers 2/2/1/2/2 = 9 → Hard"
+    ],
+    "hard_engines": [
+      "Unit-scaling exponent (annual→monthly/quarterly, per-2-days): student must divide exponent by k; dominant O-trap is multiply by k; corpus items 3.14, 3.30, 2.36, 3.37",
+      "Param-solve-eval with a^0=1 hook: pin b=p-1 first, then constrain a; stop-at-b is the P-trap; corpus items 3.3, 3.5, 3.17, 3.27",
+      "Reconstruct quadratic from symmetric table + far-out evaluation: use symmetry for vertex, solve a from one point; ignoring symmetry is the M-trap; corpus items 3.18, 3.19, 3.20, 3.4",
+      "Equivalent-form / Roman-numeral Neither closed set: all forms graph identically, Desmos-proof; Neither is the answer when both statements fail; corpus items 3.15, 3.28, 3.34, 3.38, 3.36, 3.41",
+      "Hidden model conversion (150% MORE → x2.5 not x1.5; Newton-cooling asymptote; base 1.03 not 0.03): corpus items 3.31, 3.22, 3.23",
+      "Composition / nested abs-value: f(p) then g(result); sign care inside |·|; SPR preferred; corpus items 3.29, 3.21",
+      "Counting/indexing off-by-one in geometric process: which bounce, which day; corpus items 2.15, 3.7",
+      "Algebraic collapse (x^2 cancels in triangle area leaving linear solve; complete-the-square to target form for max): corpus items 3.39, 3.42"
+    ]
+  }
+}

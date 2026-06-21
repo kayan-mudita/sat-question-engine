@@ -4,152 +4,611 @@
     "subsection": "Linear Equations in One Variable",
     "domain": "Algebra",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 65,
-    "scope_guard": "single-variable linear equations and their word/modeling dress. No systems, no quadratics, no graphs.",
+    "scope_guard": "single-variable linear equations and their word/modeling dress. No systems, no quadratics, no graphs. Geometric perimeter/area framing allowed where area expression is a distractor.",
     "item_code_prefix": "LEOV"
   },
   "difficulty": {
-    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
     "levers": [
-      { "name": "Steps (operations)", "score_0": "1 op", "score_1": "2-3 ops", "score_2": "4+ ops" },
-      { "name": "Abstraction", "score_0": "concrete numeric solve for x", "score_1": "find-expression OR one literal constant OR load-bearing fractions", "score_2": "two literal constants / literal+condition / multi-component model" },
-      { "name": "Framing", "score_0": "bare equation", "score_1": "single-relationship word or translate", "score_2": "multi-quantity word, table, modeling paragraph" },
-      { "name": "Planted trap (verification-forcing)", "score_0": "none / weak filler", "score_1": "strong PU (x-trap on find-expression) or adjacent-reading AC", "score_2": "other-solution-type AC needing dual-condition check, or disguised identity/contradiction" },
-      { "name": "Shortcut availability (inverse)", "score_0": "fully back-sub + Desmos able", "score_1": "partial (find-expression / SPR numeric)", "score_2": "shortcut-resistant (literal no/inf, model, interpret)" }
+      {
+        "name": "Steps (operations)",
+        "score_0": "1 op (e.g. 8x=88, x+40=95)",
+        "score_1": "2-3 ops (e.g. ax+b=c, distribute then collect)",
+        "score_2": "4+ ops (multi-step word, two-condition literal, compound fraction)"
+      },
+      {
+        "name": "Abstraction",
+        "score_0": "concrete numeric solve for x (target is x itself)",
+        "score_1": "find-expression OR one literal constant OR load-bearing fractions OR binomial-unit substitution",
+        "score_2": "two literal constants / literal+condition / multi-component model / degenerate structure"
+      },
+      {
+        "name": "Framing",
+        "score_0": "bare equation or single obvious quantity (perimeter, direct ratio)",
+        "score_1": "single-relationship word or translate-phrase or one-coefficient interpretation",
+        "score_2": "multi-quantity word paragraph, table context, tiered-rate, multi-component profit/cost, percent-chain"
+      },
+      {
+        "name": "Planted trap (verification-forcing)",
+        "score_0": "none / weak filler (number lifted from stem; sign slip catches only careless)",
+        "score_1": "strong PU (x-trap on find-expression; clean intermediate stop) or adjacent-reading AC",
+        "score_2": "other-solution-type AC requiring dual-condition check; degenerate-case insight; count-collapse partial-trap"
+      },
+      {
+        "name": "Shortcut availability (inverse)",
+        "score_0": "fully back-sub + Desmos able (numeric x, MC options)",
+        "score_1": "partial (find-expression kills Desmos stop; SPR removes back-sub; one-concept literal)",
+        "score_2": "shortcut-resistant: literal condition-constant (Desmos cannot solve for k); model/interpret (nothing to compute); SPR decimal; degenerate identity (Desmos-*vulnerable* but hard for hand solvers)"
+      }
     ],
-    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
     "overrides": [
-      { "condition": "resolves to an identity or contradiction", "action": "floor at Hard" },
-      { "condition": "key requires a degenerate-condition insight (equal numerators, unequal denominators => numerator 0)", "action": "floor at Hard" },
-      { "condition": "literal item with two simultaneous conditions (coefficient AND constant)", "action": "floor at Hard" },
-      { "condition": "intended-hard but scores <=6 and fully Desmos/back-sub cheatable", "action": "convert to SPR / find-expression / literal, or accept lower tier" }
+      {
+        "condition": "equation resolves to an identity or contradiction (e.g. 10(15x-9)=-15(6-10x) -> 0=0)",
+        "action": "floor at Hard — difficulty is the unseen structure, not step count"
+      },
+      {
+        "condition": "key requires degenerate-condition insight: equal numerators, unequal denominators => numerator = 0 (e.g. (x+6)/3=(x+6)/13)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "literal item with two simultaneous conditions (coefficient AND constant must both match, e.g. a(3-x)-b=-1-2x)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "count-collapse model where partial-collapse distractor reliably catches fluent students (e.g. 30-sided polygon, concrete screws, frying pans)",
+        "action": "floor at Hard regardless of low algebraic step count"
+      },
+      {
+        "condition": "intended-hard but scores <=6 AND fully Desmos/back-sub cheatable",
+        "action": "convert to SPR / find-expression / literal form, or accept the lower tier"
+      },
+      {
+        "condition": "numeric-x item on digital SAT that is fully Desmos-solvable",
+        "action": "cap at Medium regardless of step count"
+      }
     ]
   },
   "type_taxonomy": [
-    { "tag": "find-expression", "weight_pct": 22, "per_batch_20": "4-5", "definition": "solve for an EXPRESSION (e.g. find 3x+8 given 3x-8=7), not the variable", "shell_ref": "find-expression" },
-    { "tag": "word-setup", "weight_pct": 12, "per_batch_20": "2", "definition": "scenario yielding total T, fixed k, rate r, count n; solve for a count", "shell_ref": "word-setup" },
-    { "tag": "model-equation", "weight_pct": 11, "per_batch_20": "2", "definition": "pick the equation modeling a scenario (no solve)", "shell_ref": "model-equation" },
-    { "tag": "solve-distribute", "weight_pct": 8, "per_batch_20": "1-2", "definition": "distribute then collect to solve", "shell_ref": "solve-distribute" },
-    { "tag": "solve-basic", "weight_pct": 6, "per_batch_20": "1", "definition": "ax+b=c, solve for x", "shell_ref": "solve-basic" },
-    { "tag": "translate", "weight_pct": 6, "per_batch_20": "1", "definition": "translate a phrase to an expression", "shell_ref": "translate" },
-    { "tag": "solution-count", "weight_pct": 6, "per_batch_20": "1", "definition": "how many solutions", "shell_ref": "solution-count" },
-    { "tag": "literal-infinite", "weight_pct": 6, "per_batch_20": "1", "definition": "choose constant giving infinitely many solutions", "shell_ref": "literal-infinite" },
-    { "tag": "solve-fractional", "weight_pct": 5, "per_batch_20": "1", "definition": "fractional-coefficient solve", "shell_ref": "solve-fractional" },
-    { "tag": "literal-nosol", "weight_pct": 5, "per_batch_20": "1", "definition": "choose constant giving no solution", "shell_ref": "literal-nosol" },
-    { "tag": "solve-varboth", "weight_pct": 3, "per_batch_20": "0-1", "definition": "variable on both sides", "shell_ref": "solve-varboth" },
-    { "tag": "word-rate", "weight_pct": 3, "per_batch_20": "0-1", "definition": "drain/removal rate then total time", "shell_ref": "word-rate" },
-    { "tag": "interpret", "weight_pct": 3, "per_batch_20": "0-1", "definition": "meaning of a coefficient in context (pure reading)", "shell_ref": "interpret" },
-    { "tag": "equivalent", "weight_pct": 2, "per_batch_20": "0-1", "definition": "which equation is equivalent", "shell_ref": "equivalent" },
-    { "tag": "reciprocal", "weight_pct": 2, "per_batch_20": "0-1", "definition": "solve then take a reciprocal-ish expression", "shell_ref": "reciprocal" },
-    { "tag": "percent-chain", "weight_pct": 2, "per_batch_20": "0-1", "definition": "reverse successive discounts; best approximates", "shell_ref": "percent-chain" }
+    {
+      "tag": "find-expression",
+      "weight_pct": 22,
+      "per_batch_20": "4-5",
+      "definition": "Solve for an EXPRESSION of x (e.g. find 2n-1 given 2n/5=10; find x-3 given 3(2x-6)-11=4(x-3)+6; find 8x-1 given 4x-1/2=-5), not for x itself. The PU x-trap is the defining feature. Ranges from Easy (3x=30, find 3x-12) to Hard (fractional/both-sides + shifted target).",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "find-expression"
+    },
+    {
+      "tag": "word-setup",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Scenario yielding total T, fixed fee k, rate r, count n; solve for a count or rate. Includes gym-membership, library-books, storage-bin-coupon, candle-burn variants. Pure setup + solve, no tiered rates.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "word-setup"
+    },
+    {
+      "tag": "model-equation",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "Pick the equation modeling a scenario (no solve required). Includes: (a) count-collapse (A=m*n, B=n, C=fixed; key=(m+1)n+C=N); (b) perimeter/area framing; (c) tiered-cost/rental (950+50(t-2)=1100); (d) multi-component profit (price-cost-commission). Key distractor is always the partial-collapse PU or literal-paste OC.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "model-equation"
+    },
+    {
+      "tag": "solve-distribute",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Distribute then collect to solve. Includes: a(x+p)=b(x+q); binomial-unit 2(x-5)+3(x-5)=10; 3x+5(x+4)=76; 5(t+3)-7(t+3)=38. Medium when one distribution; Hard when both sides distribute and target is an expression.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "solve-distribute"
+    },
+    {
+      "tag": "solve-basic",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "ax+b=c form; one or two inverse operations; target is x. Includes cosmetic fraction 4x/5=20 and one-step 8x=88. Always Easy or Easy-bordering-Medium.",
+      "tier_range": "Easy",
+      "shell_ref": "solve-basic"
+    },
+    {
+      "tag": "translate",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Translate a verbal phrase or relationship into an expression or equation. Includes: cost-per-unit (2c for c pounds); 'k more than m times x' -> mx+k=N; perimeter in terms of w. Pure translation, no solve required. Always Easy to Medium.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "translate"
+    },
+    {
+      "tag": "solution-count",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "How many solutions does the equation have? Easy when routine (10=2x+4 -> exactly one). Hard when disguised identity (10(15x-9)=-15(6-10x) -> infinitely many) or degenerate ((x+6)/3=(x+6)/13 -> exactly one, x=-6). 'Exactly two/three' is the auto-OC across all tiers.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "solution-count"
+    },
+    {
+      "tag": "literal-infinite",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Choose constant(s) giving infinitely many solutions. One-condition (6x+k=6x+5 -> k=5) is Medium. Two-condition (a(3-x)-b=-1-2x; both coeff and const match) or simplify-first (12x+28)/4 - s/13 = r(x-8) is Hard. The other-solution-type value always sits as AC distractor.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "literal-infinite"
+    },
+    {
+      "tag": "solve-fractional",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Fractional-coefficient solve. Includes: (1/2)x-(1/6)x=1; (1/4)(x+5)-(1/3)(x+5)=-7 (binomial-unit + unlike denominators); 3(kx+13)=(48/17)x+36 (literal fractional coefficient, no-solution). Compounding fractions + find-expression is Hard.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "solve-fractional"
+    },
+    {
+      "tag": "literal-nosol",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Choose constant giving no solution. One-condition (b-2)x=8 -> b=2 is Medium. Two-condition or multi-statement I/II/III (9x+5=a(x+b), no solution, which must be true?) is Hard. The infinite-solution value sits as AC distractor.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "literal-nosol"
+    },
+    {
+      "tag": "solve-varboth",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "Variable on both sides; collect and solve. Includes: 16x+24=24x; 13x=112-x. Medium difficulty; Desmos-solvable so cap at Medium.",
+      "tier_range": "Medium",
+      "shell_ref": "solve-varboth"
+    },
+    {
+      "tag": "word-rate",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "Derive a rate then use it to find total time or amount. Template: start S, after t0 hours -> R0 remain, find total hours when Rt remain. Rate = (S-R0)/t0; answer = (S-Rt)/rate. PU trap is computing additional-only time ignoring t0. Always Hard (multi-step with buried component).",
+      "tier_range": "Hard",
+      "shell_ref": "word-rate"
+    },
+    {
+      "tag": "interpret",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "Best interpretation of a coefficient or term in context (e.g. 2n+6=14, interpret 2; 15000=2.00x-4500, interpret 2.00x). Pure reading, no computation. All distractors are AC variants (per-unit vs total, revenue vs cost, wrong variable).",
+      "tier_range": "Medium",
+      "shell_ref": "interpret"
+    },
+    {
+      "tag": "equivalent",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "Which equation is equivalent to ax+b=c? Key divides all terms by gcd(a,b,c). PU divides only some terms; OO divides one side only.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "equivalent"
+    },
+    {
+      "tag": "reciprocal",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "Solve then evaluate a reciprocal-twisted expression (e.g. x/8=5, find 8/x). Corpus instance: one step to x, one step to flip.",
+      "tier_range": "Medium",
+      "shell_ref": "reciprocal"
+    },
+    {
+      "tag": "percent-chain",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "Reverse successive discounts from a table-provided final price. Key F/((1-d1)(1-d2)); stem says 'best approximates' so key is the rounded value. Corpus instance (3.6): 40% off then 20% off the discounted price; table context adds framing load. Always Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "percent-chain"
+    }
   ],
   "distractor_archetypes": {
     "definitions": {
-      "PU": "partial understanding - stops a step early / answers the adjacent quantity",
-      "AC": "attractive confusion - a number from the stimulus, or the answer to the adjacent concept",
-      "OO": "opposite operation - sign / inverse-op slip",
-      "OC": "overcomplicated/miscalc - arithmetic slip, out-of-order op, or doing too much"
+      "PU": "Partial understanding — stops a step early or answers the adjacent quantity (e.g. reports x instead of the asked expression; forgets to include the n items in a count-collapse; uses only t0 time instead of deriving total time)",
+      "AC": "Attractive confusion — a number or form from the stimulus that is correct for a different question or wrong solution-type (e.g. the infinite-solution value on a no-solution item; the per-unit interpretation when total is asked; a price from a table row)",
+      "OO": "Opposite operation — sign flip or inverse-op slip (e.g. (c+b)/a instead of (c-b)/a; wrong orientation of $/mi fraction; Ru-F instead of Ru+F)",
+      "OC": "Overcomplicated/miscalculated — arithmetic slip, out-of-order operations, or doing too much (e.g. dropping a common denominator; fusing flat-fee + rate into one multiplier; 'Exactly two' in a solution-count pool; literal-paste side-length*side-count in model-equation)"
     },
     "per_tier_proportions": {
       "easy": { "PU": 11, "AC": 19, "OO": 31, "OC": 39 },
       "medium": { "PU": 19, "AC": 25, "OO": 7, "OC": 49 },
       "hard": { "PU": 25, "AC": 13, "OO": 13, "OC": 50 }
     },
-    "design_implication": "To make a HARD item, lean on PU (find-expression x-trap) and high-ceiling AC (offer the other-solution-type value forcing a verification step). OO and OC do not carry difficulty."
+    "design_implication": "To make a HARD item, lean on PU (find-expression x-trap; count-collapse partial-collapse) and the high-ceiling AC (the other-solution-type value that forces a dual-condition check). OO and OC carry volume, not difficulty — they fill slots at Easy/Medium but should not be the dominant hard trap. Hard-AC is structurally different from Easy-AC: Easy-AC is a cheap number from the stem; Hard-AC is the value that satisfies the *opposite* condition, requiring the student to verify a second constraint."
   },
   "shells": [
-    { "tag": "solve-basic", "formats": ["MC"], "params": "int a,b,c; a|(c-b); key>0", "stem_template": "What value of x satisfies ax + b = c?", "key": "x=(c-b)/a", "distractors": { "PU": "c-b", "OO": "(c+b)/a", "OC": "c/a - b" } },
-    { "tag": "solve-distribute", "formats": ["MC"], "params": "a(x+p)=b(x+q); a!=b; key int", "stem_template": "a(x+p)=b(x+q). What is the value of x?", "key": "x=(bq-ap)/(a-b)", "distractors": { "PU": "solves a(x+p)=bx+q", "OO": "sign flip -> (bq+ap)/(a-b)", "OC": "stops at coeff step" } },
-    { "tag": "solve-varboth", "formats": ["MC"], "params": "ax+b=cx+d; a!=c; key int", "stem_template": "What value of x is the solution to ax+b=cx+d?", "key": "x=(d-b)/(a-c)", "distractors": { "PU": "d-b", "OO": "(b-d)/(a-c)", "OC": "(d+b)/(a-c)" } },
-    { "tag": "solve-fractional", "formats": ["MC", "SPR"], "params": "(1/m)x-(1/n)x=c; clean key", "stem_template": "If (1/m)x - (1/n)x = c, what is x?", "key": "x=c*mn/(n-m)", "distractors": { "PU": "combines denominators wrongly", "OO": "sign on (n-m)", "OC": "drops common denominator" } },
-    { "tag": "find-expression", "formats": ["MC", "SPR"], "params": "given ax+b=c; ask E=k(ax+b)+t; ensure E(x*)!=x*", "stem_template": "If ax+b=c, what is the value of [E]?", "key": "E at x*=(c-b)/a", "distractors": { "PU": "x* itself (signature x-trap)", "AC": "c (given RHS)", "OC": "ax*=c-b (intermediate)" } },
-    { "tag": "translate", "formats": ["MC"], "params": "flat F, rate R, count u", "stem_template": "...flat fee $F plus $R per item. Expression for total cost of u items?", "key": "Ru+F", "distractors": { "AC": "Fu+R (swap roles)", "OC": "(R+F)u (fuse)", "OO": "Ru-F" } },
-    { "tag": "word-setup", "formats": ["MC", "SPR"], "params": "total T, fixed k, rate r, count n", "stem_template": "[scenario] ... how many [n]?", "key": "n=(T-k)/r", "distractors": { "PU": "T-k or T/r", "OO": "(T+k)/r", "OC": "T/r - k" } },
-    { "tag": "word-rate", "formats": ["MC"], "params": "start S; after t0 -> R0; target Rt", "stem_template": "[drain/remove] ... total hours when Rt remain?", "key": "t=(S-Rt)/rate, rate=(S-R0)/t0", "distractors": { "PU": "(R0-Rt)/rate (omits t0)", "OC": "S/rate (ignores target)", "AC": "t0 (restates checkpoint)" } },
-    { "tag": "model-equation", "formats": ["MC"], "params": "N total; A=m*n; C=n; B=fixed f", "stem_template": "...[A] is m times the number n of [C]; f of [B]; N total. Which equation?", "key": "(m+1)n+f=N", "distractors": { "PU": "m*n+f=N (forgets n items)", "OC": "literal-paste (len x count)", "AC": "(m+1)n=N (drops f)" } },
-    { "tag": "interpret", "formats": ["MC"], "params": "linear model with term beta*x", "stem_template": "...best interpretation of [beta*x]?", "key": "correct contextual quantity", "distractors": { "AC": "per-unit (drops x)", "OO": "revenue<->cost swap", "OC": "wrong sign/variable" } },
-    { "tag": "solution-count", "formats": ["MC"], "params": "build identity / contradiction / unique", "stem_template": "How many solutions does [E] have?", "key": "per construction", "distractors": { "OC": "Exactly two (impossible)", "AC": "adjacent (None<->Infinite)", "PU": "Exactly one (default)" } },
-    { "tag": "literal-infinite", "formats": ["MC", "SPR"], "params": "A*x+B=k(x+d); set B=A*d", "stem_template": "...[k] is a constant. If infinitely many solutions, value of k?", "key": "k=A", "distractors": { "AC": "B/d (other-condition value)", "PU": "inner coeff if unexpanded", "OC": "sign/arith" } },
-    { "tag": "literal-nosol", "formats": ["MC", "SPR"], "params": "A*x+B=k*x+C; B!=C fixed", "stem_template": "...[k] is a constant. If NO solution, value of k?", "key": "k=A", "distractors": { "AC": "value giving infinite solutions", "PU": "unexpanded inner coeff", "OC": "sign/arith" } },
-    { "tag": "equivalent", "formats": ["MC"], "params": "ax+b=c; g=gcd(a,b,c)", "stem_template": "Which is equivalent to ax+b=c?", "key": "(a/g)x+b/g=c/g", "distractors": { "PU": "divides only some terms", "OO": "divides one side only", "OC": "subtracts instead of divides" } },
-    { "tag": "reciprocal", "formats": ["SPR", "MC"], "params": "x/m=v; ask m'/x", "stem_template": "If x/m=v, what is m'/x?", "key": "m'/(m*v)", "distractors": { "PU": "x=m*v", "AC": "m'/v (skips solving x)", "OC": "m*v/m' (inverted)" } },
-    { "tag": "percent-chain", "formats": ["MC"], "params": "final F after d1 then d2", "stem_template": "...$F after d1 then d2 off. Best approx of original?", "key": "F/((1-d1)(1-d2))", "distractors": { "PU": "F/(1-d1) (one discount)", "AC": "F*(1+d1+d2) (additive)", "OC": "F/(1-d1-d2)" } }
+    {
+      "tag": "solve-basic",
+      "formats": ["MC"],
+      "params": "int a,b,c; a|(c-b); key>0; e.g. a=5,b=180,c=250 -> x=14; a=8,b=0,c=88 -> x=11",
+      "stem_template": "What value of [var] satisfies the equation a[var] + b = c?",
+      "key": "x=(c-b)/a",
+      "distractors": {
+        "PU": "c-b (forgot to divide by a)",
+        "OO": "(c+b)/a (added instead of subtracted b)",
+        "OC": "c/a - b (divided c by a then subtracted b out of order)"
+      }
+    },
+    {
+      "tag": "solve-distribute",
+      "formats": ["MC", "SPR"],
+      "params": "Variant A: a(x+p)=b(x+q), a!=b, key int. Variant B: a(x+p)+b(x+p)=c, binomial-unit (e.g. 2(x-5)+3(x-5)=10 -> x-5=2). Variant C: ax+b(x+c)=T (e.g. 3x+5(x+4)=76 -> x=7). Variant D: a(t+k)-b(t+k)=c, solve for t (e.g. 5(t+3)-7(t+3)=38 -> t=-22).",
+      "stem_template": "Variant A: 'a(x+p)=b(x+q). What is the value of x?' | Variant B: 'If a(x+p)+b(x+p)=c, what is the value of x+p?' | Variant C: '[scenario] ax+b(x+c)=T. What value of x is the solution?' | SPR Hard: 'What value of t is the solution to at-b=c(t-d)+e?'",
+      "key": "Variant A: x=(bq-ap)/(a-b) | Variant B: (x+p)=c/(a+b) | Variant C: x=(T-b*c)/(a+b) | Variant D: t=(c+b*d-e_const)/(a-c_coeff)",
+      "distractors": {
+        "PU": "Variant B: reports x not x+p (misses the shifted target); Variant A: solves a(x+p)=bx+q ignoring distribution on right",
+        "OO": "Variant A: sign flip -> (bq+ap)/(a-b); Variant C: subtracts b*c instead of including it",
+        "OC": "Variant A: stops at coefficient-collection step before isolating x; Variant D: arithmetic slip on small decimals (Hard SPR)"
+      }
+    },
+    {
+      "tag": "solve-varboth",
+      "formats": ["MC"],
+      "params": "ax+b=cx+d or ax+b=N-cx; a!=c; key int or simple fraction; e.g. 16x+24=24x -> x=3; 13x=112-x -> x=7",
+      "stem_template": "What value of x is the solution to the equation ax+b=cx+d?",
+      "key": "x=(d-b)/(a-c)",
+      "distractors": {
+        "PU": "d-b (forgot to divide by (a-c))",
+        "OO": "(b-d)/(a-c) (wrong sign on numerator)",
+        "OC": "(d+b)/(a-c) (added instead of subtracted)"
+      }
+    },
+    {
+      "tag": "solve-fractional",
+      "formats": ["MC", "SPR"],
+      "params": "Variant A: (1/m)x-(1/n)x=c, clean integer key (e.g. m=2,n=6,c=1 -> x=3). Variant B: (1/p)(x+k)-(1/q)(x+k)=c, binomial-unit (e.g. (1/4)(x+5)-(1/3)(x+5)=-7 -> x+5=84 -> x=79 or report x+5=84? -- report x=-5+84=79 check: NO, (1/4)(84)-(1/3)(84)=21-28=-7 YES). Variant C: literal fractional -- 3(kx+13)=(48/17)x+36, no solution -> k=16/17 (SPR or MC).",
+      "stem_template": "Variant A: 'If (1/m)x - (1/n)x = c, what is the value of x?' | Variant B: 'What value of x is the solution to (1/p)(x+k) - (1/q)(x+k) = c?' | Variant C: see literal-nosol shell.",
+      "key": "Variant A: x=c*mn/(n-m) | Variant B: x+k = c*pq/(q-p), then x = c*pq/(q-p) - k | Variant C: k=16/17",
+      "distractors": {
+        "PU": "Variant A: x=c*m (combined denominators additively); Variant B: reports x+k instead of x (stops one step early)",
+        "OO": "Variant A: sign on (n-m) -> c*mn/(m-n); Variant B: wrong sign on constant shift",
+        "OC": "Variant A: drops common denominator, treats as (1/mn)x=c; Variant B: distributes incorrectly, mishandles binomial unit"
+      }
+    },
+    {
+      "tag": "find-expression",
+      "formats": ["MC", "SPR"],
+      "params": "Given stem equation E0; derive x*; then evaluate target expression E_ask at x*. Ensure E_ask(x*) != x* (kills the PU trap as a false key). x* must appear among MC options. Sub-types: (A) 3x=30, ask 3x-12 -> 18 [Easy: 3x given]; (B) 2n/5=10 ask 2n-1 -> 49 [Med: intermediate 2n=50 is PU]; (C) 6+x=9 ask 18+3x -> 27 [Med]; (D) 4x-1/2=-5 ask 8x-1 -> -9 [Med, scaling]; (E) 3(2x-6)-11=4(x-3)+6 ask x-3 -> 17/2 [Hard: distribute both sides + fractional].",
+      "stem_template": "If [E0], what is the value of [E_ask]?",
+      "key": "E_ask evaluated at x* = (solve E0 for x)",
+      "distractors": {
+        "PU": "x* itself — the signature x-trap (must be present as one of the 4 MC options)",
+        "AC": "The RHS constant c from E0=c (student plugs in the given value naively)",
+        "OC": "An intermediate expression value (e.g. 2n=50 when asked 2n-1=49; ax*=c-b before completing the expression)"
+      }
+    },
+    {
+      "tag": "translate",
+      "formats": ["MC"],
+      "params": "Variant A: unit rate (1 lb=$2, cost c lbs -> 2c) [Easy]. Variant B: flat fee F + rate R*u -> Ru+F [Easy-Med]. Variant C: verbal phrase k more than m times x is N -> mx+k=N [Easy-Med, model pick]. Variant D: perimeter in terms of w where length=w+6 -> P=4w+12 [Med].",
+      "stem_template": "Variant A: 'One [unit] costs $R. How many dollars will c [units] cost?' | Variant B: '...flat fee $F plus $R per [unit]. Which expression represents total cost of u [units]?' | Variant C: 'k more than m times a number x is equal to N. Which equation represents this situation?' | Variant D: '[dimension context]. Which expresses [quantity] in terms of w?'",
+      "key": "Variant A: Rc | Variant B: Ru+F | Variant C: mx+k=N | Variant D: 4w+12",
+      "distractors": {
+        "AC": "Variant B: Fu+R (swap roles of flat fee and rate); Variant A: R+c (adds instead of multiplies)",
+        "OC": "Variant B: (R+F)*u (fuses fee and rate into a single multiplier); Variant D: w^2+6w (area formula, the faithful off-skill trap)",
+        "OO": "Variant B: Ru-F (subtracts fee instead of adding)"
+      }
+    },
+    {
+      "tag": "word-setup",
+      "formats": ["MC", "SPR"],
+      "params": "Total T, fixed component k (enrollment fee, coupon, initial stock), rate r (per-month fee, per-child books, per-bin price, per-hour burn rate), unknown count/time n. Key n=(T-k)/r. Examples: gym $36+$19/mo total $188 -> n=8 months; 43 books / 2 per child, 7 leftover -> n=18; 9 bins coupon $63 net $27 -> price $10/bin; candle 17oz burns 1oz per 4 hrs, 6 remain -> 44 hrs.",
+      "stem_template": "[Scenario with T, k, r described]. How many [n] ...?",
+      "key": "n=(T-k)/r",
+      "distractors": {
+        "PU": "T-k (forgot to divide by r) or T/r (forgot to subtract k)",
+        "OO": "(T+k)/r (added k instead of subtracting)",
+        "OC": "T/r - k (divided T by r, then subtracted k as a count rather than as dollars/units — out-of-order ops)"
+      }
+    },
+    {
+      "tag": "word-rate",
+      "formats": ["MC"],
+      "params": "Start S; after t0 hours R0 remain (used S-R0 units). Derive rate=(S-R0)/t0. Target: total hours T_total when Rt remain. T_total=(S-Rt)/rate. Example: auger, 24000 bushels start, after 5 hrs 19350 remain (rate=930/hr), find total hrs when 12840 remain -> (24000-12840)/930=12.",
+      "stem_template": "[Tool/process] removes [material] from [container] at a constant rate. [Container] had S [units] when [actor] began. After t0 [time units], R0 [units] remained. If the process continues at this rate, what is the total number of [time units] when Rt [units] remain?",
+      "key": "rate=(S-R0)/t0; T_total=(S-Rt)/rate",
+      "distractors": {
+        "PU": "(R0-Rt)/rate — computes only additional time from checkpoint, omits t0 (the dominant trap; reports time *after* the checkpoint)",
+        "OC": "S/rate — ignores the target Rt entirely (uses the full starting amount)",
+        "AC": "t0 — just restates the given checkpoint time"
+      }
+    },
+    {
+      "tag": "model-equation",
+      "formats": ["MC"],
+      "params": "Sub-type A (count-collapse): category A count = m*n, category B count = n (same n), fixed category C count = f, total N; key (m+1)n+f=N. Sub-type B (tiered cost): flat cost for first block plus rate*overage; key e.g. 950+50(t-2)=1100. Sub-type C (multi-component profit): profit=(price*(1-commission_rate)-cost)*units=P; key (price*(1-r)-cost)*u=P or equivalently (0.8*100-65)*u=6840. Sub-type D (miles/gas fraction): saving = ($/gal / mpg)*fewer_miles; key (4/25)*m=5.",
+      "stem_template": "Sub-type A: '[Scenario] The number of [A] is m times the number n of [B]. There are f [C]. Total is N. Which equation must be true for n?' | Sub-type B: '[Rental]: $X for first P hours, $Y per hour after P. Total $T for t hours (t>P). Which equation?' | Sub-type C: '[Cost-commission-profit scenario]. Which equation gives units u?' | Sub-type D: '[Fuel scenario]. Which equation gives fewer miles m?'",
+      "key": "Sub-type A: (m+1)n+f=N | Sub-type B: X+Y(t-P)=T | Sub-type C: (price*(1-r)-cost)*u=P | Sub-type D: ($/gal/mpg)*m=saving",
+      "distractors": {
+        "PU": "Sub-type A: m*n+f=N (forgets the n items of category B themselves, the dominant partial-collapse trap); Sub-type C: drops commission or cost component",
+        "OC": "Sub-type A: literal-paste (e.g. 8(5n)+3n+4(6)=30 — multiplies side-length by side-count instead of collapsing); Sub-type B: 950(t-2)+50t=1100 (misapplies flat fee to overage)",
+        "AC": "Sub-type A: (m+1)n=N (drops fixed f); Sub-type D: (25/4)m=5 (inverts the fraction, OO variant)"
+      }
+    },
+    {
+      "tag": "interpret",
+      "formats": ["MC"],
+      "params": "Linear model with a term beta*x where x is a count or time variable. Corpus instances: 2n+6=14 (2 = avg feet grown per year); 15000=2.00x-4500 (2.00x = monthly sales revenue from selling x dispensers).",
+      "stem_template": "['Context sentence establishing a linear model with equation E.'] Which of the following is the best interpretation of [beta*x] in this context?",
+      "key": "Correct contextual meaning of the coefficient times the variable (total quantity, not per-unit)",
+      "distractors": {
+        "AC": "Per-unit interpretation (drops x, reports only beta); revenue-cost swap (correct coefficient, wrong financial category); wrong-variable interpretation (confuses x with another quantity)"
+      }
+    },
+    {
+      "tag": "solution-count",
+      "formats": ["MC"],
+      "params": "Variant A (Easy): routine ax+b=c -> exactly one. Variant B (Hard identity): 10(15x-9)=-15(6-10x) -> expand both sides -> 150x-90=-90+150x -> 0=0 -> infinitely many. Variant C (Hard degenerate): (x+6)/3=(x+6)/13 -> unequal denominators force x+6=0 -> exactly one (x=-6). Variant D (Hard degenerate range): state 'x+6 is between which pairs?' -> x+6=0 -> between -7 and -3.",
+      "stem_template": "Variant A: 'How many solutions does the equation [E] have?' | Variant B/C: same | Variant D: 'If [E], the value of [expression] is between which of the following pairs of values?'",
+      "key": "Per construction: Exactly one / Infinitely many / Zero (None) — with override to Hard for identity/contradiction/degenerate.",
+      "distractors": {
+        "OC": "'Exactly two' or 'Exactly three' — impossible for a linear equation; present in ALL solution-count pools",
+        "AC": "Adjacent solution-count: None <-> Infinitely many confusion (AC on hard items); 'Exactly one' as default guess on disguised identity",
+        "PU": "'Exactly one' as the default procedural answer when student does not simplify to detect identity/contradiction"
+      }
+    },
+    {
+      "tag": "literal-infinite",
+      "formats": ["MC", "SPR"],
+      "params": "Variant A (one-condition, Medium): A*x+B=k*(x+d); require A=k (coeff match) AND B=A*d (const match, which is automatic once k=A is set because B=k*d). Simplest: 6x+k=6x+5 -> k=5. Variant B (two-condition, Hard): a*(c-x)-b=-1-c*x; expand and match both coefficient AND constant simultaneously to find a and b. Variant C (Hard simplify-first): (12x+28)/4 - s/13 = r(x-8); simplify LHS to 3x+7-s/13; match to r*x-8r: r=3, and const: 7-s/13=-8r=-24 -> s/13=31 -> s=403. But corpus says s>0 and the answer is a specific value; verify per actual item 3.16.",
+      "stem_template": "Variant A: 'In the given equation, k is a constant. If the equation has infinitely many solutions, what is the value of k?' | Variant B: 'In the equation above, a and b are constants. If the equation has infinitely many solutions, what are the values of a and b?' | Variant C: 'In the given equation, s and r are constants, and s>0. If the equation has infinitely many solutions, what is the value of s?'",
+      "key": "Variant A: k=A (the x-coefficient) | Variant B: a=coeff_match, b=const_match | Variant C: s derived from const-match after LHS simplification",
+      "distractors": {
+        "AC": "Variant A: value of B (the constant that would give infinite solutions only if coeff also matched — the other-condition bait); Variant B: the value satisfying only one condition (coeff OR const but not both)",
+        "PU": "Inner unexpanded coefficient if student does not expand the literal product",
+        "OC": "Sign/arithmetic slip in matching step"
+      }
+    },
+    {
+      "tag": "literal-nosol",
+      "formats": ["MC", "SPR"],
+      "params": "Variant A (one-condition, Medium): (b-2)x=8; no solution requires coefficient=0 -> b=2 (and 8!=0 is automatic). Variant B (one-condition SPR): A*x+B=k*x+C; B!=C; no solution requires k=A. Variant C (two-condition Hard, multi-statement): 9x+5=a(x+b), no solution -> a=9 (coeff match) AND b!=5/9 (const mismatch). Statements I(a=9) II(b=5) III(b!=5/9); key is 'I and III only'.",
+      "stem_template": "Variant A/B: 'In the given equation, [k] is a constant. If the equation has no solution, what is the value of [k]?' | Variant C: '[Multi-statement] Which of the following must be true?'",
+      "key": "Variant A: b=2 | Variant B: k=A | Variant C: 'I and III only'",
+      "distractors": {
+        "AC": "Variant B: value of k giving infinitely many solutions (the other-solution-type bait); Variant C: including statement II (b=5) which would make const=5/9 — that's the infinite-solution condition, wrong",
+        "PU": "Unexpanded inner coefficient if student skips expanding a(x+b)",
+        "OC": "Sign/arithmetic in matching step; 'I and II only' (accepting the constant statement)"
+      }
+    },
+    {
+      "tag": "equivalent",
+      "formats": ["MC"],
+      "params": "ax+b=c; g=gcd(a,b,c); key divides all three terms by g. Corpus: 4x+6=12 -> divide by 2 -> 2x+3=6.",
+      "stem_template": "Which of the following is equivalent to ax+b=c?",
+      "key": "(a/g)x + (b/g) = c/g",
+      "distractors": {
+        "PU": "Divides only the x-term or only two of three terms",
+        "OO": "Divides one side only (e.g. 2x+3=12 divides LHS only)",
+        "OC": "Subtracts g from all terms instead of dividing (e.g. (a-g)x+(b-g)=c-g)"
+      }
+    },
+    {
+      "tag": "reciprocal",
+      "formats": ["SPR", "MC"],
+      "params": "x/m=v; solve for x=mv; then evaluate m'/x=m'/(mv). Corpus: x/8=5 -> x=40 -> 8/x=1/5.",
+      "stem_template": "If x/m = v, what is the value of m'/x?",
+      "key": "m'/(m*v)",
+      "distractors": {
+        "PU": "x=m*v (solves for x but does not evaluate the asked expression)",
+        "AC": "m'/v (skips the intermediate solve for x, uses v directly)",
+        "OC": "m*v/m' (inverts the ratio)"
+      }
+    },
+    {
+      "tag": "percent-chain",
+      "formats": ["MC"],
+      "params": "Table provides final discounted price F after discount d1 then d2. Find original price P (best approximates). Key: P=F/((1-d1)*(1-d2)). Corpus (3.6): table shows Glenview Street purchased price $140,000 after 40% off then additional 20% off. P=140000/(0.6*0.8)=140000/0.48=291667 -> best approx $291,700.",
+      "stem_template": "[Table-based context.] [Property/item] purchased at [final_price] after a [d1] discount and an additional [d2] off the discounted price. Which of the following best approximates the original price?",
+      "key": "F/((1-d1)*(1-d2)) rounded to nearest option",
+      "distractors": {
+        "PU": "F/(1-d1) — applies only the first discount, ignores d2",
+        "AC": "F*(1+d1+d2) — additive reversal (treats discounts as addable percentages)",
+        "OC": "F/(1-d1-d2) — subtracts discounts additively in denominator"
+      }
+    }
   ],
   "fidelity": {
     "mc_spr_ratio": "72:28",
     "difficulty_mix": "22:49:29",
-    "spr_placement": "cluster SPR in Medium (~70%); sparse in Easy; reserve in Hard for literal/decimal items",
+    "spr_placement": "Cluster SPR in Medium (~72% of SPR items; ~13 of 18 in corpus). Sparse in Easy (2 of 18). Reserve Hard SPR for literal/decimal items only (3 of 18: literal-infinite, literal-nosol, solve-distribute decimal). SPR is a no-distractor difficulty lever (kills back-substitution; does NOT block Desmos).",
     "constraints": [
-      "exactly 4 options A-D and exactly one key (MC); one accepted value plus equivalent griddable forms (SPR)",
-      "no graphs, no systems, no non-linear content",
-      "commas in stems (24,000); never in gridded SPR keys; $ in stems only"
+      "exactly 4 options A-D and exactly one correct key (MC); one accepted value plus all equivalent griddable forms listed (SPR)",
+      "no graphs, no systems, no non-linear content; geometric framing (perimeter) allowed where area expression appears as a distractor",
+      "commas in stems (24,000; $1,100); never in gridded SPR keys; $ in stems only, never in keys",
+      "SPR key griddability: <=5 chars positive, <=6 negative (minus counts); allowed: integers, fractions (slash), terminating decimals; banned: mixed numbers, %, units, commas, symbols",
+      "long fraction (e.g. 49/150 = 7 chars) -> key as clean decimal; if non-terminating, re-pick params",
+      "numeric MC options in monotone order (ascending default; descending for negatives-leading items); expression/equation options in parallel form",
+      "register mix: 'the given equation' (digital) and 'the equation above/shown above' (legacy) both allowed — do not standardize",
+      "Roman-numeral multi-statement (I and III only) allowed but hard-tier only and rare (corpus: 1 instance, item 3.9)"
     ],
-    "default_blueprint": "20 items: 14 MC / 6 SPR; E4/M10/H6; SPR mostly Medium; types per weights (find-expression x4-5, word-setup x2, model-equation x2, literal x2, solution-count x1, rest sprinkled)"
+    "default_blueprint": "20 items: 14 MC / 6 SPR; E4 / M10 / H6; SPR ~4 Medium ~1 Easy ~1-2 Hard. Type spread: find-expression x4-5, word-setup x2, model-equation x2, literal-infinite x1, literal-nosol x1, solution-count x1, solve-distribute x1-2, solve-basic x1, translate x1, one of (reciprocal/equivalent/percent-chain/word-rate/interpret) each. Sample slot plan: 1=solve-basic/E/MC, 2=translate/E/MC, 3=solve-distribute/E/MC, 4=word-setup/E/SPR, 5=find-expression/M/MC, 6=find-expression/M/SPR, 7=solve-varboth/M/MC, 8=solve-fractional/M/MC, 9=word-setup/M/SPR, 10=literal-infinite/M/SPR, 11=model-equation/M/MC, 12=solution-count/M/MC, 13=find-expression/M/MC, 14=word-rate/M/MC, 15=literal-nosol/H/MC, 16=literal-infinite/H/SPR, 17=model-equation/H/MC, 18=solution-count/H/MC, 19=percent-chain/H/MC, 20=find-expression/H/SPR"
   },
   "phrasing_library": [
     "What value of x satisfies the equation [eq]?",
     "What value of x is the solution to the given equation?",
+    "What value of [var] is the solution to the equation shown above?",
     "What is the value of [expression]?",
     "If [eq], what is the value of [expression]?",
+    "In the equation above, what is the value of [var]?",
     "Which of the following is equivalent to [eq]?",
     "How many solutions does the equation [eq] have?",
+    "How many solutions exist to the equation shown above?",
     "In the given equation, [k] is a constant. If the equation has infinitely many solutions, what is the value of [k]?",
+    "In the given equation, [a] and [b] are constants. If the equation has infinitely many solutions, what are the values of [a] and [b]?",
     "In the given equation, [b] is a constant. If the equation has no solution, what is the value of [b]?",
+    "The equation [E] has no solutions. Which of the following must be true? I. ... II. ... III. ...",
     "Which equation represents this situation?",
+    "Which of the following expressions represents [quantity] in terms of [var]?",
     "Which of the following best approximates ...?",
-    "Which statement is the best interpretation of [beta*x] in this context?"
+    "Which statement is the best interpretation of [beta*x] in this context?",
+    "In terms of [n], how many [items] does [person] have?",
+    "..., where [t] > 2.",
+    "(profit = total revenue - total expenses)",
+    "The value of [expression] is between which of the following pairs of values?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift, do not purify it.",
-    "translate/model-equation may use perimeter/area framing where an area expression is a tempting distractor",
-    "percent-chain 'best approximates' => key is the rounded value, not exact",
-    "model-equation count-collapse keeps a literal-paste distractor even though structurally silly",
-    "interpret items are pure reading (no computation) - keep them all-AC",
-    "solution-count pools include an impossible 'Exactly two/three' as the auto-OC"
+    "Replicate corpus drift; do not purify it.",
+    "translate/model-equation may use perimeter/area framing where an area expression (e.g. w^2+6w) is a tempting OC distractor — this is a faithful corpus pattern (item 2.10).",
+    "percent-chain 'best approximates' -> key is the rounded value matching the nearest option, not the exact algebraic result.",
+    "model-equation count-collapse keeps a literal-paste distractor (e.g. 8(5n)+3n+4(6)=30) even though it is structurally wrong — that is the intended OC trap.",
+    "interpret items are pure reading (no computation) — keep them all-AC with no PU/OO/OC needed.",
+    "solution-count pools must always include 'Exactly two' or 'Exactly three' (impossible for linear) as the auto-OC.",
+    "degenerate solution-count items (identity/contradiction/numerator-zero) earn Hard by override even with low step count; prefer non-graph framing because Desmos can expose identities graphically.",
+    "the through-line principle overrides step-count: difficulty is WHERE students fail, not how many operations the item contains.",
+    "two-condition literal items must offer the other-solution-type value as AC regardless of whether a single-condition bait is also present.",
+    "binomial-unit substitution (2(x-5)+3(x-5)=10 -> let u=x-5) is a faithful Medium technique: keep the binomial unexpanded in the stem, allow u-substitution or expansion paths.",
+    "model-equation sub-type D (gas/miles fraction) preserves the fraction-orientation OO distractor (4/25 vs 25/4) — keep it.",
+    "tiered-wage / overtime items (corpus item 2.9) are Hard word-setup sub-types: the 1.5x multiplier for excess hours is the buried component that must not be dropped from the PU trap."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C",
     "negative-stem EXCEPT items",
-    "more than one correct option, or a distractor equal to the key",
-    "ungriddable SPR keys (mixed numbers, units, symbols, over-length fractions, ambiguous repeating decimals)",
-    "graphs, systems, non-linear, multi-variable solving",
-    "find-expression where the asked expression equals x",
-    "commas/$/units inside gridded keys"
+    "more than one truly-correct option, or a distractor numerically equal to the key (duplicate-value leak)",
+    "a distractor that is also correct under a reasonable reading (second-correct-option leak); for equivalent items, verify by substitution",
+    "ungriddable SPR keys: mixed numbers, %, units, symbols, commas, over-length fractions, ambiguous non-terminating decimals",
+    "graphs, systems, non-linear content, multi-variable solving",
+    "find-expression where the asked expression equals x (kills the PU x-trap as a distinct wrong answer)",
+    "find-expression where x* does not appear among the MC options (the x-trap must be present)",
+    "commas or $ or units inside gridded SPR keys",
+    "cleaning a faithful off-skill trap out of existence (e.g. the area distractor in perimeter items, the literal-paste in count-collapse)",
+    "shipping worked rationale in delivered item rows",
+    "making OO or OC carry the primary difficulty burden at Hard tier (Hard difficulty lives in PU x-trap or high-ceiling AC other-solution-type bait)",
+    "numeric-x items flagged as Hard when fully Desmos/back-sub solvable (must escalate to SPR, find-expression, or literal form)",
+    "force-pushing a model-equation item to Easy (all corpus instances are Medium or Hard due to multi-quantity framing)"
   ],
   "verification_rules": [
-    { "id": "solve-independent", "applies_to": "all", "check": "recompute the answer from the stem alone; assert == stated key", "on_fail": "regenerate" },
-    { "id": "distractor-audit", "applies_to": "MC", "check": "each distractor != key (no duplicate-value leak) and no distractor is also correct under any reasonable reading", "on_fail": "regenerate" },
-    { "id": "find-expression-trap", "applies_to": "find-expression", "check": "assert E(x*) != x* AND x* appears among options (MC)", "on_fail": "regenerate" },
-    { "id": "literal-single-condition", "applies_to": "literal-infinite", "check": "exactly one constant value meets the condition; other-solution-type value present as distractor and does NOT satisfy asked condition", "on_fail": "regenerate" },
-    { "id": "solution-count-resolve", "applies_to": "solution-count", "check": "re-expand both sides; assert resolves to intended identity/contradiction/unique; an 'Exactly two/three' OC option exists", "on_fail": "regenerate" },
-    { "id": "ordering", "applies_to": "MC", "check": "numeric options monotone; expression/equation options parallel", "on_fail": "repair" },
-    { "id": "griddability", "applies_to": "SPR", "check": "key real; fits 5/6 char limit; no units/symbols/commas; long fraction -> clean decimal; rounding unambiguous; list accepted forms", "on_fail": "regenerate" },
-    { "id": "shortcut-audit", "applies_to": "all", "check": "rate back-sub & Desmos resistance; if intended-hard but fully cheatable, escalate (SPR/find-expression/literal) or re-tier", "on_fail": "flag" },
-    { "id": "rubric-tier", "applies_to": "all", "check": "score 5 levers (+overrides); assert output tier == slot target tier", "on_fail": "flag" }
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "Recompute the answer from the stem alone using independent algebra (or sympy); assert result == stated key. For word items, re-read the stem and re-derive the equation before solving.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "Assert each distractor != key (no duplicate-value leak). Assert no distractor is also correct under any reasonable reading (no second-correct-option leak). For equivalent items: substitute a non-solution x value into each option and assert exactly one is equivalent.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "find-expression-trap",
+      "applies_to": "find-expression",
+      "check": "Solve E0 for x*; assert E_ask(x*) != x* (PU trap is genuinely wrong); assert x* is present among the 4 MC options or is a plausible wrong SPR entry.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "literal-single-or-dual-condition",
+      "applies_to": "literal-infinite",
+      "check": "For one-condition: assert exactly one constant value meets the infinite-solution condition; assert the no-solution value is present as AC distractor and does NOT satisfy the infinite-solution condition. For two-condition: assert both coefficient-match and constant-match are required, and that satisfying only one condition yields the wrong solution type.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "literal-nosol-check",
+      "applies_to": "literal-nosol",
+      "check": "Assert the key gives parallel coefficients with unequal constants. Assert the infinite-solution value (equal coefficients AND equal constants) is present as AC and does not satisfy the no-solution condition. For multi-statement: assert I and III only is the correct combination; assert II alone would give infinitely many solutions.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "solution-count-resolve",
+      "applies_to": "solution-count",
+      "check": "Re-expand both sides fully; assert result resolves to intended identity (0=0), contradiction (k=0 where k!=0), or unique solution. Assert an 'Exactly two' or 'Exactly three' OC option exists. For degenerate (x+k)/p=(x+k)/q: assert p!=q and key forces x+k=0.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "option-ordering",
+      "applies_to": "MC",
+      "check": "Numeric options in monotone order (ascending default). Expression/equation options in parallel grammatical and structural form. Roman-numeral multi-statement: options enumerate all combinations of I/II/III in a consistent pattern.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "Key is real; fits <=5 chars (positive) or <=6 chars (negative, minus counts). No units/symbols/commas/%. Long fraction -> clean decimal; if non-terminating, regenerate with different params. Rounding is unambiguous. List all accepted forms (e.g. 1/5 and 0.2).",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "shortcut-audit",
+      "applies_to": "all",
+      "check": "Test back-substitution (4 MC options) and Desmos-graph resistance. If intended-Hard but fully cheatable by back-sub or Desmos numeric solve: escalate to SPR, find-expression, or literal form, or re-tier to Medium. Literal condition-constant, model-equation, and interpret items are inherently Desmos-resistant.",
+      "on_fail": "flag"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "Score the 5 levers (0-2 each, sum 0-10); apply overrides (identity/contradiction, degenerate-condition, two-condition literal, count-collapse, Desmos-cap). Assert output tier == slot target tier.",
+      "on_fail": "flag"
+    },
+    {
+      "id": "faithfulness",
+      "applies_to": "all",
+      "check": "If item type drifts off pure single-variable algebra (perimeter area distractor, tiered-wage 1.5x, literal-paste in count-collapse), assert the drift is preserved, not sanitized. The corpus drift is intentional; purification violates the faithful-frequency contract.",
+      "on_fail": "flag"
+    },
+    {
+      "id": "word-rate-component-check",
+      "applies_to": "word-rate",
+      "check": "Assert rate is derived from (S-R0)/t0 (not given directly). Assert T_total=(S-Rt)/rate (not additional-only time). Assert PU distractor represents additional-only time (R0-Rt)/rate, which is shorter than the correct answer.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "count-collapse-trap-check",
+      "applies_to": "model-equation",
+      "check": "For count-collapse sub-type: assert key is (m+1)n+f=N; assert PU distractor is m*n+f=N (forgets the n items themselves); assert literal-paste OC is present (e.g. multiplies all category sizes by their count as addends without collapsing).",
+      "on_fail": "regenerate"
+    }
   ],
   "output_schema": [
     { "field": "item_id", "notes": "e.g. LEOV-001" },
-    { "field": "type_tag" }, { "field": "format", "notes": "MC or SPR" }, { "field": "tier" },
-    { "field": "stem" }, { "field": "option_A" }, { "field": "option_B" }, { "field": "option_C" }, { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR value" }, { "field": "spr_accepted_forms" }
+    { "field": "type_tag", "notes": "from type_taxonomy" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier", "notes": "Easy / Medium / Hard" },
+    { "field": "stem", "notes": "full question text; no options embedded; variables italicized" },
+    { "field": "option_A", "notes": "blank for SPR" },
+    { "field": "option_B", "notes": "blank for SPR" },
+    { "field": "option_C", "notes": "blank for SPR" },
+    { "field": "option_D", "notes": "blank for SPR" },
+    { "field": "key", "notes": "MC: letter A-D; SPR: the numeric value" },
+    { "field": "spr_accepted_forms", "notes": "SPR only, e.g. '1/5; 0.2'; blank for MC" }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 22, "medium_pct": 49, "hard_pct": 29 },
-    "format_split": "47 MC / 18 SPR; SPR ~72% Medium, 2 Easy, 3 Hard",
+    "tier_distribution": {
+      "easy_pct": 22,
+      "medium_pct": 49,
+      "hard_pct": 29
+    },
+    "format_split": "47 MC / 18 SPR in 65-item reference corpus. SPR breakdown: 13 Medium (~72%), 2 Easy, 3 Hard (literal/decimal items). Digital-SAT Desmos caps numeric-x MC items at Medium; SPR removes back-substitution and nudges difficulty up.",
     "anchors": [
-      "8x=88 -> 0 -> Easy",
-      "5p+180=250 -> 1 -> Easy",
-      "find 2n-1 from 2n/5=10 -> 4 -> Medium (trap is reporting 50)",
-      "two-literal infinite-solution -> 7 -> Hard",
-      "percent-chain w/ table -> 8 -> Hard",
-      "a/3=a/13 -> 4 + override -> Hard"
+      "8x=88 -> lever sum 0 -> Easy (one div, solve for x, no framing, no trap)",
+      "5p+180=250 -> lever sum 1 -> Easy (two ops, concrete x, bare eq)",
+      "4x/5=20 -> lever sum 1 -> Easy (fraction cosmetic, one inverse op)",
+      "2n/5=10 find 2n-1 -> lever sum 4 -> Medium (PU trap: report 2n=50; expression target; back-sub partial)",
+      "(1/2)x-(1/6)x=1 -> lever sum 4 -> Medium (fractional solve, one decision)",
+      "w-10=2(w+5) find w -> lever sum 3 -> Medium (distribute, collect)",
+      "6x+k=6x+5 inf solutions -> lever sum 4 -> Medium (one-condition literal, conceptual)",
+      "(b-2)x=8 no solution -> lever sum 4 -> Medium (one-condition literal, b=2)",
+      "2(x-5)+3(x-5)=10 find x-5 -> lever sum 5 -> Medium (binomial-unit; expression target)",
+      "a(3-x)-b=-1-2x inf solutions, find a and b -> lever sum 7 + override -> Hard (two-condition literal)",
+      "3(kx+13)=(48/17)x+36 no solution -> lever sum 6 + override -> Hard (fractional literal, two-condition)",
+      "10(15x-9)=-15(6-10x) solution count -> lever sum 4 + override -> Hard (disguised identity)",
+      "(x+6)/3=(x+6)/13 -> lever sum 4 + override -> Hard (degenerate: numerator-zero insight)",
+      "auger: 24000->19350 in 5hrs, find total hrs at 12840 -> lever sum 8 -> Hard (derived rate + word)",
+      "percent-chain table: 40%+20% off $140000 -> lever sum 9 -> Hard (table framing, two discounts, best-approx)",
+      "count-collapse 30-sided polygon (5n+6=30 key) -> lever sum 6 + override -> Hard (partial-collapse trap)",
+      "0.8t-0.46=8(t-0.001)+1.9 -> lever sum 7 -> Hard (decimal, SPR, 4+ ops)"
     ],
     "hard_engines": [
-      "two-condition literal (coefficient AND constant) - offer other-solution-type value as AC",
-      "count-collapse modeling - offer partial-collapse PU and literal-paste OC",
-      "degenerate solution-count (identity/contradiction/numerator-zero) - prefer non-graph framing",
-      "multi-step word/percent - bury one component as the dominant trap"
+      "Engine 1 — Two-condition literal (coefficient AND constant): expand literal product then match both coefficient and constant simultaneously; offer the other-solution-type value as AC. Instances: 2.5 (a and b), 3.3 (fractional k), 3.9 (multi-statement I/II/III), 3.16 (simplify-first with s>0).",
+      "Engine 2 — Count-collapse modeling (partial-collapse trap): A-count=m*n, same-variable B-count=n, fixed C-count=f, total N; key (m+1)n+f=N; dominant distractor m*n+f=N forgets n items. Instances: 3.7 (polygon), 3.10 (salt stations), 3.11 (concrete screws), 3.15 (frying pans).",
+      "Engine 3 — Degenerate solution-count (insight, not grind): equation looks routine but collapses to identity or forces numerator to zero; Desmos-vulnerable so prefer non-graph framing. Instances: 3.8 ((x+6)/3=(x+6)/13), 3.12 (10(15x-9)=-15(6-10x) identity), 3.13 ((x-5)/7=(x-5)/9).",
+      "Engine 4 — Multi-step word / percent (buried component): intermediate must be derived first; one component easy to drop. Instances: 3.1 (auger rate), 3.2 (gas $/mi fraction), 3.4 (profit=price-cost-commission), 3.6 (reverse two successive discounts), 2.9 (tiered wage 1.5x).",
+      "Engine 5 — Compounding friction (fractions/decimals + shifted expression target): two friction sources simultaneously so the clean intermediate is a wrong stop. Instances: 2.1 (both-sides distribute + find x-3, fractional result), 2.12 ((1/4)(x+5)-(1/3)(x+5)=-7 + report x), 3.14 (0.8t-0.46=8(t-0.001)+1.9, decimal SPR)."
     ]
   }
 }

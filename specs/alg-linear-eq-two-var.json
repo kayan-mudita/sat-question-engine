@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "id": "alg-linear-eq-two-var",
+    "subsection": "Linear Equations in Two Variables",
+    "domain": "Algebra",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 81,
+    "scope_guard": "two-variable linear equations: slope, intercepts, equation-writing, interpretation, modeling, and mixture/abstract types. No systems-solving, no quadratics, no functions beyond linear f(x).",
+    "item_code_prefix": "LETV"
+  },
+  "difficulty": {
+    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "levers": [
+      {
+        "name": "Steps (operations to key)",
+        "score_0": "1 operation or a direct read (e.g. read off a coefficient, substitute one value)",
+        "score_1": "2-3 chained steps (e.g. rearrange to slope-intercept then read slope; substitute and solve one equation)",
+        "score_2": "4+ steps OR two composed procedures (e.g. find slope from table THEN translate line THEN find new intercept)"
+      },
+      {
+        "name": "Abstraction",
+        "score_0": "all values explicit and in usable form",
+        "score_1": "one value must be derived or rearranged (rearrange standard form, convert percent to decimal, assign a variable)",
+        "score_2": "parametric or symbolic; values absent (n cancels in symbolic table; 0<a<b; parameter k to isolate)"
+      },
+      {
+        "name": "Framing / stimulus density",
+        "score_0": "stem names the answer directly (which coefficient/constant is the price/rate)",
+        "score_1": "answer one transformation from stimulus (read two pieces off a graph or table; relational clause inserts one conceptual step)",
+        "score_2": "dense multi-read stimulus; must decide WHICH quantity is asked from a compound equation or multi-row table"
+      },
+      {
+        "name": "Planted trap (verification-forcing)",
+        "score_0": "no tempting wrong path; distractors are obvious single slips",
+        "score_1": "one shortcut lands on a distractor; a quick back-check resolves it",
+        "score_2": "top distractor survives verification under a wrong model (role-swap AC that checks out unless carefully re-derived)"
+      },
+      {
+        "name": "Shortcut / Desmos resistance",
+        "score_0": "fully Desmos-cheatable (slope/intercept readable off a standard graph)",
+        "score_1": "partial resistance (standard-form rearrange; two pieces to read; SPR removes guess floor)",
+        "score_2": "Desmos-proof: nothing to plot (write-model, mixture, interpret, symbolic table, parametric, abstract-param)"
+      }
+    ],
+    "score_to_tier": { "easy_max": 2, "medium_max": 6, "max_possible": 10 },
+    "overrides": [
+      {
+        "condition": "item requires parametric/sign reasoning with 0<a<b and no concrete numbers",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "symbolic table where n cancels fully in Δy/Δx",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "mixture item with two concentrations on both sides and an adjusted RHS (c_f*V)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "composed procedure: find line from table/points THEN translate THEN find new intercept",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "interpret-constant with dense multi-row table requiring elimination to identify which standalone constant matches which product",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "intended Hard but fully Desmos/back-sub cheatable (graph type with no derived quantity)",
+        "action": "convert to SPR or add a derived-quantity layer (ratio, post-translation intercept, isolated parameter)"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "coeff-interpret",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "given Ax+By=C or y=mx+b in context, identify what a coefficient (A, B, m, or 7.00 in F=2.50x+7.00y) represents per unit",
+      "tier_range": "Easy",
+      "shell_ref": "coeff-interpret"
+    },
+    {
+      "tag": "interpret-constant",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "identify what the RHS constant (or a standalone term) represents in context; may require dense-table elimination for Hard tier",
+      "tier_range": "Easy-Hard",
+      "shell_ref": "interpret-constant"
+    },
+    {
+      "tag": "interpret-coeff",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "how much MORE does one unit cost/score than another; key is |A-B|; tests understanding that coefficients are unit rates",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "interpret-coeff"
+    },
+    {
+      "tag": "interpret-point",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "given a constraint line graphed in context, interpret a named point (p,q) — correctly map p to first variable and q to second",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "interpret-point"
+    },
+    {
+      "tag": "slope-perp",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "find slope of a line perpendicular to a given line (equation or graph); requires negative reciprocal of read slope",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "slope-perp"
+    },
+    {
+      "tag": "slope-par",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "find slope of line parallel to a given line in standard form (must rearrange Ax+By=C to extract slope -A/B)",
+      "tier_range": "Medium",
+      "shell_ref": "slope-par"
+    },
+    {
+      "tag": "slope-from-equation",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "slope hidden in a distributed/composite form, e.g. y=(1/4)(27x+15)+7x; must distribute and combine like terms",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "slope-from-equation"
+    },
+    {
+      "tag": "slope-from-table",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "compute slope from a table of (x,y) pairs; may be concrete (Medium) or symbolic with n-cancellation (Hard)",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "slope-from-table"
+    },
+    {
+      "tag": "slope-from-points",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "find slope from two explicit points; straightforward (y2-y1)/(x2-x1)",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "slope-from-points"
+    },
+    {
+      "tag": "eq-from-graph",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "identify the equation of a graphed line; may ask for slope-intercept or standard form; Hard variant uses axis-labeled context graph or vertical-shift undo",
+      "tier_range": "Easy-Hard",
+      "shell_ref": "eq-from-graph"
+    },
+    {
+      "tag": "eq-from-table",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "derive the linear equation from a table; back-solve slope then intercept; standard-form options may trap ordering errors",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "eq-from-table"
+    },
+    {
+      "tag": "eq-from-conditions",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "build equation from slope+point, two points, or solve for a parameter k in ax+ky=C using given points; Hard when parameter isolation needed",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "eq-from-conditions"
+    },
+    {
+      "tag": "write-model",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "translate a two-rate scenario into r1*x+r2*y=T; may include percent-to-decimal, unit-conversion, or growth-multiplier drift; Hard when two simultaneous decisions needed (correct rates AND correct RHS)",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "write-model"
+    },
+    {
+      "tag": "solve-for-var",
+      "weight_pct": 7,
+      "per_batch_20": "1-2",
+      "definition": "substitute a given value into a two-variable linear equation and solve for the other; or read intercepts/values off a context graph",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "solve-for-var"
+    },
+    {
+      "tag": "intercept",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "find x- or y-intercept; Hard variants compose a translation then find the new intercept, or ask for ratio b/a of both intercepts",
+      "tier_range": "Easy-Hard",
+      "shell_ref": "intercept"
+    },
+    {
+      "tag": "table-select",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "given an equation, identify which of four candidate tables contains correct (x,y) pairs; tests generation of messy-fraction values",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "table-select"
+    },
+    {
+      "tag": "mixture",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "weighted-percent mixture: c1*x + c2*y = c_f*(x+y) or = c_f*V; two concentrations on both sides; Heavy AC trap swaps which concentration pairs with which volume",
+      "tier_range": "Hard",
+      "shell_ref": "mixture"
+    },
+    {
+      "tag": "abstract-param",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "parametric or sign-reasoning: e.g. ax+by=b with 0<a<b (select correct graph), or two equivalent equations parametrized by r (select which point lies on both for all r)",
+      "tier_range": "Hard",
+      "shell_ref": "abstract-param"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "AC": "attractive confusion — swaps two roles the student must understand (slope↔intercept, x↔y variable assignment, which rate pairs with which count, coefficient↔variable product); SCALES difficulty because it survives re-checking under a wrong model",
+      "OC": "overcomplicated / miscalc — extra unneeded step, arithmetic slip, or whole-number percent instead of decimal; LOW-CEILING, dominates easy, caught on a check",
+      "OO": "opposite operation — sign flip, reciprocal without sign change, add-vs-subtract; LOW-CEILING but mechanically generated by slope/perp items",
+      "PU": "partial understanding — completed step 1 of N, stopped early (e.g. read slope without negating for perp; found intercept without doing translation; identified correct formula but wrong RHS); MEDIUM specialist"
+    },
+    "per_tier_proportions": {
+      "easy":   { "AC": 26, "OC": 45, "OO": 19, "PU": 10 },
+      "medium": { "AC": 33, "OC": 25, "OO": 21, "PU": 20 },
+      "hard":   { "AC": 37, "OC": 28, "OO": 18, "PU": 17 }
+    },
+    "design_implication": "To raise an item to Hard, deepen the AC distractor: engineer a role-swap (rate assignments, variable-label mapping, which intercept is which axis) that survives re-checking. OC and OO do not carry difficulty. PU requires multi-step items and carries Medium. For graph/slope items, Desmos collapses shortcut resistance — locate difficulty in the AC (sign/reciprocal/role-swap) or in a derived quantity the grapher cannot read off (ratio b/a, post-translation intercept, isolated parameter)."
+  },
+  "shells": [
+    {
+      "tag": "coeff-interpret",
+      "formats": ["MC"],
+      "params": "Ax + By = C with A,B as per-unit prices/rates; x,y count of item types; C total; ask for price/rate of one item type",
+      "stem_template": "[context sentence defining x and y]. The equation [Ax + By = C] represents this situation. Which of the following represents the [price/rate], in [units], of [one item type]?",
+      "key": "A (the coefficient on x, if x is the asked item type)",
+      "distractors": {
+        "AC": "B (other coefficient — swaps which item type)",
+        "OC": "C (grabbed the total instead of a per-unit value)",
+        "PU": "Ax (coefficient times variable — includes the count, not just per-unit price)"
+      }
+    },
+    {
+      "tag": "interpret-constant",
+      "formats": ["MC"],
+      "params": "Ax + By = C; C is a grand total (dollars, straws, points); x,y are counts of two item types with per-unit values A,B",
+      "stem_template": "[context]. The equation [Ax + By = C] represents this situation. Which of the following is the best interpretation of [C / the number N] in this context?",
+      "key": "C is the total [quantity] combining both item types",
+      "distractors": {
+        "PU": "the total [quantity] from x-type items only (ignores y-type contribution)",
+        "PU2": "the total [quantity] from y-type items only (ignores x-type contribution)",
+        "AC": "the difference between the [quantities] of the two item types (subtracts instead of sums)"
+      }
+    },
+    {
+      "tag": "interpret-coeff",
+      "formats": ["MC", "SPR"],
+      "params": "Ax + By = C with A,B as distinct per-unit costs (e.g. 24.5 and 24.75); ask how much more one unit costs",
+      "stem_template": "[context]. The equation [Ax + By = C] represents the total cost. How much more, in dollars, did [one unit of y] cost [than one unit of x]?",
+      "key": "|A - B|",
+      "distractors": {
+        "PU": "A alone or B alone (identifies one price but doesn't subtract)",
+        "OC": "A + B (adds instead of subtracts)",
+        "AC": "B - A with wrong sign (swaps which is larger)"
+      }
+    },
+    {
+      "tag": "interpret-point",
+      "formats": ["MC"],
+      "params": "constraint line graphed in context with x=length/count of one thing, y=length/count of another; named point (p,q) on line",
+      "stem_template": "The graph in the xy-plane models [context] for [a shape / scenario] with [x as first quantity] and [y as second quantity]. Which statement is the best interpretation of the point ([p],[q]) in this context?",
+      "key": "p maps to x-quantity correctly AND q maps to y-quantity correctly",
+      "distractors": {
+        "AC": "roles swapped: p described as y-quantity and q as x-quantity",
+        "AC2": "p described as [p] less than total perimeter/constraint (misreads axis as deviation from total)",
+        "AC3": "q described as [q] less than total perimeter/constraint (same misread for other axis)"
+      }
+    },
+    {
+      "tag": "slope-perp",
+      "formats": ["MC", "SPR"],
+      "params": "line k with slope p/q (from equation y=(p/q)x+b or Ax+By=C rearranged); line j perpendicular to k; ask slope of j",
+      "stem_template": "Line [k] is defined by [equation]. Line [j] is perpendicular to line [k] in the xy-plane. What is the slope of line [j]?",
+      "key": "-q/p (negative reciprocal of p/q)",
+      "distractors": {
+        "OO": "q/p (reciprocal without sign flip)",
+        "OO2": "-p/q (sign flip without reciprocal)",
+        "PU": "p/q (copied slope of k, no transformation)"
+      }
+    },
+    {
+      "tag": "slope-par",
+      "formats": ["MC", "SPR"],
+      "params": "line r in standard form Ax - By = C (A,B positive integers); line s parallel; ask slope of s",
+      "stem_template": "Line [r] is defined by the equation [Ax - By = C]. Line [s] is parallel to line [r] in the xy-plane. What is the slope of line [s]?",
+      "key": "A/B (rearrange to y=(A/B)x - C/B, slope = A/B)",
+      "distractors": {
+        "OO": "-A/B (sign error: treated as +By on left)",
+        "OO2": "B/A (inverted the slope)",
+        "AC": "-B/A (negative reciprocal — treated as perpendicular instead of parallel)"
+      }
+    },
+    {
+      "tag": "slope-from-equation",
+      "formats": ["MC", "SPR"],
+      "params": "y = (1/m)(ax+b) + cx; must distribute (a/m)x + b/m then combine with cx to get slope = a/m + c",
+      "stem_template": "What is the slope of the graph of y = (1/[m])([a]x + [b]) + [c]x in the xy-plane?",
+      "key": "a/m + c (combined x-coefficient after distributing)",
+      "distractors": {
+        "PU": "a/m (forgot to add cx contribution — distributed but stopped early)",
+        "OC": "a/m + b/m + c (added the constant term b/m into the slope)",
+        "OO": "-(a/m + c) (sign error on combined slope)"
+      }
+    },
+    {
+      "tag": "slope-from-table",
+      "formats": ["MC", "SPR"],
+      "params": "concrete table: (x1,y1),(x2,y2),(x3,y3) with integer or simple-fraction Δy/Δx; OR symbolic table y = n+k1, n+k2, n for Hard variant (n cancels)",
+      "stem_template": "The table shows [some/three] values of x and their corresponding values of y [, where n is a constant,] for the linear relationship between x and y. What is the slope of the line that represents this relationship in the xy-plane?",
+      "key": "Δy/Δx from any two rows (concrete: numeric result; symbolic: k-difference/x-difference with n cancelled)",
+      "distractors": {
+        "OO": "Δx/Δy (inverted run/rise)",
+        "PU": "Δy only or Δx only (partial numerator or denominator in isolation)",
+        "OC": "arithmetic slip on signed Δy or Δx"
+      }
+    },
+    {
+      "tag": "slope-from-points",
+      "formats": ["MC", "SPR"],
+      "params": "two explicit points (x1,y1) and (x2,y2); integer or simple-fraction slope",
+      "stem_template": "A line passes through the points ([x1],[y1]) and ([x2],[y2]) in the xy-plane. What is the slope of the line?",
+      "key": "(y2-y1)/(x2-x1)",
+      "distractors": {
+        "OO": "(x2-x1)/(y2-y1) (run/rise inverted)",
+        "PU": "(y2-y1) or (x2-x1) alone (only half the ratio)",
+        "OC": "sign error on a negative difference"
+      }
+    },
+    {
+      "tag": "eq-from-graph",
+      "formats": ["MC"],
+      "params": "graphed line with readable slope m and y-intercept b; options all y=mx+b form OR all standard form; Hard variant: axes labeled by context (not x/y), build Ax+By=C from two intercepts",
+      "stem_template": "Which of the following is an equation of the graph shown in the xy-plane? [OR] Which equation could represent this relationship?",
+      "key": "y = m*x + b (or Ax + By = C matching intercepts)",
+      "distractors": {
+        "AC": "m and b swapped in y=bx+m",
+        "OO": "sign of m flipped to -m",
+        "OC": "b read one unit off (intercept misread) or slope magnitude wrong"
+      }
+    },
+    {
+      "tag": "eq-from-table",
+      "formats": ["MC"],
+      "params": "table of 3-4 (x,y) pairs; options in standard form Ax+By=C; compute slope then back-solve constant",
+      "stem_template": "The table shows [some] values of x and their corresponding values of y. There is a linear relationship between x and y. Which of the following equations represents this relationship?",
+      "key": "Ax + By = C (correct slope and intercept in standard form)",
+      "distractors": {
+        "PU": "uses first y-value as intercept directly (stops before back-solving for b)",
+        "AC": "slope and intercept swapped in standard-form coefficient positions",
+        "OO": "slope sign inverted"
+      }
+    },
+    {
+      "tag": "eq-from-conditions",
+      "formats": ["MC", "SPR"],
+      "params": "two points OR slope + one point; may ask for equation OR for a specific parameter k in ax+ky=C; Hard: two points into ax+ky=C to isolate k",
+      "stem_template": "[In the xy-plane, the graph of the equation ax+ky=6 is a line, where a and k are constants. If the line contains the points (p1,q1) and (p2,q2), what is the value of k?] OR [In the xy-plane, a line passes through (x1,y1) and has slope m. Which equation defines the line?]",
+      "key": "k isolated by substituting both points and solving; or y=mx+b with b=y1-m*x1",
+      "distractors": {
+        "OO": "intercept sign flipped (b computed as y1+m*x1)",
+        "AC": "slope and intercept roles swapped in the equation",
+        "PU": "slope correct but intercept dropped (b=0 assumed)"
+      }
+    },
+    {
+      "tag": "write-model",
+      "formats": ["MC"],
+      "params": "two rates r1,r2 over counts x,y; total T; may include percent-to-decimal conversion, unit conversion (min→hr), or growth multipliers; Hard: two simultaneous decisions (correct rate assignment AND correct RHS)",
+      "stem_template": "[scenario with two item types costing/using r1 and r2 per unit]. Which equation represents this situation?",
+      "key": "r1*x + r2*y = T",
+      "distractors": {
+        "AC": "r2*x + r1*y = T (rates swapped between the two item types — survives checking under wrong mental model)",
+        "PU": "r1*x + r2*y = T' where T' is wrong (correct rates but wrong RHS, e.g. omits completed portion)",
+        "OC": "whole-number percents used instead of decimals (40x + 60y = 240 instead of 0.4x + 0.6y = 240)"
+      }
+    },
+    {
+      "tag": "solve-for-var",
+      "formats": ["MC", "SPR"],
+      "params": "two-variable equation Ax+By=C; given one variable's value v, solve for the other; or read value off a context graph at a given x",
+      "stem_template": "[The equation Ax+By=C describes the relationship between x and y in [context]. If [x/y] = [v], what is the value of [y/x]?]",
+      "key": "(C - A*v) / B",
+      "distractors": {
+        "PU": "stopped before final division: returns C - A*v without dividing by B",
+        "AC": "plugged v into the wrong variable (substituted for y instead of x)",
+        "OC": "arithmetic slip in substitution (sign error or wrong multiply)"
+      }
+    },
+    {
+      "tag": "intercept",
+      "formats": ["MC", "SPR"],
+      "params": "equation or table; x-intercept: set y=0 and solve; y-intercept: read off or set x=0; Hard variants: compose translation by k units then find new intercept, OR find ratio b/a of y-intercept to x-intercept",
+      "stem_template": "[The line with equation Ax+By=C is graphed in the xy-plane. What is the x-coordinate of the x-intercept of the line?] OR [Line k is translated down [k] units to create line h. What is the x-intercept of line h?]",
+      "key": "x-intercept: C/A (set y=0); translated x-intercept: solve (m*x + b - k = 0); ratio b/a: y-int divided by x-int",
+      "distractors": {
+        "PU": "pre-translation intercept (forgot to apply the shift)",
+        "OO": "sign flipped on intercept value",
+        "OC": "double-applied the shift / arithmetic slip on fraction"
+      }
+    },
+    {
+      "tag": "table-select",
+      "formats": ["MC"],
+      "params": "equation (3/5)x + (3/4)y = 7 or similar fractional; 4 candidate tables; generate 3 correct (x,y) pairs by plugging in x values and computing messy-fraction y values",
+      "stem_template": "[equation]. Which table gives three values of x and their corresponding values of y for the given equation?",
+      "key": "table with correctly computed (x,y) pairs (messy fractions from fractional coefficients)",
+      "distractors": {
+        "PU": "table with off-by-constant y values (arithmetic slip on intercept term)",
+        "AC": "x and y columns swapped in the table",
+        "OC": "scale error — y values differ by wrong common factor"
+      }
+    },
+    {
+      "tag": "mixture",
+      "formats": ["MC"],
+      "params": "c1% of x kg + c2% of y kg = c_f% of (x+y) total V kg; ask which equation; convert percents to decimals; c1 < c_f < c2",
+      "stem_template": "A [chemist/scientist] mixes x [units] of a [c1]% [substance] with y [units] of a [c2]% [substance] to create [V] [units] of a mixture that is [c_f]% [substance]. Which equation represents this situation?",
+      "key": "0.c1*x + 0.c2*y = (0.c_f)*V",
+      "distractors": {
+        "AC": "0.c2*x + 0.c1*y = (0.c_f)*V (concentrations swapped — survives verification under wrong assignment)",
+        "PU": "0.c1*x + 0.c2*y = V (RHS is total volume V, not target-concentration times V)",
+        "OC": "c1*x + c2*y = (c_f)*V (percents as whole numbers, not decimals)"
+      }
+    },
+    {
+      "tag": "abstract-param",
+      "formats": ["MC"],
+      "params": "either (A) parametric: ax+by=b with 0<a<b, select correct graph (slope=-a/b negative, y-intercept=1 positive, steep because a/b small); or (B) two equivalent equations parametrized by r, select which (x,y) point lies on both for all real r",
+      "stem_template": "[In the equation above, a and b are constants and 0 < a < b. Which of the following could represent the graph in the xy-plane?] OR [For each real number r, which of the following points lies on the graph of each equation in the given system?]",
+      "key": "(A) correct slope/intercept sign combination; (B) the parametric point (r, f(r)) that satisfies both equations identically",
+      "distractors": {
+        "AC": "(A) y-intercept sign wrong or slope sign wrong; (B) x,y expressions swapped",
+        "OO": "(A) positive slope (sign wrong); (B) sign on r term wrong",
+        "OC": "(A) magnitude of slope wrong (a/b vs b/a); (B) extra term in r-expression"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "76:24",
+    "difficulty_mix": "27:41:32",
+    "spr_placement": "SPR concentrated in Medium and Hard; SPR share rises from file 1 (~9%) through file 3 (~41%); rarely use SPR for Easy items; SPR appropriate for clean numeric keys (slope, intercept value, variable value, difference of coefficients)",
+    "constraints": [
+      "exactly 4 options A-D for MC; single gridded value for SPR; one correct answer only",
+      "no systems-solving (no elimination/substitution across two equations to find a unique point), no quadratics, no nonlinear terms",
+      "SPR key must be single, real, non-negative, unit-free, short (fits grid), and unambiguous (prefer improper fraction or terminating decimal over mixed number or repeating decimal)",
+      "numeric MC options ordered monotonically (ascending or descending); equation/expression options parallel in form",
+      "commas in stem numbers (1,277.94); never in gridded SPR keys; $ in stems only",
+      "contexts mundane and quantity-driven: commerce, transit, recipes, materials, agriculture — no named real people or brands",
+      "percent-to-decimal setup, unit-conversion, and mixture drift faithfully replicated at source rate (concentrated in write-model and mixture Hard items); do not scrub to pure slope algebra"
+    ],
+    "default_blueprint": "22 items: 16 MC / 6 SPR; E5/M9/H8 (~23/41/36%); SPR in Medium/Hard; type coverage: coeff-interpret x2, slope-perp x2, eq-from-graph x2, write-model x2, slope-from-table x1-2, interpret-constant x1-2, solve-for-var x1-2, eq-from-table x1, eq-from-conditions x1, intercept x1, slope-par x1, abstract-param x1, mixture x1, table-select x1; reserve abstract-param and mixture for Hard slots; put symbolic-table slope-from-table in Hard"
+  },
+  "phrasing_library": [
+    "Which of the following represents the [price/rate], in [units], of [one item type]?",
+    "Which of the following is the best interpretation of [N] in this context?",
+    "Which statement is the best interpretation of [constant/coefficient/point] in this context?",
+    "Line [k] is defined by [equation]. Line [j] is perpendicular to line [k] in the xy-plane. What is the slope of line [j]?",
+    "Line [r] is defined by the equation [Ax+By=C]. Line [s] is parallel to line [r] in the xy-plane. What is the slope of line [s]?",
+    "A line passes through the points ([a],[b]) and ([c],[d]) in the xy-plane. What is the slope of the line?",
+    "What is the slope of the graph of [equation] in the xy-plane?",
+    "Which of the following is an equation of the graph shown in the xy-plane?",
+    "Which equation represents this situation?",
+    "Which equation represents the relationship between x and y?",
+    "The table shows [some/three/four] values of x and their corresponding values of y. There is a linear relationship between x and y. Which of the following equations represents this relationship?",
+    "Which table gives three values of x and their corresponding values of y for the given equation?",
+    "What is the y-intercept of the graph of [equation] in the xy-plane?",
+    "What is the x-coordinate of the x-intercept of the line?",
+    "If [x/y] = [value], what is the value of [y/x]?",
+    "In the equation above, [a] and [b] are constants and 0 < a < b. Which of the following could represent the graph of the equation in the xy-plane?",
+    "For each real number r, which of the following points lies on the graph of each equation in the given system?",
+    "How much more, in dollars, did [one unit of y] cost than [one unit of x]?",
+    "In the xy-plane, a line has a slope of [m] and passes through the point ([x0],[y0]). Which of the following is an equation of this line?",
+    "The graph of [y=f(x)+k] is shown. Which equation defines function f?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift; do not purify to textbook-clean slope items.",
+    "percent-to-decimal setup inside write-model and mixture items is faithful and must be preserved (1.12 fertilizer 60%/40%, 1.34 salt 2%/96%, 1.24 swim-club growth multipliers).",
+    "unit-conversion as a hidden step is faithful (2.4 bicycling cal per 30-min → hours).",
+    "table-select items with messy-fraction y-values are faithful and must be kept at source rate (1.33, 3.14).",
+    "geometry perimeter framing (triangles+rectangles, parallelogram, square+equilateral triangle, rectangle) is faithful drift — the algebra is linear two-variable but the context is geometric (1.5, 2.8, 2.14, 1.29).",
+    "interpret-point items using graph-of-constraint-line-in-context are faithful and map (x,y) to real quantities (length/width, tangerines/lemons) — keep the role-swap AC.",
+    "slope-perp from a graph (3.22) requires reading slope off graph first, then negative-reciprocal — this is Hard because Desmos reads the line but not the derived perpendicular slope conceptually.",
+    "abstract-param items with 0<a<b and no concrete numbers are always Hard; treat as Desmos-proof.",
+    "the subsection is largely MC; SPR appears on clean numeric keys (slope fractions, short integers, dollar-difference); increase SPR share in Hard slots as source shows.",
+    "coeff-interpret items are reliably Easy (direct read); only escalate if a multi-step derivation of the coefficient is needed.",
+    "do not invent drift the source does not show (no geometry proofs, no quadratic terms, no systems-solving)."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C, roman-numeral I/II/III multiselect",
+    "negative-stem EXCEPT or NOT items",
+    "more than one correct option or a distractor equal to the key",
+    "ungriddable SPR keys: ordered pairs, negative values (grid cannot enter negatives), irrational/pi, mixed numbers (mis-grid), long decimals, units/symbols/commas inside the gridded value",
+    "graphs, systems of equations (two-equation solve to unique intersection), quadratics, nonlinear terms",
+    "the key being the only fraction / only standard-form / only signed option (form leak)",
+    "named real people or brands; implausible numbers",
+    "scrubbing mixture or write-model items into pure slope algebra (breaks fidelity to source drift)",
+    "slope-from-graph or eq-from-graph as the sole carrier of Hard difficulty — Desmos collapses it; Hard must live in a derived quantity or a parametric layer",
+    "commas, $, or units inside gridded SPR keys",
+    "long ugly decimals or huge-denominator fractions as SPR keys"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "recompute the answer from the stem alone without referencing the stated key; assert computed value == stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "each distractor != key (no duplicate-value leak); no distractor is also correct under any reasonable reading of the stem; each distractor reachable by its named archetype error",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "role-swap-ac-check",
+      "applies_to": "write-model",
+      "check": "AC distractor (swapped rates) does NOT satisfy the stem's truth condition; confirm key is uniquely correct; confirm swapped distractor is numerically distinct from key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "mixture-concentration-check",
+      "applies_to": "mixture",
+      "check": "re-verify 0.c1*x + 0.c2*y = 0.c_f*V is the only correct equation; confirm AC (concentrations swapped) fails; confirm PU (wrong RHS) fails",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is single real non-negative value; fits 5-6 character grid limit; no units/symbols/commas; long fraction -> clean decimal; rounding unambiguous; list all accepted equivalent forms (improper fraction and decimal where both valid)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "ordering",
+      "applies_to": "MC",
+      "check": "numeric options monotonically ordered (ascending); expression/equation options parallel in grammatical and structural form; key not singled out by length or format",
+      "on_fail": "repair"
+    },
+    {
+      "id": "desmos-audit",
+      "applies_to": "all",
+      "check": "for eq-from-graph and slope-from-graph: confirm difficulty is NOT solely carried by the read (Desmos reads it free); verify difficulty lives in distractor design (sign/reciprocal/role-swap AC) or in a derived quantity (ratio b/a, post-translation intercept, parametric layer)",
+      "on_fail": "flag"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score all 5 levers 0-2 and apply overrides; assert computed tier matches the item's slot target tier; for Hard: confirm top distractor survives verification under a wrong model (the tie-break test)",
+      "on_fail": "flag"
+    },
+    {
+      "id": "spr-negative-guard",
+      "applies_to": "SPR",
+      "check": "key must be >= 0; if natural derivation yields a negative (e.g. negative intercept, negative slope), reframe stem to ask for |value|, a positive length/count, or convert to MC",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "context-drift-check",
+      "applies_to": "write-model",
+      "check": "if item uses percent-to-decimal or unit-conversion drift, confirm the hidden step is documented in skill_drift field; confirm OC distractor uses the undecimalized version of the percents",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. LETV-001" },
+    { "field": "family", "notes": "one of: Interpretation | Slope | Equation-writing | Solve/Intercept | Abstract/Structural" },
+    { "field": "type_tag", "notes": "from type_taxonomy tag vocabulary" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier", "notes": "Easy / Medium / Hard" },
+    { "field": "lever_score", "notes": "integer 0-10 from 5-lever rubric" },
+    { "field": "stimulus", "notes": "equation / graph-description / table / scenario; for graph items give slope, intercept, axis labels sufficient to render" },
+    { "field": "stem" },
+    { "field": "option_A", "notes": "blank if SPR" },
+    { "field": "option_B", "notes": "blank if SPR" },
+    { "field": "option_C", "notes": "blank if SPR" },
+    { "field": "option_D", "notes": "blank if SPR" },
+    { "field": "key", "notes": "MC: letter A-D; SPR: gridded value" },
+    { "field": "key_value", "notes": "actual correct value/expression for QA (both formats)" },
+    { "field": "dist_archetypes", "notes": "e.g. B=AC; C=OO; D=PU (blank if SPR)" },
+    { "field": "skill_drift", "notes": "none | percent->decimal | unit-conversion | geometry-perimeter | growth-multiplier" },
+    { "field": "author_note", "notes": "<=1 line: intended solve path" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 27, "medium_pct": 41, "hard_pct": 32 },
+    "format_split": "62 MC / 19 SPR (~3.3:1); SPR share rises across difficulty files (~9% in file 1 -> ~28% in file 2 -> ~41% in file 3); SPR on clean numeric keys only",
+    "anchors": [
+      "1.1 coeff-interpret (read 5.48 off coefficient) -> lever 0 -> Easy",
+      "1.20 coeff-interpret (7.00 per-salad price) -> lever 0 -> Easy",
+      "1.23 intercept (y-intercept of y=-6x-32 is -32; SPR) -> lever 0 -> Easy",
+      "1.32 solve-for-var (x+y=350, x=245, y=?) -> lever 1 -> Easy",
+      "2.13 slope-from-equation (slope of y=5x/13-23 is 5/13; direct read) -> lever 0 -> Easy",
+      "2.1 slope-perp (y=-(17/3)x+5, perp slope=3/17) -> lever 3 -> Medium",
+      "1.7 eq-from-graph (read slope and intercept) -> lever 3 -> Medium",
+      "2.3 eq-from-table (derive rate from table, then back-solve intercept) -> lever 4 -> Medium",
+      "2.18 slope-par (rearrange 4x-9y=3 to expose slope 4/9) -> lever 3 -> Medium",
+      "2.10 slope-from-equation (distribute 1/4*(27x+15)+7x, combine) -> lever 4 -> Medium",
+      "1.16 interpret-constant (dense 4-row rock table, match standalone constant 3385.80 to cost of basalt) -> override -> Hard",
+      "1.24 write-model (growth multipliers, three percent rates, trap swaps rate assignments) -> lever 8 -> Hard",
+      "1.34 mixture (0.02x+0.96y=0.04*24, two concentrations, swap trap) -> override -> Hard",
+      "2.9 slope-from-table (symbolic table n+184/n+92/n, n cancels) -> override -> Hard",
+      "3.1 eq-from-conditions (ax+ky=6, two points, isolate k via two-unknown back-sub) -> lever 7 -> Hard",
+      "3.3 abstract-param (ax+by=b, 0<a<b, select correct graph by sign reasoning) -> override -> Hard",
+      "3.15 intercept (slope from table, translate down 5, find new x-intercept) -> override -> Hard",
+      "3.18 intercept-ratio (find both intercepts of 7x+2y=-31, compute b/a with sign) -> lever 7 -> Hard",
+      "3.19 eq-from-graph (graph is y=f(x)+14 shown, recover f(x) by undoing +14) -> override -> Hard",
+      "3.20 abstract-param (2x+3y=7 and 10x+15y=35 parametrized by r, find common point) -> override -> Hard"
+    ],
+    "hard_engines": [
+      "dense-table interpret-constant: multi-row table of materials; standalone constant must be matched to a specific product by elimination; trap is a present tempting quantity that answers a different question",
+      "growth-multiplier write-model: three or more percent growths as (1+r) multipliers; trap swaps which rate attaches to which population variable; survives checking under wrong mental model",
+      "two-simultaneous-decision write-model: choose correct weight coefficients AND correct RHS from a multi-row table; trap offers plausible wrong RHS (e.g. includes wrong rock type)",
+      "symbolic-table slope-from-table: y-values n+k1, n+k2, n; n cancels in Δy/Δx leaving a clean ratio; grapher useless; trap inverts the ratio (OO) or leaves n in the answer (PU)",
+      "composed-intercept: slope from table/points -> translate line by k units -> find new intercept; trap is the pre-translation intercept (PU); second trap is wrong sign on translation (OO)",
+      "intercept-ratio: find both x- and y-intercept of a standard-form line then divide; combines two reads with a sign-sensitive division; trap swaps which intercept goes in numerator",
+      "undo-vertical-shift: graph of y=f(x)+c shown; recover f(x) by subtracting c from shown y-intercept; trap is the shown intercept without undoing the shift (PU)",
+      "abstract-param: ax+by=b with 0<a<b; no numbers to plug in; must reason about slope sign (-a/b, negative) and y-intercept (b/b=1, positive); parametric-r shared-point variant also Desmos-proof"
+    ]
+  }
+}

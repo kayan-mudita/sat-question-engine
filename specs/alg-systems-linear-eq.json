@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "id": "alg-systems-linear-eq",
+    "subsection": "Systems of Linear Equations",
+    "domain": "Algebra",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 62,
+    "scope_guard": "two-variable systems of linear equations only: solve, model, identify solution count, find constant for special solution behavior. No single-variable equations, no quadratics, no inequalities, no three-variable systems.",
+    "item_code_prefix": "SYSLE"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Equation form complexity",
+        "score_0": "one equation trivially solved (x=k or y=k); direct substitution",
+        "score_1": "slope-intercept form; substitute one into other with 1-2 steps",
+        "score_2": "standard form ax+by=c both equations; requires elimination or multi-step substitution"
+      },
+      {
+        "name": "Abstraction / what is asked",
+        "score_0": "find x or y directly; system fully concrete",
+        "score_1": "find an expression (x+y, x-y, kx) OR one literal constant OR word-problem setup with single relationship",
+        "score_2": "two literal constants / find constant ensuring special behavior (no-sol / inf-sol) in fraction-coefficient system / parametric-point on infinite system"
+      },
+      {
+        "name": "Framing",
+        "score_0": "bare symbolic system; or trivial two-equation form with one solved",
+        "score_1": "single-scenario word problem (tickets, prices, counts); or graph-read with clean integer intersection",
+        "score_2": "two-source word problem (two stores, two scoring methods); system hidden in context; non-integer intersection"
+      },
+      {
+        "name": "Trap density",
+        "score_0": "none / weak; answer is directly substituted",
+        "score_1": "coordinate swap (x vs y); answering wrong variable; using wrong equation only",
+        "score_2": "find expression not single variable (PU trap is one of x or y alone); special-behavior constant where other-condition value is AC; two literal constants requiring simultaneous reasoning"
+      },
+      {
+        "name": "Shortcut resistance",
+        "score_0": "fully back-sub or Desmos-graphable to read off answer",
+        "score_1": "partial (fraction coefficients; non-integer solution; expression-ask limits pure Desmos read)",
+        "score_2": "shortcut-resistant: literal constant with no numeric solution to graph; parametric infinite system; two-store hidden system"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "find constant for no solution AND equations have fractional coefficients requiring rearrangement",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "two literal constants both required simultaneously (e.g. find a AND b for infinite solutions)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "infinite-solutions system where second equation has literal m and b (both unknowns), ask for b only",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "parametric-point item (find which point lies on every solution line for infinite system)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "intended-hard but system is fully Desmos-graphable with integer intersection and concrete key, and format is MC",
+        "action": "convert to SPR or add expression-ask layer to resist shortcut"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "solve-substitute",
+      "weight_pct": 29,
+      "per_batch_20": "5-6",
+      "definition": "solve a 2-variable system where substitution is the natural method: one equation solved for a variable (x=k, y=k, y=mx+b, x=y+c) or nearly so; find the value of x, y, or ask 'what is the value of y?'",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "solve-substitute"
+    },
+    {
+      "tag": "word-setup",
+      "weight_pct": 24,
+      "per_batch_20": "4-5",
+      "definition": "two-quantity scenario (prices×counts, scores, distances/speeds) yields two constraints; may ask: which system models it, or how many of one item, or what is the total cost. Includes 'which system of equations represents this situation?' and pure solve-from-context items.",
+      "tier_range": "Easy-Hard",
+      "shell_ref": "word-setup"
+    },
+    {
+      "tag": "no-solution",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "find the value of a literal constant that makes the system have no solution (parallel lines: equal slopes, unequal y-intercepts). Includes 'which of the following has no solution?' recognition items.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "no-solution"
+    },
+    {
+      "tag": "solve-expression",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "solve the system then evaluate a derived expression (x+y, x-y, 3x+3y, 5x, xy). The asked expression is NOT the same as x alone or y alone — it requires an extra step after solving.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "solve-expression"
+    },
+    {
+      "tag": "eliminate-and-solve",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "both equations in standard form ax+by=c; solution requires elimination (multiply one equation, add/subtract). May ask for x, y, or an expression.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "eliminate-and-solve"
+    },
+    {
+      "tag": "infinite-solutions",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "find the constant(s) that make the system have infinitely many solutions (identical lines: same slope AND same intercept when normalized). May ask for one or both of m and b.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "infinite-solutions"
+    },
+    {
+      "tag": "graph-read",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "a graph of two linear equations in the xy-plane is shown; identify the intersection point (x,y), or identify which system matches the graph. Graph always has a clean integer intersection.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "graph-read"
+    },
+    {
+      "tag": "model-system",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "choose the correct system of equations that models a two-variable scenario (no solving required). Distractors swap variable roles, mix up which constant belongs to which equation, or conflate count with total.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "model-system"
+    },
+    {
+      "tag": "intersection-count",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "how many points do two linear equations intersect in the xy-plane? Options: 0, 1, 2, infinitely many. Requires identifying parallel, coincident, or intersecting lines.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "intersection-count"
+    },
+    {
+      "tag": "literal-constant-point",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "a specific intersection point (with one known coordinate) is given; use it to back-solve for a literal constant in one or both equations.",
+      "tier_range": "Hard",
+      "shell_ref": "literal-constant-point"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial understanding — answers an adjacent quantity (x instead of y, y instead of x+y, one variable instead of the expression asked)",
+      "AC": "attractive confusion — a number from the stem (a price, a count, a constant from one equation), or the other-condition-type value (value giving inf-sol when no-sol is asked)",
+      "OO": "opposite operation / coordinate swap — swaps x and y in the pair, or uses wrong sign when eliminating",
+      "OC": "overcomplicated / arithmetic slip — wrong arithmetic in elimination step, drops a coefficient, or applies the wrong multiplier"
+    },
+    "per_tier_proportions": {
+      "easy": { "PU": 10, "AC": 30, "OO": 35, "OC": 25 },
+      "medium": { "PU": 22, "AC": 20, "OO": 18, "OC": 40 },
+      "hard": { "PU": 30, "AC": 22, "OO": 10, "OC": 38 }
+    },
+    "design_implication": "Easy items rely on OO (coordinate swap, wrong variable) and AC (reusing a number from the stem). Hard items concentrate PU: the student solves the system correctly but answers x when x+y is asked, or finds the slope-matching constant for no-solution but reports the intercept-matching constant for infinite solutions instead. AC at Hard = the other-condition value (no-sol asks for slope-match; AC is the intercept-match value). OC and arithmetic errors do not carry difficulty on their own."
+  },
+  "shells": [
+    {
+      "tag": "solve-substitute",
+      "formats": ["MC", "SPR"],
+      "params": "system: y=mx+b, x=k (or y=k); integers preferred; key is integer or simple fraction; ensure key_y != k and key_x != b",
+      "stem_template": "[eq1]\n[eq2]\nThe solution to the given system of equations is (x, y). What is the value of [x or y]?",
+      "key": "substitute x=k into y=mx+b -> y=mk+b; or if y=k given, substitute into second eq",
+      "distractors": {
+        "PU": "reports the other variable (k when y is asked; mk+b when x is asked)",
+        "OO": "swaps (x,y) coordinates in the answer pair",
+        "AC": "reports b or m (a constant from the equation, not the solution)",
+        "OC": "arithmetic slip in substitution (e.g., mk instead of mk+b)"
+      }
+    },
+    {
+      "tag": "word-setup",
+      "formats": ["MC", "SPR"],
+      "params": "two items A (price p_A, count n_A) and B (price p_B, count n_B); total count N=n_A+n_B, total cost C=p_A*n_A+p_B*n_B; integers; solution count is integer",
+      "stem_template": "[Person/place] sells/buys [item A] at $[p_A] and [item B] at $[p_B]. [N] total [items] for $[C]. [Which system / How many [item A] / How much was spent on [item A]?]",
+      "key": "n_A=(C - p_B*N)/(p_A - p_B); total_A = p_A * n_A",
+      "distractors": {
+        "PU": "solves for count but reports total cost (or vice versa); or solves one equation only",
+        "AC": "reports p_A or N or C directly as if it were the answer",
+        "OO": "swaps roles of item A and item B in the equation (uses p_B for item A's cost)",
+        "OC": "arithmetic error in elimination / substitution step"
+      }
+    },
+    {
+      "tag": "no-solution",
+      "formats": ["MC", "SPR"],
+      "params": "system: y=mx+b1 and y=cx+b2 (or ax+by=c1 and dx+ey=c2); c=m (parallel slopes); b1!=b2 (unequal intercepts); constant k replaces one coefficient",
+      "stem_template": "[eq1]\n[eq2]\nIn the given system of equations, [k] is a constant. If the system has no solution, what is the value of [k]?",
+      "key": "set slope of eq2 = slope of eq1 after rearranging -> k=m; verify intercepts differ",
+      "distractors": {
+        "AC": "value of k that would give infinitely many solutions (sets both slope AND intercept equal)",
+        "PU": "reports an inner coefficient before full rearrangement (e.g. reports coefficient of x before dividing)",
+        "OO": "uses wrong sign when rearranging to slope-intercept form",
+        "OC": "arithmetic error in isolating k from the slope condition"
+      }
+    },
+    {
+      "tag": "solve-expression",
+      "formats": ["MC", "SPR"],
+      "params": "system ax+by=c1, dx+ey=c2; integer solution (x*,y*); asked expression E = px*+qy* with p+q!=1 and E(x*,y*)!=x* and !=y*",
+      "stem_template": "[eq1]\n[eq2]\nIf (x, y) is the solution to the given system of equations, what is the value of [E]?",
+      "key": "solve system for (x*,y*); compute E=px*+qy*",
+      "distractors": {
+        "PU": "reports x* or y* alone (solves correctly but answers wrong quantity)",
+        "AC": "reports a constant from the system (c1, c2, or a coefficient) that superficially resembles E",
+        "OO": "computes E with x and y swapped: py*+qx*",
+        "OC": "arithmetic error in elimination or in computing E after finding (x*,y*)"
+      }
+    },
+    {
+      "tag": "eliminate-and-solve",
+      "formats": ["MC", "SPR"],
+      "params": "ax+by=c1, dx+ey=c2 in standard form; gcd(a,d) or gcd(b,e) gives clean multiplier; integer or simple-fraction solution",
+      "stem_template": "[eq1]\n[eq2]\nThe solution to the given system of equations is (x, y). What is the value of [x or y or expression]?",
+      "key": "multiply eq1 by k1 and eq2 by k2 so one variable cancels; solve; back-substitute",
+      "distractors": {
+        "PU": "stops after finding one variable; reports it when the other or an expression is asked",
+        "OO": "adds instead of subtracts (or vice versa) when eliminating, getting wrong sign",
+        "AC": "reports a coefficient or constant from the original equations",
+        "OC": "applies wrong multiplier (e.g. multiplies only one term instead of whole equation)"
+      }
+    },
+    {
+      "tag": "infinite-solutions",
+      "formats": ["MC", "SPR"],
+      "params": "system: eq1 is y=(p/q)x+b OR (a/g)x+(b/g)y=c/g; eq2 is y=mx+d or Ax+By=C with literal constant k in slope or intercept; for inf-sol: slope1==slope2 AND intercept1==intercept2",
+      "stem_template": "[eq1]\n[eq2]\nIn the given system of equations, [k] is a constant. If the system has infinitely many solutions, what is the value of [k]?",
+      "key": "eq2 must be a scalar multiple of eq1; set slope (and intercept if second literal present) equal -> k",
+      "distractors": {
+        "AC": "value of k that gives no solution (slope match only, intercepts differ)",
+        "PU": "reports the slope value without accounting for the scale factor",
+        "OO": "sign error when cross-multiplying to match slopes",
+        "OC": "arithmetic error in finding the scale factor"
+      }
+    },
+    {
+      "tag": "graph-read",
+      "formats": ["MC"],
+      "params": "two lines graphed in xy-plane with clean integer intersection (x*,y*); x* in [1,10], y* in [1,10]; lines have distinct slopes; figure described in stem",
+      "stem_template": "The graph of a system of linear equations is shown. What is the solution (x, y) to the system?",
+      "key": "(x*, y*) = intersection point visible on graph",
+      "distractors": {
+        "OO": "(y*, x*) — coordinates swapped",
+        "AC": "a point on one line but not the other (a y-intercept or x-intercept)",
+        "PU": "(x*, y*-1) or (x*-1, y*) — adjacent grid point",
+        "OC": "misreads scale (e.g., reads y=3 as y=4 due to scale not being 1-per-unit)"
+      }
+    },
+    {
+      "tag": "model-system",
+      "formats": ["MC"],
+      "params": "two-variable scenario (variables x,y); two constraints C1 and C2; four options differ by: correct, swapped roles, wrong coefficient assignment, conflated total",
+      "stem_template": "[Context assigning roles to x and y]. Which of the following systems of equations represents this situation?",
+      "key": "eq1: correct count/total constraint; eq2: correct value constraint",
+      "distractors": {
+        "PU": "one correct equation + one partially wrong (e.g. 5s instead of 5p in the revenue eq)",
+        "AC": "swaps the two equations' roles (count where value should be, value where count should be)",
+        "OO": "uses correct coefficients but assigns them to wrong variables (p_A applied to n_B)",
+        "OC": "mixes total and rate (e.g. 120(27,600) instead of 27,600)"
+      }
+    },
+    {
+      "tag": "intersection-count",
+      "formats": ["MC"],
+      "params": "system has same slope, different intercepts (no solution); or same slope, same intercept (infinite); or different slopes (one); ask number of intersection points",
+      "stem_template": "At how many points do the graphs of [eq1] and [eq2] intersect in the xy-plane? / Which of the following systems of linear equations has no solution?",
+      "key": "0 (parallel, no intersection) / 1 (intersecting) / infinitely many (coincident)",
+      "distractors": {
+        "AC": "confuses no-solution with infinite-solutions (same slope, nearly same intercept)",
+        "OC": "two (impossible for linear) — auto-distractor",
+        "PU": "one (default assumption without checking slopes)",
+        "OO": "8 or other numeric from a coefficient in the equations"
+      }
+    },
+    {
+      "tag": "literal-constant-point",
+      "formats": ["MC", "SPR"],
+      "params": "system ax+by=C1, dx+ey=C2 with literal constant k in one equation; intersection point (q, y0) given (y0 known, q unknown); use y0 to find k, then optionally find k or q",
+      "stem_template": "[eq1 with literal k]\n[eq2]\nIn the given system of equations, [k] is a constant. The graphs of these equations in the xy-plane intersect at the point ([q], [y0]). What is the value of [k or q]?",
+      "key": "substitute y=y0 into both equations to get two expressions; solve the resulting single-variable system for k (and optionally for q)",
+      "distractors": {
+        "PU": "plugs y0 into only one equation, reports that k without cross-checking",
+        "AC": "reports q (the unknown x-coordinate) when k is asked, or k when q is asked",
+        "OO": "sign error when solving for k from the substituted equation",
+        "OC": "arithmetic slip in the two-equation back-solve"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "75:25",
+    "difficulty_mix": "18:52:30",
+    "spr_placement": "SPR concentrated in Medium (word-setup solve, eliminate-and-solve); Hard SPR for no-solution literal and literal-constant-point; minimal Easy SPR",
+    "constraints": [
+      "exactly 4 options A-D and exactly one key (MC); one accepted value plus griddable equivalents (SPR)",
+      "no quadratics, no inequalities, no three-variable systems, no matrices",
+      "graph-read items always include a figure; solutions are clean integer points",
+      "word-setup 'which system' items always show four structurally distinct systems (not just sign variants)",
+      "no-solution and infinite-solutions items: the other-condition value must appear as one distractor (AC)",
+      "commas in dollar amounts in stems (e.g. $2,300); never in SPR gridded keys; units only in stem, not in key",
+      "eliminate-and-solve: at least one equation in standard form ax+by=c (not y= form)"
+    ],
+    "default_blueprint": "20 items: 15 MC / 5 SPR; E3/M11/H6; types: solve-substitute x5, word-setup x5, no-solution x2, solve-expression x2, eliminate-and-solve x2, infinite-solutions x1, graph-read x1, model-system x1, intersection-count x1; SPR in Medium solve-substitute x2, word-setup x2, Hard no-solution x1"
+  },
+  "phrasing_library": [
+    "The solution to the given system of equations is (x, y). What is the value of x?",
+    "The solution to the given system of equations is (x, y). What is the value of y?",
+    "If (x, y) is the solution to the given system of equations, what is the value of [expression]?",
+    "What is the solution (x, y) to the given system of equations?",
+    "Which of the following systems of linear equations represents this situation?",
+    "Which of the following systems of linear equations has no solution?",
+    "In the given system of equations, [k] is a constant. If the system has no solution, what is the value of [k]?",
+    "In the given system of equations, [k] is a constant. If the system has infinitely many solutions, what is the value of [k]?",
+    "The graph of a system of linear equations is shown. What is the solution (x, y) to the system?",
+    "Which of the following points is the solution to the system of equations?",
+    "At how many points do the graphs of the equations [eq1] and [eq2] intersect in the xy-plane?",
+    "In the given system of equations, [a] and [b] are constants. The graphs of these equations intersect at the point ([q], [y0]). What is the value of [a]?",
+    "One of the two equations in a system of linear equations is [eq]. The system has infinitely many solutions. If the second equation is y=mx+b, what is the value of b?",
+    "Which of the following could be the other equation in the system?",
+    "For each real number r, which of the following points lies on the graph of each equation in the xy-plane for the given system?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift: word-setup dominates (24%) alongside solve-substitute (29%); do not flatten these to equal weights.",
+    "graph-read items reference a figure — always include a figure-description note in the generated stem; the intersection must be readable at integer coordinates.",
+    "no-solution items range from easy recognition ('which has no solution?' with one clearly parallel pair) to hard literal-constant items requiring fraction rearrangement — keep this full range.",
+    "solve-expression items must ask for an expression that is NOT just x or y (x+y, x-y, 3x+3y, 5x, xy are all attested); PU trap is always one of x* or y* alone.",
+    "word-setup 'which system?' items are Easy-Medium; word-setup 'solve and find count/cost' items span Easy-Hard based on context complexity.",
+    "infinite-solutions with one literal constant is Medium; with two or with fractional-coefficient rearrangement is Hard.",
+    "literal-constant-point items (find k given intersection y-coordinate) are always Hard; use SPR or MC equally.",
+    "intersection-count recognition items (0/1/inf) are Easy-Medium; do not create 'Exactly two' as a correct answer.",
+    "parametric-point items (3.18 type: for each real r, which point lies on both lines of an inf-sol system) are Hard; keep as a rare variant of infinite-solutions.",
+    "two-store word problems (3.9 type: two stores with different prices for same items) are Hard and use elimination — count under word-setup with Hard tier."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "more than one correct option, or a distractor equal to the key",
+    "ungriddable SPR keys (mixed numbers, units, symbols, over-length fractions, ambiguous repeating decimals)",
+    "three-variable systems, quadratic systems, systems with inequalities",
+    "graph-read items with non-integer intersections (forces decimal grid-in with ambiguity)",
+    "word-setup items where the system is underdetermined (only one constraint given)",
+    "no-solution/infinite-solutions items where the key is 0 (ambiguous on grid)",
+    "commas or $ signs inside gridded SPR keys",
+    "solve-expression where the expression simplifies to just x* or y* (defeats purpose of type)",
+    "model-system distractors that are merely sign-flipped variants of each other without structural difference"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "recompute the answer from the stem alone (substitute or eliminate); assert equals stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "each distractor != key; no distractor is also a correct answer under any valid interpretation of the system",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-sol-condition",
+      "applies_to": "no-solution",
+      "check": "assert slope1==slope2 AND intercept1!=intercept2 after substituting key; assert AC distractor gives slope1==slope2 AND intercept1==intercept2 (infinite solutions, not no solution)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "inf-sol-condition",
+      "applies_to": "infinite-solutions",
+      "check": "assert both slope AND intercept match after substituting key (eq2 is scalar multiple of eq1); assert AC distractor gives slope match only (would be no solution)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "solve-expression-trap",
+      "applies_to": "solve-expression",
+      "check": "assert asked expression E(x*,y*) != x* AND != y*; assert x* and y* each appear as a distractor option (MC) so PU trap is live",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "graph-read-integer",
+      "applies_to": "graph-read",
+      "check": "assert intersection (x*,y*) has integer coordinates; assert figure description specifies scale and at least two labeled tick marks per axis",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "ordering",
+      "applies_to": "MC",
+      "check": "numeric options in monotone order; ordered-pair options in ascending x-value order; equation-list options parallel in structure",
+      "on_fail": "repair"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is real; fits 5-character grid limit; no units, symbols, or commas; if fraction, verify it reduces cleanly or convert to decimal with unambiguous rounding; list all accepted forms",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "shortcut-audit",
+      "applies_to": "all",
+      "check": "test whether Desmos or direct back-substitution trivially yields key in under 10 seconds; if intended-Hard and fully cheatable, escalate to SPR or add expression-ask layer",
+      "on_fail": "flag"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score 5 levers plus overrides; assert computed tier equals slot-target tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "word-setup-system-check",
+      "applies_to": "word-setup",
+      "check": "verify the two equations in the modeled system are independent (non-parallel, non-identical); confirm each equation uses both variables defined in the stem",
+      "on_fail": "regenerate"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. SYSLE-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR value" },
+    { "field": "spr_accepted_forms" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 18,
+      "medium_pct": 52,
+      "hard_pct": 30
+    },
+    "format_split": "~46 MC / ~16 SPR; SPR ~68% Medium, ~19% Hard, ~13% Easy",
+    "anchors": [
+      "x=10, y=x+21 -> find y -> sub directly -> Easy (p~0.87, score 1)",
+      "y=2x+3, x=1 -> find (x,y) -> Easy (p~0.85, score 1)",
+      "4x+2y=86, 3x+5y=166 -> which system models shirts/pants -> Easy-Medium (p~0.78, score 2)",
+      "x+y=20, 2(x+y)+3y=85 -> find y -> substitution with grouping -> Medium (p~0.53, score 4)",
+      "4x+5y=100, 5x+4y=62 -> find x+y -> elimination then expression -> Medium (p~0.54, score 5)",
+      "7x-5y=4, 4x-8y=9 -> find 3x+3y -> full elimination + expression -> Hard (p~0.32, score 7)",
+      "2x+7y=9, 24x+21y=27 -> infinite sol parametric point -> Hard (p~0.28, score 9 + override)",
+      "(3/2)y-(1/4)x=2/3-(3/2)y, (1/2)x+3/2=py+9/2, no solution, find p -> Hard (p~0.27, score 8 + override)"
+    ],
+    "hard_engines": [
+      "solve-expression where elimination is required first AND expression involves both variables (3x+3y, x-y): solver must not stop at one variable",
+      "no-solution with fractional-coefficient equations requiring rearrangement to slope-intercept: many students match numerators without normalizing",
+      "two-source word problem (two stores, two different prices per item pair): system is implicit in context, not stated; requires building both equations from scratch",
+      "infinite-solutions with two literal constants (m and b in second equation): student must set both slope AND intercept equal simultaneously",
+      "parametric-point on infinite system: student must recognize the system is dependent, parameterize, then identify which point form satisfies both equations for all r"
+    ]
+  }
+}

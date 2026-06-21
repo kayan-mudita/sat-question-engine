@@ -1,0 +1,502 @@
+{
+  "meta": {
+    "id": "geo-circles",
+    "subsection": "Circles",
+    "domain": "Geometry and Trigonometry",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 25,
+    "scope_guard": "Circles in the xy-plane (standard/general form, center, radius, arc length, arc fraction, central angle, radian/degree conversion, tangent line, inscribed angle, diameter endpoints, interior/exterior points, translations). No ellipses, no parabolas, no 3-D geometry.",
+    "item_code_prefix": "CIRC"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Equation form",
+        "score_0": "clean standard form (x-h)²+(y-k)²=r² with integer h,k,r²",
+        "score_1": "general form (x²+bx+y²+cy=d) requiring one complete-the-square pass, or non-unit leading coefficient",
+        "score_2": "parametric/literal general form (coefficients are expressions in a constant p or k); two complete-the-square passes with fractions"
+      },
+      {
+        "name": "Figure / context dependency",
+        "score_0": "no figure required; all information in equation/text",
+        "score_1": "figure present but single labeled quantity (circumference, one arc length, one angle) extracted directly",
+        "score_2": "figure with multiple labeled quantities requiring angle arithmetic (e.g. arc complement, subtract given arcs from 360°)"
+      },
+      {
+        "name": "Angle/arc reasoning",
+        "score_0": "direct read (radius²=RHS, or angle=arc measure, or trivial radian conversion)",
+        "score_1": "one proportionality step (arc/circumference = angle/360, or radian = degree × π/180)",
+        "score_2": "multi-step: derive unknown angle by subtraction/addition, then apply arc-length formula, or evaluate trig at large radian via period reduction"
+      },
+      {
+        "name": "Algebraic demand",
+        "score_0": "read value off standard form or plug in to verify",
+        "score_1": "solve for one unknown (find c from point-on-circle substitution, compute radius from distance formula, find slope of tangent)",
+        "score_2": "solve for constant in general form after completing the square; or multi-step (diameter endpoint via center reflection; radius scaling; 4a translation puzzle)"
+      },
+      {
+        "name": "Distractor density (sign/notation traps)",
+        "score_0": "distractors are ±r instead of r² or √(r²); clear wrong answers",
+        "score_1": "sign-flip on center (h,k) vs (-h,-k); r vs r² confusion coexist",
+        "score_2": "multiple simultaneous traps: sign on center AND r vs r²; or large-radian periodicity; or factor-of-2 from non-unit coefficient"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item requires completing the square with non-unit leading coefficient (divide first, then CTS)",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "item requires parametric completing-the-square (coefficients contain a constant p or k)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item requires arc/angle arithmetic across multiple labeled arcs in a figure (e.g. 360 - given arcs → unknown arc fraction × 2πr)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "radian evaluation requires period-reduction of a large multiple of π (e.g. 565π/6)",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "item involves unit-circle angle identification in radians with multiple full-rotation ambiguity",
+        "action": "floor at Hard"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "circle-eq-read",
+      "weight_pct": 16,
+      "per_batch_20": "3",
+      "definition": "Given the standard-form equation (x-h)²+(y-k)²=r², read off the radius or center directly",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "circle-eq-read"
+    },
+    {
+      "tag": "general-to-standard",
+      "weight_pct": 16,
+      "per_batch_20": "3",
+      "definition": "Complete the square on a general-form equation x²+bx+y²+cy=d (possibly with a leading coefficient) to identify center or radius",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "general-to-standard"
+    },
+    {
+      "tag": "circle-eq-write",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Write the standard-form equation of a circle given center and radius (or center and a point on the circle, requiring r² computation via distance formula)",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "circle-eq-write"
+    },
+    {
+      "tag": "arc-length-central-angle",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Use arc-length proportionality (arc = (θ/360)·2πr or arc = θ_rad·r) to find arc length, circumference, or central angle. Often paired with a figure.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "arc-length-central-angle"
+    },
+    {
+      "tag": "radian-degree-conversion",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Convert a given angle measure between radians and degrees (multiply by π/180 or 180/π). SPR-heavy.",
+      "tier_range": "Easy",
+      "shell_ref": "radian-degree-conversion"
+    },
+    {
+      "tag": "circle-translation",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Apply a horizontal or vertical translation to a circle: shift h by Δx and k by Δy; identify new equation or new parameter value",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "circle-translation"
+    },
+    {
+      "tag": "point-on-circle",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Substitute a point into the circle equation to find an unknown coordinate or verify membership; or determine which point does NOT lie in the interior (distance-to-center vs r)",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "point-on-circle"
+    },
+    {
+      "tag": "tangent-line",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Find the slope of a tangent line to a circle at a given point using the perpendicularity of radius and tangent (slope of tangent = -1/slope of radius)",
+      "tier_range": "Medium",
+      "shell_ref": "tangent-line"
+    },
+    {
+      "tag": "diameter-endpoint",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Given one endpoint of a diameter and the circle equation, find the other endpoint using the center as the midpoint",
+      "tier_range": "Medium",
+      "shell_ref": "diameter-endpoint"
+    },
+    {
+      "tag": "radian-trig-evaluate",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Evaluate a trigonometric function (sin/cos/tan) at a large radian argument by reducing modulo 2π (or modulo π for tan) to a reference angle",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "radian-trig-evaluate"
+    },
+    {
+      "tag": "general-form-coefficient",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Write the general form x²+y²+ax+by+c=0 from given center and radius; identify a specific constant (a, b, or c) after expanding the standard form",
+      "tier_range": "Hard",
+      "shell_ref": "general-form-coefficient"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "SR": "sign reversal — negates center coordinate(s); offers (-h,-k) as center, or (h,-k)/(−h,k) for mixed sign items",
+      "RR": "radius confusion — confuses r with r² (takes square root prematurely) or uses the RHS directly as the radius instead of √RHS",
+      "AC": "attractive constant — lifts a number directly from the equation (e.g. the constant term before CTS, the diameter instead of radius)",
+      "PU": "partial understanding — executes only part of the procedure (completes the square on one variable only; applies arc ratio to wrong total; forgets to divide by leading coefficient before CTS)",
+      "OC": "overcalculation / mis-step — correct setup but arithmetic error (wrong CTS constant, sign error in subtraction, factor-of-2 off)"
+    },
+    "per_tier_proportions": {
+      "easy": { "SR": 35, "RR": 30, "AC": 25, "PU": 5, "OC": 5 },
+      "medium": { "SR": 20, "RR": 20, "AC": 15, "PU": 25, "OC": 20 },
+      "hard": { "SR": 10, "RR": 10, "AC": 15, "PU": 30, "OC": 35 }
+    },
+    "design_implication": "Easy items are dominated by sign-flip and r-vs-r² traps (SR+RR ~65%). Hard items shift to PU and OC: the student sets up the method but makes a downstream error (wrong CTS constant after dividing, miscounted arc complement, wrong endpoint reflection). Always include the r² value and √(r²) as two distinct distractors for radius items so both RR paths are present."
+  },
+  "shells": [
+    {
+      "tag": "circle-eq-read",
+      "formats": ["MC", "SPR"],
+      "params": "h, k integers; r² = perfect square; r = integer ≥ 2; avoid h=0 or k=0 for Easy (SR trap needs both signs)",
+      "stem_template": "The equation (x − [h])² + (y − [k])² = [r²] defines a circle in the xy-plane. What is the [radius | center] of this circle?",
+      "key": "radius: r = √([r²]); center: ([h], [k])",
+      "distractors": {
+        "RR": "radius = [r²] (omits square root)",
+        "SR": "center = (−[h], −[k]) (negates both signs)",
+        "AC": "radius = [r²]/2 or center coordinate = [r] (lifts r from equation)"
+      }
+    },
+    {
+      "tag": "general-to-standard",
+      "formats": ["MC", "SPR"],
+      "params": "start from x²+[B]x+y²+[C]y=[D]; h=−B/2, k=−C/2; r²=h²+k²+D must be positive integer; for harder variant: leading coefficient A≠1 requires dividing first",
+      "stem_template": "The equation x² + [B]x + y² + [C]y = [D] defines a circle in the xy-plane. What are the coordinates of the center [or: what is the radius] of the circle?",
+      "key": "complete the square: (x+B/2)²+(y+C/2)²=D+B²/4+C²/4; center=(−B/2, −C/2); r=√(D+B²/4+C²/4)",
+      "distractors": {
+        "PU": "center = (B, C) (reads coefficients without halving and negating); or completes only one variable",
+        "SR": "center = (B/2, C/2) (correct halving but wrong sign)",
+        "AC": "center = (−B, −C) (negates full coefficient, not half); or r²=D (ignores CTS terms)",
+        "OC": "arithmetic error on (B/2)² or (C/2)² when computing r²"
+      }
+    },
+    {
+      "tag": "circle-eq-write",
+      "formats": ["MC"],
+      "params": "center (h, k) with at least one negative; radius r given directly OR point P=(px,py) given (then r²=(px−h)²+(py−k)²); r² need not be a perfect square when point is given",
+      "stem_template": "A circle in the xy-plane has center ([h], [k]) and radius [r] [OR: and passes through the point ([px], [py])]. Which of the following is an equation of the circle?",
+      "key": "(x − [h])² + (y − [k])² = [r²]",
+      "distractors": {
+        "SR": "(x + [h])² + (y − [k])² = [r²] or (x − [h])² + (y + [k])² = [r²] (partial sign flip)",
+        "RR": "(x − [h])² + (y − [k])² = [r] (uses r instead of r²)",
+        "OC": "correct form but r² computed with wrong distance (e.g. |px−h| + |py−k| instead of Euclidean)"
+      }
+    },
+    {
+      "tag": "arc-length-central-angle",
+      "formats": ["MC", "SPR"],
+      "params": "circle center O, radius r (or circumference C given); central angle θ_deg given or derivable from figure (arcs labeled, remaining arc = 360 − sum_of_given). Arc length s = (θ/360)·2πr. Figure described in stem when geometry requires it.",
+      "stem_template": "In the circle shown [description: 'circle with center O; points A, B, C on the circle; the measure of arc ADC is [s1] and angle x = [x_deg]'], what is the length of arc [ABC]? [OR without figure: A circle has center O, and points A and B lie on the circle. The measure of arc AB is [θ]° and the length of arc AB is [s]. What is the circumference of the circle?]",
+      "key": "arc_ABC = (θ_ABC/360)·2πr; or circumference = s·(360/θ) for reverse variant; central angle = arc measure (degrees)",
+      "distractors": {
+        "PU": "uses given arc length directly as circumference; OR forgets to subtract given arcs from 360° to find missing arc",
+        "AC": "reports diameter instead of arc; or reports the given arc length as the answer",
+        "OC": "correct angle but multiplies by r instead of 2πr; or uses π·r² (area formula)"
+      }
+    },
+    {
+      "tag": "radian-degree-conversion",
+      "formats": ["MC", "SPR"],
+      "params": "angle given in radians as (m/n)π where result in degrees is a clean integer; OR angle given in degrees (multiple of 30 or 45) → clean fraction of π; SPR preferred for degree→radian direction",
+      "stem_template": "An angle has a measure of [m/n]π radians. What is the measure of the angle, in degrees? [OR: The measure of angle Z is [d]°. What is the measure, in radians, of angle Z?]",
+      "key": "radians→degrees: (m/n)π × (180/π) = 180m/n; degrees→radians: d × (π/180)",
+      "distractors": {
+        "PU": "multiplies by π/180 instead of 180/π (inverted conversion)",
+        "AC": "reports the numerator m or denominator n as the answer",
+        "OC": "arithmetic error on 180·m/n (e.g. incorrect fraction simplification)"
+      }
+    },
+    {
+      "tag": "circle-translation",
+      "formats": ["MC", "SPR"],
+      "params": "circle A: (x−h)²+(y−k)²=r². Translated Δx right (and/or Δy up) → circle B: (x−(h+Δx))²+(y−k)²=r². Sometimes asks for a derived quantity (e.g. 4a when equation is (x−h)²+(y−k)²=a).",
+      "stem_template": "Circle A has equation (x − [h])² + (y − [k])² = [r²]. In the xy-plane, circle B is obtained by translating circle A [Δx] units to the right [and [Δy] units up]. Which equation represents circle B? [OR: what is the value of [4a]?]",
+      "key": "(x − [h+Δx])² + (y − [k+Δy])² = [r²]",
+      "distractors": {
+        "SR": "translates in wrong direction: (x − (h−Δx))² (subtracts instead of adds to h)",
+        "PU": "translates only x or only y, leaving the other coordinate unchanged when both should change",
+        "AC": "shifts the RHS (r²) instead of the center; or adds Δx to k instead of h"
+      }
+    },
+    {
+      "tag": "point-on-circle",
+      "formats": ["MC", "SPR"],
+      "params": "circle (x−h)²+(y−k)²=r²; point P=(px, py) with one unknown coordinate c. Substitute and solve for c. Variant: which point does NOT lie in the interior (compute distance² to center, compare to r²).",
+      "stem_template": "In the xy-plane, the graph of the equation (x − [h])² + (y − [k])² = [r²] is a circle. The point ([px], c), where c is a constant, lies on this circle. What is the value of c? [OR: Which of the following points does NOT lie in the interior of the circle?]",
+      "key": "([px]−h)² + (c−k)² = r²; c = k ± √(r²−(px−h)²). Interior: distance² to center < r².",
+      "distractors": {
+        "SR": "c = k − √(...) when key is k + √(...) (sign of square root flip); offered as a second option",
+        "PU": "plugs (px−h) but forgets to subtract h (treats center as origin)",
+        "OC": "arithmetic error inside square root; or computes √(r²−(px−h)²) with a subtraction error"
+      }
+    },
+    {
+      "tag": "tangent-line",
+      "formats": ["MC"],
+      "params": "circle center (h,k); tangent at point P=(px,py) on circle; radius slope = (py−k)/(px−h); tangent slope = −(px−h)/(py−k)",
+      "stem_template": "A circle in the xy-plane has its center at ([h], [k]). Line k is tangent to this circle at the point ([px], [py]). What is the slope of line k?",
+      "key": "slope_radius = (py−k)/(px−h); slope_tangent = −1/slope_radius = −(px−h)/(py−k)",
+      "distractors": {
+        "PU": "reports slope of radius instead of slope of tangent (omits perpendicular step)",
+        "SR": "negates the radius slope without taking the reciprocal; or takes reciprocal without negating",
+        "OC": "arithmetic error on coordinate differences (swaps numerator/denominator)"
+      }
+    },
+    {
+      "tag": "diameter-endpoint",
+      "formats": ["MC"],
+      "params": "circle (x−h)²+(y−k)²=r²; point P=(px,py) on circle; PQ is diameter → Q is the reflection of P through center (h,k): Q=(2h−px, 2k−py)",
+      "stem_template": "In the xy-plane, the graph of (x − [h])² + (y − [k])² = [r²] is a circle. Point P is on the circle and has coordinates ([px], [py]). If [segment PQ] is a diameter of the circle, what are the coordinates of point Q?",
+      "key": "Q = (2·[h]−[px], 2·[k]−[py])",
+      "distractors": {
+        "AC": "Q = (h, k) (reports center instead of opposite endpoint)",
+        "SR": "Q = (−px, −py) (reflects through origin instead of through center)",
+        "OC": "computes 2h−px correctly for x but uses wrong formula for y, or adds instead of subtracts"
+      }
+    },
+    {
+      "tag": "radian-trig-evaluate",
+      "formats": ["MC"],
+      "params": "argument = (N/D)π where N is large; reduce: N mod (2D) gives equivalent angle in [0,2π); then evaluate standard trig value",
+      "stem_template": "What is the value of [cos | sin | tan]([N/D]π)?",
+      "key": "reduce [N/D]π mod 2π: [N/D] mod 2 = [reduced fraction] → cos/sin of reference angle = [value]",
+      "distractors": {
+        "PU": "evaluates at N/D without reduction (reports value at wrong quadrant)",
+        "SR": "correct reference angle but wrong sign (wrong quadrant identification after reduction)",
+        "AC": "reports the radian argument divided by π as the trig value; or √2/2 / √3/2 confusion"
+      }
+    },
+    {
+      "tag": "general-form-coefficient",
+      "formats": ["SPR"],
+      "params": "center (h,k), radius r; standard form: (x−h)²+(y−k)²=r²; expand: x²−2hx+h²+y²−2ky+k²=r²; rewrite as x²+y²+(−2h)x+(−2k)y+(h²+k²−r²)=0; ask for constant c=h²+k²−r²",
+      "stem_template": "A circle in the xy-plane has its center at ([h], [k]) and has a radius of [r]. An equation of this circle is x² + y² + ax + by + c = 0, where a, b, and c are constants. What is the value of c?",
+      "key": "c = [h]² + [k]² − [r]²",
+      "distractors": {
+        "PU": "c = h² + k² (omits −r² term)",
+        "AC": "c = −r² (omits h²+k² terms)",
+        "OC": "c = h²+k²+r² (adds instead of subtracts r²)"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "76:24",
+    "difficulty_mix": "28:40:32",
+    "spr_placement": "SPR concentrated in Easy-Medium for conversion items (degree↔radian); Hard SPR for general-form-coefficient and point-on-circle with irrational c; avoid SPR when key is a non-simplifiable surd or a coordinate pair",
+    "constraints": [
+      "figure-dependent items (arc-length-central-angle with multi-arc figure, inscribed angle) must carry a prose figure description in the stem: 'In the circle shown, center O, with points A, B, C on the circle and arc ADC labeled [s]; angle x = [x_deg]...'",
+      "standard-form equation options must all share the same structural form; differ only in sign of (x±h), (y±k), and RHS value",
+      "SPR keys must be griddable: integers, terminating decimals, or simple fractions (no π, no coordinate pairs, no surds unless perfect squares)",
+      "radian-degree-conversion SPR keys must be clean integers (degrees) or simple fractions of π expressed as decimals only if terminating",
+      "do not mix arc-length and area of sector in the same item",
+      "central angle = intercepted arc measure (in degrees) — do not introduce inscribed angle theorem unless item explicitly labels an inscribed angle and provides the intercepted arc"
+    ],
+    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M8/H6; type allocation: circle-eq-read ×3 (1E,1M,1H-SPR), general-to-standard ×3 (2M,1H), circle-eq-write ×2 (1E,1M), arc-length-central-angle ×3 (1E,1M,1H), radian-degree-conversion ×2 (2E-SPR), circle-translation ×2 (1E,1H), point-on-circle ×2 (1M,1H-SPR), tangent-line ×1 (M), diameter-endpoint ×1 (M), radian-trig-evaluate ×1 (M)"
+  },
+  "phrasing_library": [
+    "The graph of the given equation in the xy-plane is a circle. What is the length of the radius of this circle?",
+    "What is the center of the circle in the xy-plane defined by the equation [eq]?",
+    "In the xy-plane, a circle with radius [r] has center ([h], [k]). Which of the following is an equation of the circle?",
+    "A circle in the xy-plane has its center at ([h], [k]) and the point ([px], [py]) lies on the circle. Which equation represents this circle?",
+    "In the circle shown, [O is the center / points A, B, C lie on the circle]. What is the length of arc [AB]?",
+    "A circle has center O, and points A and B lie on the circle. The measure of arc AB is [θ]° and the length of arc AB is [s]. What is the circumference, in [units], of the circle?",
+    "An angle has a measure of [m/n]π radians. What is the measure of the angle in degrees?",
+    "The measure of angle [Z] is [d]°. What is the measure, in radians, of angle [Z]?",
+    "The number of radians in a [N]-degree angle can be written as aπ, where a is a constant. What is the value of a?",
+    "What is the value of [cos | sin]([N/D]π)?",
+    "Circle A has equation [eq]. In the xy-plane, circle B is obtained by translating circle A [Δ] units to the right. Which equation represents circle B?",
+    "In the xy-plane, the graph of the equation [eq] is a circle. Point P is on the circle and has coordinates ([px], [py]). If [PQ] is a diameter of the circle, what are the coordinates of point Q?",
+    "A circle in the xy-plane has its center at ([h], [k]). Line k is tangent to this circle at the point ([px], [py]). What is the slope of line k?",
+    "Which of the following points does NOT lie in the interior of the circle?",
+    "The equation [eq] defines a circle in the xy-plane. What are the coordinates of the center of the circle?",
+    "In the xy-plane, the graph of [Ax²+Bx+Ay²+Cy=D] is a circle. What is the radius of the circle?",
+    "Point O is the center of the circle above, and the measure of angle [OAB] is [θ]°. If the length of [OC] is [r], what is the length of arc [AB]?",
+    "The measure of arc [RS] on this circle is [θ]°. What is the measure, in degrees, of its associated angle [ROS]?"
+  ],
+  "skill_boundary_policy": [
+    "Figure description convention: whenever a source item references a diagram, encode the figure geometry in the stem as a bracketed prose description, e.g. '[Figure: circle with center O labeled; chords AC and BD intersecting at O; arc AC labeled with the given measure]'. The generation engine renders this as a text description alongside or in lieu of an image.",
+    "Radian items in this subsection are angle-conversion or trig-evaluation only — they are NOT unit-circle coordinate items requiring sin/cos identification from coordinates (that is covered under Trigonometry). Exception: unit-circle items where the question asks for a radian angle measure (not a coordinate value) are in-scope.",
+    "Inscribed angle theorem (inscribed angle = half intercepted arc) appears in corpus item 3.3 only implicitly (angle OAB where OA=OC=radius, making triangle OAC isosceles). Do not generate pure inscribed-angle-theorem items; instead frame as 'central angle = arc measure' with the figure showing the chord and center.",
+    "Tangent-line items use slope only (no tangent-length or power-of-a-point); those belong to Advanced Math / Systems.",
+    "General-form items with a leading coefficient A>1 must divide through by A before completing the square; include a distractor that skips the division step.",
+    "Parametric radius items (coefficient contains a constant like p) are Hard and rare (~4% weight); generate at most one per 20-item batch.",
+    "Arc fraction items (what fraction of the circumference is arc AB) are SPR with key = θ/360; griddable as a reduced fraction or terminating decimal.",
+    "Translation items: only horizontal or vertical translations appear in corpus; do not generate diagonal (simultaneous Δx and Δy) translations for Easy items.",
+    "Circle B 'same radius, translated' items may ask for a derived quantity like 4a (where a=r²) to prevent trivial Desmos read-off — this is corpus-faithful (item 3.15).",
+    "Radian-trig-evaluate items must reduce the argument mod 2π before evaluating; the period reduction IS the skill tested, not table look-up. Ensure the unreduced argument does not simplify trivially (choose N such that N mod (2D) ≠ N)."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C as answer options",
+    "negative-stem EXCEPT items",
+    "equation options where two distractors are numerically equal to each other or to the key",
+    "SPR keys that are coordinate pairs, include π, are irrational non-perfect-square surds, or exceed 5 characters",
+    "area-of-sector questions (πr²·θ/360) — not present in corpus",
+    "power-of-a-point or intersecting-chords-length theorem",
+    "inscribed angle = half arc (as a standalone skill) — encode as central-angle item instead",
+    "negative radius or r²<0 in parametric items (ensure discriminant check)",
+    "commas or units in gridded SPR keys",
+    "items where the standard-form equation is pre-given and the student only needs to read r² as the answer (must require at least one step beyond reading)",
+    "figures with unlabeled or ambiguous arc directions — always specify minor vs major arc in stem"
+  ],
+  "verification_rules": [
+    {
+      "id": "key-recompute",
+      "applies_to": "all",
+      "check": "recompute the key from the stem parameters alone (independent of author's derivation); assert computed value == stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-distinct",
+      "applies_to": "MC",
+      "check": "all four options are numerically distinct; no distractor equals the key; no two distractors are equal to each other",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "standard-form-options-parallel",
+      "applies_to": "circle-eq-write",
+      "check": "all four MC options share the form (x ± A)² + (y ± B)² = C; only signs of A, B, and value of C differ across options",
+      "on_fail": "repair"
+    },
+    {
+      "id": "cts-radius-positive",
+      "applies_to": "general-to-standard",
+      "check": "after completing the square, r² > 0 (the equation actually defines a circle, not a point or empty set)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "arc-angle-consistent",
+      "applies_to": "arc-length-central-angle",
+      "check": "arc_length = (central_angle_deg / 360) * 2 * π * r; assert LHS == RHS to 4 decimal places; if circumference variant, assert arc/circumference == θ/360",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "radian-conversion-exact",
+      "applies_to": "radian-degree-conversion",
+      "check": "degrees * (π/180) == radian_key (exact rational arithmetic); assert key is griddable (integer degrees or terminating decimal radians)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "trig-period-reduction",
+      "applies_to": "radian-trig-evaluate",
+      "check": "assert (N/D) mod 2 != (N/D) (period reduction is non-trivial); assert evaluated trig value matches standard-unit-circle table at reduced angle",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "point-on-circle-substitution",
+      "applies_to": "point-on-circle",
+      "check": "substitute (px, key_c) into (x-h)²+(y-k)²=r²; assert == r²; for interior variant: assert distance²(answer_point, center) >= r² (NOT interior)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "tangent-perpendicularity",
+      "applies_to": "tangent-line",
+      "check": "slope_radius * slope_tangent == -1 (perpendicularity); assert point P satisfies circle equation",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "diameter-midpoint",
+      "applies_to": "diameter-endpoint",
+      "check": "midpoint of PQ == center (h, k); assert Q is on circle: (Qx-h)²+(Qy-k)²==r²",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "spr-griddability",
+      "applies_to": "SPR",
+      "check": "key is integer, or terminating decimal ≤ 5 chars, or reduced fraction with denominator ≤ 9; no π, no units, no coordinate pairs; list all accepted equivalent forms",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "figure-description-present",
+      "applies_to": "arc-length-central-angle",
+      "check": "if item requires reading arc labels or chord positions from a diagram, stem must contain a bracketed [Figure: ...] prose description with all labeled quantities named",
+      "on_fail": "repair"
+    },
+    {
+      "id": "tier-lever-score",
+      "applies_to": "all",
+      "check": "score all 5 levers (0/1/2 each) and apply overrides; assert computed tier == target slot tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "parametric-discriminant",
+      "applies_to": "general-to-standard",
+      "check": "for parametric variants (coefficient contains constant p/k): assert r²>0 for all positive values of p/k; ensure parameter restrictions stated in stem",
+      "on_fail": "regenerate"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. CIRC-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "figure_description", "notes": "null if no figure; prose string if figure required" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC: letter A-D; SPR: numeric value" },
+    { "field": "spr_accepted_forms", "notes": "list of accepted equivalent entries for SPR; null for MC" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 28,
+      "medium_pct": 40,
+      "hard_pct": 32
+    },
+    "format_split": "19 MC / 6 SPR across 25 corpus items; SPR appears in radian-to-degree conversions (items 2.1, 2.2, 2.6), point-on-circle (2.7), radius SPR (3.4), arc fraction (3.10), general-form-coefficient (3.9), central angle (3.13)",
+    "anchors": [
+      "item 1.2 (x-6)²+(y-3)²=81, radius=9 → score 0+0+0+0+1=1 → Easy (p=0.77)",
+      "item 2.3 center(-8,6) r=5, write equation → score 0+0+0+1+1=2 → Easy (p=0.81)",
+      "item 2.9 x²+58x+y²=0, center → CTS one variable, one sign trap → score 1+0+1+1+1=4 → Medium (p=0.59)",
+      "item 3.2 x²+20x+y²+16y=-20, center → CTS both variables → score 1+0+1+1+2=5 → Medium (p=0.54)",
+      "item 3.6 2x²-6x+2y²+2y=45, radius → divide+CTS → score 2+0+1+1+2=6 → Medium/Hard boundary (p=0.49)",
+      "item 3.9 center(-5,2) r=9, find c in general form → score 1+0+2+2+2=7 → Hard (p=0.30)",
+      "item 3.14 parametric 8x²+112px+8y²-64py=-448p², radius=np find n → score 2+0+2+2+2=8 → Hard (p=0.24)",
+      "item 3.15 circle A x²+(y-6)²=7 translated 96 right, find 4a → score 2+0+0+2+2=6+override=Hard (p=0.06 outlier)"
+    ],
+    "hard_engines": [
+      "parametric completing-the-square (coefficients contain a constant p): divide by A, complete square in terms of p, extract radius formula, identify n — always Hard",
+      "multi-arc figure arithmetic: 360 − (sum of labeled arcs) = missing arc → then arc-length formula; figure reading + arithmetic + formula application",
+      "general-form-coefficient: expand standard form, collect constant term c = h²+k²−r²; the h²+k²−r² trap (omitting r²) and the −r² trap (omitting h²+k²) both plausible",
+      "large-radian trig evaluation: reduce (N/D)π mod 2π, identify quadrant, apply sign — periodicity reduction is the hard step; Desmos-resistant if N is large prime-adjacent",
+      "unit-circle angle with full-rotation ambiguity: angle FGH in radians where multiple answers differ by 2π; identify which option is consistent with H on the circle"
+    ]
+  }
+}

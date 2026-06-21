@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "id": "alg-linear-inequalities",
+    "subsection": "Linear Inequalities",
+    "domain": "Algebra",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 46,
+    "scope_guard": "single linear inequalities and systems of two or more linear inequalities: writing/modeling, solving for a max/min integer value, compound ranges, satisfying-pair checks, and interpretation. No quadratics, no absolute-value equations, no graphing of solution regions required.",
+    "item_code_prefix": "LINEQ"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70 (SAT score band ~500+)",
+      "medium": "p 0.45-0.69 (SAT score band ~400-499)",
+      "hard": "p 0.20-0.44 (SAT score band <400)"
+    },
+    "levers": [
+      {
+        "name": "Direction / sign complexity",
+        "score_0": "single clear bound with one direction (at most / at least); no sign flip needed",
+        "score_1": "two-sided compound range (a <= x <= b) OR boundary requires careful >=/<= versus >/<",
+        "score_2": "multi-step sign reasoning (subtract on both sides flips direction; negative-rate division; system whose solution region narrows two-bound constraint)"
+      },
+      {
+        "name": "Setup complexity",
+        "score_0": "inequality already displayed; pick the correct ordered pair or read off a number",
+        "score_1": "one-step translate (single quantity word problem OR single formula substitution)",
+        "score_2": "multi-quantity model: two or more interacting constraints, unit conversion, or chained relationships before the inequality is formed"
+      },
+      {
+        "name": "Arithmetic load",
+        "score_0": "whole-number coefficients; one or two operations total",
+        "score_1": "decimal or fractional coefficients; three to four operations; or must floor/ceiling an integer result",
+        "score_2": "multi-step arithmetic chain (e.g. geothermal payback, salary commission band, two-rate earner) requiring five or more operations"
+      },
+      {
+        "name": "Variable role confusion",
+        "score_0": "variable name matches the intuitive quantity; coefficients in correct order",
+        "score_1": "variable stands for a sub-quantity (hours, packages, trips) while the constraint is on a total; plausible swap of coefficient roles",
+        "score_2": "two variables with different rates where swapping them yields a wrong-direction plausible wrong answer; OR a 4-constraint system where one constraint direction is easy to invert"
+      },
+      {
+        "name": "Endpoint / integer edge handling",
+        "score_0": "answer is a clean integer; inclusive vs exclusive does not change the answer",
+        "score_1": "strict inequality forces floor or ceiling (off-by-one trap); or inclusive vs strict changes which boundary is the answer",
+        "score_2": "integer-constraint combined with a non-integer solve (e.g. 4,600/120 = 38.33 -> max 38 boxes) or a two-constraint system where both bounds must be checked"
+      }
+    ],
+    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "overrides": [
+      {
+        "condition": "4-constraint system-model where all four directions must be correct",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "compound range derived from a linear model with decimal/fractional rate (not a simple read-off)",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "solve-max/min where integer result requires ceiling on a strict < (not <=)",
+        "action": "add 1 to lever-5 score"
+      },
+      {
+        "condition": "interpret item with >= 2 terms in expression to interpret",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "model-ineq",
+      "weight_pct": 24,
+      "per_batch_20": "4-5",
+      "definition": "Given a real-world scenario, pick or write the single inequality (or compound inequality) that models the constraint. No solving required — recognizing the correct direction (< vs <=, which variable gets which coefficient) is the key skill.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "model-ineq"
+    },
+    {
+      "tag": "solve-max-min",
+      "weight_pct": 24,
+      "per_batch_20": "4-5",
+      "definition": "Set up or use a given inequality to find the maximum or minimum integer value satisfying the constraint. Nearly always SPR. Key trap: forgetting to floor a strict < result or ceiling a strict > result; off-by-one.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "solve-max-min"
+    },
+    {
+      "tag": "satisfy-pair",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "Given one or two inequalities, identify which ordered pair (x, y) or table of (x, y) values satisfies the inequality / system. Requires substituting values. Table-format variant (choose the entire table where all rows satisfy) adds Medium difficulty.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "satisfy-pair"
+    },
+    {
+      "tag": "compound-range",
+      "weight_pct": 20,
+      "per_batch_20": "3-4",
+      "definition": "Translate a word scenario with a minimum AND maximum into a compound inequality a <= x <= b (or strict). Common scenarios: physical measurements, temperatures, migration distances, parking widths. Key trap: dividing through by a rate without adjusting bounds, or not dividing at all.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "compound-range"
+    },
+    {
+      "tag": "system-model",
+      "weight_pct": 11,
+      "per_batch_20": "2",
+      "definition": "Pick the system of inequalities (2–4 constraints) that models a multi-condition scenario. Each constraint maps to one condition (quantity, budget, ratio). Key trap: inverting the direction of the total-count vs total-cost constraint, or confusing 'at least' vs 'at most'.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "system-model"
+    },
+    {
+      "tag": "interpret",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "Given a displayed inequality in context (perimeter formula, budget formula), identify the best interpretation of a specific term or sub-expression. Pure reading—no computation.",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "interpret"
+    },
+    {
+      "tag": "system-solve",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "Given a system of two linear inequalities, determine the set of values a coordinate (x or y) can take. Requires substituting one constraint into the other and reasoning about the resulting single-variable inequality.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "system-solve"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial understanding — applies the correct operation to only one quantity or reads only one bound of a two-sided constraint",
+      "AC": "attractive confusion — swaps coefficient roles (e.g. rate and flat fee, speed and time), or uses the wrong variable for the right coefficient",
+      "OO": "opposite operation / direction — uses >= when <= is correct or vice versa; divides when should multiply; flips the inequality direction on the wrong side",
+      "OC": "overcomplicated / arithmetic slip — correct structure but wrong arithmetic (e.g. adds instead of multiplies rate by count; off-by-one on integer ceiling; uses 90% instead of 10%)"
+    },
+    "per_tier_proportions": {
+      "easy": { "OO": 45, "AC": 30, "PU": 15, "OC": 10 },
+      "medium": { "OO": 30, "AC": 25, "PU": 25, "OC": 20 },
+      "hard": { "AC": 30, "PU": 30, "OC": 25, "OO": 15 }
+    },
+    "design_implication": "Direction errors (OO) dominate Easy items — the inequality sign is the only decision point. At Medium and Hard, swap of variable roles (AC) and missing one component of a two-part constraint (PU) become equally important. Hard items should offer the value that results from swapping coefficient assignments or missing a second condition as an AC trap, and the off-by-one integer as OC."
+  },
+  "shells": [
+    {
+      "tag": "model-ineq",
+      "formats": ["MC"],
+      "params": "scenario with total T, rate rA on quantity A, rate rB on quantity B; direction 'at most' (<=) or 'at least' (>=); whole-number or decimal rates",
+      "stem_template": "[Scenario]. [Quantity A has rate rA and quantity B has rate rB.] Which inequality represents this situation, where [var_A] is [unit_A] and [var_B] is [unit_B]?",
+      "key": "rA*var_A + rB*var_B <= T  (or >= T depending on direction)",
+      "distractors": {
+        "OO": "rA*var_A + rB*var_B >= T  (direction flipped)",
+        "AC": "rB*var_A + rA*var_B <= T  (rates swapped between variables)",
+        "PU": "rA*var_A + rB*var_B <= T  but with only one term (drops second quantity)"
+      }
+    },
+    {
+      "tag": "solve-max-min",
+      "formats": ["MC", "SPR"],
+      "params": "fixed cost F, per-unit cost c, budget B; ask for maximum n (integer) such that F + c*n <= B; or minimum n such that n*c >= B",
+      "stem_template": "[Scenario with budget/target B, fixed component F, per-unit rate c.] What is the [maximum / minimum] number of [units] [that can be / needed to] [satisfy constraint]?",
+      "key": "n = floor((B - F) / c)  for maximum;  n = ceil((B - F) / c)  for minimum",
+      "distractors": {
+        "OC": "n = (B - F) / c rounded to nearest integer (fails to floor/ceiling correctly on strict bound)",
+        "PU": "n = B / c  (ignores fixed component F)",
+        "AC": "n = (B + F) / c  (adds instead of subtracts fixed cost)"
+      }
+    },
+    {
+      "tag": "compound-range",
+      "formats": ["MC"],
+      "params": "minimum value L, maximum value H, rate multiplier k (possibly 1); ask for compound inequality on derived quantity x = k * raw",
+      "stem_template": "[Scenario states quantity is at least L and at most H.] Which inequality represents all possible values of [x]?",
+      "key": "k*L <= x <= k*H  (both bounds multiplied by k, direction preserved)",
+      "distractors": {
+        "OO": "k*H <= x <= k*L  (bounds reversed)",
+        "PU": "x <= k*H  (only upper bound; ignores lower)",
+        "OC": "L <= x <= H  (omits multiplier k; raw bounds only)"
+      }
+    },
+    {
+      "tag": "satisfy-pair",
+      "formats": ["MC"],
+      "params": "one or two linear inequalities in x and y; three candidate ordered pairs (x,y) listed as I/II/III or as option rows A-D; exactly one option is fully correct",
+      "stem_template": "Which of the following ordered pairs (x, y) satisfies [the inequality / the system of inequalities above]?",
+      "key": "the pair (a,b) where all displayed inequalities hold strictly as required",
+      "distractors": {
+        "PU": "pair that satisfies one inequality of a two-inequality system but not both",
+        "OO": "pair that would satisfy if the inequality direction were flipped (lies on wrong side of boundary)",
+        "AC": "pair that uses boundary values (makes expression = RHS for a strict inequality)"
+      }
+    },
+    {
+      "tag": "table-satisfy",
+      "formats": ["MC"],
+      "params": "single linear inequality y [op] mx + b; four answer tables each with 3 (x,y) pairs; exactly one table has all pairs strictly satisfying",
+      "stem_template": "For which of the following tables are all the values of x and their corresponding values of y solutions to the given inequality [y [op] mx + b]?",
+      "key": "the table where y [op] m*x + b is TRUE for every row",
+      "distractors": {
+        "PU": "table where all rows satisfy the EQUATION y = mx + b (boundary, not strict interior)",
+        "OC": "table where most rows satisfy but one row is on the wrong side",
+        "AC": "table constructed from a different slope or intercept that appears plausible"
+      }
+    },
+    {
+      "tag": "system-model",
+      "formats": ["MC"],
+      "params": "2-4 conditions: total count N (>=), budget/weight C (<=), minimum for category A (>=), minimum for category B (>=); variables x=count_A, y=count_B",
+      "stem_template": "[Scenario with multiple constraints on x and y.] Which of the following systems of inequalities represents the conditions described?",
+      "key": "correct direction for every constraint: total x+y>=N, cost ax+by<=C, x>=min_A, y>=min_B",
+      "distractors": {
+        "OO": "flips direction of one constraint (e.g. x+y<=N instead of >=N, or cost >=C instead of <=C)",
+        "AC": "swaps the two conditions with matched wrong directions on both (compensating errors that look plausible)",
+        "PU": "omits one of the four constraints entirely (only 3 listed)"
+      }
+    },
+    {
+      "tag": "interpret",
+      "formats": ["MC"],
+      "params": "linear inequality displayed with two terms: coefficient_1 * var_1 + coefficient_2 * var_2 <= B; ask for meaning of coefficient_2 * var_2",
+      "stem_template": "The given inequality represents this situation. Which of the following is the best interpretation of [coefficient*variable] in this context?",
+      "key": "the total cost/amount attributed to var_2 items at rate coefficient_2 each",
+      "distractors": {
+        "AC": "the per-item rate only (drops the variable; reads coefficient alone as if it were the total)",
+        "OO": "misidentifies which item type the coefficient belongs to (swaps small vs large pizza, etc.)",
+        "PU": "describes the entire expression rather than just the specified term"
+      }
+    },
+    {
+      "tag": "system-solve",
+      "formats": ["MC"],
+      "params": "system: y > ax + b  AND  cx > d; ask for all y-values satisfying both",
+      "stem_template": "Which of the following consists of the y-coordinates of all the points that satisfy the system of inequalities above?",
+      "key": "from cx>d => x>d/c; substitute into y>ax+b => y > a*(d/c)+b",
+      "distractors": {
+        "PU": "applies only the first inequality, ignoring the x-bound from the second",
+        "AC": "uses the boundary value (y > boundary) but uses the wrong boundary (e.g. from x=d/c substituted as equal)",
+        "OC": "arithmetic slip in computing a*(d/c)+b"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "80:20",
+    "difficulty_mix": "25:55:20",
+    "spr_placement": "SPR appears almost exclusively in solve-max-min (integer answer) and compound-range-solve items; very rare in modeling or satisfy-pair types",
+    "constraints": [
+      "exactly 4 options A-D and exactly one key (MC); one integer value (SPR — no units in grid)",
+      "no graphing of solution regions; no shading-of-half-plane questions",
+      "no quadratic, exponential, or absolute-value inequalities",
+      "compound-range answers always in ascending order (lower bound first)",
+      "system-model options must each have all constraints listed (not partial systems)",
+      "SPR keys must be non-negative integers fitting the 5-column grid; negative answers do not appear as SPR",
+      "satisfy-pair items use ordered pairs written as (x,y); table-satisfy items present exactly 3 data rows per table"
+    ],
+    "default_blueprint": "20 items: 16 MC / 4 SPR; E5/M11/H4; types: model-ineq x4-5, solve-max-min x4-5 (mostly SPR), compound-range x3-4, satisfy-pair x3 (includes 1 table-satisfy), system-model x2, interpret x1, system-solve x0-1"
+  },
+  "phrasing_library": [
+    "Which inequality represents this situation, where [var] is [quantity]?",
+    "Which of the following inequalities represents this situation?",
+    "Which of the following systems of inequalities represents the conditions described if [var] is [quantity_A] and [var] is [quantity_B]?",
+    "Which of the following ordered pairs (x, y) satisfies the inequality [ineq]?",
+    "Which of the following ordered pairs (x, y) is a solution to the system of inequalities above?",
+    "For which of the following tables are all the values of x and their corresponding values of y solutions to the given inequality?",
+    "What is the maximum number of [units] that [subject] can [action]?",
+    "What is the minimum number of [units] [needed to / for which]?",
+    "What is the greatest number of [units] that can be [action]?",
+    "Which inequality is true for any [quantity] in this [context]?",
+    "Which of the following could be [the total number / the value of]?",
+    "Which of the following describes all possible values of [var]?",
+    "Which of the following is the best interpretation of [term] in this context?",
+    "Which of the following consists of the y-coordinates of all the points that satisfy the system of inequalities above?",
+    "Solving which inequality gives [the score / the value] that will result in [condition]?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift: majority of items are word-problem modeling (model-ineq + system-model), not bare-symbol manipulation.",
+    "model-ineq uses real-world contexts (speed, budget, weight, temperature, flight hours, cookies, beads) — vary contexts freely but keep coefficient/rate relationships simple.",
+    "compound-range items span physical constraints (parking widths, body temp, migration miles) AND formula-derived ranges (heart rate formula, scaling a linear model by a multiplier).",
+    "solve-max-min items always ask for an integer answer; the solve step is <= or >= with a fixed cost subtracted first. If the raw division yields a non-integer, floor (max) or ceiling (min) must be applied — this is the primary difficulty lever.",
+    "system-model items may include 2-constraint or 4-constraint versions; 4-constraint is Hard by override.",
+    "satisfy-pair and table-satisfy are distinct: satisfy-pair asks for a single (x,y) point; table-satisfy presents four tables each with 3 rows and asks which entire table satisfies.",
+    "interpret items are all-MC, require no arithmetic; the expression to interpret always contains both a coefficient and a variable (not a bare coefficient).",
+    "triangle-inequality framing (3.7) is in-scope when it resolves to a simple compound linear range — it tests the same compound-range skill.",
+    "do NOT import systems-of-linear-equations solving; no elimination or substitution to find intersection points.",
+    "do NOT include absolute-value inequalities, or inequalities involving square roots or exponents."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "graphing or shading half-planes (no 'which graph represents' questions)",
+    "absolute-value inequalities",
+    "non-linear (quadratic, exponential) inequalities",
+    "SPR keys that are negative, fractional, or require units",
+    "satisfy-pair items where more than one option is correct",
+    "table-satisfy items where all tables have at least one valid row (must have exactly one all-valid table)",
+    "compound-range options that are not in ascending left-to-right order",
+    "commas or units inside SPR grid answers"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "recompute the key from the stem alone; assert equals stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-no-dup",
+      "applies_to": "MC",
+      "check": "no distractor value/expression equals the key; no two distractors are equal to each other",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "direction-audit",
+      "applies_to": "model-ineq",
+      "check": "substitute a value clearly exceeding the stated bound and confirm the key inequality is violated; substitute a value clearly within bounds and confirm key holds",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "integer-floor-ceiling",
+      "applies_to": "solve-max-min",
+      "check": "assert key == floor((B-F)/c) for max items and ceil((B-F)/c) for min items; assert key+1 violates the constraint (max) or key-1 fails to meet it (min)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "compound-order",
+      "applies_to": "compound-range",
+      "check": "lower bound < upper bound in the key; key options displayed in ascending-bound order",
+      "on_fail": "repair"
+    },
+    {
+      "id": "satisfy-pair-check",
+      "applies_to": "satisfy-pair",
+      "check": "substitute key pair into every displayed inequality; assert all hold; substitute each distractor pair and assert at least one inequality fails",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "table-satisfy-check",
+      "applies_to": "table-satisfy",
+      "check": "for key table: all rows satisfy the inequality. For each non-key table: at least one row fails. Boundary row (y = mx+b for strict <) counts as failing.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "system-model-audit",
+      "applies_to": "system-model",
+      "check": "for each constraint in the key system, verify direction by testing a value just outside the stated bound (should fail) and just inside (should pass); assert non-key options each fail at least one direction check",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is a non-negative integer; fits 5-column grid; no units, symbols, commas, or fractions; list accepted forms (integer only for these items)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score 5 levers + apply overrides; assert computed tier == target slot tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "interpret-no-compute",
+      "applies_to": "interpret",
+      "check": "confirm no arithmetic is needed to select the key; assert key is purely a reading/definition selection",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. LINEQ-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR integer value" },
+    { "field": "spr_accepted_forms", "notes": "for SPR: list equivalent accepted grids, e.g. ['4', '04']" }
+  ],
+  "calibration": {
+    "tier_distribution": { "easy_pct": 25, "medium_pct": 55, "hard_pct": 20 },
+    "format_split": "37 MC / 9 SPR; SPR ~78% solve-max-min, remainder compound-solve",
+    "anchors": [
+      "1.5 body temp 97.8<=t<=99 read-off -> score 451 -> Easy (direct compound range, no computation)",
+      "1.7 15s+25p<=120 budget model -> score 472 -> Medium (swap-roles AC trap)",
+      "1.3 4 trays 50<=c<=60 -> score 417 -> Medium (must multiply bounds by 4, pick correct compound)",
+      "2.16 event planner $35+$10.25n<=300 max attendees SPR -> score 303 -> Hard (decimal per-unit, floor required)",
+      "3.5 x<=3(-4)-2 SPR greatest value -> score 239 -> Hard (translate then compute, negative result trap)",
+      "2.2 4-constraint system model -> score 830 -> Easy (all four constraints have direct natural-language mapping, no math needed)",
+      "3.6 complex psychology percent inequality -> score 594 -> Easy (word-heavy but single inequality once parsed)",
+      "1.9 Maria boat SPR max hours -> score 312 -> Hard (subtract fixed cost then floor)",
+      "3.4 commission salary compound range -> score 450 -> Medium (fractional coefficients 2/0.11 and 3/0.11)"
+    ],
+    "hard_engines": [
+      "solve-max-min with a non-integer solve requiring floor/ceiling on a strict inequality (off-by-one trap is dominant distractor)",
+      "compound-range derived from substituting into a formula (e.g. heart-rate formula, Ohm's law) where rate multiplier is non-trivial",
+      "4-constraint system-model where student must get all four directions right and at least one direction is counterintuitive (budget at most vs count at least)",
+      "multi-step solve-max-min with two-rate earnings (e.g. hours at rate A then remaining at rate B; 90% savings multiplier) requiring chained arithmetic before applying inequality"
+    ]
+  }
+}

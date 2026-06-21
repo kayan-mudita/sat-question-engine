@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "id": "geo-area-volume",
+    "subsection": "Area and Volume",
+    "domain": "Geometry and Trigonometry",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 59,
+    "scope_guard": "Area and perimeter of 2-D figures (rectangle, square, triangle, circle, parallelogram, composite); volume and surface area of 3-D solids (rectangular prism, cube, cylinder, cone, sphere, hemisphere); scaling/similarity effects on area and volume. No coordinate-geometry proofs, no trig, no arc-length beyond C=2πr.",
+    "item_code_prefix": "GAOV"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Formula complexity",
+        "score_0": "single direct formula (A=lw, V=lwh, A=s^2)",
+        "score_1": "two-step formula or formula with intermediate derivation (V=πr²h needing r from diameter; A=(1/2)bh)",
+        "score_2": "multi-formula chain (circumference→radius→volume; surface area of composite; similar-figure area ratio via scale factor squared)"
+      },
+      {
+        "name": "Algebraic demand",
+        "score_0": "plug and compute (all values given directly)",
+        "score_1": "one back-solve (given volume, find one dimension; given area, find side)",
+        "score_2": "two-step back-solve or symbolic answer (given formula structure, find expression for V; solve for literal dimension; given SA find V)"
+      },
+      {
+        "name": "Figure/context load",
+        "score_0": "bare numerical stem, no figure needed",
+        "score_1": "labeled figure or table supplies one extra piece of info (a dimension from a diagram, a perimeter from a table)",
+        "score_2": "figure in coordinate plane (area from coordinates); figure with unlabeled parts; two-figure similarity comparison"
+      },
+      {
+        "name": "Scaling / similarity insight",
+        "score_0": "none — direct calculation only",
+        "score_1": "linear scale factor applied to one dimension (similar triangle perimeter ratio)",
+        "score_2": "area scales as k², volume scales as k³; or percent change compounded (20% increase each dimension → 1.44× area)"
+      },
+      {
+        "name": "Trap density (distractor quality)",
+        "score_0": "dominant wrong answer is a trivial op error (adds instead of multiplies)",
+        "score_1": "one planted dimension-confusion trap (uses diameter as radius; adds instead of using half for triangle area)",
+        "score_2": "two or more compound traps (scale perimeter instead of applying k²; forget the ½ AND mix up dimensions; use circumference as radius)"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item requires scale-factor-squared insight for area (k² not k) or scale-factor-cubed for volume",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item requires two-stage unit conversion (e.g., circumference → radius → volume)",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "item uses a coordinate-plane figure and requires Shoelace or bounding-box subtraction to find area",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item supplies volume formula inline AND gives numeric volume AND asks for symbolic dimension expression",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "rect-area-direct",
+      "weight_pct": 18,
+      "per_batch_20": "3-4",
+      "definition": "Compute area of rectangle or square from given length and width; no back-solve, no figure required",
+      "tier_range": "Easy",
+      "shell_ref": "rect-area-direct"
+    },
+    {
+      "tag": "cylinder-volume",
+      "weight_pct": 14,
+      "per_batch_20": "2-3",
+      "definition": "Compute or back-solve volume of right circular cylinder (V=πr²h); includes diameter→radius conversion, given-area-of-base variant, circumference→radius chain",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "cylinder-volume"
+    },
+    {
+      "tag": "similar-figures",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Use perimeter ratio or scale factor to find a side length in a similar pair of triangles, rectangles, or parallelograms; table or figure may supply perimeters",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "similar-figures"
+    },
+    {
+      "tag": "triangle-area",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Compute area of triangle from base and height using A=(1/2)bh; most items are pure plug-in; one variant back-solves a leg",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "triangle-area"
+    },
+    {
+      "tag": "prism-volume",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Compute volume of right rectangular prism or cube from dimensions; variants include back-solving a missing dimension given total volume or given base area",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "prism-volume"
+    },
+    {
+      "tag": "area-scaling",
+      "weight_pct": 8,
+      "per_batch_20": "1-2",
+      "definition": "Area changes when linear dimensions scale by factor k: new area = k² × old area; includes percent-increase dress (20% longer and wider → ×1.44) and similar-figure area ratio",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "area-scaling"
+    },
+    {
+      "tag": "cone-volume",
+      "weight_pct": 7,
+      "per_batch_20": "1",
+      "definition": "Compute or back-solve volume of right circular cone (V=(1/3)πr²h); variants: find n where V=nπ, find radius from V and h, express V symbolically with h=r+c",
+      "tier_range": "Medium",
+      "shell_ref": "cone-volume"
+    },
+    {
+      "tag": "surface-area",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Compute total surface area of right rectangular prism (SA=2lw+2lh+2wh) or cube; one variant: given SA find volume",
+      "tier_range": "Medium",
+      "shell_ref": "surface-area"
+    },
+    {
+      "tag": "circle-area-circumference",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Circumference or area of circle: find diameter from circumference, find side of equal-area square, find k where C=kπ from 3 plotted points",
+      "tier_range": "Medium",
+      "shell_ref": "circle-area-circumference"
+    },
+    {
+      "tag": "sphere-volume",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Compute volume of sphere or hemisphere (V=(4/3)πr³ or half thereof); may involve fractional radius",
+      "tier_range": "Medium",
+      "shell_ref": "sphere-volume"
+    },
+    {
+      "tag": "cylinder-volume-scaling",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Determine how cylinder volume changes when r and h are each scaled by factors: V_new = π(R)²(H); choose correct R,H pair that yields stated ratio",
+      "tier_range": "Hard",
+      "shell_ref": "cylinder-volume-scaling"
+    },
+    {
+      "tag": "composite-area",
+      "weight_pct": 4,
+      "per_batch_20": "0-1",
+      "definition": "Total area of two or more non-overlapping figures: A_total = A1 + A2; both shapes' areas may involve separate formulas",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "composite-area"
+    },
+    {
+      "tag": "coordinate-area",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "Find area of a polygon or triangle whose vertices are given in the coordinate plane; uses Shoelace formula or bounding-box subtraction; leg may be sqrt-expression",
+      "tier_range": "Hard",
+      "shell_ref": "coordinate-area"
+    },
+    {
+      "tag": "area-expression",
+      "weight_pct": 3,
+      "per_batch_20": "0-1",
+      "definition": "Choose or write the expression (not the value) for area or perimeter of a given figure; tests formula literacy vs perimeter confusion",
+      "tier_range": "Easy",
+      "shell_ref": "area-expression"
+    },
+    {
+      "tag": "similar-area-ratio",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Two similar polygons; given areas and one side of the larger, find the corresponding side of the smaller (or vice versa); area ratio = k², linear ratio = sqrt(k²)",
+      "tier_range": "Hard",
+      "shell_ref": "similar-area-ratio"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial understanding — stops a step early or answers the adjacent quantity (e.g., computes perimeter instead of area; gives diameter when radius is asked; gives r² instead of πr²h)",
+      "AC": "attractive confusion — a plausible number from the stimulus used in the wrong formula role (e.g., uses diameter as radius; uses base×height without halving; scales by k instead of k²)",
+      "OO": "opposite/wrong operation — wrong inverse or wrong formula variant (adds l+w instead of l×w; uses full sphere formula for hemisphere; uses πr²h for cone instead of (1/3)πr²h)",
+      "OC": "overcomplicated / arithmetic slip — correct approach but arithmetic error or extra unneeded operation (computes 2lw+2lh+2wh for a volume item; multiples instead of divides in back-solve)"
+    },
+    "per_tier_proportions": {
+      "easy": { "PU": 10, "AC": 30, "OO": 35, "OC": 25 },
+      "medium": { "AC": 35, "OO": 25, "PU": 20, "OC": 20 },
+      "hard": { "AC": 40, "PU": 30, "OC": 20, "OO": 10 }
+    },
+    "design_implication": "Easy items trap with wrong operation (adds sides, multiplies when should divide). Medium items trap with plausible formula confusion (diameter-as-radius, forgets the 1/2 in triangle area). Hard items trap by offering the linear-scale answer instead of the squared-scale answer, or the wrong similar-figure ratio direction."
+  },
+  "shells": [
+    {
+      "tag": "rect-area-direct",
+      "formats": ["MC", "SPR"],
+      "params": "int l, w; l != w; l*w > 0; avoid l*w == l+w corner cases",
+      "stem_template": "What is the area, in square [units], of a rectangle with a length of [l] [units] and a width of [w] [units]?",
+      "key": "A = l * w",
+      "distractors": {
+        "OO": "2*(l+w) — perimeter instead of area",
+        "AC": "l+w — half of perimeter, common addition slip",
+        "OC": "l^2 or w^2 — squares only one dimension"
+      }
+    },
+    {
+      "tag": "cylinder-volume",
+      "formats": ["MC", "SPR"],
+      "params": "int r (or give diameter d=2r, or give base area B); int h; key is πr²h expressed as integer or fraction times π",
+      "stem_template": "[FIGURE: right circular cylinder labeled with radius r and height h.] A right circular cylinder has a [radius of r / diameter of d / base area of B] [units] and a height of [h] [units]. What is the volume, in cubic [units], of the cylinder?",
+      "key": "V = pi * r^2 * h  (if diameter given: r = d/2; if base area given: V = B*h)",
+      "distractors": {
+        "AC": "pi * d^2 * h — uses diameter as radius (4× too large)",
+        "OO": "2*pi*r*h — lateral surface area confused with volume",
+        "PU": "pi * r^2 — omits height (base area only)",
+        "OC": "(1/3)*pi*r^2*h — cone formula applied to cylinder"
+      }
+    },
+    {
+      "tag": "similar-figures",
+      "formats": ["MC"],
+      "params": "two similar polygons P1, P2; P1 perimeter = per1; P2 perimeter = per2; known side s1 in P1 corresponding to unknown side s2 in P2; scale k = per2/per1; s2 = k*s1",
+      "stem_template": "[TABLE or FIGURE: Triangle/rectangle P1 perimeter = per1; P2 perimeter = per2. Side [s1] in P1 corresponds to [s2] in P2. The length of [s1] is [val1].] What is the length of [s2]?",
+      "key": "s2 = val1 * (per2 / per1)",
+      "distractors": {
+        "AC": "val1 (restates the given side, ignoring the ratio)",
+        "OO": "val1 * (per1 / per2) — inverted scale factor",
+        "OC": "per2 - per1 + val1 — additive instead of multiplicative"
+      }
+    },
+    {
+      "tag": "triangle-area",
+      "formats": ["MC", "SPR"],
+      "params": "int b, h; key = (b*h)/2; ensure key is integer or clean decimal",
+      "stem_template": "A triangle has a base length of [b] [units] and a [corresponding] height of [h] [units]. What is the area, in square [units], of the triangle?",
+      "key": "A = (1/2) * b * h",
+      "distractors": {
+        "OO": "b * h — omits the 1/2 factor",
+        "AC": "b + h — adds dimensions instead",
+        "OC": "2*(b+h) — perimeter-like formula"
+      }
+    },
+    {
+      "tag": "prism-volume",
+      "formats": ["MC", "SPR"],
+      "params": "int l, w, h for rectangular prism OR int s for cube; back-solve variant: given V and two dims, find third; figure variant: labeled diagram supplies dims",
+      "stem_template": "[FIGURE: right rectangular prism with labeled edge lengths l cm, w cm, h cm.] What is the volume, in cubic [units], of the prism? OR: Each base of a right rectangular prism has a length of [l] [units] and a width of [w] [units]. The prism has a volume of [V] cubic [units]. What is the height, in [units], of the prism?",
+      "key": "V = l*w*h  (back-solve: h = V/(l*w))",
+      "distractors": {
+        "OO": "2*(l*w + l*h + w*h) — surface area formula",
+        "AC": "l*w (base area only, omits h)",
+        "OC": "l+w+h — sum of dimensions"
+      }
+    },
+    {
+      "tag": "area-scaling",
+      "formats": ["MC", "SPR"],
+      "params": "scale factor k rational (exact) or percent increase p; old area A0; new area = k^2 * A0; OR two similar polygons: area1, scale k, area2 = k^2 * area1",
+      "stem_template": "A [rectangle/square/parallelogram] has an area of [A0] square [units]. A copy is made in which [each side / the length and width] [is/are] [increased by p% / k times as long]. What is the area, in square [units], of the copy?",
+      "key": "A_new = (1 + p/100)^2 * A0  OR  A_new = k^2 * A0",
+      "distractors": {
+        "AC": "(1 + p/100) * A0 — scales linearly instead of squaring (most common Hard trap)",
+        "OO": "(1 + 2*p/100) * A0 — doubles the percent instead of squaring the factor",
+        "OC": "A0 + p^2 — additive confusion"
+      }
+    },
+    {
+      "tag": "cone-volume",
+      "formats": ["MC", "SPR"],
+      "params": "int r (or give diameter d), int h; key = (1/3)*pi*r^2*h; SPR variant: V=n*pi, solve for n",
+      "stem_template": "A right circular cone has a height of [h] [units] and a base with a [diameter of d / radius of r] [units]. What is the volume, in cubic [units], of the cone?",
+      "key": "V = (1/3) * pi * r^2 * h",
+      "distractors": {
+        "OO": "pi * r^2 * h — omits the 1/3 factor (cylinder formula)",
+        "AC": "(1/3) * pi * d^2 * h — uses diameter as radius",
+        "OC": "(2/3) * pi * r^2 * h — incorrect fraction"
+      }
+    },
+    {
+      "tag": "surface-area",
+      "formats": ["MC", "SPR"],
+      "params": "int l, w, h for prism OR int s for cube; reverse variant: SA given, find s then compute V",
+      "stem_template": "A right rectangular prism has a length of [l] [units], a width of [w] [units], and a height of [h] [units]. What is the surface area, in square [units], of the prism? OR: A cube has a surface area of [SA] square [units]. What is the volume, in cubic [units], of the cube?",
+      "key": "SA = 2*(l*w + l*h + w*h)  (cube: each face = SA/6; side = sqrt(SA/6); V = side^3)",
+      "distractors": {
+        "OO": "l*w*h — volume formula instead",
+        "PU": "l*w (one face only, no factor-of-6)",
+        "OC": "4*(l+w+h) — perimeter-like wrap"
+      }
+    },
+    {
+      "tag": "circle-area-circumference",
+      "formats": ["MC", "SPR"],
+      "params": "C=2*pi*r or A=pi*r^2; variants: given C find diameter; given C=k*pi find k; given 3 coordinate points find circumference",
+      "stem_template": "A circle has a circumference of [C_val]π [units]. What is the diameter, in [units], of the circle? OR: [FIGURE: xy-plane with 3 labeled points defining a circle. The circumference of this circle is kπ, where k is a constant.] What is the value of k?",
+      "key": "d = C_val  (from C=2πr: r=C_val/2, d=C_val)  OR  k = 2r  (find center and radius from 3 pts)",
+      "distractors": {
+        "AC": "C_val / 2 — gives radius, not diameter",
+        "OO": "C_val * pi — doubles pi",
+        "OC": "C_val^2 / (4*pi) — area formula answer"
+      }
+    },
+    {
+      "tag": "sphere-volume",
+      "formats": ["MC", "SPR"],
+      "params": "r rational (int or simple fraction); full sphere V=(4/3)*pi*r^3 or hemisphere V=(2/3)*pi*r^3; 'closest to' framing triggers decimal approximation",
+      "stem_template": "A sphere has a radius of [r] [units]. What is the volume, in cubic [units], of the sphere? OR: A hemisphere is half of a sphere. If a hemisphere has a radius of [r] [units], which of the following is closest to the volume, in cubic [units], of this hemisphere?",
+      "key": "V = (4/3)*pi*r^3  OR  V_hemi = (2/3)*pi*r^3",
+      "distractors": {
+        "OO": "(4/3)*pi*r^2 — uses r^2 instead of r^3",
+        "AC": "(4/3)*pi*r^3 when hemisphere asked — full sphere, not half",
+        "PU": "pi*r^2 — area formula for circle"
+      }
+    },
+    {
+      "tag": "cylinder-volume-scaling",
+      "formats": ["MC"],
+      "params": "original cylinder radius r, height h, volume V0=pi*r^2*h; second cylinder volume = ratio * V0; enumerate factor pairs of ratio over r^2 and h",
+      "stem_template": "[FIGURE: right circular cylinder with radius r and height h.] A second right circular cylinder (not shown) has a volume that is [ratio] times as large as the volume of the cylinder shown. Which of the following could represent the radius R, in terms of r, and the height H, in terms of h, of the second cylinder?",
+      "key": "R^2 * H = ratio * r^2 * h  — pick the option satisfying this; e.g. ratio=392=8*49: R=7r,H=8h gives 49*8=392 ✓",
+      "distractors": {
+        "AC": "R=8r, H=7h — reverses factors (8^2*7=448 ≠ 392)",
+        "OO": "R=49r, H=8h — treats r linearly not squared (49*8=392 but 49^2*8 ≠ 392*original correctly)",
+        "OC": "R=8r, H=49h — both scale factors swapped, gives 64*49 ≠ 392"
+      }
+    },
+    {
+      "tag": "composite-area",
+      "formats": ["MC"],
+      "params": "two non-overlapping figures: A1 (triangle with base b1, height h1) and A2 (square with side s2); total = A1+A2",
+      "stem_template": "[Figure/shape name] has an area of [A1] square [units]. [Second shape] has side lengths of [s] [units]. What is the total area, in square [units], of [figure 1] and [figure 2]?",
+      "key": "A_total = A1 + s^2",
+      "distractors": {
+        "AC": "A1 + s (adds side instead of area)",
+        "OO": "A1 - s^2 (subtracts instead of adds)",
+        "OC": "A1 * s^2 (multiplies)"
+      }
+    },
+    {
+      "tag": "coordinate-area",
+      "formats": ["MC", "SPR"],
+      "params": "3 coordinate-plane points forming a triangle; one leg is a named segment with irrational length; area = 36*sqrt(13) type; ask for the other leg",
+      "stem_template": "[FIGURE: xy-plane with labeled line segment forming one leg of a right triangle. The area of this triangle is [A_expr] square units.] What is the length, in units, of the other leg of this triangle?",
+      "key": "other_leg = 2*A_expr / known_leg_length",
+      "distractors": {
+        "AC": "known_leg_length (restates given leg)",
+        "OO": "A_expr / known_leg (omits factor of 2 for triangle area)",
+        "OC": "sqrt(A_expr) (treats area as a square)"
+      }
+    },
+    {
+      "tag": "area-expression",
+      "formats": ["MC"],
+      "params": "rectangle with explicit length l and width w; choose the expression for area",
+      "stem_template": "A rectangle has a length of [l] units and a width of [w] units. Which expression gives the area, in square units, of this rectangle?",
+      "key": "l * w  (expressed as 'l · w' or equivalent product)",
+      "distractors": {
+        "OO": "2*(l+w) — perimeter expression",
+        "AC": "2*(l*w) — doubles the area",
+        "OC": "l+w — half of perimeter"
+      }
+    },
+    {
+      "tag": "similar-area-ratio",
+      "formats": ["MC", "SPR"],
+      "params": "two similar polygons P1 and P2; area_P1 and area_P2 given; one side of P1 given; scale factor k = sqrt(area_P1/area_P2); side_P2 = side_P1 / k",
+      "stem_template": "Triangles [P1] and [P2] are similar. Each side length of [P1] is [k] times the corresponding side length of [P2]. The area of [P1] is [area_P1] square [units]. What is the area, in square [units], of [P2]? OR: Rectangles [ABCD] and [EFGH] are similar. The area of [ABCD] is [A1] square [units] and the area of [EFGH] is [A2] square [units]. The length of the longest side of [ABCD] is [s1] [units]. What is the length, in [units], of the longest side of [EFGH]?",
+      "key": "area_P2 = area_P1 / k^2  OR  side_EFGH = s1 * sqrt(A2/A1)",
+      "distractors": {
+        "AC": "area_P1 / k — divides by k instead of k^2 (most common trap)",
+        "OO": "area_P1 * k^2 — multiplies instead of divides",
+        "OC": "area_P1 - (A1-A2) — subtracts area difference"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "75:25",
+    "difficulty_mix": "30:45:25",
+    "spr_placement": "SPR concentrated in Easy–Medium: direct area/volume plug-ins (rect area, prism volume, triangle area, cone n-solve, circle diameter); Hard SPR rare — coordinate-area leg and square-prism back-solve",
+    "constraints": [
+      "exactly 4 options A-D and exactly one key (MC); one accepted value plus equivalent forms (SPR)",
+      "figure items must include a figure-description line: '[FIGURE: ...]' describing shape, labeled dimensions, and 'Note: Figure not drawn to scale.' where applicable",
+      "all π answers expressed as integer or simple-fraction multiples of π (e.g. 192π not 603.19)",
+      "area answers in square units; volume answers in cubic units — units must appear in stem and match options",
+      "no negative dimensions, no imaginary answers, no zero-area degenerate figures",
+      "commas in large numbers in stems (2,016 cubic units); never in gridded SPR keys",
+      "hemisphere items use 'A hemisphere is half of a sphere' definitional phrase before the question"
+    ],
+    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M9/H5; types per weights — rect-area-direct x3, cylinder-volume x3, similar-figures x2, triangle-area x2, prism-volume x2, area-scaling x2, cone-volume x1, surface-area x1, circle-area-circumference x1, sphere-volume x1, cylinder-volume-scaling x1, composite-area x1"
+  },
+  "phrasing_library": [
+    "What is the area, in square [units], of a rectangle with a length of [l] [units] and a width of [w] [units]?",
+    "What is the area, in square [units], of the rectangle?",
+    "What is the volume, in cubic [units], of the prism?",
+    "The figure shows the lengths, in [units], of the edges of a right rectangular prism. What is the volume, in cubic [units], of the prism?",
+    "A right circular cylinder has a volume of [V]π. If the height of the cylinder is [h], what is the radius of the cylinder?",
+    "What is the volume, in cubic [units], of the cylinder?",
+    "The circumference of the base of a right circular cylinder is [C]π [units], and the height of the cylinder is [h] [units]. What is the volume, in cubic [units], of the cylinder?",
+    "A right circular cone has a height of [h] [units] and a base with a diameter of [d] [units]. The volume of this cone is nπ [units]³. What is the value of n?",
+    "A triangle has a base length of [b] [units] and a [corresponding] height of [h] [units]. What is the area, in square [units], of the triangle?",
+    "What is the area, in square [units], of the triangle?",
+    "The table gives the perimeters of similar triangles [P] and [Q], where [s1] corresponds to [s2]. The length of [s1] is [val]. What is the length of [s2]?",
+    "In the figure shown, triangle [P1] is similar to triangle [P2] ... What is the perimeter of triangle [P2]?",
+    "What is the surface area, in [units]², of the right rectangular prism?",
+    "A cube has a surface area of [SA] square [units]. What is the volume, in cubic [units], of the cube?",
+    "A sphere has a radius of [r] [units]. What is the volume, in cubic [units], of the sphere?",
+    "A hemisphere is half of a sphere. If a hemisphere has a radius of [r] [units], which of the following is closest to the volume, in cubic [units], of this hemisphere?",
+    "Square A has side lengths that are [k] times the side lengths of square B. The area of square A is [m] times the area of square B. What is the value of [m]?",
+    "A rectangular [poster/shape] has an area of [A0] square [units]. A copy is made in which the length and width of the original are each increased by [p]%. What is the area, in square [units], of the copy?",
+    "Which of the following could represent the radius R, in terms of r, and the height H, in terms of h, of the second cylinder?",
+    "Which expression gives the area, in square [units], of this rectangle?",
+    "The three points shown define a circle. The circumference of this circle is kπ, where k is a constant. What is the value of k?",
+    "What is the area, in square units, of the triangle formed by connecting the three points shown?",
+    "The line segment shown in the xy-plane represents one of the legs of a right triangle. The area of this triangle is [A] square units. What is the length, in units, of the other leg of this triangle?"
+  ],
+  "skill_boundary_policy": [
+    "Include diameter-as-radius conversion inside cylinder/cone items — it is within scope and creates the canonical AC distractor.",
+    "Scaling items (area-scaling, cylinder-volume-scaling, similar-area-ratio) must use the k² or k³ principle explicitly; items that only scale one dimension linearly belong to the Easy tier and should be rare.",
+    "Hemisphere items may appear; always include the definitional phrase 'A hemisphere is half of a sphere.'",
+    "Coordinate-plane area items are in scope only when the figure's vertices are readable integers and the area can be computed by Shoelace or bounding-box subtraction — no trig or distance-formula area derivations.",
+    "Surface area of cylinders, cones, and spheres is OUT of scope for this subsection (only rectangular prism and cube surface area appear in corpus).",
+    "Circle-from-3-points items (find circumference given 3 coordinate points) are Hard; must require finding the center and radius from the perpendicular bisectors or inspection — do not use if center is trivially readable.",
+    "Perimeter of similar triangles is in scope; area of similar triangles via ratio is Hard.",
+    "SPR keys must be griddable: integers, simple decimals, or simple fractions. Irrational answers (e.g., 2√π) must be converted to decimal or restructured as MC."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "more than one correct option or a distractor equal to the key",
+    "ungriddable SPR keys: irrational numbers (√13 etc.), mixed numbers with units, answers exceeding 6 characters",
+    "trig functions (sin, cos, tan) — out of scope for this subsection",
+    "arc length or sector area — out of scope",
+    "surface area of cylinder, cone, or sphere — out of scope per corpus",
+    "3-D coordinate geometry or vector distances",
+    "figures whose dimensions require Pythagorean theorem to find before computing area (keep triangles with explicit base and height only)",
+    "options whose numeric values are not in increasing order (violates MC ordering rule)",
+    "answer choices that are equal in value (duplicate answer leak)"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "Recompute the key from the stem parameters alone using the specified formula; assert computed value == stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "Each distractor != key (no duplicate-value leak); no distractor is also correct under any reasonable formula interpretation",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "pi-form-consistency",
+      "applies_to": "cylinder-volume,cone-volume,sphere-volume,circle-area-circumference",
+      "check": "All options containing π are expressed as [integer or simple fraction]π; no mixed decimal+π forms; no floating-point approximations unless stem says 'closest to'",
+      "on_fail": "repair"
+    },
+    {
+      "id": "scaling-squared-check",
+      "applies_to": "area-scaling,similar-area-ratio,cylinder-volume-scaling",
+      "check": "Verify key uses k² for area scaling or k³ for volume scaling; assert the 'linear k' distractor is present and != key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "diameter-radius-trap",
+      "applies_to": "cylinder-volume,cone-volume",
+      "check": "If stem gives diameter d, assert r=d/2 was used in key; assert the d-as-r distractor is present and != key",
+      "on_fail": "repair"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "Key is a real number; fits 5/6 character grid; no units, symbols, or commas in gridded answer; irrational or long-fraction keys trigger MC conversion or restructuring",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "figure-description-present",
+      "applies_to": "all",
+      "check": "Any item whose stem references a figure must include a '[FIGURE: ...]' description block and, where applicable, 'Note: Figure not drawn to scale.'",
+      "on_fail": "repair"
+    },
+    {
+      "id": "ordering",
+      "applies_to": "MC",
+      "check": "Numeric options in monotone order (A smallest to D largest); expression options in parallel grammatical structure",
+      "on_fail": "repair"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "Score the 5 difficulty levers (+overrides); assert computed tier == target slot tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "units-consistency",
+      "applies_to": "all",
+      "check": "Area items have square-unit options; volume items have cubic-unit options; stem and options share the same unit system; no mixed cm/inches within one item",
+      "on_fail": "repair"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. GAOV-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "figure_description", "notes": "null if no figure; else '[FIGURE: ...]' string" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR numeric value" },
+    { "field": "spr_accepted_forms", "notes": "list of equivalent griddable forms" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 30,
+      "medium_pct": 45,
+      "hard_pct": 25
+    },
+    "format_split": "~44 MC / ~15 SPR across corpus; SPR ~67% Easy–Medium, ~33% Medium, rare Hard",
+    "anchors": [
+      "1.1 — square area 55²=3025 → score 0+0+0+0+0=0 → Easy",
+      "1.8 — rect area 4×2=8 → score 0+0+0+0+0=0 → Easy",
+      "1.15 — prism height back-solve: V/(l*w)=2736/152=18 → score 0+1+0+0+1=2 → Easy",
+      "2.1 — cylinder radius from V=45π, h=5: r=3 → score 1+1+0+0+1=3 → Easy/Medium boundary",
+      "2.4 — cylinder percent scaling (radius 25% longer → r_B=20, V_B=π*400*50=20000π) → score 1+1+0+2+1=5 → Medium",
+      "2.7 — fruit volume = can volume minus syrup: 75×10−110=640 → score 1+1+1+0+1=4 → Medium",
+      "3.1 — cylinder volume scaling ratio 392 (choose R,H pair) → score 2+2+0+2+2=8 → Hard",
+      "3.10 — similar triangle area ratio: side ratio 4 → area ratio 16 → area_DEF=270/16=16.875 → score 2+1+0+2+2=7 → Hard",
+      "3.13 — coordinate leg from area 36√13: leg = 2*36√13/√13=72? No — known leg=√((−5−3)²+(5−10)²)=√89... Hard multi-step → score 2+2+2+0+2=8 → Hard",
+      "2.20 — square scaling: side ratio 246, area ratio 246²=60516 → score 0+0+0+2+1=3 → Easy (direct square; no back-solve)"
+    ],
+    "hard_engines": [
+      "cylinder-volume-scaling: ratio factored over R² and H — offer the pair that reverses R and H as the dominant AC trap",
+      "similar-area-ratio: students scale by k not k² — the linear-k option is the dominant AC distractor",
+      "area-scaling with percent increase: (1.2)² = 1.44 not 1.2 — offer the 1.2× option as AC",
+      "coordinate-area with irrational leg: extract leg length via distance formula, then apply A=(1/2)*b*h for the other leg — two-step with irrational arithmetic",
+      "circumference-to-volume chain: C=2πr → r → V=πr²h — two inversions; diameter-as-r trap at each step"
+    ]
+  }
+}

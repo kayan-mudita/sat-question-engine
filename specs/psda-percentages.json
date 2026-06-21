@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "id": "psda-percentages",
+    "subsection": "Percentages",
+    "domain": "Problem-Solving and Data Analysis",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 52,
+    "scope_guard": "Percent-of, percent-change, percent-greater/less, reverse-percent, successive/chained percent, and percent-expression items. No exponential growth/decay, no probability, no unit-conversion-only items.",
+    "item_code_prefix": "PCTG"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Computation steps",
+        "score_0": "single multiplication or division (e.g. 0.10 × 170)",
+        "score_1": "two-step (e.g. percent-change formula, or reverse with one intermediate)",
+        "score_2": "three or more steps / chained percents / two-level nesting"
+      },
+      {
+        "name": "Context / data layer",
+        "score_0": "bare numeric stem — no table, no scenario prose",
+        "score_1": "single-paragraph scenario or single-row table read",
+        "score_2": "multi-column/multi-row table or line graph requiring cell selection before computing"
+      },
+      {
+        "name": "Direction of reasoning",
+        "score_0": "forward: given base and rate, find result (p% of B = ?)",
+        "score_1": "reverse: given result and rate, find base (X = p% of ? → base = X/rate)",
+        "score_2": "bidirectional or chained: derive an intermediate percent then use it (e.g. half of observed change, or solve for p in p% of B = X with non-trivial B)"
+      },
+      {
+        "name": "Percent type",
+        "score_0": "percent-of or percent-of-total (straightforward application)",
+        "score_1": "percent-greater/less or percent-change (must recall formula direction; confusable with additive)",
+        "score_2": "successive/nested percent, chained-percent expression, or find-p where p requires two levels"
+      },
+      {
+        "name": "Planted trap severity",
+        "score_0": "no meaningful trap; distractor is an obviously wrong scale",
+        "score_1": "one strong trap: additive vs multiplicative, or wrong base in percent-change",
+        "score_2": "compounding traps: e.g. takes percent of wrong sub-group AND uses additive rounding, or successive-percent confusion with net-additive"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "successive-percent item where net percent is NOT the sum of the two rates",
+        "action": "floor at Medium (students reliably confuse multiplicative with additive)"
+      },
+      {
+        "condition": "nested percent-of-percent across a table requiring two cell reads before computing",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "chained-percent with three or more multiplicative stages",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "fully calculator-transparent item (key = trivial one-tap on any calculator)",
+        "action": "cap at Easy regardless of lever sum"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "percent-of",
+      "weight_pct": 23,
+      "per_batch_20": "4-5",
+      "definition": "given base B and rate r%, compute r% × B or identify it in context; includes 'of those surveyed' table reads where percent is stated and total is given",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "percent-of"
+    },
+    {
+      "tag": "percent-greater-less",
+      "weight_pct": 20,
+      "per_batch_20": "4",
+      "definition": "translate 'p% greater/less than B' into (1 ± p/100)×B; or given that result, recover a multiplier r; includes 'what number is p% greater than B?' and 'which expression represents increasing x by p%?'",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "percent-greater-less"
+    },
+    {
+      "tag": "percent-change",
+      "weight_pct": 15,
+      "per_batch_20": "3",
+      "definition": "compute percent increase or decrease between two values: (new − old)/old × 100; often sourced from a table or line graph; may ask for p as a numeric answer",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "percent-change"
+    },
+    {
+      "tag": "reverse-percent",
+      "weight_pct": 13,
+      "per_batch_20": "2-3",
+      "definition": "given a result that is p% of some unknown base, or a result after a p% change, find the original base; includes 'X is p% of what number?' and 'after p% removed, Y remain — how many were removed?'",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "reverse-percent"
+    },
+    {
+      "tag": "successive-percent",
+      "weight_pct": 14,
+      "per_batch_20": "2-3",
+      "definition": "two or more sequential percent changes or a percent-of-a-percent applied multiplicatively; net result is NOT the sum of rates; includes depreciation over n years, chained-session attendance, discount-then-markup",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "successive-percent"
+    },
+    {
+      "tag": "table-context-percent",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "stem references a multi-column table or line graph; student must read the correct cell(s) then apply percent-of or percent-change; the read step is non-trivial (requires combining rows, choosing subgroup, or computing a sub-total first)",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "table-context-percent"
+    },
+    {
+      "tag": "percent-expression",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "choose or build an algebraic expression representing a percent relationship (e.g. 'which expression represents the result of increasing x by 9%?', or 'which equation expresses p in terms of x servings?'); no numeric solve",
+      "tier_range": "Easy–Medium",
+      "shell_ref": "percent-expression"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "PU": "partial-understanding — student applies a correct operation but to the wrong quantity (e.g. percent of sub-group instead of whole, or finds the amount removed instead of the amount remaining)",
+      "AC": "attractive-confusion — a number that appears in the stimulus or is the result of a common conceptual swap (e.g. reporting the percent itself as a count, or using additive instead of multiplicative for a percent-greater item)",
+      "OO": "opposite-operation / wrong-direction — subtracts where should add, or computes 1/(1+r) instead of (1+r), or finds percent decrease when increase was asked",
+      "OC": "overcalculation / arithmetic slip — correct method with a decimal-placement error, rounding mistake, or extraneous step (e.g. multiplying by 10 instead of 0.10)"
+    },
+    "per_tier_proportions": {
+      "easy": { "PU": 10, "AC": 30, "OO": 20, "OC": 40 },
+      "medium": { "PU": 25, "AC": 20, "OO": 15, "OC": 40 },
+      "hard": { "PU": 35, "AC": 25, "OO": 10, "OC": 30 }
+    },
+    "design_implication": "Easy items: OC (decimal slip) and AC (takes percent rate as the answer) dominate. Medium items: PU rises — student finds the change-amount instead of the final value, or uses wrong base in percent-change. Hard items: PU is the primary trap — wrong sub-group, wrong stage in a successive chain, or stops one multiplicative step early."
+  },
+  "shells": [
+    {
+      "tag": "percent-of",
+      "formats": ["MC", "SPR"],
+      "params": "integer base B in [50, 2000]; rate r in {4,8,10,15,20,23,25,37,40,89,96}%; key = r/100 * B; key integer or clean decimal",
+      "stem_template": "There are [B] [objects] in [a container/group]. Of these [objects], [r]% are [property]. How many [objects] are [property]?",
+      "key": "key = (r/100) * B",
+      "distractors": {
+        "OC": "(r/10) * B  [decimal slip: treats r% as r/10]",
+        "AC": "B - (r/100)*B  [reports the complement instead of the part]",
+        "OO": "B + (r/100)*B  [adds instead of isolates the part]",
+        "PU": "r  [reports the rate itself as if it were the count]"
+      }
+    },
+    {
+      "tag": "percent-of-table",
+      "formats": ["MC", "SPR"],
+      "params": "table gives percent distribution across categories and a total N; student must add two stated percents then multiply by N; categories p1, p2 with p1+p2 < 100",
+      "stem_template": "The table above shows a summary of [N] responses to a survey question. Based on the table, how many of those surveyed [criterion combining two categories]?",
+      "key": "key = round((p1 + p2) / 100 * N)",
+      "distractors": {
+        "PU": "round(p1/100 * N)  [only one category; misses the second]",
+        "AC": "round((p1 + p2 + p3) / 100 * N)  [includes an extra adjacent category]",
+        "OC": "round((p1/100 + p2/100) * N + rounding_error)  [arithmetic slip]",
+        "OO": "N - round((p1 + p2) / 100 * N)  [finds the complement]"
+      }
+    },
+    {
+      "tag": "percent-greater-less",
+      "formats": ["MC", "SPR"],
+      "params": "base B integer; rate r in {6,13,20,36,40,60,70,80,89,147,190}%; direction either 'greater' or 'less'; key = B*(1 ± r/100); ensure key is integer or clean decimal",
+      "stem_template": "What number is [r]% [greater/less] than [B]?",
+      "key": "key = B * (1 + r/100)  [greater]  OR  B * (1 - r/100)  [less]",
+      "distractors": {
+        "AC": "B + r  OR  B - r  [additive confusion: treats percent as a flat amount]",
+        "OO": "B * (1 - r/100)  when greater was asked (or vice versa)",
+        "OC": "B * (r/100)  [only the change amount, not final value]",
+        "PU": "r/100  [reports the multiplier rather than the product]"
+      }
+    },
+    {
+      "tag": "percent-greater-less-expression",
+      "formats": ["MC"],
+      "params": "variable x > 0; rate r%; ask which expression represents the result of increasing (or decreasing) x by r%",
+      "stem_template": "Which of the following represents the result of [increasing/decreasing] the quantity x by [r]%, where x > 0?",
+      "key": "key = (1 + r/100)*x  [increase]  OR  (1 - r/100)*x  [decrease]",
+      "distractors": {
+        "AC": "(r/100)*x  [only the increment, not the final]",
+        "OO": "x + r  [additive, non-proportional]",
+        "OC": "x + r/100  [mixes units: adds the decimal rate to x]"
+      }
+    },
+    {
+      "tag": "percent-change",
+      "formats": ["MC", "SPR"],
+      "params": "old value V_old, new value V_new both given (possibly via table/graph); key = (V_new - V_old)/V_old * 100; key clean integer or one decimal; V_new may exceed V_old (increase) or be less (decrease)",
+      "stem_template": "What was the percent [increase/decrease] of [quantity] from [time1] to [time2]?",
+      "key": "key = (V_new - V_old) / V_old * 100",
+      "distractors": {
+        "OO": "(V_new - V_old) / V_new * 100  [wrong base: uses new value]",
+        "AC": "(V_new - V_old)  [reports raw difference, not percent]",
+        "OC": "V_new / V_old * 100  [forgets to subtract 1; reports ratio as percent]",
+        "PU": "(V_old - V_new) / V_old * 100  [computes decrease when increase asked, or vice versa]"
+      }
+    },
+    {
+      "tag": "reverse-percent",
+      "formats": ["MC", "SPR"],
+      "params": "given result R = p/100 * B; find B; or given R remains after p% removed, so R = (1 - p/100)*B, find B or find the amount removed; key = R / (p/100) or R / (1 - p/100)",
+      "stem_template": "[R] is [p]% of what number?  OR  After [p]% of the original number of [items] were removed, [R] remained. How many [items] were removed?",
+      "key": "key = R / (p/100)  [find base]  OR  R/(1-p/100)*p/100  [find removed amount]",
+      "distractors": {
+        "AC": "R * (p/100)  [multiplies instead of divides; treats it as a forward percent-of]",
+        "OO": "R * (1 + p/100)  [adds percent instead of dividing out]",
+        "PU": "R  [reports the given result as the answer, i.e. confuses remainder with removed]",
+        "OC": "R / (p/100) - R  [extra subtraction step; recovers base but subtracts remainder]"
+      }
+    },
+    {
+      "tag": "successive-percent",
+      "formats": ["MC", "SPR"],
+      "params": "starting value V; two (or three) sequential percent changes r1, r2 (may be in same or opposite directions); key = V * (1 ± r1/100) * (1 ± r2/100); context may be depreciation, session-drop-off, or markup-then-discount",
+      "stem_template": "[V] [items/dollars] at start. [First change: r1% increase/decrease]. [Second change: r2% increase/decrease of the new value]. What is the [final value / number remaining]?",
+      "key": "key = V * (1 ± r1/100) * (1 ± r2/100)",
+      "distractors": {
+        "AC": "V * (1 ± (r1+r2)/100)  [additive net percent: most common trap for successive-percent]",
+        "PU": "V * (1 ± r1/100)  [applies only first change; stops one stage early]",
+        "OO": "V * (1 ± r2/100) * (1 ± r1/100)  applied with wrong directions [e.g. adds where should subtract]",
+        "OC": "arithmetic slip on the two-step product"
+      }
+    },
+    {
+      "tag": "find-p-percent",
+      "formats": ["MC", "SPR"],
+      "params": "given that X is p% [greater than / of] Y; both X and Y are known integers; solve for p; key = (X-Y)/Y * 100 or X/Y * 100; key may be a non-round integer",
+      "stem_template": "[X] is [p]% greater than [Y]. What is the value of [p]?  OR  [X] is [p]% of [Y]. What is the value of [p]?",
+      "key": "key = (X - Y) / Y * 100  [percent-greater]  OR  X / Y * 100  [percent-of]",
+      "distractors": {
+        "OO": "(X - Y) / X * 100  [wrong base: uses X instead of Y]",
+        "AC": "X - Y  [reports raw difference, not percent]",
+        "OC": "X / Y  [decimal form of ratio, not multiplied by 100]",
+        "PU": "(X / Y - 1)  [correct ratio but forgot ×100]"
+      }
+    },
+    {
+      "tag": "chained-successive-percent",
+      "formats": ["MC", "SPR"],
+      "params": "three or more sequential multiplicative steps, or a percent-of-a-percent across sub-groups; typical context: 'p1% of group; of those, p2% also have property Q; of those, p3% attended stage 3'; key = N * (p1/100) * (p2/100) * (p3/100)",
+      "stem_template": "[N] [people/items] at start. [p1]% [condition 1]. Of those, [p2]% [condition 2]. Of those, [p3]% [condition 3]. How many [items] satisfy all conditions?",
+      "key": "key = round(N * (p1/100) * (p2/100) * (p3/100))",
+      "distractors": {
+        "AC": "N * (p1+p2+p3)/100  [sums the rates additively]",
+        "PU": "N * (p1/100) * (p2/100)  [stops one stage early]",
+        "OC": "N * (p1/100) + N * (p2/100) + N * (p3/100)  [adds separate percents of N instead of chaining]",
+        "OO": "N * ((p1*p2*p3)/100^3) scaled incorrectly"
+      }
+    },
+    {
+      "tag": "percent-expression-model",
+      "formats": ["MC"],
+      "params": "real-world scenario where one quantity is a fixed percent of another quantity expressed as a variable x; ask which algebraic expression or equation represents the relationship; no numeric solve",
+      "stem_template": "[Scenario: a serving of a food provides [r]% of daily allowance.] If [p] percent of [an adult's daily allowance] is provided by [x] servings, which of the following expresses [p] in terms of [x]?",
+      "key": "key = r * x  [linear: p = r*x where each serving contributes r%]",
+      "distractors": {
+        "OC": "(r/100) * x  [off by factor of 100: converts to decimal unnecessarily]",
+        "AC": "(0.05)^x  [exponential confusion when percent is small]",
+        "OO": "(1.05)^x  [exponential growth framing, wrong model type]"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "75:25",
+    "difficulty_mix": "30:46:24",
+    "spr_placement": "SPR items cluster in Easy (simple percent-of with clean integer answers) and Medium (reverse-percent, find-p); rare in Hard (successive-percent with non-round intermediate)",
+    "constraints": [
+      "exactly 4 options A-D for MC; one key value for SPR",
+      "table-context items must include the table in the stem — never assume student has table from elsewhere",
+      "percent values in stems always written with % symbol; decimal equivalents in answer options only for expression items",
+      "SPR keys must be integers or clean decimals fitting the 5-character grid; no percent symbols in SPR keys (enter the numeric value only unless prompt explicitly asks for a percent — then enter numeric digits only)",
+      "do not write successive-percent items where the net percentage happens to equal the additive sum — this removes the teaching distinction",
+      "context scenarios must state units and time frame; never leave the 'of what base?' ambiguous",
+      "percent-change items must specify the direction (increase vs decrease) unless asking the student to determine it from data"
+    ],
+    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M9/H5; types per weights: percent-of x4-5, percent-greater-less x4, percent-change x3, reverse-percent x2-3, successive-percent x2-3, table-context-percent x1-2, percent-expression x1"
+  },
+  "phrasing_library": [
+    "What was the percent increase of [quantity] from [year1] to [year2]?",
+    "What was the percent decrease of [quantity] from [year1] to [year2]?",
+    "Of the following, which is closest to the percent [increase/decrease] in [quantity]?",
+    "What is [r]% of [B]?",
+    "What percentage of [B] is [A]?",
+    "[A] is [p]% of what number?",
+    "[A] is [p]% greater than [B]. What is the value of [p]?",
+    "What number is [p]% greater than [B]?",
+    "What number is [p]% less than [B]?",
+    "Which of the following represents the result of increasing the quantity x by [r]%, where x > 0?",
+    "If the result is [R], how many [items] were removed from the group?",
+    "About how many [units] will be [returned/removed/affected] during [time period]?",
+    "To the nearest tenth of a percent, by what percent did [quantity] [increase/decrease]?",
+    "What is the estimated [value] exactly [n] years after [start]?",
+    "Which of the following best expresses [p] in terms of [x]?",
+    "How many people attended [all / the third] session?",
+    "Which of the following is closest to the difference between the percentage of [group 1] who [condition] and the percentage of [group 2] who [condition]?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus distribution: percent-of and percent-greater/less are the two dominant types (~43% combined); do not suppress them in favor of harder types.",
+    "percent-change always uses (new − old)/old × 100; never allow 'old − new' framing without asking for decrease explicitly.",
+    "successive-percent items must use multiplicative chaining; additive-net is always a distractor, never the key.",
+    "table-context items require reading raw counts from the table; percent may appear as a column OR must be computed from raw counts — both forms appear in corpus.",
+    "reverse-percent and find-p items are the primary Medium–Hard drivers; weight them appropriately in harder batches.",
+    "percent-expression items are algebraic translation only — no numeric solve; keep them as MC to avoid SPR mis-parse of expressions.",
+    "context scenarios may include: wages, retail prices, tips, survey data, call ratings, subscriptions, population statistics, depreciation — vary across batches.",
+    "'Closest to' phrasing is used when key is not a round number; all four MC options must be same-order-of-magnitude to avoid trivial elimination.",
+    "SPR items must have unique clean numeric keys; if the key is a non-terminating decimal, convert to MC."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "compound-percent items that are really exponential growth/decay (e.g. annual compounding over many years — belongs in exponential functions)",
+    "percent items requiring probability reasoning (e.g. conditional probability framing) — belongs in probability subsection",
+    "SPR keys that are percents with '%' symbol — enter numeric value only; if answer is a percent, prompt must say 'what is the value of p' not 'what is the percent'",
+    "distractor equal to the key",
+    "successive-percent items where the additive-net answer coincidentally equals the multiplicative answer",
+    "percent-change items that require computing both the old and new values from scratch (two-variable solve) — that belongs in Algebra",
+    "items where the stated percent and the base are both unknown (two unknowns, one equation) without additional constraint",
+    "units inside SPR gridded answers (no %, $, commas)"
+  ],
+  "verification_rules": [
+    {
+      "id": "key-recompute",
+      "applies_to": "all",
+      "check": "recompute the key from the stem parameters alone using the shell's KEY formula; assert computed value == stated key to within rounding tolerance specified in the stem",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-no-leak",
+      "applies_to": "MC",
+      "check": "each distractor != key; no two distractors are equal; no distractor is also correct under any reasonable interpretation of the stem",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "successive-multiplicative",
+      "applies_to": "successive-percent",
+      "check": "assert key == V * product(1 ± ri/100); assert AC distractor uses additive sum (V * (1 ± sum(ri)/100)) and AC != key; if they are equal, regenerate params",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "reverse-direction",
+      "applies_to": "reverse-percent",
+      "check": "assert key = R / (p/100) or R / (1 - p/100); assert forward-percent answer (R * p/100) exists as distractor and != key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "percent-change-base",
+      "applies_to": "percent-change",
+      "check": "assert denominator in percent-change formula is the OLD (original) value, not the new value; wrong-base distractor present",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "table-read-accuracy",
+      "applies_to": "table-context-percent",
+      "check": "verify each cell referenced in the key formula matches a cell that is explicitly present in the table given in the stem; no inference from unlisted data",
+      "on_fail": "repair"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is real, fits 5-character grid, no % or $ or commas, no mixed numbers; if key is a percent value confirm stem says 'what is the value of p' (not 'what is the percent'); list all accepted equivalent forms (e.g. integer and decimal)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "ordering",
+      "applies_to": "MC",
+      "check": "numeric options in monotone order; expression options parallel in structure",
+      "on_fail": "repair"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score 5 levers + overrides; assert output tier == intended slot tier",
+      "on_fail": "flag"
+    },
+    {
+      "id": "additive-trap-present",
+      "applies_to": "successive-percent",
+      "check": "at least one MC distractor uses the additive-net-percent error (sum of rates applied once to base)",
+      "on_fail": "repair"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. PCTG-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC: letter A-D; SPR: numeric value" },
+    { "field": "spr_accepted_forms", "notes": "list all equivalent griddable representations" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 30,
+      "medium_pct": 46,
+      "hard_pct": 24
+    },
+    "format_split": "~39 MC / 13 SPR; SPR ~55% Easy (simple percent-of), ~38% Medium (find-p, reverse-percent), ~7% Hard (chained-successive with clean integer key)",
+    "anchors": [
+      "1.4 (What is 23% of 100?) → levers [0,0,0,0,0]=0 → Easy",
+      "1.8 (170 blocks, 10% green, how many?) → levers [0,0,0,0,0]=0 → Easy",
+      "1.1 (percent increase $1→$1.60 via table) → levers [1,1,1,1,0]=4 → Medium",
+      "2.7 (n increased 6%, result is 318, find n) → levers [1,0,1,1,1]=4 → Medium",
+      "2.6 (40% red; of those 30% striped; % of total that are red with stripes) → levers [1,0,1,1,1]=4 → Medium",
+      "3.5 (a is 70% less than b; c is 80% greater than a; c is how many times b?) → levers [2,0,2,2,2]=8 → Hard",
+      "3.10 (37% green; of those 37% rectangular; of those 42% metal; % NOT rectangular green metal) → levers [2,1,2,2,2]=9 → Hard",
+      "2.15 (1250 people; 72% attend session 2; 36% of those attend session 3) → levers [2,1,2,2,1]=8 → Hard",
+      "3.12 (167% increase then 16% decrease; net percent change) → levers [2,0,2,2,2]=8 → Hard"
+    ],
+    "hard_engines": [
+      "chained-successive-percent: three multiplicative stages with a trap additive-net answer; especially potent when percentages are non-round (e.g. 72% × 36%)",
+      "percent-of-a-sub-percent across a multi-row table: student must first read the correct sub-group total, then compute two nested percents — two read errors plus one compute error possible",
+      "successive-percent with opposite-direction changes (up then down): net is almost but not equal to 0; students confuse with symmetric cancellation",
+      "find-p where base must be inferred from a percent composition (e.g. '15% are parents; 45% teachers; 25% admins; remaining 6 are students — how many more teachers than admins?') requiring algebra to recover the base first",
+      "percent-chain with an intermediate that must be halved or doubled before applying (e.g. 3.3: 2012→2013 increase is double the 2013→2014 increase, requiring the student to derive the second rate from the first)"
+    ]
+  }
+}

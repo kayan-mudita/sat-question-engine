@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "validate-specs": "node scripts/validate-specs.mjs"
+    "validate-specs": "node scripts/validate-specs.mjs",
+    "coverage": "node scripts/coverage-report.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "node scripts/validate-specs.mjs && node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.65.0",

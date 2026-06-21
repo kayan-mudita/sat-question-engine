@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "id": "adv-nonlinear-eq-systems",
+    "subsection": "Nonlinear Equations and Systems",
+    "domain": "Advanced Math",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 85,
+    "scope_guard": "nonlinear equations in one variable (quadratic, radical, rational, absolute-value) and systems of one linear + one nonlinear equation in two variables; includes faithful linear-literal and linear-inequality drift items that appear in this drill; excludes purely linear systems, exponential/trig, and polynomial degree > 2",
+    "item_code_prefix": "NES"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy":   "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard":   "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Steps (operations to answer)",
+        "score_0": "1 operation — one inverse on a bare equation",
+        "score_1": "2–3 operations — one assembly step (substitute / expand / clear denominator) then a routine skill",
+        "score_2": "4+ operations — hidden structure requires recognition before any algebra begins"
+      },
+      {
+        "name": "Answer cleanliness",
+        "score_0": "integer or simple perfect-square radical — immediately obvious",
+        "score_1": "integer or simple radical after a clean solve",
+        "score_2": "requires careful form management — embedded constant, surd cancellation, or extraneous-root rejection"
+      },
+      {
+        "name": "Abstraction",
+        "score_0": "concrete numbers throughout",
+        "score_1": "one named constant (c, a, b) whose value is found",
+        "score_2": "pure parameters (a and c simultaneously) or symbolic structure under no numeric anchor"
+      },
+      {
+        "name": "Framing / disguise",
+        "score_0": "canonical form — the equation looks like the textbook version of the skill",
+        "score_1": "light reframe — one setup step reveals the canonical form",
+        "score_2": "disguised structure — the required move is non-obvious; a procedurally correct path reaches a plausible wrong answer"
+      },
+      {
+        "name": "Verification requirement",
+        "score_0": "none — execute and done",
+        "score_1": "single candidate-selection check (choose one root from two, read correct coordinate)",
+        "score_2": "mandatory domain / extraneous / tangency / root-preservation check whose omission yields a wrong-but-plausible answer"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 2,
+      "medium_max": 5,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "tangency (discriminant = 0) item asking for embedded constant",
+        "action": "floor at Hard regardless of lever score — three abstraction stacks guarantee Hard"
+      },
+      {
+        "condition": "Vieta-synthesis item (roots of two quadratics fed into a third)",
+        "action": "floor at Hard — conjugate cancellation insight required"
+      },
+      {
+        "condition": "radical or rational equation with an extraneous root present",
+        "action": "floor at Hard — domain check is the skill, not the algebra"
+      },
+      {
+        "condition": "root-preservation factoring (shared binomial that tempts division)",
+        "action": "floor at Hard — missing the preserved root sends correct algebra to a wrong answer"
+      },
+      {
+        "condition": "triple-product / multi-factor sum where p is solved via Vieta bookkeeping",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "intended Hard but fully solvable by Desmos graphing in <15 s (asks for a root or intersection coordinate)",
+        "action": "re-engineer to ask for embedded constant, or demote to Medium"
+      },
+      {
+        "condition": "abstract-parameter DISC item (e.g., y=ax^2-c vs y=a+c with a,c positive constants)",
+        "action": "floor at Hard — structural insight about positivity / discriminant sign required"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "LIT",
+      "weight_pct": 18,
+      "per_batch_20": "3-4",
+      "definition": "Linear literal rearrangement: solve a multi-variable linear equation for one variable; context optional; occasionally a contextual formula rearrangement (T=PQ, P=W/t, s=(3/2)p). Easy tier dominates. Faithful drift — these appear in the real drill.",
+      "tier_range": "Easy",
+      "shell_ref": "LIT"
+    },
+    {
+      "tag": "SUB",
+      "weight_pct": 21,
+      "per_batch_20": "4",
+      "definition": "Linear–nonlinear system solved by substitution: y=linear and y=quadratic (or y=x^2, y=x^2+bx, vertex form). Stems: 'which is a possible value of x', 'what is xy', 'what is the y-coordinate', 'how many solutions', 'which ordered pair is a solution'. The other true root is suppressed from options. Medium dominates; planted-trap variant is Hard.",
+      "tier_range": "Easy–Hard",
+      "shell_ref": "SUB"
+    },
+    {
+      "tag": "ISO",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Isolate via squaring, square-root, or absolute-value: x^2=k (ask for negative root MC or positive root SPR), (x+a)^2=k (ask for one root), |x-a|=b (SPR, 'one possible value'), sqrt(x+a)=b (SPR). Easy. Never list both roots as options — suppress the partner.",
+      "tier_range": "Easy",
+      "shell_ref": "ISO"
+    },
+    {
+      "tag": "DISC",
+      "weight_pct": 9,
+      "per_batch_20": "2",
+      "definition": "Discriminant items: (a) find constant c for exactly one real solution (disc=0, SPR or MC); (b) find constant t for no real solutions (disc<0, which-value MC straddling threshold); (c) find constant b for more than one real solution (disc>0); (d) count solutions to bare equation like (x-a)^2=-k (zero). Medium; abstract-parameter variant is Hard.",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "DISC"
+    },
+    {
+      "tag": "FACT",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Factor a quadratic and select a root: ax^2+bx+c=0 factorable (pick integer roots first, expand); 'which is a solution', 'what is the positive solution' (SPR), 'what is the product of the solutions'. Also includes three-factor product like (x-r1)(x-r2)(x-r3)=0 asking for product of solutions.",
+      "tier_range": "Medium",
+      "shell_ref": "FACT"
+    },
+    {
+      "tag": "GRAPH",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Read intersection / count / match from a graph: 'The graph of a system of a linear and a quadratic/absolute-value equation is shown. What is the solution (x,y)?', 'How many solutions does this system have?', 'Which graph represents the given system?' Requires image asset (Visual_Spec). Medium.",
+      "tier_range": "Medium",
+      "shell_ref": "GRAPH"
+    },
+    {
+      "tag": "RAT-LIT",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Rational-form literal rearrangement: solve V=U/(1-H) for H, or p=a+b/n for n, or u-3=6/(t-2) for t. One extra manipulation beyond a linear rearrange — clear the denominator. Medium.",
+      "tier_range": "Medium",
+      "shell_ref": "RAT-LIT"
+    },
+    {
+      "tag": "RAT",
+      "weight_pct": 5,
+      "per_batch_20": "1",
+      "definition": "Rational equation solve with domain awareness: k/(x+a)=x (positive solution SPR/MC); or difference-of-squares denominator form 4x^2/(x^2-9) - 2x/(x+3) = 1/(x-3) — clear LCD, solve, reject excluded values. Medium (simple) to Hard (difference-of-squares + extraneous).",
+      "tier_range": "Medium–Hard",
+      "shell_ref": "RAT"
+    },
+    {
+      "tag": "QF",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Quadratic-formula form-match: non-factorable ax^2+bx+c=0; options are four variants of (-b±sqrt(b^2-4ac))/(2a) with sign and coefficient errors; the skill is correctly applying the formula, not computing the decimal root. Medium.",
+      "tier_range": "Medium",
+      "shell_ref": "QF"
+    },
+    {
+      "tag": "VIETA",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Sum or product of roots via Vieta's formulas: 'What is the sum of the solutions to ax^2+bx+c=0?' (SPR, key=-b/a); 'What is the product?' (key=c/a). Also (x-h)^2=k -> sum of solutions=2h. Medium (direct Vieta); Vieta-synthesis across two quadratics is Hard (see VIETA-SYN).",
+      "tier_range": "Medium",
+      "shell_ref": "VIETA"
+    },
+    {
+      "tag": "TAN",
+      "weight_pct": 4,
+      "per_batch_20": "1",
+      "definition": "Line tangent to parabola, find embedded constant: 'In the xy-plane, a line with equation my=k intersects a parabola at exactly one point. If parabola is y=ax^2+bx, what is b?' Set equal, reduce to quadratic, discriminant=0, solve for b or c. Hard. SPR preferred (Desmos-resistant).",
+      "tier_range": "Hard",
+      "shell_ref": "TAN"
+    },
+    {
+      "tag": "RECOG",
+      "weight_pct": 3,
+      "per_batch_20": "1",
+      "definition": "Shortcut / transformed-quantity: 'If 42/x=7x, what is 7x^2?' (recognize 7x^2=42 directly); 'If 3x^2-18x-15=0, what is x^2-6x?' (divide by 3, rearrange); 'If (x+a)^2=k, what is x+a?' (sqrt shortcut). Medium — the difficulty is resisting the long path.",
+      "tier_range": "Medium",
+      "shell_ref": "RECOG"
+    },
+    {
+      "tag": "EXTR",
+      "weight_pct": 2,
+      "per_batch_20": "0-1",
+      "definition": "Radical equation with an extraneous root that must be rejected: sqrt(ax+b)+c=x+d — isolate radical, square, get two roots, check domain (RHS>=0), reject the failing root. Key is the surviving root as a set {n}. Hard.",
+      "tier_range": "Hard",
+      "shell_ref": "EXTR"
+    },
+    {
+      "tag": "INEQ",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "Linear-inequality equivalence (faithful drift): '6x-9y>12, which inequality is equivalent?' — divide by common factor; distractors flip inequality direction or divide only part. Easy.",
+      "tier_range": "Easy",
+      "shell_ref": "INEQ"
+    },
+    {
+      "tag": "VIETA-SYN",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "Vieta synthesis across two quadratics: roots r<s from Q1, t<u from Q2; a third quadratic has roots r+t and s+u; find c. Requires conjugate surd cancellation — (r+t)(s+u) collapses to integer. Hard, SPR.",
+      "tier_range": "Hard",
+      "shell_ref": "VIETA-SYN"
+    },
+    {
+      "tag": "ROOT-PRES",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "Root-preservation factoring: k(x+a)=m(x-h)(x+a) — must factor out (x+a), NOT divide; root x=-a is preserved. Stem asks for sum of all solutions. Hard, SPR. Trap: dividing by (x+a) loses the root.",
+      "tier_range": "Hard",
+      "shell_ref": "ROOT-PRES"
+    },
+    {
+      "tag": "TRIPLE-PROD",
+      "weight_pct": 1,
+      "per_batch_20": "0-1",
+      "definition": "Triple-product equation: (linear in x and p)(quadratic with symmetric roots)(quadratic with root-sum involving p)=0; given sum of all solutions, find positive constant p via Vieta bookkeeping. Hard, SPR.",
+      "tier_range": "Hard",
+      "shell_ref": "TRIPLE-PROD"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "A1": "Partial understanding — correct procedure stopped a step early, or one term mishandled (e.g., solves quadratic but doesn't check which root is requested; reads sum instead of product)",
+      "A2": "Opposite operation / sign — the correct operation inverted: add↔subtract, +√↔−√, wrong inequality direction, multiplied instead of divided, wrong sign on coefficient in quadratic formula",
+      "A3": "Attractive confusion / conceptual swap — a value correctly computed that answers a DIFFERENT question: reports x^2 instead of xy; reports x when xy is asked; reports the other coordinate; reports intermediate when final is asked; reports embedded constant a instead of requested x. THIS is the difficulty-scaling archetype.",
+      "A4": "Overcomplicated / miscalculation — believable arithmetic slip: wrong sign under radical, forgot the 4 in 4ac, dropped a constant, off-by-one on a root, doubled or halved a coefficient"
+    },
+    "per_tier_proportions": {
+      "easy":   { "A1": 24, "A2": 24, "A3": 28, "A4": 24 },
+      "medium": { "A1": 13, "A2": 15, "A3": 30, "A4": 42 },
+      "hard":   { "A1": 20, "A2": 20, "A3": 27, "A4": 33 }
+    },
+    "design_implication": "A3 is the only archetype that scales difficulty because its target climbs the ladder: Easy A3 = report x^2 instead of x; Medium A3 = report the partner coordinate or the sum when product is asked; Hard A3 = report a value you fully and correctly computed that answers a slightly different question (e.g., xy=36 when xy=0 is the answer; x=6 when the embedded constant b=6 is the answer). A1+A2 catch procedural non-starters and should not appear as the near-miss in Hard items. A4 amplifies difficulty where there are multiple sign/coefficient decision points (quadratic formula, multi-constant literals) but adds plausibility, not difficulty, in one-step items. SPR removes options and forces full construction for the deepest Hard concepts."
+  },
+  "shells": [
+    {
+      "tag": "LIT",
+      "formats": ["MC"],
+      "params": "c1*V = U + c2*W (or contextual variant T=PQ, P=W/t, s=(3/2)p); c1,c2 distinct positive ints 2–30; positive-number framing; sometimes rational coefficient (3/2)",
+      "stem_template": "The given equation relates the [positive] numbers V, U, and W. Which equation correctly expresses V in terms of U and W?",
+      "key": "V = (U + c2*W) / c1",
+      "distractors": {
+        "A2": "V = (U - c2*W) / c1  [sign flip on c2*W]",
+        "A1": "V = U/c1 + c2*W  [divided only U, not the whole bracket]",
+        "A3": "V = c1*(U + c2*W)  [multiplied instead of divided — conceptual inversion]"
+      }
+    },
+    {
+      "tag": "INEQ",
+      "formats": ["MC"],
+      "params": "2k*x - 3k*y > k*m with GCD k; options divide through by k (key), flip direction, divide partially, or swap sides",
+      "stem_template": "Which of the following inequalities is equivalent to the inequality above?",
+      "key": "2x - 3y > m  (divide both sides by k, direction preserved since k>0)",
+      "distractors": {
+        "A2": "flipped inequality direction (3y - 2x > m)",
+        "A1": "divided only the LHS coefficients, not RHS",
+        "A4": "divided by wrong factor (2 instead of 3, or partial)"
+      }
+    },
+    {
+      "tag": "ISO",
+      "formats": ["MC", "SPR"],
+      "params": "variant A: x^2=k, k perfect square, ask for negative root (MC) or positive root (SPR); variant B: (x+a)^2=k, ask for one possible value of x (suppress other root from options); variant C: |x-a|=b, SPR 'one possible value'; variant D: sqrt(x+a)=b, SPR",
+      "stem_template": "Which of the following values of x satisfies the given equation? [MC] / What is the [positive/one possible] solution to the given equation? [SPR]",
+      "key": "A: x = -sqrt(k) [MC]; x = sqrt(k) [SPR] | B: x = -a + sqrt(k) or -a - sqrt(k), suppress the other | C: a+b or a-b | D: b^2 - a",
+      "distractors": {
+        "A2": "A: +sqrt(k) listed instead of -sqrt(k) [sign trap — the positive root, which is the other true root, MUST be suppressed in MC and replaced by a non-root A4]",
+        "A4": "k/2 (halved), 2k (doubled), k^2 (squared again)",
+        "A3": "a value that appears in intermediate work but is not a root (e.g., k itself for x^2=k asked as 'what is x')"
+      }
+    },
+    {
+      "tag": "SUB",
+      "formats": ["MC", "SPR"],
+      "params": "pick integer roots r1, r2 first; construct system y=x+b and y=x^2+dx+e (or y=x^2) whose substitution gives (x-r1)(x-r2)=0; suppress the other true root from MC options — replace with its sign-flip (A2) or an A4 near-miss; for xy variant: compute xy for both roots, pick one to ask about",
+      "stem_template": "If (x,y) is a solution to the system of equations above, which of the following is a possible value of x? [MC] / what is one possible value of x? [SPR] / what is the value of xy? [MC/SPR] / what is the y-coordinate of the intersection? / which ordered pair (x,y) is a solution?",
+      "key": "r1 (or r2); xy at the surviving root; y at the surviving root",
+      "distractors": {
+        "A2": "-r2 or -r1 (sign-flip of the suppressed other root)",
+        "A3": "x^2 value (=r1^2 or r2^2) when xy is asked; the x-coordinate when y is asked; xy at BOTH roots when only one is listed",
+        "A4": "r1 ± 1 or r2 ± 1 (off-by-one arithmetic slip)"
+      }
+    },
+    {
+      "tag": "RAT-LIT",
+      "formats": ["MC"],
+      "params": "formula V=U/(1-H) or p=a+b/n or u-3=6/(t-2); solve for the denominator-trapped variable; one extra manipulation beyond linear",
+      "stem_template": "Which of the following correctly expresses [target variable] in terms of [others]?",
+      "key": "H = 1 - U/V | n = b/(p-a) | t = 6/(u-3) + 2",
+      "distractors": {
+        "A2": "H = U/V - 1  [sign flip: subtracted in wrong order]",
+        "A1": "H = U/V  [dropped the constant 1]",
+        "A4": "reciprocal slip: H = V/U - 1 or n = (p-a)/b"
+      }
+    },
+    {
+      "tag": "FACT",
+      "formats": ["MC", "SPR"],
+      "params": "choose integer roots r1, r2 first (r2 > 0 if 'positive solution' asked); expand to ax^2+bx+c; may be three-factor product for product-of-solutions variant",
+      "stem_template": "Which of the following is a solution to the given equation? [MC] / What is the positive solution to the given equation? [SPR] / What is the product of the solutions to the given equation? [MC]",
+      "key": "r1 or r2 (the one listed or positive one); r1*r2*r3 for triple-factor product",
+      "distractors": {
+        "A2": "-r2 or -r1 (sign-flipped roots)",
+        "A3": "sum of roots (r1+r2) when product is asked; product when sum is asked",
+        "A4": "root from a factoring sign error (e.g., using wrong sign in one factor)"
+      }
+    },
+    {
+      "tag": "QF",
+      "formats": ["MC"],
+      "params": "non-factorable ax^2+bx+c=0; options are four variants of the quadratic formula with systematic errors in sign of b, sign under radical, or denominator",
+      "stem_template": "What are the solutions to the given equation?",
+      "key": "(-b ± sqrt(b^2 - 4ac)) / (2a)",
+      "distractors": {
+        "A2": "(+b ± sqrt(b^2 - 4ac)) / (2a)  [sign of b flipped in numerator]",
+        "A4": "(-b ± sqrt(b^2 + 4ac)) / (2a)  [sign under radical flipped to +]",
+        "A1": "(-b ± sqrt(b^2 - 4ac)) / a  [denominator a instead of 2a]"
+      }
+    },
+    {
+      "tag": "VIETA",
+      "formats": ["SPR", "MC"],
+      "params": "ax^2+bx+c=0 with clean -b/a and c/a; or (x-h)^2=k for sum=2h; ensure SPR grid-ability",
+      "stem_template": "What is the sum of the solutions to the given equation? [SPR] / What is the product of the solutions? [SPR]",
+      "key": "sum = -b/a; product = c/a; or sum = 2h for vertex form",
+      "distractors": {
+        "A3": "b/a instead of -b/a (wrong sign on sum); a/c instead of c/a (inverted product)",
+        "A1": "reports one root instead of sum/product",
+        "A4": "arithmetic slip on -b/a (e.g., forgets to divide by a)"
+      }
+    },
+    {
+      "tag": "DISC",
+      "formats": ["MC", "SPR"],
+      "params": "variant A (one solution): ax^2+bx+c=0, find c -> c=b^2/(4a), SPR or MC; variant B (no real solutions): ax^2+bx=t, find t -> t < -b^2/(4a), MC options straddle threshold; variant C (more than one real solution): find b for disc>0, MC; variant D (count): (x-a)^2=-k, zero solutions, MC",
+      "stem_template": "In the given equation, c is a constant. The equation has exactly one [real] solution. What is the value of c? [SPR/MC] / In the given equation, t is a constant. If the equation has no real solutions, which of the following could be the value of t? [MC] / How many distinct real solutions does the given equation have? [MC]",
+      "key": "A: c=b^2/(4a) | B: any option < -b^2/(4a) | C: any b with b^2>4ac | D: Zero",
+      "distractors": {
+        "A2": "A: sign error on 4ac (uses +4ac under radical instead of -4ac) giving wrong c",
+        "A4": "A: forgot the ×4 factor: c=b^2/a instead of b^2/(4a)",
+        "A3": "B/C: the threshold value itself (the boundary between one-solution and no-solution) when a strict inequality is required; or 'Exactly two' as impossible OC in count items"
+      }
+    },
+    {
+      "tag": "GRAPH",
+      "formats": ["MC"],
+      "params": "graph shows intersection of a parabola and a line (or absolute-value and a line); stem asks for solution (x,y) or count; intersection is at a clean lattice point or clearly readable coordinate",
+      "stem_template": "The graph of a system of a linear equation and a [quadratic/absolute value] equation is shown. What is the solution (x,y) to this system? / How many solutions does this system have?",
+      "key": "the intersection coordinate(s) readable from the graph",
+      "distractors": {
+        "A3": "partner coordinate swapped: (y,x) instead of (x,y); or x-intercept instead of intersection",
+        "A2": "sign of one coordinate flipped: (-x, y) or (x, -y)",
+        "A4": "nearby lattice point that is not on both curves"
+      }
+    },
+    {
+      "tag": "RAT",
+      "formats": ["MC", "SPR"],
+      "params": "simple variant: k/(x+a)=x -> x^2+ax-k=0, take positive root (SPR); hard variant: A*x^2/(x^2-h^2) - B*x/(x+h) = C/(x-h) -> clear (x+h)(x-h), solve quadratic, reject x=±h as excluded values",
+      "stem_template": "What is the [positive] solution to the given equation? [SPR/MC] / What value of x satisfies the given equation? [MC]",
+      "key": "simple: positive root of x^2+ax-k=0 | hard: surviving root after domain exclusion",
+      "distractors": {
+        "A3": "the excluded domain value (±h) — most attractive because it came out of the algebra",
+        "A2": "negative root when positive is asked",
+        "A4": "arithmetic slip on the quadratic formed after clearing LCD"
+      }
+    },
+    {
+      "tag": "RECOG",
+      "formats": ["MC", "SPR"],
+      "params": "three sub-types: (1) k/x = m*x -> ask m*x^2 (= k, direct recognition, no solve); (2) ax^2+bx+c=0 with a|b and a|c -> ask x^2+(b/a)x (= -c/a, divide through by a); (3) 1/(x+a)^2 = k -> ask x+a (= ±1/sqrt(k))",
+      "stem_template": "If [equation], what is the value of [transformed expression]?",
+      "key": "(1) k directly; (2) -c/a; (3) ±1/sqrt(k) or the specific one asked",
+      "distractors": {
+        "A3": "the result of solving for x first, then plugging into the expression (long-way answer that is wrong because the expression != x)",
+        "A4": "arithmetic slip on the long-way calculation",
+        "A1": "the raw constant before the transformation (e.g., c instead of -c/a)"
+      }
+    },
+    {
+      "tag": "EXTR",
+      "formats": ["MC"],
+      "params": "sqrt(a*x+b)+c=x+d; engineer one algebraic root to fail RHS>=0 check or original substitution check; surviving root is the key; present options as solution sets {n}",
+      "stem_template": "What is the solution set of the equation above?",
+      "key": "{surviving_root}  (e.g., {5})",
+      "distractors": {
+        "A1": "{both algebraic roots}  — most attractive; student correctly solved the quadratic but did not check",
+        "A3": "{rejected_root}  — the student checked but picked the wrong one",
+        "A4": "{0, rejected, surviving}  — over-inclusive set from a sign error in the quadratic"
+      }
+    },
+    {
+      "tag": "TAN",
+      "formats": ["SPR"],
+      "params": "line L: m*y=k (rewrite as y=k/m); parabola P: y=a*x^2+b*x (or +c*x^2+d); set equal, rearrange to quadratic in x, set discriminant=0, solve for the embedded constant b or c; choose a,k,m so the constant is a clean integer or simple fraction; SPR preferred (Desmos-resistant because asks for constant, not coordinate)",
+      "stem_template": "In the xy-plane, a line with equation [L] intersects a parabola with equation [P] at exactly one point. What is the value of [b or c]?",
+      "key": "b = sqrt(4*a*(k/m)) or c = (b^2)/(4a) — pre-solved to clean integer",
+      "distractors": {
+        "A3": "the x-coordinate of the single tangency point (correctly computed but answers the wrong thing)",
+        "A2": "the negative branch of the constant (when b>0 is specified, -b is the near-miss)",
+        "A4": "the value before taking the final sqrt or division (intermediate quantity)"
+      }
+    },
+    {
+      "tag": "VIETA-SYN",
+      "formats": ["SPR"],
+      "params": "Q1: x^2+p*x+q=0 with roots r<s; Q2: x^2+P*x+Q=0 with roots t<u; both discriminants are rational multiples of the same surd so r+t, s+u are conjugates; Q3: x^2+B*x+c=0 has roots r+t and s+u; B=r+s+t+u (sum of all four, read from Q1+Q2 Vieta); c=(r+t)(s+u) (conjugate product collapses to integer via (A-B)(A+B)=A^2-B^2); verify numerically",
+      "stem_template": "The solutions to [Q1] are r and s, where r < s. The solutions to [Q2] are t and u, where t < u. The solutions to [Q3], where c is a constant, are r+t and s+u. What is the value of c?",
+      "key": "c = (r+t)(s+u) = A^2 - B^2 where A and B are the rational and surd parts",
+      "distractors": {}
+    },
+    {
+      "tag": "ROOT-PRES",
+      "formats": ["SPR"],
+      "params": "k*(x+a) = m*(x-h)*(x+a); factor out (x+a) to get (x+a)*(k - m*(x-h))=0; roots: x=-a and x=k/m+h; sum = -a + k/m + h; choose parameters so sum is a clean fraction",
+      "stem_template": "What is the sum of the solutions to the given equation?",
+      "key": "-a + (k/m + h)  = clean fraction (e.g., 31/3)",
+      "distractors": {}
+    },
+    {
+      "tag": "TRIPLE-PROD",
+      "formats": ["SPR"],
+      "params": "(3x+p)(5x^2-45)(2x^2-16x+6p)=0 or similar; root of linear factor: x=-p/3; symmetric-roots factor (e.g., 5x^2-45=0) contributes sum 0; third factor sum via Vieta = 16/2=8 (from 2x^2-16x+...); total sum = -p/3 + 0 + 8 = given_sum; solve for p>0; verify all roots real",
+      "stem_template": "In the given equation, p is a positive constant. The sum of the solutions to the equation is [S]. What is the value of p?",
+      "key": "p = 3*(8 - given_sum) or equivalent — verify p>0 and roots real",
+      "distractors": {}
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "75:25",
+    "difficulty_mix": "29:58:13",
+    "spr_placement": "SPR appears at all tiers but concentrates in Medium (~60%) and Hard (~30%); Easy SPR are pure ISO and abs-value 'one possible value' items; deepest Hard concepts (TAN, VIETA-SYN, ROOT-PRES, TRIPLE-PROD) are SPR by default because removing options forces full construction and blocks elimination-shortcut; for generated forms mirror 30:50:20 (Easy:Medium:Hard) unless 'harder Module 2 style' requested (20:45:35)",
+    "constraints": [
+      "exactly 4 options A–D and exactly one correct key (MC); suppress the other true root — it must NOT appear as an option; replace it with its sign-flip (A2) or an A4 near-miss",
+      "numeric MC options ordered ascending (occasionally descending) — never scrambled; option sets are structurally parallel (all fractions, all ordered pairs, all equations in one form)",
+      "no Roman-numeral items (I and II only), no 'None of the above'",
+      "contextual items define every variable with units",
+      "SPR keys: ≤5 chars for positive, ≤6 chars for negative (minus counts); no mixed numbers (7/2 not 3½), no commas, no %, no $, no π; non-terminating decimals stay as fractions; 'one possible value' stem when two valid values exist",
+      "hard items must be Desmos-resistant: ask for an embedded constant (b, c) or a Vieta quantity — NOT a root or intersection coordinate that Desmos displays directly",
+      "GRAPH items require a Visual_Spec field describing curve(s), window, and intersection(s) precisely so the asset can be rendered"
+    ],
+    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M10/H4; types per weights: LIT x3-4, SUB x4, ISO x2, DISC x2, FACT x1, GRAPH x1, RAT-LIT x1, VIETA x1, QF x1, TAN x1 (SPR Hard), RECOG x1, EXTR or ROOT-PRES x0-1 (SPR Hard); answer-key balance A/B/C/D near 25% each across the batch; no >2 identical letters in a row"
+  },
+  "phrasing_library": [
+    "The given equation relates the [positive] numbers V, U, and W. Which equation correctly expresses V in terms of U and W?",
+    "Which of the following [correctly expresses / gives] [target] in terms of [others]?",
+    "If (x, y) is a solution to the system of equations above, which of the following is a possible value of x?",
+    "If the ordered pair (x, y) satisfies the system of equations above, what is one possible value of x?",
+    "Which ordered pair (x, y) is a solution to the given system of equations?",
+    "In the xy-plane, what is the y-coordinate of the point of intersection of the graphs of [eq1] and [eq2]?",
+    "What is one possible value of a such that f(a) = g(a)?",
+    "Which of the following values of x satisfies the given equation?",
+    "What is the [positive / negative] solution to the given equation?",
+    "What is one possible solution to the given equation?",
+    "What values satisfy the equation above?",
+    "In the given equation, c is a constant. The equation has exactly one [real] solution. What is the value of c?",
+    "In the given equation, t is a constant. If the equation has no real solutions, which of the following could be the value of t?",
+    "In the given equation, b is a constant. For which of the following values of b will the equation have more than one real solution?",
+    "How many distinct real solutions [does the given equation have / are there to the given equation]?",
+    "How many solutions does this system [of equations] have?",
+    "What is the sum of the solutions to the given equation?",
+    "What is the product of the solutions to the given equation?",
+    "In the xy-plane, a line with equation [L] intersects a parabola with equation [P] at exactly one point. What is the value of [b/c]?",
+    "The graph of a system of a linear equation and a [quadratic/absolute value] equation is shown. What is the solution (x, y) to this system?",
+    "Which graph represents the given system of equations?",
+    "A system of equations consists of a quadratic equation and a linear equation. The equations in this system are graphed in the xy-plane above. How many solutions does this system have?",
+    "If [equation], what is the value of [transformed expression]?",
+    "The solutions to [Q1] are r and s, where r < s. The solutions to [Q2] are t and u, where t < u. The solutions to [Q3], where c is a constant, are r + t and s + u. What is the value of c?",
+    "What is the solution set of the equation above?",
+    "What is the sum of the solutions to the given equation?"
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift faithfully — include linear literal-rearrangement items (LIT) and linear-inequality-equivalence items (INEQ) even though they are technically linear; they appear in this subsection on real forms.",
+    "Do NOT purify the set to quadratics/systems only; easy tier is dominated by LIT and ISO exactly as the source is.",
+    "Include contextual rearrangements (T=PQ, P=W/t, v^2=LT/m, s=(3/2)p, V_B=V_P/(1-H), D=T-(9/25)(100-H)) as LIT or RAT-LIT items — the reframe is part of the subsection.",
+    "SUB systems may be framed as (a) which value of x, (b) what is xy, (c) what is the y-coordinate, (d) which ordered pair, (e) how many solutions — all five framings appear in the source.",
+    "GRAPH items that ask 'which graph represents' are legitimate (2.33); include them in the GRAPH shell; they require a Visual_Spec.",
+    "TAN items must ask for the embedded constant (b or c), NEVER for the x-coordinate of tangency — otherwise Desmos trivializes them.",
+    "ROOT-PRES: always factor, never divide both sides by the shared binomial; the trap is the division move.",
+    "TRIPLE-PROD: the middle symmetric-root factor contributes zero to the sum; the trap is including it.",
+    "VIETA-SYN: both quadratics' discriminants must be rational multiples of the same surd for conjugate cancellation; verify numerically before finalizing c.",
+    "EXTR: always present options as solution sets {n}; the most attractive distractor is {both roots}.",
+    "SPR 'one possible value' stems are required when two valid values exist (abs-value, certain SUB) to avoid a second-correct-option violation.",
+    "Answer-key balance across a batch: keep A/B/C/D near 25%; avoid >2 identical letters in a row."
+  ],
+  "avoid_list": [
+    "Roman-numeral items (I and II only, etc.) and 'None of the above' / 'All of the above'",
+    "MC items with a second correct option — the other true root must never appear as an option (replace with sign-flip A2 or A4 near-miss)",
+    "Hard items where Desmos yields the key in <15 s by graphing (asking for a root or intersection coordinate is not Hard on the digital SAT) — ask for the embedded constant instead",
+    "SPR keys that are ungriddable: mixed numbers (write 7/2 not 3½), irrational non-simplified surds as final answers, answers >5 chars positive or >6 chars negative, answers containing units / % / $ / π / commas",
+    "Scrambled or non-parallel MC option sets (options must be ascending for numeric, structurally parallel for equations/ordered-pairs)",
+    "Reading-heavy phrasing where reading is not the skill",
+    "Polynomial degree > 2 (cubic and above) unless they factor cleanly into lower-degree factors as in TRIPLE-PROD or ROOT-PRES",
+    "Exponential, trigonometric, or logarithmic content",
+    "Purely linear two-variable systems (no nonlinear component)",
+    "Negative-stem EXCEPT items",
+    "Distractors that equal the key (no duplicate-value leak)"
+  ],
+  "verification_rules": [
+    {
+      "id": "solve-independent",
+      "applies_to": "all",
+      "check": "Recompute the answer from the stem alone (sympy or equivalent) independent of how the item was constructed; assert computed result == stated key to full precision",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "single-key-mc",
+      "applies_to": "MC",
+      "check": "Substitute each of the four options into the stem equation / system / condition; assert exactly one satisfies; if a second option also satisfies (suppressed-root leak), discard and rebuild",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "other-root-suppressed",
+      "applies_to": "ISO",
+      "check": "For x^2=k and (x+a)^2=k items: verify the other true root does NOT appear among the four options; if it does, replace it with an A4 near-miss (k/2, 2k, k^2, etc.)",
+      "on_fail": "repair"
+    },
+    {
+      "id": "spr-griddability",
+      "applies_to": "SPR",
+      "check": "Key is real; positive key ≤5 chars, negative key ≤6 chars (minus counts); no mixed number / symbol / unit / comma; non-terminating decimal -> fraction; rounding unambiguous; list all accepted equivalent forms (fraction and decimal if both fit)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "desmos-resistance",
+      "applies_to": "all",
+      "check": "For Medium and Hard items: would a fluent student recover the key by graphing in Desmos in <15 s? If yes for a Hard item, re-engineer — move the unknown into a coefficient (embedded constant), convert to SPR, or shift to Vieta/discriminant framing",
+      "on_fail": "flag"
+    },
+    {
+      "id": "extraneous-check",
+      "applies_to": "EXTR",
+      "check": "Substitute BOTH algebraic roots into the ORIGINAL equation (before squaring); verify exactly one satisfies; the rejected root must not appear as the key; the {both roots} option must appear as a distractor (most attractive wrong answer)",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "domain-exclusion-rat",
+      "applies_to": "RAT",
+      "check": "Identify all values that make any denominator zero; verify key does not equal any excluded value; verify at least one excluded value appears as an A3 distractor in MC items",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "tangency-constant-not-coordinate",
+      "applies_to": "TAN",
+      "check": "Verify the stem asks for the embedded constant (b or c in the parabola), NOT for a coordinate of the tangency point; verify discriminant=0 equation solves cleanly to an integer or clean fraction; verify SPR key is grid-able",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "root-preservation-factoring",
+      "applies_to": "ROOT-PRES",
+      "check": "Verify both roots are computed by factoring (not dividing); substitute x=-a into original equation and confirm it satisfies; sum of roots = stated key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "vieta-synthesis-numeric",
+      "applies_to": "VIETA-SYN",
+      "check": "Numerically compute all four roots using sympy/sqrt; compute (r+t) and (s+u) numerically; verify (r+t)(s+u) = stated c and (r+t)+(s+u) = stated B; verify c is an integer",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "option-ordering",
+      "applies_to": "MC",
+      "check": "Numeric options are monotone ascending (or consistently descending); equation/ordered-pair options are structurally parallel; no option equals another",
+      "on_fail": "repair"
+    },
+    {
+      "id": "distractor-archetype-coverage",
+      "applies_to": "MC",
+      "check": "Each distractor maps to a named archetype (A1–A4); the near-miss (most attractive wrong answer) is A2 or A3 per the tier; no distractor replicates a trivially-obvious error that a competent student would immediately reject",
+      "on_fail": "flag"
+    },
+    {
+      "id": "tier-lever-match",
+      "applies_to": "all",
+      "check": "Score the item on all 5 levers (0/1/2 each); apply overrides; assert output tier == intended slot tier; Hard items must have at least one disguised-structure knob AND one verification knob",
+      "on_fail": "flag"
+    },
+    {
+      "id": "graph-visual-spec-present",
+      "applies_to": "GRAPH",
+      "check": "Visual_Spec field is non-empty and includes: curve equations, viewing window, intersection coordinates, and any axis labels needed for rendering",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. NES-001" },
+    { "field": "type_tag", "notes": "one of: LIT, SUB, ISO, DISC, FACT, GRAPH, RAT-LIT, RAT, QF, VIETA, TAN, RECOG, EXTR, INEQ, VIETA-SYN, ROOT-PRES, TRIPLE-PROD" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier", "notes": "Easy / Medium / Hard" },
+    { "field": "stimulus", "notes": "the given equation(s)/relation as plain text" },
+    { "field": "stem", "notes": "the question sentence" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC: letter A–D; SPR: the grid value (e.g., 9/4, -50, 94)" },
+    { "field": "spr_accepted_forms", "notes": "SPR only: all equivalent grid-able forms (e.g., '11 or -5')" },
+    { "field": "visual_spec", "notes": "GRAPH items only: curve equations, window, intersection coordinates; blank otherwise" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 29,
+      "medium_pct": 58,
+      "hard_pct": 13
+    },
+    "format_split": "~64 MC / 21 SPR across the 85-item source; SPR concentrated in Medium (~57%) and Hard (~33%), with sparse Easy SPR (ISO and abs-value 'one possible value'). For generated forms use 75:25 MC:SPR unless otherwise specified.",
+    "anchors": [
+      "q-29r=s, solve for q -> add 29r, one op -> Easy (LIT, score 0-1)",
+      "x^2=64, which value satisfies -> recognize negative root -8 -> Easy (ISO, score 1)",
+      "sqrt(x+4)=11 -> x=117 -> Easy SPR (ISO, score 1)",
+      "(x-47)^2=1, sum of solutions -> 94 -> Easy (ISO+VIETA shortcut, score 2 but no verification needed)",
+      "x+y=12, y=x^2 -> substitute, x^2+x-12=0, factor, choose 3 -> Medium (SUB, score 2-3)",
+      "6x^2+5x-7=0 -> match (-5±sqrt(25+168))/12 -> Medium (QF, score 2)",
+      "x^2-5x-24=0, sum of solutions -> 5 by Vieta -> Medium (VIETA, score 2)",
+      "42/x=7x, what is 7x^2? -> recognize 7x^2=42 directly -> Medium (RECOG, score 2)",
+      "x^2+6x+y=0 and y=x^2 system, what is xy? -> substitution gives x=6 or 0, trap is x^2=36 not xy=0 -> Hard (SUB planted-trap, score 6+override)",
+      "y=ax^2-c intersects y=a+c, a and c positive constants, how many times? -> abstract discriminant with positivity insight -> Hard (DISC abstract, score 7+override)",
+      "2y=4.5 tangent to y=-4x^2+bx, b=6 -> discriminant=0 -> Hard SPR (TAN, override to Hard)",
+      "sqrt(2x+6)+4=x+3, solution set = {5}, -1 is extraneous -> Hard (EXTR, override to Hard)",
+      "5(x+7)=15(x-17)(x+7), sum of solutions = 31/3 -> Hard SPR (ROOT-PRES, override to Hard)",
+      "(x^2+6x+7=0 roots r,s) + (x^2+8x+8=0 roots t,u) -> c=31 -> Hard SPR (VIETA-SYN, override to Hard)",
+      "2y=c tangent to y=-2x^2+9x, c=81/4 -> Hard SPR (TAN, override to Hard)",
+      "(3x+p)(5x^2-45)(2x^2-16x+6p)=0 sum=20/3, p=4 -> Hard SPR (TRIPLE-PROD, override to Hard)"
+    ],
+    "hard_engines": [
+      "Tangency (discriminant=0): 'intersects at exactly one point' translates to system->quadratic->disc=0->solve for embedded constant; ask for the constant (not the coordinate); three abstractions stack; SPR to block Desmos",
+      "Vieta synthesis across two quadratics: pair quadratics with discriminants that are rational multiples of the same surd; roots r+t and s+u are conjugates whose product collapses to integer; requires recognizing the pairing and tracking four roots simultaneously; SPR",
+      "Extraneous-root rejection: radical or rational equation yields two algebraic solutions; one fails domain (sqrt RHS < 0 or denominator=0); the check IS the skill; most attractive wrong answer is the union of both roots; SPR or MC with {both} as A1",
+      "Root-preservation factoring: shared binomial (x+a) factors both sides; dividing by (x+a) silently loses the root x=-a; must factor; sum of solutions includes -a; hardness = the implicit temptation to divide; SPR",
+      "Planted-trap substitution: system gives x=±n; asked quantity is xy, not x^2; xy may equal 0 (when one root gives y=0); the A3 trap is x^2 or n^2 which appears in the work; single-solution variant: system designed for exactly one x-value",
+      "Abstract-parameter discriminant: y=ax^2-c vs y=a+c with a,c stated positive; must reason about sign of discriminant under symbolic constraints; 'Two' is always correct given positivity; Desmos fails because parameters are unknown"
+    ]
+  }
+}

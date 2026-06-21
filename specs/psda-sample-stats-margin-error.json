@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "id": "psda-sample-stats-margin-error",
+    "subsection": "Inference from Sample Statistics and Margin of Error",
+    "domain": "Problem-Solving and Data Analysis",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 17,
+    "scope_guard": "Inference from random samples: point estimates scaled to populations, margin-of-error interval construction and interpretation, sample-size effects on margin of error, and representative-sample reasoning. No hypothesis tests, no confidence-level formulas, no standard-deviation computation.",
+    "item_code_prefix": "SSME"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
+    "levers": [
+      {
+        "name": "Computation demand",
+        "score_0": "read or state interval directly (estimate ± MOE already given)",
+        "score_1": "one multiplication or proportion to scale sample to population",
+        "score_2": "multi-step: mean of sample values then scale, or combine two categories before scaling"
+      },
+      {
+        "name": "Context layering",
+        "score_0": "single sentence, one population number, one sample fraction",
+        "score_1": "two quantities (e.g. sample proportion AND population size) or a table with totals given",
+        "score_2": "table without totals, or two sub-groups to combine, or nested class-then-state scaling"
+      },
+      {
+        "name": "Inference demand",
+        "score_0": "pure computation — no conceptual trap in the options",
+        "score_1": "must distinguish 'estimate of population mean' from 'all individual values in range' or 'exact value'",
+        "score_2": "must reason about what the MOE statement does/does NOT guarantee, or identify which sample-size property causes a MOE difference"
+      },
+      {
+        "name": "Distractor plausibility",
+        "score_0": "wrong options are clearly out of range or obviously apply to sample not population",
+        "score_1": "one wrong option is the sample-fraction count (not scaled) or uses additive instead of multiplicative scaling",
+        "score_2": "wrong options include the exact point estimate stated as a certainty, individual-values misreading, or the complementary sub-group"
+      },
+      {
+        "name": "Data presentation",
+        "score_0": "all numbers in prose, no table",
+        "score_1": "simple two-column table with row totals given",
+        "score_2": "multi-row/column table without pre-computed totals, or two-table comparison"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "item requires identifying which of two samples has larger MOE and explaining why via sample size",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "item requires reading a multi-row survey table, computing sub-group totals, scaling to a large population, and expressing answer in millions",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item offers 'The proportion/percent is exactly X' as a plausible distractor and the correct answer requires knowing that the MOE makes the exact value unknowable",
+        "action": "floor at Medium"
+      },
+      {
+        "condition": "item requires computing sample mean from raw values before scaling to population",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "point-estimate-count",
+      "weight_pct": 29,
+      "per_batch_20": "5-6",
+      "definition": "Given sample proportion k/n and population size N, compute best estimate k/n × N. Context is always prose; answer is a count (integer or round number).",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "point-estimate-count"
+    },
+    {
+      "tag": "moe-interval-interpret",
+      "weight_pct": 29,
+      "per_batch_20": "5-6",
+      "definition": "Given point estimate E and margin of error M, identify the correct conclusion about the population parameter: interval is [E-M, E+M]. Pure reading/interpretation — no computation beyond the interval bounds.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "moe-interval-interpret"
+    },
+    {
+      "tag": "moe-count-range",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Given estimated proportion P% ± M% and population N, determine which numeric range for the actual count r is plausible: [(P-M)/100 × N, (P+M)/100 × N].",
+      "tier_range": "Medium",
+      "shell_ref": "moe-count-range"
+    },
+    {
+      "tag": "sample-conclusion",
+      "weight_pct": 12,
+      "per_batch_20": "2",
+      "definition": "Given a random sample result, choose the best-supported conclusion about the population. Key distinction: conclusion applies to the population (not just the sample), but only to the specific type sampled.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "sample-conclusion"
+    },
+    {
+      "tag": "sample-size-moe",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Two samples from the same population with different MOEs; identify the correct reason (smaller sample size → larger MOE).",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "sample-size-moe"
+    },
+    {
+      "tag": "mean-then-scale",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Compute the mean from a small set of sample values, then scale mean × population size to estimate a total. Answer is often a range (which range contains the estimate).",
+      "tier_range": "Medium",
+      "shell_ref": "mean-then-scale"
+    },
+    {
+      "tag": "table-point-estimate",
+      "weight_pct": 6,
+      "per_batch_20": "1",
+      "definition": "Read a two-way or frequency table from a random sample, extract a sub-group count or combined proportion, then scale to population. Often SPR.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "table-point-estimate"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "SS": "sample-stays — uses the raw sample count or proportion without scaling to the population",
+      "EX": "exact-trap — states the point estimate as a certainty rather than a plausible interval (population mean IS exactly X)",
+      "IR": "individual-reading — confuses 'mean of all individuals is in interval' with 'each individual's value is in interval'",
+      "CS": "complement-sub — uses the wrong sub-group proportion (e.g. those who do NOT have the trait, or the wrong candidate)",
+      "OB": "out-of-bounds — interval computed additively instead of multiplicatively, or MOE applied to wrong base"
+    },
+    "per_tier_proportions": {
+      "easy": { "SS": 40, "EX": 30, "IR": 20, "CS": 10 },
+      "medium": { "EX": 30, "IR": 25, "SS": 20, "OB": 15, "CS": 10 },
+      "hard": { "EX": 25, "IR": 25, "OB": 25, "CS": 15, "SS": 10 }
+    },
+    "design_implication": "Easy items catch students who forget to scale (SS) or misread the interval as exact (EX). Hard items layer EX and IR simultaneously — the options contain the exact point estimate, the individual-values misread, and an out-of-bounds value. MOE-count-range items always offer the unscaled percentage counts (SS) and the symmetric wrong bound (OB, e.g. wrong direction of ± applied)."
+  },
+  "shells": [
+    {
+      "tag": "point-estimate-count",
+      "formats": ["MC"],
+      "params": "sample_k int, sample_n int, pop_N int; k/n*N yields a clean round number; k < n; N large (hundreds to tens of thousands)",
+      "stem_template": "A random sample of [sample_n] [unit]s from a [population context] of [pop_N] [unit]s showed that [sample_k] of those sampled [had trait]. Based on the sample, which of the following is the best estimate of the number of [unit]s in the [population context] who [had trait]?",
+      "key": "round(sample_k / sample_n * pop_N)",
+      "distractors": {
+        "SS": "sample_k (forgets to scale)",
+        "CS": "sample_n - sample_k (complement of sample count, not scaled)",
+        "OB": "pop_N / sample_n * sample_k rounded wrong direction or arithmetic error yielding a value outside the plausible set"
+      }
+    },
+    {
+      "tag": "moe-interval-interpret",
+      "formats": ["MC"],
+      "params": "point_est numeric, moe numeric; lower=point_est-moe, upper=point_est+moe; context is mean or proportion",
+      "stem_template": "Based on the sample, it is estimated that [the mean / the proportion of the population] is [point_est], with an associated margin of error of [moe]. Which of the following is the most appropriate conclusion?",
+      "key": "It is plausible that [the population parameter] is between [lower] and [upper].",
+      "distractors": {
+        "EX": "The [population parameter] is exactly [point_est]. (states the estimate as a certainty)",
+        "IR": "It is likely that all [individuals] [had/have value] between [lower] and [upper]. (confuses population mean interval with individual values)",
+        "OB": "It is plausible that [the population parameter] is less than [lower] or greater than [upper]. (inverts the interval)"
+      }
+    },
+    {
+      "tag": "moe-count-range",
+      "formats": ["MC"],
+      "params": "est_pct numeric (10-90), moe_pct numeric (1-5), pop_N int (large); lower_count=(est_pct-moe_pct)/100*pop_N, upper_count=(est_pct+moe_pct)/100*pop_N",
+      "stem_template": "A sample of [pop context] estimated that [est_pct]% of the [population] [had trait], with an associated margin of error of [moe_pct]%. If r is the actual number of [population] who [had trait], which of the following is most plausible?",
+      "key": "[lower_count] < r < [upper_count]",
+      "distractors": {
+        "OB": "r > [upper_count] (only upper bound, ignores lower)",
+        "SS": "[lower_count_wrong] < r < [upper_count_wrong] where bounds use wrong base (e.g. sample size instead of pop_N)",
+        "CS": "r < [lower_count] (entirely below plausible range)"
+      }
+    },
+    {
+      "tag": "sample-conclusion",
+      "formats": ["MC"],
+      "params": "sample of specific subtype drawn from population; proportion p found; conclusion must be about the population of that subtype only",
+      "stem_template": "A random sample of [sample_n] [specific subtype] from a [population context] was selected. [sample_pct]% of the sample [had trait]. Which of the following conclusions is best supported by the sample data?",
+      "key": "Approximately [sample_pct]% of all [specific subtype] in the [population context] [had trait].",
+      "distractors": {
+        "CS": "Approximately [sample_pct]% of ALL [population] (broader category) [had trait]. (over-generalizes beyond the sampled subtype)",
+        "EX": "The majority / average [trait statement that isn't supported]. (unsupported strong claim)",
+        "IR": "conclusion about individual members rather than the population proportion"
+      }
+    },
+    {
+      "tag": "sample-size-moe",
+      "formats": ["MC"],
+      "params": "two samples A and B from same population; MOE_A > MOE_B; n_A < n_B (not stated explicitly — implied by the MOE difference); same calculation method stated",
+      "stem_template": "The results of two random samples of [population] are shown [in the table]. The samples were selected from the same population, and the margins of error were calculated using the same method. Which of the following is the most appropriate reason that the margin of error for sample A is greater than the margin of error for sample B?",
+      "key": "Sample A had a smaller sample size.",
+      "distractors": {
+        "CS": "Sample A had a larger sample size. (reverses the direction)",
+        "EX": "Sample A had a higher percent of [favorable / trait] responses. (conflates proportion with MOE)",
+        "OB": "Sample A had a smaller number of [responses] that could not be recorded. (irrelevant non-sampling error)"
+      }
+    },
+    {
+      "tag": "mean-then-scale",
+      "formats": ["MC"],
+      "params": "raw_values list of 4-6 integers; pop_N int; mean_val = mean(raw_values); est_total = mean_val * pop_N; ask which range contains est_total",
+      "stem_template": "To estimate the [total quantity] in a [population context] of [pop_N] [units], a random sample of [sample_n] [units] was selected. The [quantity] values in the sample were [v1], [v2], [v3], [v4], and [v5]. Based on the mean of the sample, which of the following ranges contains the best estimate for the [total quantity]?",
+      "key": "range containing mean(raw_values) * pop_N",
+      "distractors": {
+        "SS": "range around max(raw_values) * pop_N (uses max instead of mean)",
+        "OB": "range around sum(raw_values) * pop_N / sample_n wrongly computed (arithmetic slip on mean)",
+        "CS": "range below lower bound (underestimates because student uses min instead of mean)"
+      }
+    },
+    {
+      "tag": "table-point-estimate",
+      "formats": ["MC", "SPR"],
+      "params": "table with rows/columns; sub_count = sum of relevant cells; sample_n = table total; pop_N int; estimate = sub_count/sample_n * pop_N",
+      "stem_template": "A random sample of [sample_n] [population] was selected for a study. The [results] are shown in the table [above/below]. The [population context] has a total of [pop_N] [population]. Based on the table, what is the best estimate of the number of [population] who [had trait]?",
+      "key": "sub_count / sample_n * pop_N",
+      "distractors": {
+        "SS": "sub_count (raw table count, not scaled)",
+        "CS": "(sample_n - sub_count) / sample_n * pop_N (complement sub-group scaled)",
+        "OB": "wrong sub_count (misread table cell, wrong row/column combination)"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "94:6",
+    "difficulty_mix": "35:41:24",
+    "spr_placement": "SPR appears in Hard items only (table-point-estimate requiring multi-step computation with a large numeric answer); all Easy and Medium items are MC",
+    "constraints": [
+      "every stem establishes a random sample — 'randomly selected' or 'random sample' phrasing is mandatory",
+      "point-estimate items always ask for 'best estimate', never 'exact number'",
+      "MOE-interpretation items must offer exactly one option that correctly states the interval for the population parameter",
+      "no statistical-formula computation (no z-scores, no standard errors, no confidence-level arithmetic)",
+      "table-based items always describe the table in the stem before posing the question",
+      "commas in large numbers in stems (e.g. 14,878); SPR keys are integers, no commas",
+      "answer choices for MOE-count-range items use inequality notation (e.g. 1,300 < r < 1,700)"
+    ],
+    "default_blueprint": "20 items: 19 MC / 1 SPR; E7/M8/H5; types: point-estimate-count x5, moe-interval-interpret x5, moe-count-range x2, sample-conclusion x3, sample-size-moe x1, mean-then-scale x2, table-point-estimate x2 (1 SPR Hard)"
+  },
+  "phrasing_library": [
+    "Based on the sample, which of the following is the best estimate of the number of [unit]s in the [population] who [had trait]?",
+    "About how many [unit]s in the [population] would be expected to [trait]?",
+    "Based on the mean of the sample, which of the following ranges contains the best estimate for the [total quantity] in the [population]?",
+    "Which of the following is the most appropriate conclusion that can be made about the [population mean / population proportion]?",
+    "Which of the following is the most plausible conclusion about all [population]?",
+    "Which of the following is the best conclusion from these data?",
+    "Based on this estimate and associated margin of error, which of the following is the most plausible conclusion?",
+    "Which of the following is most plausible?",
+    "Which of the following best estimates the number of [population] who [had trait]?",
+    "Which of the following is the most appropriate reason that the margin of error for sample A is greater than the margin of error for sample B?",
+    "It is plausible that [the population parameter] is between [lower] and [upper].",
+    "It is doubtful that [the population parameter] is [outside value].",
+    "The best estimate for the number of [unit]s who [trait] is [X]."
+  ],
+  "skill_boundary_policy": [
+    "Replicate corpus drift — items are overwhelmingly MC interpretation (no computation beyond a single proportion scale).",
+    "Point-estimate items scale one fraction to a population; they never ask the student to construct a confidence interval or report a margin of error.",
+    "MOE-interpretation items give the interval [E-M, E+M] implicitly via the stem; the student selects the option that correctly describes the population parameter's plausible range.",
+    "Sample-conclusion items require the student to recognize that conclusions from a random sample of a subtype apply only to that subtype in the population, not to broader categories.",
+    "Sample-size-moe items always state both samples used the same calculation method — the only correct variable is sample size (n).",
+    "Table-based items require reading the correct row/column cells; the distractor 'complement-sub' is always present (opposite group scaled).",
+    "Hard items (corpus items 3.1, 3.2, 3.4) involve either: (a) multi-step table reads scaled to hundreds of millions, (b) recognizing which statement correctly interprets the MOE boundary, or (c) nested scaling (class-level proportion → state total via class count × class number).",
+    "No item requires computing standard error, z-score, or performing a formal hypothesis test."
+  ],
+  "avoid_list": [
+    "None/All of the above, Both A and C",
+    "negative-stem EXCEPT items",
+    "items implying that a margin of error guarantees the population parameter is within the interval (MOE is probabilistic, not certain)",
+    "items where the sample is not described as random — all stems must specify a random sampling method",
+    "items requiring knowledge of confidence levels (90%, 95%) or their z-scores",
+    "items where distractors differ only in labeling (e.g. 'millions' vs 'thousands') without a substantive conceptual trap",
+    "SPR keys that are non-integer or require commas in the gridded answer",
+    "over-long computation chains (more than two arithmetic operations after reading the table)",
+    "conclusions that generalize sample results to a broader population than was sampled (this is a distractor archetype, not a valid key)"
+  ],
+  "verification_rules": [
+    {
+      "id": "random-sample-stated",
+      "applies_to": "all",
+      "check": "stem contains the phrase 'random sample' or 'randomly selected'; assert present",
+      "on_fail": "repair"
+    },
+    {
+      "id": "point-estimate-arithmetic",
+      "applies_to": "point-estimate-count",
+      "check": "recompute key = round(sample_k / sample_n * pop_N); assert == stated key; assert SS distractor == sample_k and is distinct from key",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "moe-interval-bounds",
+      "applies_to": "moe-interval-interpret",
+      "check": "assert lower = point_est - moe and upper = point_est + moe; assert key option states the interval [lower, upper] for the POPULATION parameter, not for individual values",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "moe-count-arithmetic",
+      "applies_to": "moe-count-range",
+      "check": "recompute lower_count = floor((est_pct - moe_pct) / 100 * pop_N) and upper_count = ceil((est_pct + moe_pct) / 100 * pop_N); assert key interval matches; assert all four options are distinct and monotone",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "sample-conclusion-scope",
+      "applies_to": "sample-conclusion",
+      "check": "assert key conclusion references the specific subtype sampled (not broader category); assert at least one distractor over-generalizes to a broader category (CS archetype)",
+      "on_fail": "repair"
+    },
+    {
+      "id": "sample-size-moe-direction",
+      "applies_to": "sample-size-moe",
+      "check": "assert key states smaller sample size causes larger MOE; assert a distractor states larger sample size (direction reversal) is present",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "mean-then-scale-arithmetic",
+      "applies_to": "mean-then-scale",
+      "check": "recompute mean = sum(raw_values) / len(raw_values); estimate = mean * pop_N; assert key range contains estimate; assert no other option range contains estimate",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "table-read-correctness",
+      "applies_to": "table-point-estimate",
+      "check": "recompute sub_count from table cells; assert key = round(sub_count / sample_n * pop_N); assert SS distractor = sub_count; assert CS distractor uses complement sub-group",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "each distractor != key (no duplicate-value leak); no distractor is also correct under any reasonable reading; options in numeric order",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "griddability",
+      "applies_to": "SPR",
+      "check": "key is a positive integer; fits in 5-character grid; no units, commas, or symbols in the gridded answer",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-individual-values-claim",
+      "applies_to": "moe-interval-interpret",
+      "check": "assert key does NOT claim all individual values are within the interval; assert an IR-archetype distractor making that claim IS present in the options",
+      "on_fail": "repair"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "score 5 levers (+overrides); assert output tier == slot target tier",
+      "on_fail": "flag"
+    }
+  ],
+  "output_schema": [
+    { "field": "item_id", "notes": "e.g. SSME-001" },
+    { "field": "type_tag" },
+    { "field": "format", "notes": "MC or SPR" },
+    { "field": "tier" },
+    { "field": "stem" },
+    { "field": "option_A" },
+    { "field": "option_B" },
+    { "field": "option_C" },
+    { "field": "option_D" },
+    { "field": "key", "notes": "MC letter; SPR integer value" },
+    { "field": "spr_accepted_forms", "notes": "for SPR: list equivalent integer forms if rounding is involved" }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 35,
+      "medium_pct": 41,
+      "hard_pct": 24
+    },
+    "format_split": "16 MC / 1 SPR in corpus; SPR exclusively in Hard table-point-estimate items",
+    "anchors": [
+      "1.1: 6/20 × 50 = 15 council members → Easy (score 2: one op, concrete, prose)",
+      "1.2: 7/50 × 14878 ≈ 2100 → Easy (score 2: one multiplication, single prose context)",
+      "1.5: mean 37 ± 3 → between 34 and 40 → Easy (score 1: read interval, no compute)",
+      "1.4: 38% ± 5.5% → 32.5% to 43.5% → Medium (score 4: must compute both bounds AND reject count-vs-percent distractor D)",
+      "2.4: 15% ± 2% of 10,000 → 1,300 < r < 1,700 → Medium (score 5: two bound computations, inequality format)",
+      "3.3: two-sample MOE comparison table → Medium-Hard (score 6: conceptual reasoning about n and MOE direction)",
+      "3.4: 34.6% of 26 × 1,800 classes = 30,628 → 30,600 → Hard (score 7: two-step nested scale, complement trap at 16,200 and 46,800)",
+      "3.1: 30% ± 3% margin-of-error statement correctness → Hard (score 7: must evaluate all four statements against the interval [27%, 33%])",
+      "3.2: table sub-groups scaled to 300M, answer in millions, SPR → Hard (score 9: table read, two sub-group sums, subtraction, scale to millions)"
+    ],
+    "hard_engines": [
+      "multi-step nested scaling — class proportion × class size × number of classes (corpus 3.4 pattern)",
+      "MOE-statement-truth evaluation — student must test each option against the computed interval [E-M, E+M] and reject statements that claim certainty or fall outside the range (corpus 3.1 pattern)",
+      "table sub-group extraction + large-scale SPR — read two or more table cells, sum, scale to a population in the hundreds of millions, express in millions (corpus 3.2 pattern)",
+      "sample-scope over-generalization trap — hard items always include a CS distractor that broadens the conclusion beyond the sampled subtype"
+    ]
+  }
+}

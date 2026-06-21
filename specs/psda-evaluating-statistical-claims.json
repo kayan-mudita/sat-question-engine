@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "id": "psda-evaluating-statistical-claims",
+    "subsection": "Evaluating Statistical Claims: Observational Studies and Experiments",
+    "domain": "Problem-Solving and Data Analysis",
+    "test": "Math",
+    "version": "1.0",
+    "source_corpus_size": 11,
+    "scope_guard": "Evaluating observational studies and experiments: generalization scope, causal vs. correlational claims, bias/sampling-method critique, and must-be-true conclusions. No computation required; all items are reading + reasoning over a described study context.",
+    "item_code_prefix": "ESC"
+  },
+  "difficulty": {
+    "tier_bands": {
+      "easy": "p >= 0.70 (SAT score ~< 490)",
+      "medium": "p 0.45-0.69 (SAT score 490-580)",
+      "hard": "p 0.20-0.44 (SAT score > 580)"
+    },
+    "levers": [
+      {
+        "name": "Sampling mechanism transparency",
+        "score_0": "explicit 'selected at random' with clearly named population",
+        "score_1": "random within a narrow sub-population or partially described mechanism",
+        "score_2": "voluntary/self-selected, convenience, or mechanism unstated"
+      },
+      {
+        "name": "Generalization leap",
+        "score_0": "one hop (sample -> immediate parent population)",
+        "score_1": "two hops (sample -> intermediate -> broader) or experiment scope restricted by subject age/location",
+        "score_2": "three+ hops, or tempting over-generalization across geography or unrelated population"
+      },
+      {
+        "name": "Distractor plausibility",
+        "score_0": "correct generalization clearly matches description; wrong options obviously over-shoot or under-shoot",
+        "score_1": "one distractor is a near-miss (slightly too narrow or too broad, or conflates replicate-vs-generalize)",
+        "score_2": "two or more near-miss distractors; must-be-true framing forces ruling out individually plausible statements"
+      },
+      {
+        "name": "Design type",
+        "score_0": "observational survey only",
+        "score_1": "observational with table/data display OR experiment with random assignment",
+        "score_2": "experiment with random assignment AND random sample with multiple scope-limiting constraints (age, location, species)"
+      },
+      {
+        "name": "Causal/correlational reasoning required",
+        "score_0": "none — pure generalization scope or bias ID",
+        "score_1": "implicit — must distinguish 'suggests' from 'proves' or 'shows' in answer options",
+        "score_2": "explicit — must distinguish causal conclusion (random assignment) from generalization (random sampling) AND apply both simultaneously"
+      }
+    ],
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
+    "overrides": [
+      {
+        "condition": "must-be-true format with 3 numbered statements including a cross-city or cross-context replication claim",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "experiment item where random assignment and random sampling are BOTH present and the question asks about causal AND generalization scope simultaneously",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "voluntary/self-selected sample (online poll, viewer call-in, social media) with a non-obvious bias trigger",
+        "action": "floor at Medium"
+      }
+    ]
+  },
+  "type_taxonomy": [
+    {
+      "tag": "generalize-scope",
+      "weight_pct": 45,
+      "per_batch_20": "9",
+      "definition": "Given a study description, identify the largest population to which results can be generalized. Key constraint: random sample from population X -> can generalize to X, not beyond. Experiment with random assignment but no random sample -> generalize only to the sampled group.",
+      "tier_range": "Easy-Hard",
+      "shell_ref": "generalize-scope"
+    },
+    {
+      "tag": "bias-identification",
+      "weight_pct": 27,
+      "per_batch_20": "5-6",
+      "definition": "Given a study with a flawed or non-random sampling mechanism (convenience, self-selected, voluntary), identify why the sample is biased or why results cannot generalize. Correct answer names the non-random mechanism, not sample size or percentages.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "bias-identification"
+    },
+    {
+      "tag": "must-be-true",
+      "weight_pct": 18,
+      "per_batch_20": "3-4",
+      "definition": "Given a survey result from a random sample, evaluate a list of 2-3 numbered statements for whether they MUST be true. Random sampling supports probabilistic generalization, not certainty. Replication in a new sample does not 'must' equal the same result. Generalization to a different city/context does not must hold.",
+      "tier_range": "Medium-Hard",
+      "shell_ref": "must-be-true"
+    },
+    {
+      "tag": "appropriate-inference",
+      "weight_pct": 10,
+      "per_batch_20": "2",
+      "definition": "Given a study with a non-random or pre-filtered sample, identify the one conclusion that can appropriately be drawn. Scope is limited strictly to the sampled group; options that extend to broader populations are wrong.",
+      "tier_range": "Easy-Medium",
+      "shell_ref": "appropriate-inference"
+    }
+  ],
+  "distractor_archetypes": {
+    "definitions": {
+      "OG": "over-generalization — extends conclusion beyond the sampled population (wrong geography, wrong group, wrong species/grade)",
+      "UG": "under-generalization — restricts conclusion to a subset of the sampled group or to the sample itself",
+      "CC": "causal confusion — treats a correlation or association as a proven causal effect, or treats a causal experiment conclusion as generalizable beyond the study population",
+      "MR": "mechanism red-herring — fixes an irrelevant flaw (sample size, percentages not summing to 100, time allowed) rather than the real sampling bias",
+      "RP": "replication conflation — claims a new random sample MUST produce the same result, confusing probabilistic expectation with certainty"
+    },
+    "per_tier_proportions": {
+      "easy": { "OG": 50, "UG": 30, "MR": 20 },
+      "medium": { "OG": 35, "UG": 20, "CC": 20, "MR": 15, "RP": 10 },
+      "hard": { "OG": 30, "UG": 10, "CC": 30, "RP": 30 }
+    },
+    "design_implication": "Easy items use OG as the dominant wrong answer (students over-extend to a broader population). Hard items pivot to CC (random assignment -> causal but NOT general) and RP (replication statements in must-be-true). UG (sample itself) is a weak trap at all tiers but appears consistently as one option."
+  },
+  "shells": [
+    {
+      "tag": "generalize-scope",
+      "formats": ["MC"],
+      "params": "Study randomly samples N subjects from population P (a single school, tournament, city, habitat). Results describe outcome O. Ask: largest population to which results can be generalized.",
+      "stem_template": "A [researcher/psychologist/organizer] randomly selected [N] [subjects] from [all the {subjects} at/in {population P}] and [measured/observed] [O]. Based on the design of the study, what is the largest [population/group] to which the results can be generalized?",
+      "key": "All [subjects] in [population P] — the immediate population from which the random sample was drawn. No broader geography, no sub-filter within P.",
+      "distractors": {
+        "OG": "All [subjects] in [broader region, e.g. county/state/country] — extends beyond the sampling frame",
+        "UG": "The [N] [subjects] who were selected/surveyed — restricts to the sample itself",
+        "CC": "All [subjects] who [showed outcome O] in [population P] — filters to a sub-group on the outcome variable"
+      }
+    },
+    {
+      "tag": "generalize-scope-experiment",
+      "formats": ["MC"],
+      "params": "Experiment: random sample of N subjects from population P, then randomly assigned to two treatment groups. Treatment shows effect E. Ask: largest group to which results can be applied.",
+      "stem_template": "A [scientist/researcher] randomly selected [N] [subjects] from [all {subjects} in {population P}] and randomly assigned them to two groups. Each group received a different [treatment]. The [researcher] found that [subjects in treatment group] showed [effect E]. Based on the design of the study, what is the largest group to which these results can be applied?",
+      "key": "All [subjects] in [population P] — random sampling supports generalization to P; random assignment supports causal inference within P.",
+      "distractors": {
+        "OG": "All [subjects] in [broader geography, e.g. entire country] — over-generalizes past sampling frame",
+        "UG": "The [N] [subjects] selected for the study — restricts to sample only",
+        "CC": "All [subjects] who [received the specific treatment] — confines to treatment arm only, ignores generalization from random sample"
+      }
+    },
+    {
+      "tag": "bias-identification",
+      "formats": ["MC"],
+      "params": "Survey uses a non-random mechanism: voluntary online poll, convenience sample (playground, viewers who opt in), or pre-filtered group (dog owners, book-likers). Results show statistic S. Ask: why results may not represent target population T.",
+      "stem_template": "[Organization/person] wanted to assess the opinions of [target population T]. [They/it] [surveyed/polled] [sample drawn from sub-group or by voluntary mechanism] and found [statistic S]. Which of the following best explains why the results are unlikely to represent [T]?",
+      "key": "The sample is not a random sample of [T] / those who responded were not representative of [T] — names the non-random or pre-filtered mechanism.",
+      "distractors": {
+        "MR": "The percentages do not add to 100% / The sample size was too small / The survey did not allow enough time — irrelevant mechanical flaw, not the real bias source",
+        "OG": "The sample should have included MORE members of [sub-group] — doubles down on the biased sub-group",
+        "CC": "The sample should have consisted ENTIRELY of [opposite sub-group] — overcorrects in wrong direction"
+      }
+    },
+    {
+      "tag": "must-be-true",
+      "formats": ["MC"],
+      "params": "Random sample of N from city/community yields proportion P% with attribute A. Three statements offered: (I) all members of population have A at rate P%, (II) another random sample of N would show P%, (III) a random sample from a different city would show P%. Ask: which must be true.",
+      "stem_template": "A [survey/poll] randomly selected [N] [people/adults] from [city/community C] and found that [P]% [had attribute A]. Based on the results of the survey, which of the following statements must be true?\n  I. Of all [people] in [C], [P]% [have A].\n  II. If another random sample of [N] [people] were selected from [C], [P]% would [have A].\n  III. If [N] [people] were randomly selected from a different [city/community], [P]% would [have A].",
+      "key": "None (A) — Statement I overstates certainty (sample estimate, not population fact). Statement II confuses expected probability with certainty. Statement III extends to a different context beyond the study.",
+      "distractors": {
+        "RP": "I only or I and II only — treats the sample statistic as certain population parameter or treats replication as guaranteed",
+        "OG": "I and III only or all three — extends to different city beyond sampling frame",
+        "CC": "II only — replication claim treated as certain even though it is only probable"
+      }
+    },
+    {
+      "tag": "appropriate-inference",
+      "formats": ["MC"],
+      "params": "Non-random or pre-filtered sample (e.g., book-likers, playground families) with result R. Ask: which inference can appropriately be drawn.",
+      "stem_template": "A [researcher] selected [N] [people] [at random from a group of people who {pre-filter condition}] and [administered treatment / asked question]. [Result R was observed]. Which of the following inferences can appropriately be drawn from this result?",
+      "key": "A conclusion scoped strictly to the sampled sub-group (people who {pre-filter condition}) — most people with the pre-filter characteristic will [show R].",
+      "distractors": {
+        "OG": "Extends to a broader population (all moviegoers, all book-readers, all community households) beyond the sampled sub-group",
+        "CC": "Reverses the direction of the inference (people who dislike A will like B) — unwarranted causal reversal",
+        "UG": "Restricts to only those who showed the result within the sample — too narrow"
+      }
+    }
+  ],
+  "fidelity": {
+    "mc_spr_ratio": "100:0",
+    "difficulty_mix": "45:36:18",
+    "spr_placement": "No SPR observed in corpus. All items are MC with 4 options. Conceptual reasoning items are not griddable. Do not generate SPR for this subsection.",
+    "constraints": [
+      "All items are MC (4 options A-D); no SPR format observed in corpus",
+      "Every item must embed a clearly described study context (who, how sampled, from what population, what was measured)",
+      "Correct answer must be derivable from the sampling mechanism alone — never from the result magnitude or sample size",
+      "Generalization scope items: wrong options must include at least one OG (too broad) and one UG (too narrow or sample itself)",
+      "Must-be-true items: include at least one statement that sounds plausible but confuses probabilistic expectation with certainty",
+      "Bias items: include at least one MR distractor (non-cause of bias) to trap students who focus on surface-level flaws",
+      "No arithmetic required; items are pure conceptual / reading comprehension of study design"
+    ],
+    "default_blueprint": "20 items: all MC; E9/M7/H4; generalize-scope x9 (mix of survey and experiment), bias-identification x5-6, must-be-true x3-4, appropriate-inference x2; at least 2 experiment items (with random assignment) in the Hard tier; at least 2 must-be-true items in Medium and Hard tiers"
+  },
+  "phrasing_library": [
+    "Based on the design of the study, what is the largest population to which the results of the study can be generalized?",
+    "Based on the design of the study, what is the largest group to which these results can be applied?",
+    "Which of the following is the largest population to which the results of the study can be generalized?",
+    "Which of the following inferences can appropriately be drawn from this survey result?",
+    "Which of the following best explains why the results are unlikely to represent the sentiments of [population]?",
+    "Which of the following statements must be true?",
+    "Based on this information, which of the following statements must be true?",
+    "Which of the following is true about [the survey/the study]?",
+    "What is the largest population to which the results of the survey can be generalized?",
+    "The [sampling method / survey] is [flawed / biased] because ...",
+    "The [sampling method] is flawed and may produce a biased estimate of [parameter].",
+    "A determination about [parameter] should not be made because [reason]."
+  ],
+  "skill_boundary_policy": [
+    "This subsection is PURE reasoning — no arithmetic, no formulas, no computation. Engine must not inject numeric calculations into stems.",
+    "Random sampling (from a population) enables generalization to that population — not beyond. Encode this rule strictly.",
+    "Random assignment (within a study) enables causal inference — but does NOT extend generalization beyond the sampled population.",
+    "Voluntary / self-selected / convenience samples enable conclusions only about the sample itself, not any broader population.",
+    "Must-be-true framing: a random sample result does NOT guarantee (a) the population parameter equals the estimate, (b) replication produces the same number, or (c) a different population matches. None = A is a valid and common answer.",
+    "Generalize-scope items: the largest generalizable population is ALWAYS the population from which the random sample was drawn — one level up from the sample, not further.",
+    "Experiment scope: if subjects are randomly sampled from population P and randomly assigned to treatments, results CAN be generalized to P AND causal inference is warranted — but not to populations beyond P.",
+    "Do not conflate 'sample size too small' with 'sampling method biased' — size is almost never the correct answer in bias-ID items.",
+    "Corpus is entirely MC; do not add SPR to this subsection without new corpus evidence.",
+    "Drift to preserve: 'must-be-true' with three numbered statements (I/II/III) is an authentic CB format — include it as the Hard-tier must-be-true shell."
+  ],
+  "avoid_list": [
+    "Items requiring any arithmetic or formula evaluation",
+    "SPR format (no corpus evidence for this subsection)",
+    "None/All of the above, Both A and C as option labels",
+    "Negative-stem EXCEPT items",
+    "Stems that describe randomized controlled trials where a causal claim is actually correct — must-be-true keys of 'I and II' or 'all three' (these do not appear in corpus)",
+    "Stems where percentages or sample sizes are the determining factor (size/magnitude do not determine generalization scope)",
+    "Distractors that are ALSO correct under a reasonable reading",
+    "Causal language in the correct answer for a pure observational survey (e.g., 'X causes Y' when only correlation is shown)",
+    "Over-confidence in replication: a distractor claiming 'exactly P% WILL be found in a new sample' should always be wrong",
+    "Conflating the scope of an experiment result with the scope of a non-experimental survey"
+  ],
+  "verification_rules": [
+    {
+      "id": "sampling-mechanism-present",
+      "applies_to": "all",
+      "check": "Stem must name a sampling mechanism (random, convenience, voluntary, self-selected, or pre-filtered). If absent, the item cannot be correctly keyed — flag for regeneration.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "key-derivable-from-mechanism",
+      "applies_to": "all",
+      "check": "Re-derive the correct answer using ONLY the described sampling mechanism. Assert that the key matches the derivation, independent of the result magnitude or sample size.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "generalize-scope-bracket",
+      "applies_to": "generalize-scope",
+      "check": "At least one distractor must be broader than the key (OG) and at least one must be narrower (UG or sample itself). Assert both are present.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "must-be-true-none-check",
+      "applies_to": "must-be-true",
+      "check": "For each numbered statement, independently evaluate: does random sampling from this specific population GUARANTEE this statement? If any statement is not guaranteed, it must not appear in the key. Confirm 'None' is structurally correct when no statement is guaranteed.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "bias-id-mechanism-named",
+      "applies_to": "bias-identification",
+      "check": "The correct answer must name the non-random / self-selected / convenience nature of the sampling — not sample size, time, or result magnitude. Assert correct option contains language about representativeness or randomness.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "causal-language-guard",
+      "applies_to": "appropriate-inference",
+      "check": "For observational studies (no random assignment), assert no answer option or key uses causal language ('causes', 'proves', 'demonstrates that X leads to Y'). For experiment items, assert causal language is acceptable in key but only within the sampled population.",
+      "on_fail": "repair"
+    },
+    {
+      "id": "distractor-audit",
+      "applies_to": "MC",
+      "check": "Each distractor != key (no duplicate-value or duplicate-meaning leak). No distractor is also correct under any reasonable reading of the study design.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "no-computation",
+      "applies_to": "all",
+      "check": "Assert stem contains no arithmetic operation, no formula, and no numeric calculation is needed to identify the key. This subsection is reasoning-only.",
+      "on_fail": "regenerate"
+    },
+    {
+      "id": "rubric-tier",
+      "applies_to": "all",
+      "check": "Score 5 levers (+overrides); assert output tier == slot target tier. Must-be-true items with 3 statements should score >= 5 (Medium or Hard).",
+      "on_fail": "flag"
+    }
+  ],
+  "calibration": {
+    "tier_distribution": {
+      "easy_pct": 45,
+      "medium_pct": 36,
+      "hard_pct": 18
+    },
+    "format_split": "11/11 MC; 0 SPR. Corpus is 100% MC.",
+    "anchors": [
+      "Dog-owner survey about dog park -> sample not representative of all city residents -> Easy (score ~469)",
+      "Random sample of 40 fourth-graders from one school -> generalize to all fourth-graders at that school -> Easy (score ~469)",
+      "Experiment: 50 baobab trees randomly selected from habitat, randomly assigned to groups -> generalize to all 17-year-old baobab trees in that habitat -> Easy (score ~465)",
+      "Online poll of cable show viewers about federal policy -> not random sample of US population -> Medium (score ~493)",
+      "Playground convenience sample for community mean children -> sampling method flawed, biased estimate -> Medium (score ~518)",
+      "City air-quality poll: three statements (I: population parameter, II: replication, III: different city) -> None must be true -> Hard (score ~609)",
+      "Random sample from all trivia teams in tournament + table data -> generalize to all teams in tournament -> Hard (score ~686)"
+    ],
+    "hard_engines": [
+      "must-be-true with three statements — forces elimination of replication (II) and cross-context extension (III) as 'must' claims; 'None' key catches students who accept Statement I as certain",
+      "experiment-with-double-random (random sample + random assignment) — students must correctly scope causal inference to the sampled population without over-extending to country-wide or under-restricting to the sample",
+      "table-embedded generalize-scope — study presents cross-tabulated data; students must ignore the data cells and focus solely on who was originally sampled and how",
+      "voluntary/self-selected bias — distractor offers a plausible-sounding fix (larger sample, opposite subgroup) rather than naming the true flaw (non-random mechanism)"
+    ]
+  }
+}
