@@ -193,6 +193,51 @@ function TextFragment({ value }: { value: string }): JSX.Element {
 // Public component
 // ---------------------------------------------------------------------------
 
+// Render one raw string (no underline markers) into text/math nodes.
+function renderInline(raw: string, keyPrefix: string): JSX.Element[] {
+  // 1. Split into delimited segments
+  const rawSegments = parseSegments(raw);
+  // 2. Auto-upgrade undelimited math inside text segments
+  const segments: Segment[] = rawSegments.flatMap((seg) =>
+    seg.kind === "text" ? upgradeTextSegment(seg.value) : [seg]
+  );
+
+  return segments.map((seg, idx) => {
+    if (seg.kind === "text") {
+      return <TextFragment key={`${keyPrefix}-${idx}`} value={seg.value} />;
+    }
+    // math segment
+    const html = renderMath(seg.tex, seg.display);
+    return (
+      <span key={`${keyPrefix}-${idx}`} dangerouslySetInnerHTML={{ __html: html }} />
+    );
+  });
+}
+
+/**
+ * Split a raw string on emphasis markers into blocks. The generator wraps the
+ * portion a question refers to as "the underlined sentence/portion" in
+ * [U]...[/U] (and, rarely, a bolded portion in [B]...[/B]); we render those with
+ * a real underline / bold so the reference in the stem is actually visible.
+ * Unclosed/empty markers degrade gracefully to plain text.
+ */
+type Emphasis = "underline" | "bold" | null;
+const EMPHASIS_RE = /\[(U|B)\]([\s\S]*?)\[\/\1\]/g;
+
+function splitEmphasis(raw: string): { value: string; emphasis: Emphasis }[] {
+  const blocks: { value: string; emphasis: Emphasis }[] = [];
+  let last = 0;
+  EMPHASIS_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = EMPHASIS_RE.exec(raw)) !== null) {
+    if (m.index > last) blocks.push({ value: raw.slice(last, m.index), emphasis: null });
+    if (m[2]) blocks.push({ value: m[2], emphasis: m[1] === "U" ? "underline" : "bold" });
+    last = m.index + m[0].length;
+  }
+  if (last < raw.length) blocks.push({ value: raw.slice(last), emphasis: null });
+  return blocks.length ? blocks : [{ value: raw, emphasis: null }];
+}
+
 export function RichText({
   children,
   className,
@@ -200,28 +245,24 @@ export function RichText({
   children: string;
   className?: string;
 }): JSX.Element {
-  // 1. Split into delimited segments
-  const rawSegments = parseSegments(children);
-
-  // 2. Auto-upgrade undelimited math inside text segments
-  const segments: Segment[] = rawSegments.flatMap((seg) =>
-    seg.kind === "text" ? upgradeTextSegment(seg.value) : [seg]
-  );
+  const blocks = splitEmphasis(children);
 
   return (
     <span className={className}>
-      {segments.map((seg, idx) => {
-        if (seg.kind === "text") {
-          return <TextFragment key={idx} value={seg.value} />;
+      {blocks.map((block, bIdx) => {
+        const nodes = renderInline(block.value, `b${bIdx}`);
+        if (block.emphasis === "underline") {
+          // underline-offset keeps the rule clear of descenders; print CSS inherits it.
+          return (
+            <span key={bIdx} className="underline underline-offset-2 decoration-1">
+              {nodes}
+            </span>
+          );
         }
-        // math segment
-        const html = renderMath(seg.tex, seg.display);
-        return (
-          <span
-            key={idx}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        );
+        if (block.emphasis === "bold") {
+          return <strong key={bIdx}>{nodes}</strong>;
+        }
+        return <React.Fragment key={bIdx}>{nodes}</React.Fragment>;
       })}
     </span>
   );

@@ -58,6 +58,8 @@ export interface Item {
   format: Format;
   tier: Tier;
   passage?: string;
+  topic?: string;   // R&W: short subject label, used to keep passage topics diverse across batches
+
   stem: string;
   options?: { A?: string; B?: string; C?: string; D?: string };
   optionFigures?: { A?: FigureSpec; B?: FigureSpec; C?: FigureSpec; D?: FigureSpec };

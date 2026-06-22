@@ -65,10 +65,17 @@ export default function GeneratePage() {
   const medium = Math.max(0, 100 - easy - hard);
   const selMeta = specs.find((s) => s.id === sel);
 
-  async function generateChunk(want: number): Promise<{ items: Item[]; subsection: string; error?: string }> {
+  async function generateChunk(
+    want: number,
+    avoidTopics: string[],
+    diversitySeed: number,
+  ): Promise<{ items: Item[]; subsection: string; error?: string }> {
     const r = await fetch("/api/generate", {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard } }),
+      body: JSON.stringify({
+        subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard },
+        avoid_topics: avoidTopics, diversity_seed: diversitySeed,
+      }),
     });
     const text = await r.text();
     const line = text.trim().split("\n").map((l) => l.trim()).filter(Boolean).pop() || "";
@@ -84,20 +91,28 @@ export default function GeneratePage() {
     const CHUNK = 3;
     let all: Item[] = [];
     let subsection = "";
+    // Topics produced so far this run, fed forward to each subsequent chunk so passages
+    // stay distinct across the whole batch (each chunk is its own stateless LLM call).
+    const usedTopics: string[] = [];
+    const runSeed = Math.floor(Math.random() * 1e9);
     try {
       let remaining = count;
+      let chunkIdx = 0;
       while (remaining > 0) {
         if (cancel) break;
         const want = Math.min(CHUNK, remaining);
         setProgress(`Generating ${all.length + 1}–${all.length + want} of ${count}…`);
-        const res = await generateChunk(want);
+        // Vary the seed per chunk so different chunks foreground different topic domains.
+        const res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101);
         if (res.error) { if (!all.length) setErr(res.error); break; }
         subsection = res.subsection || subsection;
         const base = all.length;
         res.items.forEach((it, i) => (it.item_id = `${(it.item_id.split("-")[0] || "ITEM")}-${String(base + i + 1).padStart(3, "0")}`));
+        res.items.forEach((it) => { if (it.topic) usedTopics.push(it.topic); });
         all = [...all, ...res.items];
         setItems([...all]);
         remaining -= want;
+        chunkIdx += 1;
       }
       if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verify_pass !== false).length, total: all.length, subsection });
     } catch (e: any) { if (!all.length) setErr(e.message); }

@@ -10,6 +10,108 @@ export interface GenParams {
   difficulty_mix?: { easy: number; medium: number; hard: number }; // percentages; default from spec
   type_weights?: Record<string, number>; // override tag->weight; default from spec
   include_rationale?: boolean;
+  avoid_topics?: string[];  // R&W: subjects already generated (this batch + recent runs) to steer away from
+  diversity_seed?: number;  // R&W: rotates which topic domains are foregrounded per chunk so runs don't converge
+}
+
+// Subjects LLMs reflexively reach for when asked to write an SAT-style passage. Every
+// one of these has appeared in our output dozens of times; hard-banning them forces the
+// model off its attractors and into genuinely fresh subject matter.
+const CLICHE_TOPICS = [
+  "bioluminescence / glowing organisms (fireflies, jellyfish, anglerfish, dinoflagellates)",
+  "octopus or cephalopod intelligence / camouflage",
+  "tardigrades / water bears",
+  "the mycorrhizal 'wood wide web' / fungal networks between trees",
+  "honeybee waggle dance / colony collapse",
+  "the human gut microbiome",
+  "urban heat islands",
+  "coral reef bleaching",
+  "migratory bird navigation via magnetoreception",
+  "the discovery of a famous fossil or a single charismatic dinosaur",
+  "a lone heroic scientist finally getting recognition (e.g., a overlooked woman astronomer/chemist)",
+  "the benefits of urban green space / community gardens",
+  "spider silk as a wonder-material",
+  "slime mold solving mazes",
+  "the placebo effect",
+  "how a specific Indigenous practice was 'rediscovered' by Western science",
+];
+
+// A deliberately wide palette spanning the genres and disciplines the real R&W section
+// samples. Each chunk foregrounds a rotating slice (seeded) so successive batches explore
+// different regions of the space instead of clustering.
+const TOPIC_DOMAINS = [
+  "literary fiction (contemporary, global authors)",
+  "literary fiction (19th-century, in translation)",
+  "poetry and the craft of a specific poet",
+  "drama / theater history",
+  "art history and a specific movement, medium, or artist",
+  "music history, theory, or a specific genre's evolution",
+  "architecture and urban design",
+  "archaeology of a specific non-obvious site or culture",
+  "cultural anthropology / a specific ethnographic study",
+  "linguistics and how a language or writing system works",
+  "philosophy and a specific thinker's argument",
+  "political theory and questions of governance",
+  "economics and a counterintuitive market or labor finding",
+  "sociology of a specific institution or social trend",
+  "psychology and cognition (beyond the placebo effect)",
+  "history of a specific social or political movement",
+  "history of technology and a specific invention's adoption",
+  "materials science and engineering",
+  "astronomy, cosmology, and planetary science",
+  "geology, oceanography, and earth systems",
+  "chemistry and a specific reaction, material, or discovery",
+  "mathematics history or a specific concept's development",
+  "computer science, algorithms, and information theory",
+  "medicine and the history of a specific treatment",
+  "ecology of a specific, lesser-known ecosystem",
+  "evolutionary biology beyond charismatic megafauna",
+  "agriculture, food systems, and culinary history",
+  "law and a specific legal principle or landmark case",
+  "journalism, media, and how information spreads",
+  "sports science or the history of a specific sport",
+  "geography and how a specific place shapes its people",
+  "the history of a specific everyday object or material",
+];
+
+// Deterministic per-seed shuffle (mulberry32) so a given seed always foregrounds the
+// same domains, but different seeds spread across the palette.
+function seededDomains(seed: number, n: number): string[] {
+  let s = (seed >>> 0) || 1;
+  const rand = () => {
+    s |= 0; s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const pool = [...TOPIC_DOMAINS];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+
+function topicDiversityBlock(params: GenParams): string {
+  const foreground = seededDomains(params.diversity_seed ?? 1, 8);
+  const avoid = (params.avoid_topics ?? [])
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 120);
+  return [
+    ``,
+    `# TOPIC DIVERSITY (CRITICAL — passages must not feel repetitive)`,
+    `Each passage must be about a DISTINCT subject. No two items in this batch may share a topic, and within one batch do not draw two passages from the same narrow field (e.g. not two about marine biology).`,
+    `Assign each item a short "topic" label (3-6 words naming its specific subject, e.g. "Mughal miniature painting" or "the economics of lighthouses").`,
+    `BANNED topics — these are overused; do NOT write any passage on, or closely resembling, the following:`,
+    ...CLICHE_TOPICS.map((t) => `- ${t}`),
+    `Also avoid the generic shape "a single overlooked researcher is finally vindicated" and "nature does X better than humans, here's the lesson."`,
+    `For THIS batch, prioritize drawing subjects from these areas (one passage each where possible, and feel free to go further afield):`,
+    ...foreground.map((d) => `- ${d}`),
+    avoid.length
+      ? `ALREADY USED — the engine has recently produced passages on the subjects below. Do NOT repeat or echo any of them; pick clearly different subjects:\n${avoid.map((t) => `  · ${t}`).join("\n")}`
+      : ``,
+  ].filter(Boolean).join("\n");
 }
 
 function pct(s: string): { easy: number; medium: number; hard: number } | null {
@@ -70,6 +172,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     ``,
     `# SELF-CHECK each item before emitting`,
     ...sp.verification_rules.map((r) => `- (${r.applies_to}) ${r.check}`),
+    sp.meta.test === "Reading and Writing" ? topicDiversityBlock(params) : "",
   ].filter(Boolean).join("\n");
 
   const targetEasy = Math.round((mix.easy / 100) * params.count);
@@ -85,12 +188,13 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     ``,
     sp.meta.test === "Reading and Writing"
-      ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text). The stem is the question about it. EVERY item MUST be format "MC" with options A–D and exactly one correct — never SPR. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.`
+      ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text), plus a "topic" field (3-6 words naming its specific subject). The stem is the question about it. EVERY passage in this batch must be a DISTINCT subject from a different field — honor the TOPIC DIVERSITY section above, including its banned list and already-used list. EVERY item MUST be format "MC" with options A–D and exactly one correct — never SPR. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.
+UNDERLINING (REQUIRED): When the stem refers to a specific marked portion of the passage — e.g. "the underlined sentence", "the underlined portion/phrase/question/lines" — you MUST wrap exactly that portion inside the passage with [U]...[/U] so it renders underlined. Include a [U]...[/U] span if and only if the stem references an underlined portion: exactly ONE such span, covering a grammatically complete unit (a full sentence, clause, or clearly bounded phrase — never the whole passage and never a single isolated word). The text inside [U]...[/U] must appear verbatim in the passage prose (do not duplicate it). Rarely, if a stem instead refers to a "bolded" portion, use [B]...[/B] the same way.`
       : `Do NOT wrap standalone plain integers, units, or currency in $...$ — only wrap genuine math (fractions, exponents, variables, equations, symbols).`,
     ``,
     `Return ONLY a JSON array. Each element:`,
     `{ "item_id": "${sp.meta.item_code_prefix ?? "ITEM"}-NNN", "type_tag", "format": "MC"|"SPR", "tier": "Easy"|"Medium"|"Hard",`,
-    sp.meta.test === "Reading and Writing" ? ` "passage" (the reading text), "stem" (the question),` : ` "stem" (LaTeX in $...$ for math),`,
+    sp.meta.test === "Reading and Writing" ? ` "passage" (the reading text), "topic" (3-6 word subject label), "stem" (the question),` : ` "stem" (LaTeX in $...$ for math),`,
     ` "options": {"A","B","C","D"} (omit for SPR), "figure": {figure object} (only if needed),`,
     ` "optionFigures": {"A":{figure},...} (only for "which graph/figure?" items), "key": letter or value, "spr_accepted_forms" (SPR only),`,
     ` "rationale" (1-2 sentences), "qa": { "key_value", "distractor_archetypes": {"A":"KEY"|"PU"|"AC"|"OO"|"OC",...}, "rubric_score", "lever_scores", "resist_backsub", "resist_desmos" } }`,

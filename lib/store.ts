@@ -26,6 +26,34 @@ export interface RunRecord {
 function banks() { return getStore({ name: "banks", consistency: "strong" }); }
 function runs() { return getStore({ name: "runs", consistency: "strong" }); }
 function usage() { return getStore({ name: "usage", consistency: "strong" }); }
+function topics() { return getStore({ name: "topics", consistency: "strong" }); }
+
+// Rolling memory of recently-generated passage subjects, per org + subsection. Fed back
+// into the prompt as an avoid-list so newly generated R&W passages don't echo old ones.
+const TOPIC_MEMORY_CAP = 200;
+
+export async function getRecentTopics(org: string, subsection_id: string): Promise<string[]> {
+  const key = `${org}/${subsection_id}`;
+  return ((await topics().get(key, { type: "json" })) as { topics: string[] } | null)?.topics ?? [];
+}
+
+export async function addRecentTopics(org: string, subsection_id: string, fresh: string[]): Promise<void> {
+  const clean = fresh.map((t) => t.trim()).filter(Boolean);
+  if (!clean.length) return;
+  const key = `${org}/${subsection_id}`;
+  const prev = await getRecentTopics(org, subsection_id).catch(() => []);
+  // Newest first, de-duped case-insensitively, capped FIFO.
+  const seen = new Set<string>();
+  const merged: string[] = [];
+  for (const t of [...clean, ...prev]) {
+    const k = t.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    merged.push(t);
+    if (merged.length >= TOPIC_MEMORY_CAP) break;
+  }
+  await topics().setJSON(key, { topics: merged });
+}
 
 export async function saveBank(b: Bank): Promise<void> {
   await banks().setJSON(`${b.org}/${b.id}`, b);

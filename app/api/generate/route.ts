@@ -4,7 +4,7 @@ import { loadSpecPack, type Item } from "@/lib/specpack";
 import { assemblePrompt, type GenParams } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
 import { verifyBatch } from "@/lib/verify";
-import { addUsage, getUsage, recordRun } from "@/lib/store";
+import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
 
 export const maxDuration = 60;
 
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) return Response.json({ error: "unauthorized" }, { status: 401 });
 
-  const body = (await req.json().catch(() => ({}))) as { subsection_id?: string } & GenParams;
+  const body = (await req.json().catch(() => ({}))) as { subsection_id?: string; avoid_topics?: string[] } & GenParams;
   const { subsection_id } = body;
   if (!subsection_id) return Response.json({ error: "subsection_id required" }, { status: 400 });
 
@@ -34,12 +34,23 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: `monthly limit reached (${used}/${session.limit})` }, { status: 429 });
   }
 
+  const isRW = sp.meta.test === "Reading and Writing";
+  // Topic memory only matters for R&W passages. Merge subjects already produced in this
+  // session (sent by the client across chunks) with subjects persisted from recent runs,
+  // so passages don't repeat within a batch OR echo earlier generations.
+  const recentTopics = isRW ? await getRecentTopics(session.org, subsection_id).catch(() => []) : [];
+  const avoidTopics = isRW
+    ? Array.from(new Set([...(body.avoid_topics ?? []), ...recentTopics].map((t) => `${t}`.trim()).filter(Boolean)))
+    : undefined;
+
   const params: GenParams = {
     count: n,
     mc_pct: body.mc_pct,
     difficulty_mix: body.difficulty_mix,
     type_weights: body.type_weights,
     include_rationale: body.include_rationale ?? true,
+    avoid_topics: avoidTopics,
+    diversity_seed: body.diversity_seed ?? Math.floor(Math.random() * 1e9),
   };
 
   // Stream keepalive whitespace while we work, then the final JSON line. This
@@ -59,6 +70,10 @@ export async function POST(req: NextRequest) {
         items = await verifyBatch(items, sp);
 
         const passed = items.filter((it) => it.qa?.verify_pass !== false).length;
+        if (isRW) {
+          const fresh = items.map((it) => it.topic).filter((t): t is string => !!t && t.trim().length > 0);
+          await addRecentTopics(session.org, subsection_id, fresh).catch(() => {});
+        }
         await addUsage(session.org, items.length).catch(() => {});
         await recordRun({
           id: `${Date.now()}-${Math.round(Math.random() * 1e6)}`,

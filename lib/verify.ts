@@ -7,8 +7,29 @@ export interface VerifyResult { item_id: string; pass: boolean; notes: string[];
 const SPR_POS_MAX = 5;
 const SPR_NEG_MAX = 6;
 
-export function structuralVerify(item: Item, _sp: SpecPack): VerifyResult {
+// A stem references a marked portion when it says "the underlined …" / "the bolded …".
+const REFS_UNDERLINE = /\bunderlined\b/i;
+const REFS_BOLD = /\bbold(?:ed|face)?\b/i;
+const HAS_U_MARK = /\[U\][\s\S]*?\[\/U\]/;
+const HAS_B_MARK = /\[B\][\s\S]*?\[\/B\]/;
+
+export function structuralVerify(item: Item, sp: SpecPack): VerifyResult {
   const notes: string[] = [];
+
+  // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
+  // contain exactly one matching marker (so it renders emphasized). Conversely, a stray
+  // marker with no stem reference is a leak.
+  if (sp.meta.test === "Reading and Writing") {
+    const passage = item.passage ?? "";
+    const stem = item.stem ?? "";
+    const uCount = (passage.match(/\[U\][\s\S]*?\[\/U\]/g) ?? []).length;
+    const bCount = (passage.match(/\[B\][\s\S]*?\[\/B\]/g) ?? []).length;
+    if (REFS_UNDERLINE.test(stem) && uCount === 0) notes.push("stem references an underlined portion but passage has no [U]...[/U] marker");
+    if (REFS_BOLD.test(stem) && bCount === 0) notes.push("stem references a bolded portion but passage has no [B]...[/B] marker");
+    if (uCount > 1) notes.push(`passage has ${uCount} underlined spans; expected exactly 1`);
+    if (uCount > 0 && !REFS_UNDERLINE.test(stem)) notes.push("passage has an [U] marker but the stem never references it");
+    if ((HAS_U_MARK.test(stem) || HAS_B_MARK.test(stem))) notes.push("emphasis markers belong in the passage, not the stem");
+  }
 
   if (item.format === "MC") {
     const opts = item.options ?? {};
