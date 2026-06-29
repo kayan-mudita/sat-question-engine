@@ -4,6 +4,7 @@ import { loadSpecPack, type Item } from "@/lib/specpack";
 import { assemblePrompt, type GenParams } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
 import { verifyBatch } from "@/lib/verify";
+import { hasHardConstraint, matchesStructural } from "@/lib/constraints";
 import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
 
 export const maxDuration = 60;
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => ({}))) as { subsection_id?: string; avoid_topics?: string[] } & GenParams;
   const { subsection_id } = body;
+  const constrained = hasHardConstraint(body.constraints);
   if (!subsection_id) return Response.json({ error: "subsection_id required" }, { status: 400 });
 
   const sp = loadSpecPack(subsection_id);
@@ -51,6 +53,7 @@ export async function POST(req: NextRequest) {
     include_rationale: body.include_rationale ?? true,
     avoid_topics: avoidTopics,
     diversity_seed: body.diversity_seed ?? Math.floor(Math.random() * 1e9),
+    constraints: body.constraints,
   };
 
   // Stream keepalive whitespace while we work, then the final JSON line. This
@@ -61,15 +64,28 @@ export async function POST(req: NextRequest) {
         try { controller.enqueue(new TextEncoder().encode(" ")); } catch { /* closed */ }
       }, 3000);
       try {
-        const { system, user } = assemblePrompt(sp, params);
-        const raw = await generateJSON(system, user, Math.min(16000, 1400 * n));
-        let items = (extractJSONArray(raw) as Item[]).map((it, i) => ({
+        // Fill to n items. When a hard constraint is active (image / format / tier /
+        // item-type), verified items that don't match are dropped and we re-request the
+        // shortfall, so the caller reliably gets n matching items instead of best-effort.
+        const MAX_ATTEMPTS = constrained ? 3 : 1;
+        let collected: Item[] = [];
+        for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
+          const need = n - collected.length;
+          const { system, user } = assemblePrompt(sp, { ...params, count: need });
+          const raw = await generateJSON(system, user, Math.min(16000, 1400 * need));
+          let batch = (extractJSONArray(raw) as Item[]);
+          batch = await verifyBatch(batch, sp, { constraints: body.constraints });
+          if (constrained) batch = batch.filter((it) => matchesStructural(it, body.constraints));
+          collected = collected.concat(batch);
+        }
+        // Renumber to a clean contiguous sequence (multiple attempts may collide on ids).
+        let items = collected.slice(0, n).map((it, i) => ({
           ...it,
-          item_id: it.item_id || `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
+          item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
         }));
-        items = await verifyBatch(items, sp);
 
         const passed = items.filter((it) => it.qa?.verify_pass !== false).length;
+        const shortfall = constrained && items.length < n;
         if (isRW) {
           const fresh = items.map((it) => it.topic).filter((t): t is string => !!t && t.trim().length > 0);
           await addRecentTopics(session.org, subsection_id, fresh).catch(() => {});
@@ -81,7 +97,7 @@ export async function POST(req: NextRequest) {
           created_at: new Date().toISOString(), created_by: session.user,
         }).catch(() => {});
 
-        controller.enqueue(jsonLine({ ok: true, subsection: sp.meta.subsection, items, passed, total: items.length }));
+        controller.enqueue(jsonLine({ ok: true, subsection: sp.meta.subsection, items, passed, total: items.length, requested: n, shortfall }));
       } catch (e: any) {
         controller.enqueue(jsonLine({ ok: false, error: e?.message || "generation failed" }));
       } finally {

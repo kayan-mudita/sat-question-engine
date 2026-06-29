@@ -43,29 +43,28 @@ function parseSegments(raw: string): Segment[] {
 
     // --- inline math: $...$
     if (raw[i] === "$") {
-      // Currency guard: bare $ immediately followed by a digit with no
-      // closing $ nearby → treat as currency, not math.
-      const nextChar = raw[i + 1];
       const closingIdx = raw.indexOf("$", i + 1);
 
       if (closingIdx !== -1) {
-        // We have a closing $. Currency check: if next char is a digit and
-        // the content between the $ signs is also purely numeric/simple-money,
-        // treat as currency. We accept it as math unless the first char after $
-        // is a digit AND the rest looks like a plain amount (no math chars).
         const inner = raw.slice(i + 1, closingIdx);
-        const looksLikeCurrency =
-          /^\d/.test(inner) &&
-          !/[^0-9.,\s]/.test(inner); // only digits, commas, dots, spaces
-
-        if (!looksLikeCurrency) {
-          segments.push({ kind: "math", tex: inner, display: false });
+        const trimmed = inner.trim();
+        // The model sometimes wraps a plain number in $...$ (e.g. "$3$"). That is
+        // neither real math nor currency — render it as clean text (no stray $),
+        // so it matches the other answer choices. Covers integers, decimals,
+        // grouped thousands, and a leading minus.
+        if (/^-?\d[\d.,]*$/.test(trimmed)) {
+          segments.push({ kind: "text", value: trimmed });
           i = closingIdx + 1;
           continue;
         }
+        // Anything else between $...$ is genuine inline math.
+        segments.push({ kind: "math", tex: inner, display: false });
+        i = closingIdx + 1;
+        continue;
       }
 
-      // No valid closing $, or currency → emit the bare $ as text
+      // Bare $ with no closing delimiter → currency (e.g. "$5") or a stray $;
+      // emit it verbatim as text.
       segments.push({ kind: "text", value: "$" });
       i++;
       continue;

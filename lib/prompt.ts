@@ -1,6 +1,9 @@
 // Spec-agnostic prompt assembler. Turns any SpecPack + params into a generation prompt.
 import type { SpecPack } from "./specpack";
 import { FIGURE_SPEC_PROMPT } from "./figure-spec";
+import type { GenConstraints } from "./constraints";
+
+export type { GenConstraints } from "./constraints";
 
 const VISUAL_DOMAINS = ["Geometry and Trigonometry", "Problem-Solving and Data Analysis"];
 
@@ -12,6 +15,7 @@ export interface GenParams {
   include_rationale?: boolean;
   avoid_topics?: string[];  // R&W: subjects already generated (this batch + recent runs) to steer away from
   diversity_seed?: number;  // R&W: rotates which topic domains are foregrounded per chunk so runs don't converge
+  constraints?: GenConstraints; // attribute filters (e.g. "every item must have a figure")
 }
 
 // Subjects LLMs reflexively reach for when asked to write an SAT-style passage. Every
@@ -175,16 +179,26 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     sp.meta.test === "Reading and Writing" ? topicDiversityBlock(params) : "",
   ].filter(Boolean).join("\n");
 
-  const targetEasy = Math.round((mix.easy / 100) * params.count);
-  const targetHard = Math.round((mix.hard / 100) * params.count);
+  const c = params.constraints;
+  // Tier filter: when set, generate only the allowed tiers (overrides the difficulty mix).
+  const tierMix = c?.tiers?.length
+    ? { easy: c.tiers.includes("Easy") ? 1 : 0, medium: c.tiers.includes("Medium") ? 1 : 0, hard: c.tiers.includes("Hard") ? 1 : 0 }
+    : mix;
+  const tierTotal = (tierMix.easy + tierMix.medium + tierMix.hard) || 1;
+  const targetEasy = Math.round((tierMix.easy / tierTotal) * params.count);
+  const targetHard = Math.round((tierMix.hard / tierTotal) * params.count);
   const targetMed = params.count - targetEasy - targetHard;
-  const targetMC = Math.round(((mcPct ?? 70) / 100) * params.count);
+  // Format filter: when restricted to a single format, force the whole batch to it.
+  const mcOnly = c?.formats?.length === 1 && c.formats[0] === "MC";
+  const sprOnly = c?.formats?.length === 1 && c.formats[0] === "SPR";
+  const targetMC = mcOnly ? params.count : sprOnly ? 0 : Math.round(((mcPct ?? 70) / 100) * params.count);
 
   const user = [
     `Generate exactly ${params.count} items for "${sp.meta.subsection}".`,
     `Target tier counts: Easy ${targetEasy}, Medium ${targetMed}, Hard ${targetHard}.`,
     `Target formats: about ${targetMC} MC, ${params.count - targetMC} SPR (cluster SPR in Medium per spec).`,
     `Spread item types per the weights above.`,
+    ...constraintDirectives(sp, params),
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     ``,
     sp.meta.test === "Reading and Writing"
@@ -202,6 +216,36 @@ UNDERLINING (REQUIRED): When the stem refers to a specific marked portion of the
   ].filter(Boolean).join("\n");
 
   return { system, user };
+}
+
+// Turns active attribute filters into explicit, enforceable prompt directives.
+function constraintDirectives(sp: SpecPack, params: GenParams): string[] {
+  const c = params.constraints;
+  if (!c) return [];
+  const out: string[] = [];
+  if (c.figure === "required") {
+    out.push(`HARD CONSTRAINT — IMAGES: EVERY one of the ${params.count} items MUST include an image. Build each item around a diagram, graph, data table, plot, or number line and emit the corresponding "figure" object (or, for "which graph/figure best represents…?" items, emit "optionFigures" with a figure per choice). Do NOT emit any item without a "figure" or "optionFigures". Choose item types and shells that naturally support a visual.`);
+  }
+  if (c.formats?.length === 1) {
+    const f = c.formats[0];
+    out.push(f === "MC"
+      ? `HARD CONSTRAINT — FORMAT: EVERY item MUST be multiple-choice (format "MC") with options A–D and exactly one correct answer. Do NOT emit any SPR/grid-in items.`
+      : `HARD CONSTRAINT — FORMAT: EVERY item MUST be student-produced-response (format "SPR", grid-in) with a numeric answer. Do NOT emit any MC items or options.`);
+  }
+  if (c.tiers?.length && c.tiers.length < 3) {
+    out.push(`HARD CONSTRAINT — DIFFICULTY: Generate ONLY items at these tiers: ${c.tiers.join(", ")}. Do NOT emit items at any other tier.`);
+  }
+  if (c.type_tags?.length) {
+    const valid = sp.type_taxonomy.map((t) => t.tag);
+    const wanted = c.type_tags.filter((t) => valid.includes(t));
+    if (wanted.length) {
+      out.push(`HARD CONSTRAINT — ITEM TYPES: Generate ONLY items whose "type_tag" is one of: ${wanted.join(", ")}. Do NOT use any other item type.`);
+    }
+  }
+  if (c.keyword?.trim()) {
+    out.push(`CONTEXT STEER: Where it fits naturally, set each item's scenario/context (or, for Reading & Writing, the passage topic) around: "${c.keyword.trim()}". Keep it test-faithful — do not force it where it would distort the skill being tested.`);
+  }
+  return out;
 }
 
 function mcFromRatio(ratio: string): number {

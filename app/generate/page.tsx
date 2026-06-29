@@ -4,7 +4,10 @@ import { QuestionCard, type CardActions } from "@/components/QuestionCard";
 import { SubsectionPicker } from "@/components/SubsectionPicker";
 import { QuestionSkeleton } from "@/components/Skeleton";
 import { toast } from "@/components/Toast";
-import type { Item } from "@/lib/specpack";
+import type { Item, Tier, Format } from "@/lib/specpack";
+import { figureCapable } from "@/lib/figure-capable";
+import { hasHardConstraint, type GenConstraints } from "@/lib/constraints";
+import { MultiSelect } from "@/components/MultiSelect";
 
 interface Preset { id: string; name: string; subsection_id?: string; count: number; mc: number; easy: number; hard: number; }
 
@@ -30,6 +33,13 @@ export default function GeneratePage() {
   const [easy, setEasy] = useState(25);
   const [hard, setHard] = useState(25);
   const [showAnswers, setShowAnswers] = useState(true);
+  // Attribute filters
+  const [requireFigure, setRequireFigure] = useState(false);
+  const [formatFilter, setFormatFilter] = useState<Set<Format>>(new Set());
+  const [tierFilter, setTierFilter] = useState<Set<Tier>>(new Set());
+  const [typeFilter, setTypeFilter] = useState<Set<string>>(new Set());
+  const [keyword, setKeyword] = useState("");
+  const [typeTags, setTypeTags] = useState<{ tag: string; definition: string }[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [starred, setStarred] = useState<Set<string>>(new Set());
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
@@ -64,17 +74,51 @@ export default function GeneratePage() {
 
   const medium = Math.max(0, 100 - easy - hard);
   const selMeta = specs.find((s) => s.id === sel);
+  // When "Has image" is on, only show subsections that can actually produce figures.
+  const visibleSpecs = useMemo(() => (requireFigure ? specs.filter(figureCapable) : specs), [specs, requireFigure]);
+
+  // If the current selection can't carry images, jump to the first one that can.
+  useEffect(() => {
+    if (requireFigure && sel && !visibleSpecs.some((s) => s.id === sel)) {
+      setSel(visibleSpecs[0]?.id ?? "");
+    }
+  }, [requireFigure, visibleSpecs, sel]);
+
+  // Load the selected subsection's item types for the type filter; reset on change.
+  useEffect(() => {
+    setTypeFilter(new Set());
+    setTypeTags([]);
+    if (!sel) return;
+    fetch(`/api/specs?id=${encodeURIComponent(sel)}`)
+      .then((r) => r.json())
+      .then((d) => setTypeTags(d.type_tags || []))
+      .catch(() => setTypeTags([]));
+  }, [sel]);
+
+  // Assemble the active attribute filters into a GenConstraints object.
+  const constraints = useMemo<GenConstraints | undefined>(() => {
+    const c: GenConstraints = {};
+    if (requireFigure) c.figure = "required";
+    if (formatFilter.size) c.formats = [...formatFilter];
+    if (tierFilter.size) c.tiers = [...tierFilter];
+    if (typeFilter.size) c.type_tags = [...typeFilter];
+    if (keyword.trim()) c.keyword = keyword.trim();
+    return Object.keys(c).length ? c : undefined;
+  }, [requireFigure, formatFilter, tierFilter, typeFilter, keyword]);
+
+  const filtersActive = hasHardConstraint(constraints) || !!constraints?.keyword;
 
   async function generateChunk(
     want: number,
     avoidTopics: string[],
     diversitySeed: number,
-  ): Promise<{ items: Item[]; subsection: string; error?: string }> {
+  ): Promise<{ items: Item[]; subsection: string; error?: string; shortfall?: boolean }> {
     const r = await fetch("/api/generate", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({
         subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard },
         avoid_topics: avoidTopics, diversity_seed: diversitySeed,
+        constraints,
       }),
     });
     const text = await r.text();
@@ -83,7 +127,7 @@ export default function GeneratePage() {
     try { d = JSON.parse(line); }
     catch { return { items: [], subsection: "", error: r.status === 504 ? "Timed out — try again." : `Server error (${r.status})` }; }
     if (d.ok === false || d.error) return { items: [], subsection: "", error: d.error || "failed" };
-    return { items: d.items || [], subsection: d.subsection };
+    return { items: d.items || [], subsection: d.subsection, shortfall: !!d.shortfall };
   }
 
   async function generate() {
@@ -95,6 +139,7 @@ export default function GeneratePage() {
     // stay distinct across the whole batch (each chunk is its own stateless LLM call).
     const usedTopics: string[] = [];
     const runSeed = Math.floor(Math.random() * 1e9);
+    let anyShortfall = false;
     try {
       let remaining = count;
       let chunkIdx = 0;
@@ -111,10 +156,14 @@ export default function GeneratePage() {
         res.items.forEach((it) => { if (it.topic) usedTopics.push(it.topic); });
         all = [...all, ...res.items];
         setItems([...all]);
+        if (res.shortfall) anyShortfall = true;
         remaining -= want;
         chunkIdx += 1;
       }
       if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verify_pass !== false).length, total: all.length, subsection });
+      if (filtersActive && (anyShortfall || all.length < count)) {
+        toast(`Only ${all.length} of ${count} questions matched your filters for this subsection — loosen the filters or try another subsection.`, "err");
+      }
     } catch (e: any) { if (!all.length) setErr(e.message); }
     finally { setLoading(false); setProgress(""); }
   }
@@ -196,8 +245,61 @@ export default function GeneratePage() {
       <aside className="card p-4 h-fit lg:sticky lg:top-4 space-y-4">
         <div>
           <label className="label">Subsection</label>
-          <SubsectionPicker specs={specs} value={sel} onChange={setSel} />
+          <SubsectionPicker specs={visibleSpecs} value={sel} onChange={setSel} />
           {selMeta && <p className={`text-xs mt-1 ${domainColor[selMeta.domain] ?? "text-gray-500"}`}>{selMeta.domain}</p>}
+        </div>
+
+        <div className="border-t border-line pt-3 space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="label !mb-0">Filters {filtersActive && <span className="text-accent text-xs">· active</span>}</label>
+            {filtersActive && (
+              <button
+                className="text-xs text-gray-500 hover:text-white"
+                onClick={() => { setRequireFigure(false); setFormatFilter(new Set()); setTierFilter(new Set()); setTypeFilter(new Set()); setKeyword(""); }}
+              >clear all</button>
+            )}
+          </div>
+
+          {/* Has image */}
+          <label className="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" className="accent-accent" checked={requireFigure} onChange={(e) => setRequireFigure(e.target.checked)} />
+            <span className="text-sm">Has image (figure required)</span>
+          </label>
+          {requireFigure && <p className="text-xs text-gray-500 -mt-1">Only figure-capable subsections are shown.</p>}
+
+          <MultiSelect<Format>
+            label="Format"
+            options={[{ value: "MC", label: "Multiple choice" }, { value: "SPR", label: "Grid-in (SPR)" }]}
+            selected={formatFilter}
+            onChange={setFormatFilter}
+          />
+
+          <MultiSelect<Tier>
+            label={tierFilter.size ? "Difficulty (overrides mix)" : "Difficulty"}
+            options={[{ value: "Easy", label: "Easy" }, { value: "Medium", label: "Medium" }, { value: "Hard", label: "Hard" }]}
+            selected={tierFilter}
+            onChange={setTierFilter}
+          />
+
+          {typeTags.length > 0 && (
+            <MultiSelect
+              label="Item types"
+              options={typeTags.map((t) => ({ value: t.tag, label: t.tag, title: t.definition }))}
+              selected={typeFilter}
+              onChange={setTypeFilter}
+            />
+          )}
+
+          {/* Keyword / topic */}
+          <div>
+            <div className="text-xs text-gray-400 mb-1">Topic / keyword</div>
+            <input
+              className="input text-sm"
+              placeholder="e.g. basketball, climate, geometry…"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+          </div>
         </div>
 
         <div>

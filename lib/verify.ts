@@ -1,8 +1,11 @@
 // Verification layer. Structural checks run in JS here; faithful symbolic re-solve is
 // delegated to the Python service (VERIFY_SERVICE_URL) when configured. Mirrors §11 protocol.
 import type { Item, SpecPack } from "./specpack";
+import { structuralViolations } from "./constraints";
+import type { GenConstraints } from "./constraints";
 
 export interface VerifyResult { item_id: string; pass: boolean; notes: string[]; }
+export interface VerifyOpts { constraints?: GenConstraints; }
 
 const SPR_POS_MAX = 5;
 const SPR_NEG_MAX = 6;
@@ -13,8 +16,10 @@ const REFS_BOLD = /\bbold(?:ed|face)?\b/i;
 const HAS_U_MARK = /\[U\][\s\S]*?\[\/U\]/;
 const HAS_B_MARK = /\[B\][\s\S]*?\[\/B\]/;
 
-export function structuralVerify(item: Item, sp: SpecPack): VerifyResult {
+export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}): VerifyResult {
   const notes: string[] = [];
+
+  notes.push(...structuralViolations(item, opts.constraints));
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
   // contain exactly one matching marker (so it renders emphasized). Conversely, a stray
@@ -96,10 +101,10 @@ export async function symbolicVerify(items: Item[]): Promise<Record<string, Veri
   }
 }
 
-export async function verifyBatch(items: Item[], sp: SpecPack): Promise<Item[]> {
+export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts = {}): Promise<Item[]> {
   const sym = await symbolicVerify(items);
   return items.map((it) => {
-    const s = structuralVerify(it, sp);
+    const s = structuralVerify(it, sp, opts);
     const symRes = sym[it.item_id];
     const notes = [...s.notes, ...(symRes?.notes ?? [])];
     const pass = s.pass && (symRes ? symRes.pass : true);
