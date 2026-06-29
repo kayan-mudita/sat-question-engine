@@ -16,6 +16,15 @@ export interface GenParams {
   avoid_topics?: string[];  // R&W: subjects already generated (this batch + recent runs) to steer away from
   diversity_seed?: number;  // R&W: rotates which topic domains are foregrounded per chunk so runs don't converge
   constraints?: GenConstraints; // attribute filters (e.g. "every item must have a figure")
+  source_passages?: SourcePassage[]; // R&W: real public-domain texts to build items on (1 per item; pairs for cross-text)
+}
+
+// A real public-domain passage (single text) or a themed pair (cross-text), with its credit line.
+export interface SourcePassage {
+  text?: string;           // single-text item
+  text1?: string;          // cross-text: first text
+  text2?: string;          // cross-text: second text
+  attribution: string;     // combined credit line shown under the passage
 }
 
 // Subjects LLMs reflexively reach for when asked to write an SAT-style passage. Every
@@ -128,6 +137,33 @@ export function defaultMix(sp: SpecPack) {
   return pct(sp.fidelity.difficulty_mix) ?? { easy: 25, medium: 50, hard: 25 };
 }
 
+// When real public-domain passages are supplied, the model must build its questions ON
+// those texts rather than inventing new ones.
+function sourcePassageBlock(params: GenParams): string {
+  const passages = params.source_passages ?? [];
+  const isPair = passages.some((p) => p.text1 && p.text2);
+  const lines: string[] = [
+    ``,
+    `# SOURCE PASSAGES (REQUIRED — use these real texts; do NOT invent passages)`,
+    `You are given ${passages.length} real public-domain ${isPair ? "text pairs" : "passages"}, one per item, in order. For item k, build the question on passage #k.`,
+    `Rules:`,
+    `- Use the provided text as the item's "passage". You MAY trim it to SAT length (~25–150 words) and lightly smooth wording for clarity, but stay faithful: do NOT add facts, claims, or events not present in the source.`,
+    `- Set each item's "attribution" field to EXACTLY the provided credit line for that passage. Set "topic" to the work's title.`,
+    isPair
+      ? `- These are cross-text items: put both texts in "passage" formatted as "Text 1: …\\n\\nText 2: …", and write a question comparing/relating them per the spec.`
+      : `- Write the stem and four options per the subsection spec, answerable from the passage alone.`,
+    `- The passages are already topically diverse; keep each item's question tied to its own passage.`,
+    `- Do NOT add [U]...[/U] underlining unless the stem explicitly asks about "the underlined …" portion. For main-idea, meaning-as-used, inference, and similar questions, leave the passage unmarked.`,
+    ``,
+    ...passages.map((p, i) =>
+      isPair
+        ? `Passage #${i + 1} [${p.attribution}]\n  Text 1: ${p.text1}\n  Text 2: ${p.text2}`
+        : `Passage #${i + 1} [${p.attribution}]\n  ${p.text}`
+    ),
+  ];
+  return lines.join("\n");
+}
+
 export function assemblePrompt(sp: SpecPack, params: GenParams): { system: string; user: string } {
   const mix = params.difficulty_mix ?? defaultMix(sp);
   const mcPct = params.mc_pct ?? mcFromRatio(sp.fidelity.mc_spr_ratio);
@@ -176,7 +212,9 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     ``,
     `# SELF-CHECK each item before emitting`,
     ...sp.verification_rules.map((r) => `- (${r.applies_to}) ${r.check}`),
-    sp.meta.test === "Reading and Writing" ? topicDiversityBlock(params) : "",
+    sp.meta.test === "Reading and Writing"
+      ? (params.source_passages?.length ? sourcePassageBlock(params) : topicDiversityBlock(params))
+      : "",
   ].filter(Boolean).join("\n");
 
   const c = params.constraints;
@@ -208,7 +246,7 @@ UNDERLINING (REQUIRED): When the stem refers to a specific marked portion of the
     ``,
     `Return ONLY a JSON array. Each element:`,
     `{ "item_id": "${sp.meta.item_code_prefix ?? "ITEM"}-NNN", "type_tag", "format": "MC"|"SPR", "tier": "Easy"|"Medium"|"Hard",`,
-    sp.meta.test === "Reading and Writing" ? ` "passage" (the reading text), "topic" (3-6 word subject label), "stem" (the question),` : ` "stem" (LaTeX in $...$ for math),`,
+    sp.meta.test === "Reading and Writing" ? ` "passage" (the reading text), "topic" (3-6 word subject label), ${params.source_passages?.length ? `"attribution" (the provided source credit line), ` : ``}"stem" (the question),` : ` "stem" (LaTeX in $...$ for math),`,
     ` "options": {"A","B","C","D"} (omit for SPR), "figure": {figure object} (only if needed),`,
     ` "optionFigures": {"A":{figure},...} (only for "which graph/figure?" items), "key": letter or value, "spr_accepted_forms" (SPR only),`,
     ` "rationale" (1-2 sentences), "qa": { "key_value", "distractor_archetypes": {"A":"KEY"|"PU"|"AC"|"OO"|"OC",...}, "rubric_score", "lever_scores", "resist_backsub", "resist_desmos" } }`,

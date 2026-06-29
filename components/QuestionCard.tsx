@@ -41,6 +41,9 @@ export function QuestionCard({
       {item.passage && (
         <div className="mb-3 rounded-lg border border-line bg-ink/60 p-3 text-sm leading-relaxed text-gray-300">
           <RichText>{item.passage}</RichText>
+          {item.attribution && (
+            <div className="mt-2 text-xs italic text-gray-500">{item.attribution}</div>
+          )}
         </div>
       )}
 

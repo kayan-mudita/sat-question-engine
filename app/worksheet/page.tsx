@@ -92,6 +92,15 @@ function QuestionRow({
         <span className="ws-q-badge">{item.type_tag}</span>
       </div>
 
+      {item.passage && (
+        <div style={{ margin: "6px 0 10px", padding: "6px 10px", border: "1px solid #ddd", borderRadius: 4, fontSize: "10.5pt", lineHeight: 1.5 }}>
+          <RichText>{item.passage}</RichText>
+          {item.attribution && (
+            <div style={{ marginTop: 4, fontSize: "8.5pt", fontStyle: "italic", color: "#555" }}>{item.attribution}</div>
+          )}
+        </div>
+      )}
+
       {item.figure && (
         <div className="ws-figure">
           <Figure spec={item.figure} />

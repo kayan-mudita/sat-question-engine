@@ -8,6 +8,7 @@ import type { Item, Tier, Format } from "@/lib/specpack";
 import { figureCapable } from "@/lib/figure-capable";
 import { hasHardConstraint, type GenConstraints } from "@/lib/constraints";
 import { MultiSelect } from "@/components/MultiSelect";
+import { supportsSourcePassages } from "@/lib/rw-source";
 
 interface Preset { id: string; name: string; subsection_id?: string; count: number; mc: number; easy: number; hard: number; }
 
@@ -40,6 +41,7 @@ export default function GeneratePage() {
   const [typeFilter, setTypeFilter] = useState<Set<string>>(new Set());
   const [keyword, setKeyword] = useState("");
   const [typeTags, setTypeTags] = useState<{ tag: string; definition: string }[]>([]);
+  const [source, setSource] = useState<"original" | "public-domain">("original");
   const [items, setItems] = useState<Item[]>([]);
   const [starred, setStarred] = useState<Set<string>>(new Set());
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
@@ -108,6 +110,10 @@ export default function GeneratePage() {
 
   const filtersActive = hasHardConstraint(constraints) || !!constraints?.keyword;
 
+  // Real public-domain passages are only available for certain R&W subsections.
+  const sourceEligible = !!sel && supportsSourcePassages(sel);
+  useEffect(() => { if (!sourceEligible && source !== "original") setSource("original"); }, [sourceEligible, source]);
+
   async function generateChunk(
     want: number,
     avoidTopics: string[],
@@ -118,7 +124,7 @@ export default function GeneratePage() {
       body: JSON.stringify({
         subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard },
         avoid_topics: avoidTopics, diversity_seed: diversitySeed,
-        constraints,
+        constraints, source,
       }),
     });
     const text = await r.text();
@@ -163,6 +169,8 @@ export default function GeneratePage() {
       if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verify_pass !== false).length, total: all.length, subsection });
       if (filtersActive && (anyShortfall || all.length < count)) {
         toast(`Only ${all.length} of ${count} questions matched your filters for this subsection — loosen the filters or try another subsection.`, "err");
+      } else if (source === "public-domain" && anyShortfall) {
+        toast(`The public-domain corpus had fewer distinct passages than requested, so some may repeat.`, "err");
       }
     } catch (e: any) { if (!all.length) setErr(e.message); }
     finally { setLoading(false); setProgress(""); }
@@ -259,6 +267,25 @@ export default function GeneratePage() {
               >clear all</button>
             )}
           </div>
+
+          {/* Passage source (R&W only) */}
+          {sourceEligible && (
+            <div>
+              <div className="text-xs text-gray-400 mb-1">Passage source</div>
+              <div className="flex gap-1">
+                {([["original", "AI original"], ["public-domain", "Public-domain"]] as const).map(([v, lbl]) => (
+                  <button
+                    key={v}
+                    className={`btn-ghost text-xs flex-1 ${source === v ? "bg-accent/20 text-accent" : ""}`}
+                    onClick={() => setSource(v)}
+                  >{lbl}</button>
+                ))}
+              </div>
+              {source === "public-domain" && (
+                <p className="text-xs text-gray-500 mt-1">Questions are built on real public-domain texts (Gutenberg, founding documents), with attribution.</p>
+              )}
+            </div>
+          )}
 
           {/* Has image */}
           <label className="flex items-center gap-2 cursor-pointer select-none">

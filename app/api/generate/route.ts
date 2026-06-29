@@ -5,6 +5,8 @@ import { assemblePrompt, type GenParams } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
 import { verifyBatch } from "@/lib/verify";
 import { hasHardConstraint, matchesStructural } from "@/lib/constraints";
+import { supportsSourcePassages } from "@/lib/rw-source";
+import { pickPassages, pickPairs, needsPairs } from "@/lib/corpus";
 import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
 
 export const maxDuration = 60;
@@ -21,7 +23,7 @@ export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) return Response.json({ error: "unauthorized" }, { status: 401 });
 
-  const body = (await req.json().catch(() => ({}))) as { subsection_id?: string; avoid_topics?: string[] } & GenParams;
+  const body = (await req.json().catch(() => ({}))) as { subsection_id?: string; avoid_topics?: string[]; source?: "original" | "public-domain" } & GenParams;
   const { subsection_id } = body;
   const constrained = hasHardConstraint(body.constraints);
   if (!subsection_id) return Response.json({ error: "subsection_id required" }, { status: 400 });
@@ -56,6 +58,23 @@ export async function POST(req: NextRequest) {
     constraints: body.constraints,
   };
 
+  // Real public-domain passages: when requested for an eligible R&W subsection, pull n
+  // texts (or themed pairs for cross-text) from the corpus and have the model build its
+  // questions on them. Falls back to AI-original passages if the corpus can't supply n.
+  const useSource = body.source === "public-domain" && supportsSourcePassages(subsection_id);
+  let pickedAttributions: string[] = [];
+  if (useSource) {
+    const picked = needsPairs(subsection_id)
+      ? pickPairs(n, avoidTopics ?? []).map(([a, b]) => ({
+          text1: a.text, text2: b.text,
+          attribution: `Text 1 ${a.attribution}  Text 2 ${b.attribution}`,
+        }))
+      : pickPassages(n, avoidTopics ?? []).map((p) => ({ text: p.text, attribution: p.attribution }));
+    params.source_passages = picked;
+    pickedAttributions = picked.map((p) => p.attribution);
+  }
+  const sourceShort = useSource && pickedAttributions.length < n;
+
   // Stream keepalive whitespace while we work, then the final JSON line. This
   // prevents the platform's idle-connection timeout from killing a slow LLM call.
   const stream = new ReadableStream({
@@ -82,10 +101,12 @@ export async function POST(req: NextRequest) {
         let items = collected.slice(0, n).map((it, i) => ({
           ...it,
           item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
+          // Backfill the source credit by position if the model dropped it.
+          attribution: it.attribution || (useSource ? pickedAttributions[i] : undefined),
         }));
 
         const passed = items.filter((it) => it.qa?.verify_pass !== false).length;
-        const shortfall = constrained && items.length < n;
+        const shortfall = (constrained && items.length < n) || sourceShort;
         if (isRW) {
           const fresh = items.map((it) => it.topic).filter((t): t is string => !!t && t.trim().length > 0);
           await addRecentTopics(session.org, subsection_id, fresh).catch(() => {});

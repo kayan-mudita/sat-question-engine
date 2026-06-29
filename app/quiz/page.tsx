@@ -97,6 +97,7 @@ function QuestionCard({
       {item.passage && (
         <div className="text-sm text-gray-200 leading-relaxed border-l-2 border-accent/40 pl-4 italic">
           <RichText>{item.passage}</RichText>
+          {item.attribution && <div className="mt-2 text-xs not-italic text-gray-500">{item.attribution}</div>}
         </div>
       )}
 
@@ -282,6 +283,7 @@ function ResultsView({
               {item.passage && (
                 <div className="text-xs text-gray-500 leading-relaxed border-l-2 border-line pl-3 italic">
                   <RichText>{item.passage}</RichText>
+                  {item.attribution && <div className="mt-1 not-italic text-gray-600">{item.attribution}</div>}
                 </div>
               )}
 

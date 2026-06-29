@@ -59,6 +59,7 @@ export interface Item {
   tier: Tier;
   passage?: string;
   topic?: string;   // R&W: short subject label, used to keep passage topics diverse across batches
+  attribution?: string; // R&W: source credit when the passage is a real public-domain text
 
   stem: string;
   options?: { A?: string; B?: string; C?: string; D?: string };
