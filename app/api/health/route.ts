@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { listSpecPacks } from "@/lib/specpack";
 import { hasKey, GEN_MODEL } from "@/lib/anthropic";
 
+// Health reports live runtime config (env-var presence), so it must never be
+// statically prerendered or edge-cached — always execute per request.
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const specs = listSpecPacks();
   return NextResponse.json({
