@@ -5,9 +5,9 @@ Pick-up doc for someone with zero prior context. Last updated 2026-06-21.
 ## What this is
 A SaaS that generates original, test-faithful **SAT questions** in any subsection style. A tutor picks a subsection + parameters, generates verified items (with rendered math + figures), edits/keeps them, saves to a Library, exports to printable worksheets, and can assign them as auto-graded student quizzes with analytics. Built to sell to tutoring customers.
 
-**Live:** https://sat-question-engine.netlify.app
+**Live:** https://sat-question-engine1.netlify.app
 **Access code:** `kayan-admin` (seeded via `ACCESS_CODES` env; format `code:org:user:role:monthlyLimit`).
-**Netlify site:** `sat-question-engine` (id `60c83df5-2dcb-49ca-b1c0-3b52564caf2f`, Mudita Studios team).
+**Netlify site:** `sat-question-engine1` (GitHub-connected, auto-deploys from `main`; fill in site id/team). An older manual-deploy site `sat-question-engine` (id `60c83df5-2dcb-49ca-b1c0-3b52564caf2f`) also exists.
 
 ## The core idea (the moat)
 The IP is the **SpecPack**: one canonical JSON per SAT subsection (`specs/*.json`, schema in `schema/specpack.schema.json`) reverse-engineered from a real SAT prep corpus. Each encodes the difficulty rubric (p-value-anchored levers + overrides), item-type taxonomy with faithful frequency weights, distractor archetypes with per-tier proportions, key-first parameterized shells, fidelity constraints, CB phrasing library, and code-verification rules.
@@ -54,7 +54,7 @@ Netlify Blobs work in `netlify dev`; with `next dev` they may be limited — pre
 `OPENROUTER_API_KEY` (required), `AUTH_SECRET` (required), `ACCESS_CODES` (required), `SAT_GEN_MODEL` (default sonnet-4.6), `VERIFY_SERVICE_URL` (optional — enables the sympy verifier).
 
 ## Deploy
-Netlify is connected to the GitHub repo (`akashmishra17/sat-question-engine`) for continuous deployment: **pushing to `main` auto-builds and deploys to prod.** A failing `next build` blocks the deploy — watch the Deploys tab if a change doesn't go live. Manual fallback (Node required): `netlify link --id 60c83df5-2dcb-49ca-b1c0-3b52564caf2f` then `netlify deploy --build --prod`. CI in `.github/workflows/ci.yml` runs validate-specs + smoke + tsc + build.
+Netlify is connected to the GitHub repo (`akashmishra17/sat-question-engine`) for continuous deployment: **pushing to `main` auto-builds and deploys to prod.** A failing `next build` blocks the deploy — watch the Deploys tab if a change doesn't go live. Manual fallback (Node required): `netlify link` (pick the `sat-question-engine1` site) then `netlify deploy --build --prod`. CI in `.github/workflows/ci.yml` runs validate-specs + smoke + tsc + build.
 
 ## Add a new subsection style
 Author `specs/<id>.json` to the schema, using `docs/SPEC_AUTHORING_GUIDE.md` and the gold templates (`specs/alg-linear-eq-one-var.json` for Math, `specs/rw-words-in-context.json` for R&W). Run `node scripts/validate-specs.mjs specs/<id>.json`. It appears in the UI automatically.

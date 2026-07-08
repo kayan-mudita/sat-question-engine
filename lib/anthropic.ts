@@ -17,7 +17,7 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
-      "HTTP-Referer": "https://sat-question-engine.netlify.app",
+      "HTTP-Referer": "https://sat-question-engine1.netlify.app",
       "X-Title": "SAT Question Engine",
     },
     body: JSON.stringify({

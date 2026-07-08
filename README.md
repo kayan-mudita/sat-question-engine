@@ -2,7 +2,7 @@
 
 Generate original, test-faithful SAT questions in any subsection style. Built for tutoring — pick a subsection + parameters, generate verified items, export to xlsx/print.
 
-**Live:** https://sat-question-engine.netlify.app · access code seeded via `ACCESS_CODES` env.
+**Live:** https://sat-question-engine1.netlify.app · access code seeded via `ACCESS_CODES` env.
 
 ## How it works
 The IP is the **SpecPack** — one canonical JSON per SAT subsection (`specs/*.json`) encoding the difficulty rubric (p-value-anchored levers), item-type taxonomy + faithful frequency weights, distractor archetypes, parameterized shells (key-first), fidelity constraints, CB phrasing library, and code-verification rules. The engine is **spec-agnostic**: add a new style = drop in a new SpecPack, zero code change.
