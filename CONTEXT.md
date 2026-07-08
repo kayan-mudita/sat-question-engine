@@ -54,7 +54,7 @@ Netlify Blobs work in `netlify dev`; with `next dev` they may be limited — pre
 `OPENROUTER_API_KEY` (required), `AUTH_SECRET` (required), `ACCESS_CODES` (required), `SAT_GEN_MODEL` (default sonnet-4.6), `VERIFY_SERVICE_URL` (optional — enables the sympy verifier).
 
 ## Deploy
-`netlify deploy --build --prod` from the repo (it's linked via `.netlify/state.json`). CI in `.github/workflows/ci.yml` runs validate-specs + smoke + tsc + build.
+Netlify is connected to the GitHub repo (`akashmishra17/sat-question-engine`) for continuous deployment: **pushing to `main` auto-builds and deploys to prod.** A failing `next build` blocks the deploy — watch the Deploys tab if a change doesn't go live. Manual fallback (Node required): `netlify link --id 60c83df5-2dcb-49ca-b1c0-3b52564caf2f` then `netlify deploy --build --prod`. CI in `.github/workflows/ci.yml` runs validate-specs + smoke + tsc + build.
 
 ## Add a new subsection style
 Author `specs/<id>.json` to the schema, using `docs/SPEC_AUTHORING_GUIDE.md` and the gold templates (`specs/alg-linear-eq-one-var.json` for Math, `specs/rw-words-in-context.json` for R&W). Run `node scripts/validate-specs.mjs specs/<id>.json`. It appears in the UI automatically.
