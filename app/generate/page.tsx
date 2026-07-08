@@ -12,7 +12,9 @@ import { supportsSourcePassages } from "@/lib/rw-source";
 
 interface Preset { id: string; name: string; subsection_id?: string; count: number; mc: number; easy: number; hard: number; }
 
-interface SpecMeta { id: string; subsection: string; domain: string; status: string; }
+interface SpecMeta { id: string; subsection: string; domain: string; test: string; status: string; }
+
+type Subject = "Math" | "Reading and Writing";
 
 const PRESETS: { name: string; mc: number; easy: number; hard: number; count: number }[] = [
   { name: "Balanced 10", mc: 70, easy: 25, hard: 25, count: 10 },
@@ -30,6 +32,7 @@ const domainColor: Record<string, string> = {
 
 export default function GeneratePage() {
   const [specs, setSpecs] = useState<SpecMeta[]>([]);
+  const [subject, setSubject] = useState<Subject>("Math");
   const [sel, setSel] = useState("");
   const [count, setCount] = useState(10);
   const [mc, setMc] = useState(70);
@@ -78,15 +81,21 @@ export default function GeneratePage() {
 
   const medium = Math.max(0, 100 - easy - hard);
   const selMeta = specs.find((s) => s.id === sel);
-  // When "Has image" is on, only show subsections that can actually produce figures.
-  const visibleSpecs = useMemo(() => (requireFigure ? specs.filter(figureCapable) : specs), [specs, requireFigure]);
+  // Subject toggle (Math vs Reading and Writing) narrows the picker first; then the
+  // "Has image" filter (if on) keeps only subsections that can produce figures.
+  const subjectSpecs = useMemo(() => specs.filter((s) => s.test === subject), [specs, subject]);
+  const visibleSpecs = useMemo(
+    () => (requireFigure ? subjectSpecs.filter(figureCapable) : subjectSpecs),
+    [subjectSpecs, requireFigure],
+  );
 
-  // If the current selection can't carry images, jump to the first one that can.
+  // Keep the selection valid: whenever the visible set changes (subject switch or the
+  // image filter), snap to the first available subsection if the current one dropped out.
   useEffect(() => {
-    if (requireFigure && sel && !visibleSpecs.some((s) => s.id === sel)) {
+    if (sel && !visibleSpecs.some((s) => s.id === sel)) {
       setSel(visibleSpecs[0]?.id ?? "");
     }
-  }, [requireFigure, visibleSpecs, sel]);
+  }, [visibleSpecs, sel]);
 
   // Load the selected subsection's item types for the type filter; reset on change.
   useEffect(() => {
@@ -253,6 +262,21 @@ export default function GeneratePage() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6">
       <aside className="card p-4 h-fit lg:sticky lg:top-4 space-y-4">
+        <div>
+          <label className="label">Subject</label>
+          <div className="flex gap-1">
+            {(["Math", "Reading and Writing"] as const).map((subj) => (
+              <button
+                key={subj}
+                type="button"
+                aria-pressed={subject === subj}
+                className={`btn-ghost text-xs flex-1 ${subject === subj ? "bg-accent/20 text-accent" : ""}`}
+                onClick={() => setSubject(subj)}
+              >{subj === "Reading and Writing" ? "Reading & Writing" : "Math"}</button>
+            ))}
+          </div>
+        </div>
+
         <div>
           <label className="label">Subsection</label>
           <SubsectionPicker specs={visibleSpecs} value={sel} onChange={setSel} />

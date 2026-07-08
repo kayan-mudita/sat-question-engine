@@ -73,16 +73,16 @@ export interface Item {
 
 const SPECS_DIR = path.join(process.cwd(), "specs");
 
-export function listSpecPacks(): { id: string; subsection: string; domain: string; status: string }[] {
+export function listSpecPacks(): { id: string; subsection: string; domain: string; test: string; status: string }[] {
   if (!fs.existsSync(SPECS_DIR)) return [];
   return fs.readdirSync(SPECS_DIR)
     .filter((f) => f.endsWith(".json"))
     .map((f) => {
       try {
         const sp = JSON.parse(fs.readFileSync(path.join(SPECS_DIR, f), "utf8")) as SpecPack;
-        return { id: sp.meta.id, subsection: sp.meta.subsection, domain: sp.meta.domain, status: "ready" };
+        return { id: sp.meta.id, subsection: sp.meta.subsection, domain: sp.meta.domain, test: sp.meta.test, status: "ready" };
       } catch {
-        return { id: f.replace(/\.json$/, ""), subsection: f, domain: "?", status: "invalid" };
+        return { id: f.replace(/\.json$/, ""), subsection: f, domain: "?", test: "Math", status: "invalid" };
       }
     })
     .sort((a, b) => a.domain.localeCompare(b.domain) || a.subsection.localeCompare(b.subsection));
