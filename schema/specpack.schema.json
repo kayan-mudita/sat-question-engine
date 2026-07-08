@@ -14,7 +14,7 @@
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "stable slug, e.g. alg-linear-eq-one-var" },
         "subsection": { "type": "string" },
-        "domain": { "type": "string", "enum": ["Algebra", "Advanced Math", "Geometry and Trigonometry", "Problem-Solving and Data Analysis", "Reading and Writing"] },
+        "domain": { "type": "string", "enum": ["Algebra", "Advanced Math", "Geometry and Trigonometry", "Problem-Solving and Data Analysis", "Craft and Structure", "Information and Ideas", "Expression of Ideas", "Standard English Conventions"] },
         "test": { "type": "string", "enum": ["Math", "Reading and Writing"] },
         "version": { "type": "string" },
         "source_corpus_size": { "type": "integer", "minimum": 0 },

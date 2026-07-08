@@ -28,6 +28,10 @@ const DOMAIN_ACCENT: Record<string, string> = {
   "Advanced Math":                 "text-accent2",
   "Geometry and Trigonometry":     "text-ok",
   "Problem-Solving and Data Analysis": "text-warn",
+  "Craft and Structure":           "text-cyan-400",
+  "Information and Ideas":         "text-fuchsia-400",
+  "Expression of Ideas":           "text-lime-400",
+  "Standard English Conventions":  "text-rose-400",
 };
 
 const DOMAIN_BG: Record<string, string> = {
@@ -35,6 +39,10 @@ const DOMAIN_BG: Record<string, string> = {
   "Advanced Math":                 "bg-accent2/10",
   "Geometry and Trigonometry":     "bg-ok/10",
   "Problem-Solving and Data Analysis": "bg-warn/10",
+  "Craft and Structure":           "bg-cyan-400/10",
+  "Information and Ideas":         "bg-fuchsia-400/10",
+  "Expression of Ideas":           "bg-lime-400/10",
+  "Standard English Conventions":  "bg-rose-400/10",
 };
 
 // ── helpers ────────────────────────────────────────────────────────────────

@@ -24,6 +24,8 @@ const PRESETS: { name: string; mc: number; easy: number; hard: number; count: nu
 const domainColor: Record<string, string> = {
   Algebra: "text-accent", "Advanced Math": "text-accent2",
   "Geometry and Trigonometry": "text-ok", "Problem-Solving and Data Analysis": "text-warn",
+  "Craft and Structure": "text-cyan-400", "Information and Ideas": "text-fuchsia-400",
+  "Expression of Ideas": "text-lime-400", "Standard English Conventions": "text-rose-400",
 };
 
 export default function GeneratePage() {
