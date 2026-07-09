@@ -129,7 +129,7 @@ export default function GeneratePage() {
     want: number,
     avoidTopics: string[],
     diversitySeed: number,
-  ): Promise<{ items: Item[]; subsection: string; error?: string; shortfall?: boolean }> {
+  ): Promise<{ items: Item[]; subsection: string; error?: string; shortfall?: boolean; retryable?: boolean }> {
     const r = await fetch("/api/generate", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -142,14 +142,22 @@ export default function GeneratePage() {
     const line = text.trim().split("\n").map((l) => l.trim()).filter(Boolean).pop() || "";
     let d: any;
     try { d = JSON.parse(line); }
-    catch { return { items: [], subsection: "", error: r.status === 504 ? "Timed out — try again." : `Server error (${r.status})` }; }
-    if (d.ok === false || d.error) return { items: [], subsection: "", error: d.error || "failed" };
+    catch {
+      // A 200 with no JSON body means the serverless function was killed mid-stream
+      // (execution timeout) after the keepalive headers were already sent. Treat these
+      // — and 504s — as transient so the caller can retry the chunk.
+      const timedOut = r.status === 504 || (r.ok && !line);
+      return { items: [], subsection: "", error: timedOut ? "Generation timed out — try again." : `Server error (${r.status})`, retryable: timedOut };
+    }
+    if (d.ok === false || d.error) return { items: [], subsection: "", error: d.error || "failed", retryable: !!d.retryable };
     return { items: d.items || [], subsection: d.subsection, shortfall: !!d.shortfall };
   }
 
   async function generate() {
     setLoading(true); setErr(""); setItems([]); setMeta(null); setProgress(""); setCancel(false); setStarred(new Set());
-    const CHUNK = 3;
+    // Small chunks keep each serverless request well under the platform's ~26s
+    // execution limit (a 3-item hard-math chunk was tipping over and getting killed).
+    const CHUNK = 2;
     let all: Item[] = [];
     let subsection = "";
     // Topics produced so far this run, fed forward to each subsequent chunk so passages
@@ -165,7 +173,12 @@ export default function GeneratePage() {
         const want = Math.min(CHUNK, remaining);
         setProgress(`Generating ${all.length + 1}–${all.length + want} of ${count}…`);
         // Vary the seed per chunk so different chunks foreground different topic domains.
-        const res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101);
+        let res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101);
+        // One automatic retry if the chunk timed out mid-stream — these are transient.
+        if (res.retryable && !cancel) {
+          setProgress(`Retrying ${all.length + 1}–${all.length + want} of ${count}…`);
+          res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101 + 7);
+        }
         if (res.error) { if (!all.length) setErr(res.error); break; }
         subsection = res.subsection || subsection;
         const base = all.length;

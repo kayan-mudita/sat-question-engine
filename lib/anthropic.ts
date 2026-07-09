@@ -12,34 +12,45 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
 
-  const resp = await fetch(OR_URL, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": "https://sat-question-engine1.netlify.app",
-      "X-Title": "SAT Question Engine",
-    },
-    body: JSON.stringify({
-      model: GEN_MODEL,
-      max_tokens: maxTokens,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-    // @ts-ignore Node/edge fetch timeout
-    signal: AbortSignal.timeout(85000),
-  });
+  try {
+    const resp = await fetch(OR_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://sat-question-engine1.netlify.app",
+        "X-Title": "SAT Question Engine",
+      },
+      body: JSON.stringify({
+        model: GEN_MODEL,
+        max_tokens: maxTokens,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+      }),
+      // Backstop timeout for a genuinely hung request. Kept ABOVE the time a normal chunk
+      // takes (a 2-item hard-math chunk is ~22s) so it never aborts valid work; the real
+      // defense against the platform's execution limit is the small per-request chunk size.
+      // Tunable via SAT_GEN_TIMEOUT_MS.
+      // @ts-ignore Node/edge fetch timeout
+      signal: AbortSignal.timeout(Number(process.env.SAT_GEN_TIMEOUT_MS) || 40000),
+    });
 
-  if (!resp.ok) {
-    const body = await resp.text().catch(() => "");
-    throw new Error(`OpenRouter ${resp.status}: ${body.slice(0, 300)}`);
+    if (!resp.ok) {
+      const body = await resp.text().catch(() => "");
+      throw new Error(`OpenRouter ${resp.status}: ${body.slice(0, 300)}`);
+    }
+    const data = (await resp.json()) as { choices?: { message?: { content?: string } }[] };
+    const text = data.choices?.[0]?.message?.content ?? "";
+    if (!text) throw new Error("OpenRouter returned empty content");
+    return text;
+  } catch (e: any) {
+    if (e?.name === "TimeoutError" || e?.name === "AbortError") {
+      throw new Error("Generation timed out — try again, or reduce the number of questions.");
+    }
+    throw e;
   }
-  const data = (await resp.json()) as { choices?: { message?: { content?: string } }[] };
-  const text = data.choices?.[0]?.message?.content ?? "";
-  if (!text) throw new Error("OpenRouter returned empty content");
-  return text;
 }
 
 export function extractJSONArray(text: string): unknown[] {

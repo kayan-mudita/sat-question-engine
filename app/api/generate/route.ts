@@ -13,8 +13,9 @@ import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from 
 export const maxDuration = 60;
 
 // Per-request chunk cap. The client loops to reach larger totals. Keeps each
-// serverless invocation short enough to finish before the platform timeout.
-const CHUNK_CAP = 3;
+// serverless invocation short enough to finish before the platform's ~26s execution
+// limit (a 3-item hard-math chunk was running 25-30s and getting killed mid-stream).
+const CHUNK_CAP = 2;
 
 function jsonLine(obj: unknown) {
   return new TextEncoder().encode("\n" + JSON.stringify(obj) + "\n");
@@ -87,7 +88,9 @@ export async function POST(req: NextRequest) {
         // Fill to n items. When a hard constraint is active (image / format / tier /
         // item-type), verified items that don't match are dropped and we re-request the
         // shortfall, so the caller reliably gets n matching items instead of best-effort.
-        const MAX_ATTEMPTS = constrained ? 3 : 1;
+        // Cap sequential LLM calls per request so a constrained top-up can't run long
+        // enough to hit the platform execution limit.
+        const MAX_ATTEMPTS = constrained ? 2 : 1;
         let collected: Item[] = [];
         for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
           const need = n - collected.length;
@@ -121,7 +124,8 @@ export async function POST(req: NextRequest) {
 
         controller.enqueue(jsonLine({ ok: true, subsection: sp.meta.subsection, items, passed, total: items.length, requested: n, shortfall }));
       } catch (e: any) {
-        controller.enqueue(jsonLine({ ok: false, error: e?.message || "generation failed" }));
+        const msg = e?.message || "generation failed";
+        controller.enqueue(jsonLine({ ok: false, error: msg, retryable: /tim(e|ed)\s*out|abort/i.test(msg) }));
       } finally {
         clearInterval(ka);
         controller.close();
