@@ -625,13 +625,15 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
 // ---------------------------------------------------------------------------
 
 function DataPlotRenderer({ spec }: { spec: DataPlot }) {
+  const multiSeries = !!spec.series?.length;
   switch (spec.type) {
-    case "scatter":
     case "line":
+      return multiSeries ? <MultiLinePlot spec={spec} /> : <ScatterLinePlot spec={spec} />;
+    case "scatter":
       return <ScatterLinePlot spec={spec} />;
     case "bar":
     case "histogram":
-      return <BarPlot spec={spec} />;
+      return multiSeries ? <GroupedBarPlot spec={spec} /> : <BarPlot spec={spec} />;
     case "dot":
       return <DotPlot spec={spec} />;
     case "box":
@@ -800,6 +802,140 @@ function BarPlot({ spec }: { spec: DataPlot }) {
             {spec.yLabel}
           </text>
         )}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// Print-friendly, visually distinct series colors (grays first, like real SAT displays).
+const SERIES_COLORS = ["#5b5b5b", "#c9c9c9", "#111111", "#7aa8c8", "#d9a05b", "#8e6fb0"];
+
+function SeriesLegend({ names, x, y, svgW }: { names: string[]; x: number; y: number; svgW: number }) {
+  return (
+    <g>
+      {names.map((name, i) => (
+        <g key={i} transform={`translate(${x}, ${y + i * 14})`}>
+          <rect width={10} height={10} fill={SERIES_COLORS[i % SERIES_COLORS.length]} stroke="#333" strokeWidth={0.5} />
+          <text x={14} y={9} fontSize={9} fill="#333">{name}</text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function GroupedBarPlot({ spec }: { spec: DataPlot }) {
+  const cats = spec.categories ?? [];
+  const series = spec.series ?? [];
+  if (!cats.length || !series.length) return <FigureUnavailable reason="no grouped data" />;
+
+  const legendH = 10 + series.length * 14;
+  const svgW = W, svgH = H + legendH;
+  const padL = PAD + 14, padR = 12, padT = 20, padB = PAD + 18;
+  const chartTop = padT, chartBot = H - padB;
+
+  const maxVal = Math.max(...series.flatMap((s) => s.values), 0);
+  const yMax = maxVal * 1.15 || 1;
+  const sy = (y: number) => chartBot - (y / yMax) * (chartBot - chartTop);
+
+  const availW = svgW - padL - padR;
+  const groupW = availW / cats.length;
+  const innerPad = groupW * 0.14;
+  const barW = (groupW - innerPad * 2) / series.length;
+
+  const barElems: React.ReactNode[] = [];
+  cats.forEach((cat, ci) => {
+    const gx = padL + ci * groupW + innerPad;
+    series.forEach((s, si) => {
+      const v = s.values[ci] ?? 0;
+      const bx = gx + si * barW;
+      barElems.push(
+        <rect key={`${ci}-${si}`} x={bx} y={sy(v)} width={barW * 0.92} height={sy(0) - sy(v)}
+          fill={SERIES_COLORS[si % SERIES_COLORS.length]} stroke="#333" strokeWidth={0.4} />
+      );
+    });
+    barElems.push(
+      <text key={`c${ci}`} x={padL + ci * groupW + groupW / 2} y={H - padB + 12} textAnchor="middle" fontSize={8.5} fill="#333">{cat}</text>
+    );
+  });
+
+  const yTicks = niceTickValues(0, yMax, 5);
+  const yTickElems = yTicks.map((v, i) => (
+    <g key={i}>
+      <line x1={padL - 4} y1={sy(v)} x2={svgW - padR} y2={sy(v)} stroke="#eee" strokeWidth={1} />
+      <text x={padL - 6} y={sy(v) + 3} textAnchor="end" fontSize={9} fill="#666">{formatTick(v)}</text>
+    </g>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {yTickElems}
+        <line x1={padL} y1={chartTop} x2={padL} y2={chartBot} stroke="#333" strokeWidth={1.5} />
+        <line x1={padL} y1={chartBot} x2={svgW - padR} y2={chartBot} stroke="#333" strokeWidth={1.5} />
+        {barElems}
+        {spec.yLabel && (
+          <text x={10} y={(chartTop + chartBot) / 2} textAnchor="middle" fontSize={10} fill="#555"
+            transform={`rotate(-90, 10, ${(chartTop + chartBot) / 2})`}>{spec.yLabel}</text>
+        )}
+        <SeriesLegend names={series.map((s) => s.name)} x={padL} y={H - 2} svgW={svgW} />
+      </svg>
+    </FigureCard>
+  );
+}
+
+function MultiLinePlot({ spec }: { spec: DataPlot }) {
+  const cats = spec.categories ?? [];
+  const series = spec.series ?? [];
+  if (!cats.length || !series.length) return <FigureUnavailable reason="no line series" />;
+
+  const legendH = 10 + series.length * 14;
+  const svgW = W, svgH = H + legendH;
+  const padL = PAD + 14, padR = 16, padT = 20, padB = PAD + 18;
+  const chartTop = padT, chartBot = H - padB;
+
+  const maxVal = Math.max(...series.flatMap((s) => s.values), 0);
+  const minVal = Math.min(...series.flatMap((s) => s.values), 0);
+  const yMax = maxVal * 1.1 || 1;
+  const sx = (i: number) => padL + (cats.length === 1 ? 0.5 : i / (cats.length - 1)) * (svgW - padL - padR);
+  const sy = (y: number) => chartBot - ((y - minVal) / (yMax - minVal || 1)) * (chartBot - chartTop);
+
+  const lineElems = series.map((s, si) => {
+    const d = s.values.map((v, i) => `${i === 0 ? "M" : "L"} ${sx(i).toFixed(1)} ${sy(v).toFixed(1)}`).join(" ");
+    const color = SERIES_COLORS[si % SERIES_COLORS.length];
+    return (
+      <g key={si}>
+        <path d={d} fill="none" stroke={color} strokeWidth={2} />
+        {s.values.map((v, i) => <circle key={i} cx={sx(i)} cy={sy(v)} r={2.5} fill={color} />)}
+      </g>
+    );
+  });
+
+  const yTicks = niceTickValues(minVal, yMax, 5);
+  const yTickElems = yTicks.map((v, i) => (
+    <g key={i}>
+      <line x1={padL - 4} y1={sy(v)} x2={svgW - padR} y2={sy(v)} stroke="#eee" strokeWidth={1} />
+      <text x={padL - 6} y={sy(v) + 3} textAnchor="end" fontSize={9} fill="#666">{formatTick(v)}</text>
+    </g>
+  ));
+  const catElems = cats.map((c, i) => (
+    <text key={i} x={sx(i)} y={H - padB + 12} textAnchor="middle" fontSize={8.5} fill="#333">{c}</text>
+  ));
+
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {yTickElems}
+        <line x1={padL} y1={chartTop} x2={padL} y2={chartBot} stroke="#333" strokeWidth={1.5} />
+        <line x1={padL} y1={chartBot} x2={svgW - padR} y2={chartBot} stroke="#333" strokeWidth={1.5} />
+        {lineElems}
+        {catElems}
+        {spec.yLabel && (
+          <text x={10} y={(chartTop + chartBot) / 2} textAnchor="middle" fontSize={10} fill="#555"
+            transform={`rotate(-90, 10, ${(chartTop + chartBot) / 2})`}>{spec.yLabel}</text>
+        )}
+        <SeriesLegend names={series.map((s) => s.name)} x={padL} y={H - 2} svgW={svgW} />
       </svg>
     </FigureCard>
   );

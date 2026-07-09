@@ -36,10 +36,13 @@ export interface DataPlot {
   alt?: string;
   xLabel?: string;
   yLabel?: string;
-  points?: { x: number; y: number }[];        // scatter / line
-  bars?: { label: string; value: number }[];  // bar / histogram
+  points?: { x: number; y: number }[];        // scatter / line (single series)
+  bars?: { label: string; value: number }[];  // bar / histogram (single series)
   values?: number[];                          // dot plot / box plot (raw values)
   bestFit?: boolean | { type: "line" | "curve"; expr?: string };
+  // Multi-series support: grouped bar charts and multi-line graphs with a legend.
+  categories?: string[];                       // x-axis category labels (one group per category)
+  series?: { name: string; values: number[] }[]; // one entry per legend series; values align to categories
 }
 
 export interface DataTable {
@@ -68,7 +71,8 @@ export type FigureSpec = FunctionGraph | GeometryFigure | DataPlot | DataTable |
 export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders deterministically (do NOT describe figures in prose when one is needed — emit the structured figure). Choose one kind:
 - function_graph: { "kind":"function_graph", "xRange":[-10,10], "yRange":[-10,10], "functions":[{"expr":"x^2-2*x-3"}], "points":[{"x":1,"y":-4,"label":"vertex"}], "showGrid":true }  (expr uses x, mathjs syntax: ^, *, /, sqrt(), abs())
 - geometry: { "kind":"geometry", "points":[{"id":"A","x":0,"y":0,"label":"A"},{"id":"B","x":4,"y":0,"label":"B"},{"id":"C","x":0,"y":3,"label":"C"}], "segments":[{"from":"A","to":"B"},{"from":"B","to":"C"},{"from":"C","to":"A"}], "angles":[{"at":"A","from":"B","to":"C","right":true}] }  (also: circles:[{"center":"O","r":5}], polygons, labels)
-- data_plot: { "kind":"data_plot", "type":"scatter", "xLabel":"Time","yLabel":"Mass", "points":[{"x":1,"y":2}], "bestFit":true }  (type: scatter|line|bar|dot|histogram|box; bar/histogram use "bars":[{"label":"A","value":5}]; dot/box use "values":[1,2,2,3])
+- data_plot: { "kind":"data_plot", "type":"scatter", "xLabel":"Time","yLabel":"Mass", "points":[{"x":1,"y":2}], "bestFit":true }  (type: scatter|line|bar|dot|histogram|box; single-series bar/histogram use "bars":[{"label":"A","value":5}]; dot/box use "values":[1,2,2,3])
+    GROUPED/MULTI-SERIES (e.g. a bar chart with a legend, or several lines): use "categories":["north","central","south"] plus "series":[{"name":"cereals","values":[30,37,36]},{"name":"root crops","values":[17,20,19]}] — one value per category, in order. Works for type "bar" (grouped bars + legend) and type "line" (multiple lines + legend).
 - table: { "kind":"table", "headers":["","Yes","No","Total"], "rows":[["Male",12,8,20],["Total",20,15,35]], "caption":"Survey results" }  (use for two-way probability tables and data tables)
 - number_line: { "kind":"number_line", "min":-5, "max":5, "points":[{"x":2,"open":true}], "segments":[{"from":2,"to":5,"openFrom":true}] }
 Every figure also gets an "alt" string (text description for accessibility/print). Only include a figure when the item genuinely needs one (geometry, graphs, scatterplots, data displays, two-way tables). Keep coordinates clean.`;

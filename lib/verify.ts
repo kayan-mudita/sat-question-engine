@@ -1,8 +1,36 @@
 // Verification layer. Structural checks run in JS here; faithful symbolic re-solve is
 // delegated to the Python service (VERIFY_SERVICE_URL) when configured. Mirrors §11 protocol.
 import type { Item, SpecPack } from "./specpack";
+import type { FigureSpec } from "./figure-spec";
 import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
+
+// Collect every numeric value a data figure actually contains (bars, series, points,
+// raw values, numeric table cells) — used to check a data question's answer is faithful.
+function figureNumbers(fig?: FigureSpec): number[] {
+  if (!fig) return [];
+  const out: number[] = [];
+  if (fig.kind === "data_plot") {
+    fig.bars?.forEach((b) => out.push(b.value));
+    fig.series?.forEach((s) => s.values?.forEach((v) => out.push(v)));
+    fig.points?.forEach((p) => { out.push(p.x); out.push(p.y); });
+    fig.values?.forEach((v) => out.push(v));
+  } else if (fig.kind === "table") {
+    fig.rows?.forEach((r) => r.forEach((c) => {
+      const n = typeof c === "number" ? c : parseFloat(String(c).replace(/[,%$\s]/g, ""));
+      if (Number.isFinite(n)) out.push(n);
+    }));
+  }
+  return out;
+}
+
+function citedNumbers(text: string): number[] {
+  return (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => Number.isFinite(n));
+}
+
+function nearAny(n: number, vals: number[]): boolean {
+  return vals.some((v) => Math.abs(n - v) <= Math.max(1, 0.05 * Math.abs(v)) || Math.round(n) === Math.round(v));
+}
 
 export interface VerifyResult { item_id: string; pass: boolean; notes: string[]; }
 export interface VerifyOpts { constraints?: GenConstraints; }
@@ -34,6 +62,24 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     if (uCount > 1) notes.push(`passage has ${uCount} underlined spans; expected exactly 1`);
     if (uCount > 0 && !REFS_UNDERLINE.test(stem)) notes.push("passage has an [U] marker but the stem never references it");
     if ((HAS_U_MARK.test(stem) || HAS_B_MARK.test(stem))) notes.push("emphasis markers belong in the passage, not the stem");
+
+    // Quantitative Command of Evidence: must carry a data figure, and the correct
+    // option's cited numbers must actually appear in that figure (data faithfulness).
+    if (sp.meta.id === "rw-command-of-evidence" && /^quantitative/i.test(item.type_tag)) {
+      const fig = item.figure;
+      if (!fig || (fig.kind !== "data_plot" && fig.kind !== "table")) {
+        notes.push("quantitative Command of Evidence item has no data figure (table/bar/line)");
+      } else {
+        const figNums = figureNumbers(fig);
+        const keyText = item.options?.[item.key as "A" | "B" | "C" | "D"];
+        if (figNums.length && keyText) {
+          const cited = citedNumbers(keyText);
+          if (cited.length && !cited.some((c) => nearAny(c, figNums))) {
+            notes.push("key option cites values not present in the figure (data unfaithful)");
+          }
+        }
+      }
+    }
   }
 
   if (item.format === "MC") {

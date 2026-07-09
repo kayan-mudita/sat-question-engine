@@ -15,6 +15,8 @@ export const FIGURE_SUBSECTIONS = new Set([
   "alg-linear-inequalities",
   "adv-nonlinear-functions",
   "adv-nonlinear-eq-systems",
+  // R&W: quantitative Command of Evidence pairs a passage with a data display.
+  "rw-command-of-evidence",
 ]);
 
 export function figureCapable(s: { id: string; domain: string }): boolean {
