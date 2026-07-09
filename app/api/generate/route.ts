@@ -5,6 +5,7 @@ import { assemblePrompt, type GenParams } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
 import { verifyBatch } from "@/lib/verify";
 import { hasHardConstraint, matchesStructural } from "@/lib/constraints";
+import { randomizeAnswerKey } from "@/lib/answer-balance";
 import { supportsSourcePassages } from "@/lib/rw-source";
 import { pickPassages, pickPairs, needsPairs } from "@/lib/corpus";
 import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest) {
           const need = n - collected.length;
           const { system, user } = assemblePrompt(sp, { ...params, count: need });
           const raw = await generateJSON(system, user, Math.min(16000, 1400 * need));
-          let batch = (extractJSONArray(raw) as Item[]);
+          let batch = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey);
           batch = await verifyBatch(batch, sp, { constraints: body.constraints });
           if (constrained) batch = batch.filter((it) => matchesStructural(it, body.constraints));
           collected = collected.concat(batch);
