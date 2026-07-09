@@ -5,7 +5,14 @@ import { saveBank, listBanks, deleteBank, type Bank } from "@/lib/store";
 export async function GET() {
   const s = await getSession();
   if (!s) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  return NextResponse.json({ banks: await listBanks(s.org) });
+  try {
+    return NextResponse.json({ banks: await listBanks(s.org) });
+  } catch (e: any) {
+    // Storage backend unavailable (e.g. Netlify Blobs not configured under plain `next dev`).
+    // Return valid JSON with an empty list so the page renders instead of crashing.
+    console.error("listBanks failed:", e?.message);
+    return NextResponse.json({ banks: [], warning: "storage unavailable" });
+  }
 }
 
 export async function POST(req: NextRequest) {

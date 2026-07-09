@@ -77,10 +77,15 @@ export default function Library() {
 
   async function load() {
     setLoading(true);
-    const r = await fetch("/api/banks");
-    const d = await r.json();
-    setBanks(d.banks || []);
-    setLoading(false);
+    try {
+      const r = await fetch("/api/banks");
+      const d = await r.json().catch(() => ({} as { banks?: Bank[] }));
+      setBanks(Array.isArray(d.banks) ? d.banks : []);
+    } catch {
+      setBanks([]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => {
