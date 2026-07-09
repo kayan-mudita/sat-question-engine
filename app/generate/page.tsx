@@ -155,9 +155,9 @@ export default function GeneratePage() {
 
   async function generate() {
     setLoading(true); setErr(""); setItems([]); setMeta(null); setProgress(""); setCancel(false); setStarred(new Set());
-    // Small chunks keep each serverless request well under the platform's ~26s
-    // execution limit (a 3-item hard-math chunk was tipping over and getting killed).
-    const CHUNK = 2;
+    // One item per request keeps each serverless call well under the platform's ~26s
+    // execution limit (2-item hard-math chunks were still ~24-28s and getting killed).
+    const CHUNK = 1;
     let all: Item[] = [];
     let subsection = "";
     // Topics produced so far this run, fed forward to each subsequent chunk so passages

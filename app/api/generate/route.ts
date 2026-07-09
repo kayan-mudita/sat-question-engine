@@ -12,10 +12,11 @@ import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from 
 
 export const maxDuration = 60;
 
-// Per-request chunk cap. The client loops to reach larger totals. Keeps each
-// serverless invocation short enough to finish before the platform's ~26s execution
-// limit (a 3-item hard-math chunk was running 25-30s and getting killed mid-stream).
-const CHUNK_CAP = 2;
+// Per-request cap. The client loops to reach larger totals. One item per request keeps
+// each serverless invocation well under the platform's ~26s execution limit — a 2-item
+// hard-math chunk was still running 24-28s and getting killed mid-stream. Tunable via
+// SAT_CHUNK_CAP if a deployment has a higher function timeout.
+const CHUNK_CAP = Number(process.env.SAT_CHUNK_CAP) || 1;
 
 function jsonLine(obj: unknown) {
   return new TextEncoder().encode("\n" + JSON.stringify(obj) + "\n");

@@ -238,6 +238,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Spread item types per the weights above.`,
     ...constraintDirectives(sp, params),
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
+    `The "key" field must contain ONLY the answer: a single letter A–D for MC, or the final numeric value for SPR. NEVER put working, scratch computation, "recompute", or explanation in "key" — all reasoning goes in "rationale" (1-2 sentences). Do your working silently before emitting; emit only clean final fields.`,
     ``,
     sp.meta.test === "Reading and Writing"
       ? `Each item includes a "passage": the reading passage/text (or "Text 1: … Text 2: …" for cross-text), plus a "topic" field (3-6 words naming its specific subject). The stem is the question about it. EVERY passage in this batch must be a DISTINCT subject from a different field — honor the TOPIC DIVERSITY section above, including its banned list and already-used list. EVERY item MUST be format "MC" with options A–D and exactly one correct — never SPR. Wrap math/notation in $...$ only if it actually appears; keep plain numbers and currency as plain text.
