@@ -375,6 +375,28 @@ function resolvePointRef(ref: PointRef, pointsMap: Map<string, ResolvedPoint>): 
   return pointsMap.get(ref as string) ?? null;
 }
 
+// Place a label relative to an anchor by pushing it OUTWARD from the figure's centroid,
+// so labels sit clear of the shape's lines instead of on top of them. Returns the text
+// position plus the SVG anchor/baseline that keep the text away from the anchor point.
+function outwardLabel(px: number, py: number, cx: number, cy: number, dist: number) {
+  let dx = px - cx, dy = py - cy;
+  const m = Math.hypot(dx, dy) || 1;
+  dx /= m; dy /= m;
+  return {
+    x: px + dx * dist,
+    y: py + dy * dist,
+    anchor: dx > 0.35 ? "start" : dx < -0.35 ? "end" : "middle",
+    baseline: dy > 0.35 ? "hanging" : dy < -0.35 ? "auto" : "middle",
+  } as const;
+}
+
+// A point label that names a vertex is a short token (A, B, C, O, P₁). A label containing
+// a digit or unit is a MEASUREMENT annotation, not a vertex — it should render as text only
+// (no dot) so we don't scatter stray dots through the figure.
+function isMeasurementLabel(label?: string): boolean {
+  return !!label && /\d/.test(label);
+}
+
 function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
   const { points = [], segments = [], polygons = [], circles = [], angles = [], labels = [] } = spec;
 
@@ -409,7 +431,8 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
 
   const svgW = W;
   const svgH = H;
-  const pad = PAD + 8;
+  // Extra room so outward-pushed vertex/measurement labels don't clip at the edges.
+  const pad = PAD + 20;
 
   let xMin = 0, xMax = 1, yMin = 0, yMax = 1;
   if (allCoords.length > 0) {
@@ -427,6 +450,23 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
   const sx = (x: number) => scaleX(x, xRange, svgW, pad);
   // y flipped: math coords y-up → SVG y-down
   const sy = (y: number) => scaleY(y, yRange, svgH, pad);
+
+  // Figure centroid in SCREEN space — the reference for pushing every label outward so it
+  // clears the shape. Built from actual vertices (points + segment/polygon endpoints), not
+  // label positions, so annotations don't drag the centroid around.
+  const vertexScreen: ResolvedPoint[] = [];
+  for (const p of points) vertexScreen.push({ x: sx(p.x), y: sy(p.y) });
+  for (const seg of segments) {
+    const a = resolvePointRef(seg.from, pointsMap), b = resolvePointRef(seg.to, pointsMap);
+    if (a) vertexScreen.push({ x: sx(a.x), y: sy(a.y) });
+    if (b) vertexScreen.push({ x: sx(b.x), y: sy(b.y) });
+  }
+  for (const poly of polygons) for (const pr of poly.points) {
+    const p = resolvePointRef(pr, pointsMap);
+    if (p) vertexScreen.push({ x: sx(p.x), y: sy(p.y) });
+  }
+  const cX = vertexScreen.length ? vertexScreen.reduce((s, p) => s + p.x, 0) / vertexScreen.length : svgW / 2;
+  const cY = vertexScreen.length ? vertexScreen.reduce((s, p) => s + p.y, 0) / vertexScreen.length : svgH / 2;
 
   // Polygons (filled, drawn first)
   const polyElems: React.ReactNode[] = polygons.map((poly, pi) => {
@@ -513,11 +553,14 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
           strokeDasharray={seg.dashed ? "6,4" : undefined}
         />
         {tickElems}
-        {seg.label && (
-          <text x={mx + 6} y={my - 6} fontSize={11} fill="#333">
-            {seg.label}
-          </text>
-        )}
+        {seg.label && (() => {
+          const p = outwardLabel(mx, my, cX, cY, 14);
+          return (
+            <text x={p.x} y={p.y} fontSize={11} fill="#333" textAnchor={p.anchor} dominantBaseline={p.baseline}>
+              {seg.label}
+            </text>
+          );
+        })()}
       </g>
     );
   });
@@ -586,24 +629,41 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
     );
   });
 
-  // Named points
-  const ptElems: React.ReactNode[] = points.map((p, pi) => (
-    <g key={`gpt${pi}`}>
-      <circle cx={sx(p.x)} cy={sy(p.y)} r={3} fill="#222" />
-      {p.label && (
-        <text x={sx(p.x) + 6} y={sy(p.y) - 5} fontSize={11} fontWeight="600" fill="#222">
+  // Points. A vertex renders as a dot with its name pushed outward from the centroid so it
+  // never sits inside the shape. A point whose label is a MEASUREMENT (has a digit) is an
+  // annotation: text only, no dot — this kills the stray dots next to labels like "9 in".
+  const ptElems: React.ReactNode[] = points.map((p, pi) => {
+    const px = sx(p.x), py = sy(p.y);
+    if (isMeasurementLabel(p.label)) {
+      const lp = outwardLabel(px, py, cX, cY, 10);
+      return (
+        <text key={`gpt${pi}`} x={lp.x} y={lp.y} fontSize={11} fill="#333" textAnchor={lp.anchor} dominantBaseline={lp.baseline}>
           {p.label}
         </text>
-      )}
-    </g>
-  ));
+      );
+    }
+    const lp = outwardLabel(px, py, cX, cY, 13);
+    return (
+      <g key={`gpt${pi}`}>
+        <circle cx={px} cy={py} r={3} fill="#222" />
+        {p.label && (
+          <text x={lp.x} y={lp.y} fontSize={11} fontWeight="600" fill="#222" textAnchor={lp.anchor} dominantBaseline={lp.baseline}>
+            {p.label}
+          </text>
+        )}
+      </g>
+    );
+  });
 
-  // Extra free labels
-  const lblElems: React.ReactNode[] = labels.map((lbl, li) => (
-    <text key={`lbl${li}`} x={sx(lbl.x)} y={sy(lbl.y)} fontSize={11} fill="#333" textAnchor="middle">
-      {lbl.text}
-    </text>
-  ));
+  // Free labels — text only, also pushed clear of the shape.
+  const lblElems: React.ReactNode[] = labels.map((lbl, li) => {
+    const lp = outwardLabel(sx(lbl.x), sy(lbl.y), cX, cY, 8);
+    return (
+      <text key={`lbl${li}`} x={lp.x} y={lp.y} fontSize={11} fill="#333" textAnchor={lp.anchor} dominantBaseline={lp.baseline}>
+        {lbl.text}
+      </text>
+    );
+  });
 
   return (
     <FigureCard title={spec.title} alt={spec.alt}>
