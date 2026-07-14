@@ -397,13 +397,63 @@ function isMeasurementLabel(label?: string): boolean {
   return !!label && /\d/.test(label);
 }
 
-function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
-  const { points = [], segments = [], polygons = [], circles = [], angles = [], labels = [] } = spec;
+// Exact constructions the renderer solves so derived points are mathematically correct.
+function footProjection(p: ResolvedPoint, a: ResolvedPoint, b: ResolvedPoint): ResolvedPoint {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len2 = dx * dx + dy * dy;
+  if (len2 === 0) return { x: a.x, y: a.y };
+  const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2;
+  return { x: a.x + t * dx, y: a.y + t * dy };
+}
 
-  const pointsMap = new Map<string, ResolvedPoint>();
-  for (const p of points) {
-    pointsMap.set(p.id, { x: p.x, y: p.y });
+function lineIntersection(a1: ResolvedPoint, a2: ResolvedPoint, b1: ResolvedPoint, b2: ResolvedPoint): ResolvedPoint | null {
+  const d = (a1.x - a2.x) * (b1.y - b2.y) - (a1.y - a2.y) * (b1.x - b2.x);
+  if (Math.abs(d) < 1e-9) return null; // parallel
+  const pa = a1.x * a2.y - a1.y * a2.x;
+  const pb = b1.x * b2.y - b1.y * b2.x;
+  return {
+    x: (pa * (b1.x - b2.x) - (a1.x - a2.x) * pb) / d,
+    y: (pa * (b1.y - b2.y) - (a1.y - a2.y) * pb) / d,
+  };
+}
+
+// Resolve every point to an exact coordinate: literal x/y first, then constructed points
+// (which may depend on other constructed points), iterating until nothing else resolves.
+type RenderedPoint = { id: string; x: number; y: number; label?: string };
+
+function resolveGeometryPoints(pts: NonNullable<GeometryFigure["points"]>): {
+  map: Map<string, ResolvedPoint>;
+  rendered: RenderedPoint[];
+} {
+  const map = new Map<string, ResolvedPoint>();
+  for (const p of pts) if (p.x != null && p.y != null) map.set(p.id, { x: p.x, y: p.y });
+
+  let changed = true, guard = 0;
+  while (changed && guard++ < 12) {
+    changed = false;
+    for (const p of pts) {
+      if (map.has(p.id) || !p.construct) continue;
+      const c = p.construct;
+      const r = (ref: any) => resolvePointRef(ref, map);
+      let pt: ResolvedPoint | null = null;
+      if (c.type === "midpoint") { const a = r(c.a), b = r(c.b); if (a && b) pt = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+      else if (c.type === "foot") { const f = r(c.from), a = r(c.onA), b = r(c.onB); if (f && a && b) pt = footProjection(f, a, b); }
+      else if (c.type === "intersection") { const a1 = r(c.a1), a2 = r(c.a2), b1 = r(c.b1), b2 = r(c.b2); if (a1 && a2 && b1 && b2) pt = lineIntersection(a1, a2, b1, b2); }
+      if (pt) { map.set(p.id, pt); changed = true; }
+    }
   }
+
+  const rendered = pts
+    .map((p): RenderedPoint | null => { const rp = map.get(p.id); return rp ? { id: p.id, x: rp.x, y: rp.y, label: p.label } : null; })
+    .filter((p): p is RenderedPoint => p !== null);
+  return { map, rendered };
+}
+
+function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
+  const { points: rawPoints = [], segments = [], polygons = [], circles = [], angles = [], labels = [] } = spec;
+
+  // Resolve constructed points (feet, intersections, midpoints) to exact coordinates.
+  const { map: pointsMap, rendered: points } = resolveGeometryPoints(rawPoints);
 
   // Collect all coordinates for auto-fit
   const allCoords: ResolvedPoint[] = [];
