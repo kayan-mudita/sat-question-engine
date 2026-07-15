@@ -36,6 +36,10 @@ export interface GeometryFigure {
   segments?: { from: PointRef; to: PointRef; label?: string; ticks?: number; dashed?: boolean }[];
   polygons?: { points: PointRef[]; label?: string; fill?: string }[];
   circles?: { center: PointRef; r: number; label?: string }[];
+  // Ellipses in data coordinates — used to draw the circular faces of 3-D solids
+  // (cylinder/cone tops & bottoms) in oblique view. backHalfDashed dashes the hidden
+  // (far) half, the standard convention for a solid's bottom face.
+  ellipses?: { cx: number; cy: number; rx: number; ry: number; dashed?: boolean; backHalfDashed?: boolean }[];
   angles?: { at: PointRef; from: PointRef; to: PointRef; label?: string; right?: boolean }[];
   labels?: { x: number; y: number; text: string }[];
 }
@@ -50,7 +54,12 @@ export interface DataPlot {
   points?: { x: number; y: number }[];        // scatter / line (single series)
   bars?: { label: string; value: number }[];  // bar / histogram (single series)
   values?: number[];                          // dot plot / box plot (raw values)
-  bestFit?: boolean | { type: "line" | "curve"; expr?: string };
+  // best-fit / trend line. `anchors` draws the exact line through two given points
+  // (honored as-is, no recompute); otherwise a least-squares line is computed from points.
+  bestFit?: boolean | { type: "line" | "curve"; expr?: string; anchors?: [Pt, Pt] };
+  // Explicit axis bounds — when set, used verbatim (no 10% auto-pad), so the model can
+  // fix the visible window (e.g. keep x ≥ 0).
+  xMin?: number; xMax?: number; yMin?: number; yMax?: number;
   // Multi-series support: grouped bar charts and multi-line graphs with a legend.
   categories?: string[];                       // x-axis category labels (one group per category)
   series?: { name: string; values: number[] }[]; // one entry per legend series; values align to categories
@@ -97,7 +106,9 @@ export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders d
         a point ON a circle of center O, radius r, at angle θ°:  {"id":"P","construct":{"type":"onCircle","center":"O","r":5,"angleDeg":40}}  ← ALWAYS use this for points on a circle so they render exactly on it; never hand-type x/y for an on-circle point
       Then reference the id in segments/angles (e.g. altitude: draw V→F dashed, mark {at:"F","from":"P1","to":"V","right":true}). A constructed point needs no x/y.
     • Use clean coordinates for the base vertices; keep the whole figure in the first quadrant (positive x,y) with y-up.
+    • For a 3-D SOLID (cylinder, cone, prism), draw its circular faces with "ellipses" in oblique view — do NOT approximate them with straight lines. Cylinder example: top face "ellipses":[{"cx":2,"cy":6,"rx":2,"ry":0.5}] (solid), bottom face {"cx":2,"cy":0,"rx":2,"ry":0.5,"backHalfDashed":true} (near half solid, far half dashed), plus the two vertical side segments. Label height/radius once each.
 - data_plot: { "kind":"data_plot", "type":"scatter", "xLabel":"Time","yLabel":"Mass", "points":[{"x":1,"y":2}], "bestFit":true }  (type: scatter|line|bar|dot|histogram|box; single-series bar/histogram use "bars":[{"label":"A","value":5}]; dot/box use "values":[1,2,2,3])
+    For a scatterplot whose trend line the question describes, give the EXACT line via "bestFit":{"type":"line","anchors":[[x1,y1],[x2,y2]]} (drawn as-is, not recomputed). Set explicit "xMin"/"xMax"/"yMin"/"yMax" to fix the visible window (e.g. keep x ≥ 0) instead of auto-fit.
     GROUPED/MULTI-SERIES (e.g. a bar chart with a legend, or several lines): use "categories":["north","central","south"] plus "series":[{"name":"cereals","values":[30,37,36]},{"name":"root crops","values":[17,20,19]}] — one value per category, in order. Works for type "bar" (grouped bars + legend), type "line" (multiple lines), type "dot" (a stacked-dot row per series), and type "box" (a box per series) — use series for ANY comparison of two+ groups.
 - table: { "kind":"table", "headers":["","Yes","No","Total"], "rows":[["Male",12,8,20],["Total",20,15,35]], "caption":"Survey results" }  (use for two-way probability tables and data tables)
 - number_line: { "kind":"number_line", "min":-5, "max":5, "points":[{"x":2,"open":true}], "segments":[{"from":2,"to":5,"openFrom":true}] }

@@ -503,7 +503,7 @@ function resolveGeometryPoints(pts: NonNullable<GeometryFigure["points"]>): {
 }
 
 function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
-  const { points: rawPoints = [], segments = [], polygons = [], circles = [], angles = [], labels = [] } = spec;
+  const { points: rawPoints = [], segments = [], polygons = [], circles = [], ellipses = [], angles = [], labels = [] } = spec;
 
   // Resolve constructed points (feet, intersections, midpoints) to exact coordinates.
   const { map: pointsMap, rendered: points } = resolveGeometryPoints(rawPoints);
@@ -540,6 +540,10 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
       const p = resolvePointRef(pr, pointsMap);
       if (p) allCoords.push(p);
     }
+  }
+  for (const el of ellipses) {
+    allCoords.push({ x: el.cx - el.rx, y: el.cy - el.ry });
+    allCoords.push({ x: el.cx + el.rx, y: el.cy + el.ry });
   }
   for (const circ of circles) {
     const c = resolvePointRef(circ.center, pointsMap);
@@ -632,6 +636,31 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
           </text>
         )}
       </g>
+    );
+  });
+
+  // Ellipses — the circular faces of 3-D solids (cylinder/cone) drawn in oblique view.
+  const ellipseElems: React.ReactNode[] = ellipses.map((el, ei) => {
+    const cx = sx(el.cx), cy = sy(el.cy), rxp = el.rx * s, ryp = el.ry * s;
+    if (el.backHalfDashed) {
+      // Front (near) half solid, back (far) half dashed. In screen space the near half is
+      // the lower one (larger y); sweep-flag 0 from left→right bulges down (front).
+      const L = `${(cx - rxp).toFixed(1)} ${cy.toFixed(1)}`;
+      const R = `${(cx + rxp).toFixed(1)} ${cy.toFixed(1)}`;
+      return (
+        <g key={`el${ei}`}>
+          <path d={`M ${L} A ${rxp} ${ryp} 0 0 0 ${R}`} fill="none" stroke="#2c5f8a" strokeWidth={1.5} />
+          <path d={`M ${L} A ${rxp} ${ryp} 0 0 1 ${R}`} fill="none" stroke="#2c5f8a" strokeWidth={1.5} strokeDasharray="5,4" />
+        </g>
+      );
+    }
+    return (
+      <ellipse
+        key={`el${ei}`}
+        cx={cx} cy={cy} rx={rxp} ry={ryp}
+        fill="none" stroke="#2c5f8a" strokeWidth={1.5}
+        strokeDasharray={el.dashed ? "5,4" : undefined}
+      />
     );
   });
 
@@ -802,6 +831,7 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
         <rect width={svgW} height={svgH} fill="#fff" />
         {polyElems}
         {circleElems}
+        {ellipseElems}
         {segElems}
         {angleElems}
         {ptElems}
@@ -848,10 +878,18 @@ function ScatterLinePlot({ spec }: { spec: DataPlot }) {
   let xMin = Math.min(...xs), xMax = Math.max(...xs);
   let yMin = Math.min(...ys), yMax = Math.max(...ys);
 
-  const xPad = (xMax - xMin) * 0.1 || 1;
-  const yPad = (yMax - yMin) * 0.1 || 1;
-  xMin -= xPad; xMax += xPad;
-  yMin -= yPad; yMax += yPad;
+  // Honor explicit axis bounds verbatim (no auto-pad); otherwise pad the data range 10%.
+  if (spec.xMin != null || spec.xMax != null || spec.yMin != null || spec.yMax != null) {
+    if (spec.xMin != null) xMin = spec.xMin;
+    if (spec.xMax != null) xMax = spec.xMax;
+    if (spec.yMin != null) yMin = spec.yMin;
+    if (spec.yMax != null) yMax = spec.yMax;
+  } else {
+    const xPad = (xMax - xMin) * 0.1 || 1;
+    const yPad = (yMax - yMin) * 0.1 || 1;
+    xMin -= xPad; xMax += xPad;
+    yMin -= yPad; yMax += yPad;
+  }
 
   const sx = (x: number) => padL + ((x - xMin) / (xMax - xMin)) * (svgW - padL - padR);
   const sy = (y: number) => svgH - padB - ((y - yMin) / (yMax - yMin)) * (svgH - padT - padB);
@@ -875,7 +913,21 @@ function ScatterLinePlot({ spec }: { spec: DataPlot }) {
     const doLine = bf === true || (typeof bf === "object" && bf.type === "line");
     const curveExpr = typeof bf === "object" && bf.type === "curve" ? bf.expr : undefined;
 
-    if (doLine && pts.length >= 2) {
+    const anchors = typeof bf === "object" ? bf.anchors : undefined;
+    if (doLine && anchors && anchors.length === 2) {
+      // Draw the exact line the model specified (through its two anchor points), extended
+      // across the view — do NOT recompute, so the drawn line matches the stated equation.
+      const [a1, a2] = anchors;
+      const m = (a2[1] - a1[1]) / (a2[0] - a1[0] || 1);
+      const b = a1[1] - m * a1[0];
+      bestFitLine = (
+        <line
+          x1={sx(xMin)} y1={sy(m * xMin + b)}
+          x2={sx(xMax)} y2={sy(m * xMax + b)}
+          stroke="#c0392b" strokeWidth={1.5} strokeDasharray="6,3"
+        />
+      );
+    } else if (doLine && pts.length >= 2) {
       const { m, b } = leastSquaresLine(pts);
       bestFitLine = (
         <line
