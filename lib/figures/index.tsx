@@ -17,10 +17,45 @@ import type {
   Pt,
   PointRef,
 } from "../figure-spec";
+import katex from "katex";
 
 // ---------------------------------------------------------------------------
 // Shared constants & helpers
 // ---------------------------------------------------------------------------
+
+// Render a short string that may contain $...$ math (table headers/cells) with KaTeX.
+// A plain number wrapped in $...$ (e.g. "$3$") renders as text, matching RichText. The
+// KaTeX stylesheet is already loaded app-wide (via RichText on every question page), so
+// we intentionally do NOT import the CSS here.
+function InlineMath({ text }: { text: string }): JSX.Element {
+  const parts: React.ReactNode[] = [];
+  const re = /\$([^$]+)\$/g;
+  let last = 0, key = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const inner = m[1].trim();
+    if (/^-?\d[\d.,]*$/.test(inner)) {
+      parts.push(inner);
+    } else {
+      let html = inner;
+      try { html = katex.renderToString(inner, { throwOnError: false, output: "html" }); } catch { /* fall back to raw */ }
+      parts.push(<span key={key++} dangerouslySetInnerHTML={{ __html: html }} />);
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts.length ? parts : text}</>;
+}
+
+// A cell/header counts as numeric if it's a number or a numeric-looking string
+// ("48%", "11.4", "$5", "1,000") — used to right-align whole numeric columns.
+function isNumericCellValue(v: unknown): boolean {
+  if (typeof v === "number") return Number.isFinite(v);
+  if (typeof v !== "string") return false;
+  const t = v.trim().replace(/^[-$]?/, "").replace(/[,%]/g, "");
+  return t !== "" && Number.isFinite(Number(t));
+}
 
 const W = 360;
 const H = 260;
@@ -280,19 +315,22 @@ function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
           />
         );
         if (fn.label) {
-          const labelX = xRange[1] - (xRange[1] - xRange[0]) * 0.05;
-          let labelY: number;
-          try {
-            labelY = compiled(labelX);
-          } catch {
-            labelY = yRange[1];
-          }
-          if (isFinite(labelY) && labelY >= yRange[0] && labelY <= yRange[1]) {
-            curves.push(
-              <text key={`fnl${fi}`} x={sx(labelX) + 4} y={sy(labelY) - 4} fontSize={10} fill={color} fontStyle="italic">
-                {fn.label}
-              </text>
-            );
+          // Scan candidate x positions (right→left) and place the label at the first one
+          // where the curve is inside the view, so labels aren't dropped when the curve
+          // exits the top at the right edge.
+          let placed = false;
+          for (let frac = 0.92; frac >= 0.1 && !placed; frac -= 0.08) {
+            const labelX = xRange[0] + (xRange[1] - xRange[0]) * frac;
+            let labelY: number;
+            try { labelY = compiled(labelX); } catch { continue; }
+            if (isFinite(labelY) && labelY >= yRange[0] && labelY <= yRange[1]) {
+              curves.push(
+                <text key={`fnl${fi}`} x={sx(labelX) + 4} y={sy(labelY) - 4} fontSize={10} fill={color} fontStyle="italic">
+                  {fn.label}
+                </text>
+              );
+              placed = true;
+            }
           }
         }
       }
@@ -325,24 +363,37 @@ function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
     </g>
   ));
 
-  // Points
-  const ptElems: React.ReactNode[] = points.map((pt, pi) => (
-    <g key={`pt${pi}`}>
-      <circle
-        cx={sx(pt.x)}
-        cy={sy(pt.y)}
-        r={4}
-        fill={pt.open ? "#fff" : "#1a7abf"}
-        stroke="#1a7abf"
-        strokeWidth={1.5}
-      />
-      {pt.label && (
-        <text x={sx(pt.x) + 6} y={sy(pt.y) - 6} fontSize={10} fill="#333">
-          {pt.label}
-        </text>
-      )}
-    </g>
-  ));
+  // Points — skip any that fall outside the plotted range, so a stray/mis-emitted point
+  // can't render clipped below or beside the plot box.
+  const ptElems: React.ReactNode[] = points.map((pt, pi) => {
+    if (pt.x < xRange[0] || pt.x > xRange[1] || pt.y < yRange[0] || pt.y > yRange[1]) return null;
+    return (
+      <g key={`pt${pi}`}>
+        <circle
+          cx={sx(pt.x)}
+          cy={sy(pt.y)}
+          r={4}
+          fill={pt.open ? "#fff" : "#1a7abf"}
+          stroke="#1a7abf"
+          strokeWidth={1.5}
+        />
+        {pt.label && (
+          <text x={sx(pt.x) + 6} y={sy(pt.y) - 6} fontSize={10} fill="#333">
+            {pt.label}
+          </text>
+        )}
+      </g>
+    );
+  });
+
+  // Axis labels (rendered when the model supplies them, e.g. "Hours" / "Total cost").
+  const axisLabels: React.ReactNode[] = [];
+  if (spec.xLabel) axisLabels.push(
+    <text key="xl" x={svgW / 2} y={svgH - 3} textAnchor="middle" fontSize={10} fill="#555">{spec.xLabel}</text>
+  );
+  if (spec.yLabel) axisLabels.push(
+    <text key="yl" x={10} y={svgH / 2} textAnchor="middle" fontSize={10} fill="#555" transform={`rotate(-90, 10, ${svgH / 2})`}>{spec.yLabel}</text>
+  );
 
   return (
     <FigureCard title={spec.title} alt={spec.alt}>
@@ -353,6 +404,7 @@ function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
         {curves}
         {segElems}
         {ptElems}
+        {axisLabels}
       </svg>
     </FigureCard>
   );
@@ -439,6 +491,7 @@ function resolveGeometryPoints(pts: NonNullable<GeometryFigure["points"]>): {
       if (c.type === "midpoint") { const a = r(c.a), b = r(c.b); if (a && b) pt = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
       else if (c.type === "foot") { const f = r(c.from), a = r(c.onA), b = r(c.onB); if (f && a && b) pt = footProjection(f, a, b); }
       else if (c.type === "intersection") { const a1 = r(c.a1), a2 = r(c.a2), b1 = r(c.b1), b2 = r(c.b2); if (a1 && a2 && b1 && b2) pt = lineIntersection(a1, a2, b1, b2); }
+      else if (c.type === "onCircle") { const ctr = r(c.center); if (ctr) { const t = (c.angleDeg * Math.PI) / 180; pt = { x: ctr.x + c.r * Math.cos(t), y: ctr.y + c.r * Math.sin(t) }; } }
       if (pt) { map.set(p.id, pt); changed = true; }
     }
   }
@@ -454,6 +507,24 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
 
   // Resolve constructed points (feet, intersections, midpoints) to exact coordinates.
   const { map: pointsMap, rendered: points } = resolveGeometryPoints(rawPoints);
+
+  // Snap points that are clearly meant to lie on a circle exactly onto it, so on-circle
+  // points (and the radii drawn to them) never float inside/outside due to imperfect
+  // model coordinates. Only snaps points already near the circle, never the center.
+  for (const circ of circles) {
+    const c = resolvePointRef(circ.center, pointsMap);
+    if (!c) continue;
+    for (const p of points) {
+      if (p.x === c.x && p.y === c.y) continue;
+      const d = Math.hypot(p.x - c.x, p.y - c.y);
+      if (d > 0 && Math.abs(d - circ.r) <= Math.max(0.2 * circ.r, 0.5)) {
+        const k = circ.r / d;
+        p.x = c.x + (p.x - c.x) * k;
+        p.y = c.y + (p.y - c.y) * k;
+        pointsMap.set(p.id, { x: p.x, y: p.y });
+      }
+    }
+  }
 
   // Collect all coordinates for auto-fit
   const allCoords: ResolvedPoint[] = [];
@@ -494,12 +565,15 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
   if (xMin === xMax) { xMin -= 1; xMax += 1; }
   if (yMin === yMax) { yMin -= 1; yMax += 1; }
 
-  const xRange: [number, number] = [xMin, xMax];
-  const yRange: [number, number] = [yMin, yMax];
-
-  const sx = (x: number) => scaleX(x, xRange, svgW, pad);
-  // y flipped: math coords y-up → SVG y-down
-  const sy = (y: number) => scaleY(y, yRange, svgH, pad);
+  // UNIFORM scale (same units-per-pixel on both axes) so circles stay round, right angles
+  // stay square, and points that lie on a circle/line actually render on it. Independent
+  // x/y scaling distorted every geometry figure. The shape is centered in the canvas.
+  const spanX = xMax - xMin, spanY = yMax - yMin;
+  const s = Math.min((svgW - 2 * pad) / (spanX || 1), (svgH - 2 * pad) / (spanY || 1));
+  const offX = (svgW - spanX * s) / 2;
+  const offY = (svgH - spanY * s) / 2;
+  const sx = (x: number) => offX + (x - xMin) * s;
+  const sy = (y: number) => svgH - offY - (y - yMin) * s; // flip: math y-up → SVG y-down
 
   // Figure centroid in SCREEN space — the reference for pushing every label outward so it
   // clears the shape. Built from actual vertices (points + segment/polygon endpoints), not
@@ -541,7 +615,7 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
   const circleElems: React.ReactNode[] = circles.map((circ, ci) => {
     const c = resolvePointRef(circ.center, pointsMap);
     if (!c) return null;
-    const rPx = (circ.r / (xRange[1] - xRange[0])) * (svgW - 2 * pad);
+    const rPx = circ.r * s; // uniform scale → a circle of radius r renders as a true circle
     return (
       <g key={`circ${ci}`}>
         <circle
@@ -566,6 +640,7 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
     const a = resolvePointRef(seg.from, pointsMap);
     const b = resolvePointRef(seg.to, pointsMap);
     if (!a || !b) return null;
+    if (a.x === b.x && a.y === b.y) return null; // skip degenerate self-segments (from === to)
     const ax = sx(a.x), ay = sy(a.y), bx = sx(b.x), by = sy(b.y);
     const mx = (ax + bx) / 2, my = (ay + by) / 2;
     const len = Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
@@ -645,9 +720,13 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
     } else {
       const x1 = atX + r * Math.cos(a1), y1 = atY + r * Math.sin(a1);
       const x2 = atX + r * Math.cos(a2), y2 = atY + r * Math.sin(a2);
-      const sweep = (a2 - a1 + 2 * Math.PI) % (2 * Math.PI);
-      const largeArc = sweep > Math.PI ? 1 : 0;
-      const sweepFlag = sweep <= Math.PI ? 1 : 0;
+      // The angle mark is always the MINOR arc between the two rays (an interior angle is
+      // < 180°). Normalize the signed difference to (-π, π] and never draw the reflex arc.
+      let diff = a2 - a1;
+      while (diff <= -Math.PI) diff += 2 * Math.PI;
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      const largeArc = 0;
+      const sweepFlag = diff > 0 ? 1 : 0;
       markElem = (
         <path
           d={`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} ${sweepFlag} ${x2.toFixed(1)} ${y2.toFixed(1)}`}
@@ -692,15 +771,17 @@ function GeometryRenderer({ spec }: { spec: GeometryFigure }) {
         </text>
       );
     }
+    // Only a NAMED vertex gets a visible dot. Unlabeled points are construction helpers
+    // (feet, endpoints, intersections) — drawing a dot for each scattered stray dots over
+    // edge midpoints. They still anchor segments/angles; they just don't render a marker.
+    if (!p.label) return null;
     const lp = outwardLabel(px, py, cX, cY, 13);
     return (
       <g key={`gpt${pi}`}>
         <circle cx={px} cy={py} r={3} fill="#222" />
-        {p.label && (
-          <text x={lp.x} y={lp.y} fontSize={11} fontWeight="600" fill="#222" textAnchor={lp.anchor} dominantBaseline={lp.baseline}>
-            {p.label}
-          </text>
-        )}
+        <text x={lp.x} y={lp.y} fontSize={11} fontWeight="600" fill="#222" textAnchor={lp.anchor} dominantBaseline={lp.baseline}>
+          {p.label}
+        </text>
       </g>
     );
   });
@@ -745,9 +826,9 @@ function DataPlotRenderer({ spec }: { spec: DataPlot }) {
     case "histogram":
       return multiSeries ? <GroupedBarPlot spec={spec} /> : <BarPlot spec={spec} />;
     case "dot":
-      return <DotPlot spec={spec} />;
+      return multiSeries ? <MultiDotPlot spec={spec} /> : <DotPlot spec={spec} />;
     case "box":
-      return <BoxPlot spec={spec} />;
+      return multiSeries ? <MultiBoxPlot spec={spec} /> : <BoxPlot spec={spec} />;
     default: {
       const _exhaustive: never = spec.type;
       return <FigureUnavailable reason={`unknown type: ${_exhaustive}`} />;
@@ -1199,12 +1280,118 @@ function BoxPlot({ spec }: { spec: DataPlot }) {
   );
 }
 
+// Comparison (multi-series) dot plot — one stacked-dot row per series, shared x-axis.
+function MultiDotPlot({ spec }: { spec: DataPlot }) {
+  const series = spec.series ?? [];
+  const all = series.flatMap((s) => s.values);
+  if (all.length === 0) return <FigureUnavailable reason="no values" />;
+  const svgW = W, svgH = H;
+  const padL = PAD + 24, padR = PAD, padB = PAD + 14, padT = 16;
+  const xMin = Math.min(...all), xMax = Math.max(...all);
+  const xRange: [number, number] = [xMin - 0.5, xMax + 0.5];
+  const sx = (x: number) => scaleX(x, xRange, svgW, padL - 0);
+  const rowH = (svgH - padT - padB) / series.length;
+  const dotR = 4;
+
+  const rows = series.map((s, si) => {
+    const baseY = padT + (si + 1) * rowH - 6;
+    const counted = new Map<number, number>();
+    const dots = s.values.map((v, vi) => {
+      const k = counted.get(v) ?? 0; counted.set(v, k + 1);
+      return <circle key={vi} cx={sx(v)} cy={baseY - k * (dotR * 2 + 1)} r={dotR} fill={SERIES_COLORS[si % SERIES_COLORS.length]} opacity={0.85} />;
+    });
+    return (
+      <g key={si}>
+        <text x={6} y={baseY} fontSize={9} fill="#333">{s.name}</text>
+        {dots}
+      </g>
+    );
+  });
+
+  const xTicks = niceTickValues(xMin, xMax, 6);
+  const axisY = svgH - padB;
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        <line x1={padL} y1={axisY} x2={svgW - padR} y2={axisY} stroke="#333" strokeWidth={1.5} />
+        {xTicks.map((v, i) => (
+          <g key={i}>
+            <line x1={sx(v)} y1={axisY} x2={sx(v)} y2={axisY + 5} stroke="#666" strokeWidth={1} />
+            <text x={sx(v)} y={axisY + 15} textAnchor="middle" fontSize={9} fill="#666">{formatTick(v)}</text>
+          </g>
+        ))}
+        {rows}
+        {spec.xLabel && <text x={svgW / 2} y={svgH - 1} textAnchor="middle" fontSize={9} fill="#555">{spec.xLabel}</text>}
+      </svg>
+    </FigureCard>
+  );
+}
+
+// Comparison (multi-series) box plot — one horizontal box per series, shared x-axis.
+function MultiBoxPlot({ spec }: { spec: DataPlot }) {
+  const series = (spec.series ?? []).filter((s) => s.values.length >= 2);
+  if (!series.length) return <FigureUnavailable reason="need series with values for box plot" />;
+  const all = series.flatMap((s) => s.values);
+  const svgW = W, svgH = H;
+  const padL = PAD + 24, padR = PAD, padB = PAD + 14, padT = 16;
+  const minV = Math.min(...all), maxV = Math.max(...all), spread = maxV - minV || 1;
+  const xRange: [number, number] = [minV - spread * 0.12, maxV + spread * 0.12];
+  const sx = (x: number) => scaleX(x, xRange, svgW, padL);
+  const rowH = (svgH - padT - padB) / series.length;
+  const boxH = Math.min(rowH * 0.5, 26);
+  const axisY = svgH - padB;
+
+  const boxes = series.map((s, si) => {
+    const sorted = [...s.values].sort((a, b) => a - b);
+    const q1 = quantile(sorted, 0.25), med = quantile(sorted, 0.5), q3 = quantile(sorted, 0.75);
+    const lo = sorted[0], hi = sorted[sorted.length - 1];
+    const mid = padT + (si + 0.5) * rowH;
+    const c = SERIES_COLORS[si % SERIES_COLORS.length];
+    return (
+      <g key={si}>
+        <text x={6} y={mid + 3} fontSize={9} fill="#333">{s.name}</text>
+        <line x1={sx(lo)} y1={mid} x2={sx(q1)} y2={mid} stroke="#333" strokeWidth={1.3} />
+        <line x1={sx(q3)} y1={mid} x2={sx(hi)} y2={mid} stroke="#333" strokeWidth={1.3} />
+        <line x1={sx(lo)} y1={mid - boxH / 2} x2={sx(lo)} y2={mid + boxH / 2} stroke="#333" strokeWidth={1.3} />
+        <line x1={sx(hi)} y1={mid - boxH / 2} x2={sx(hi)} y2={mid + boxH / 2} stroke="#333" strokeWidth={1.3} />
+        <rect x={sx(q1)} y={mid - boxH / 2} width={sx(q3) - sx(q1)} height={boxH} fill={c} opacity={0.25} stroke="#333" strokeWidth={1.3} />
+        <line x1={sx(med)} y1={mid - boxH / 2} x2={sx(med)} y2={mid + boxH / 2} stroke="#c0392b" strokeWidth={2} />
+      </g>
+    );
+  });
+
+  const xTicks = niceTickValues(xRange[0], xRange[1], 6);
+  return (
+    <FigureCard title={spec.title} alt={spec.alt}>
+      <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} style={{ display: "block" }}>
+        <rect width={svgW} height={svgH} fill="#fff" />
+        {boxes}
+        <line x1={padL} y1={axisY} x2={svgW - padR} y2={axisY} stroke="#333" strokeWidth={1.5} />
+        {xTicks.map((v, i) => (
+          <g key={i}>
+            <line x1={sx(v)} y1={axisY} x2={sx(v)} y2={axisY + 5} stroke="#666" strokeWidth={1} />
+            <text x={sx(v)} y={axisY + 15} textAnchor="middle" fontSize={9} fill="#666">{formatTick(v)}</text>
+          </g>
+        ))}
+        {spec.xLabel && <text x={svgW / 2} y={svgH - 1} textAnchor="middle" fontSize={9} fill="#555">{spec.xLabel}</text>}
+      </svg>
+    </FigureCard>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // 4. DataTable
 // ---------------------------------------------------------------------------
 
 function DataTableRenderer({ spec }: { spec: DataTable }) {
   const { headers, rows, caption } = spec;
+  // Align a whole column right when every non-empty cell in it is numeric (so numbers
+  // stored as strings still align), rather than per-cell by JS type.
+  const colNumeric = headers.map((_, ci) => {
+    const cells = rows.map((r) => r[ci]).filter((c) => c != null && String(c).trim() !== "");
+    return cells.length > 0 && cells.every(isNumericCellValue);
+  });
   return (
     <FigureCard title={spec.title} alt={spec.alt}>
       <div style={{ fontFamily: "serif", fontSize: 13, color: "#111" }}>
@@ -1212,7 +1399,7 @@ function DataTableRenderer({ spec }: { spec: DataTable }) {
           <div
             style={{ marginBottom: 6, fontStyle: "italic", textAlign: "center", fontSize: 12 }}
           >
-            {caption}
+            <InlineMath text={caption} />
           </div>
         )}
         <table style={{ borderCollapse: "collapse", width: "100%", minWidth: 200 }}>
@@ -1230,7 +1417,7 @@ function DataTableRenderer({ spec }: { spec: DataTable }) {
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {h}
+                  <InlineMath text={String(h ?? "")} />
                 </th>
               ))}
             </tr>
@@ -1244,10 +1431,10 @@ function DataTableRenderer({ spec }: { spec: DataTable }) {
                     style={{
                       border: "1px solid #bbb",
                       padding: "4px 10px",
-                      textAlign: typeof cell === "number" ? "right" : "left",
+                      textAlign: colNumeric[ci] ? "right" : "left",
                     }}
                   >
-                    {cell}
+                    <InlineMath text={String(cell ?? "")} />
                   </td>
                 ))}
               </tr>

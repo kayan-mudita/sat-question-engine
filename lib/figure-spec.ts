@@ -11,6 +11,8 @@ export interface FunctionGraph {
   alt?: string;
   xRange: [number, number];
   yRange: [number, number];
+  xLabel?: string;
+  yLabel?: string;
   functions?: { expr: string; color?: string; label?: string }[]; // expr in x, mathjs syntax e.g. "x^2-2*x-3"
   points?: { x: number; y: number; label?: string; open?: boolean }[];
   segments?: { from: Pt; to: Pt; label?: string }[];
@@ -22,7 +24,8 @@ export interface FunctionGraph {
 export type PointConstruct =
   | { type: "midpoint"; a: PointRef; b: PointRef }
   | { type: "foot"; from: PointRef; onA: PointRef; onB: PointRef }        // perpendicular foot of `from` onto line onA–onB
-  | { type: "intersection"; a1: PointRef; a2: PointRef; b1: PointRef; b2: PointRef }; // where line a1a2 meets line b1b2
+  | { type: "intersection"; a1: PointRef; a2: PointRef; b1: PointRef; b2: PointRef } // where line a1a2 meets line b1b2
+  | { type: "onCircle"; center: PointRef; r: number; angleDeg: number };  // a point exactly on a circle at the given angle
 
 export interface GeometryFigure {
   kind: "geometry";
@@ -77,7 +80,11 @@ export type FigureSpec = FunctionGraph | GeometryFigure | DataPlot | DataTable |
 
 // Compact description injected into the generation prompt so the model can emit valid figures.
 export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders deterministically (do NOT describe figures in prose when one is needed — emit the structured figure). Choose one kind:
-- function_graph: { "kind":"function_graph", "xRange":[-10,10], "yRange":[-10,10], "functions":[{"expr":"x^2-2*x-3"}], "points":[{"x":1,"y":-4,"label":"vertex"}], "showGrid":true }  (expr uses x, mathjs syntax: ^, *, /, sqrt(), abs())
+- function_graph: { "kind":"function_graph", "xRange":[-10,10], "yRange":[-10,10], "xLabel":"Hours", "yLabel":"Cost", "functions":[{"expr":"x^2-2*x-3","label":"y=x^2-2x-3"}], "points":[{"x":1,"y":-4,"label":"vertex"}], "showGrid":true }  (expr uses x, mathjs syntax: ^, *, /, sqrt(), abs(); set xLabel/yLabel when the axes represent quantities)
+    FUNCTION_GRAPH RULES:
+    • Every "points" entry MUST lie on a plotted curve or be a real feature (intercept, vertex, intersection). For an intersection of two functions, SOLVE the system and emit the exact solution — verify y equals BOTH f(x) values. Never emit a point that isn't on a curve, and never emit stray/extra points.
+    • Keep every emitted point inside xRange/yRange (points outside are dropped). Choose ranges that include all features you reference.
+    • If the question asks the student to read the solution/intersection off the graph, the plotted intersection MUST equal the correct answer choice — pick equations whose intersection is a clean answer option. The figure must NOT reveal or contradict the answer.
 - geometry: { "kind":"geometry", "points":[{"id":"A","x":0,"y":0,"label":"A"},{"id":"B","x":4,"y":0,"label":"B"},{"id":"C","x":0,"y":3,"label":"C"}], "segments":[{"from":"A","to":"B","label":"14 in"},{"from":"B","to":"C"},{"from":"C","to":"A","label":"9 in"}], "angles":[{"at":"A","from":"B","to":"C","right":true}] }  (also: circles:[{"center":"O","r":5}], polygons, labels)
     GEOMETRY RULES (follow exactly — the app positions all labels for you):
     • Put a "points" entry ONLY for a real named vertex or a marked point (foot, center, intersection). Its "label" is a short name like "A", "O", "P". NEVER create a point just to hold a measurement — that scatters stray dots.
@@ -87,10 +94,16 @@ export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders d
         foot of V onto line P1P2:  {"id":"F","construct":{"type":"foot","from":"V","onA":"P1","onB":"P2"}}
         intersection of lines AB and CD:  {"id":"X","construct":{"type":"intersection","a1":"A","a2":"B","b1":"C","b2":"D"}}
         midpoint of A,B:  {"id":"M","construct":{"type":"midpoint","a":"A","b":"B"}}
+        a point ON a circle of center O, radius r, at angle θ°:  {"id":"P","construct":{"type":"onCircle","center":"O","r":5,"angleDeg":40}}  ← ALWAYS use this for points on a circle so they render exactly on it; never hand-type x/y for an on-circle point
       Then reference the id in segments/angles (e.g. altitude: draw V→F dashed, mark {at:"F","from":"P1","to":"V","right":true}). A constructed point needs no x/y.
     • Use clean coordinates for the base vertices; keep the whole figure in the first quadrant (positive x,y) with y-up.
 - data_plot: { "kind":"data_plot", "type":"scatter", "xLabel":"Time","yLabel":"Mass", "points":[{"x":1,"y":2}], "bestFit":true }  (type: scatter|line|bar|dot|histogram|box; single-series bar/histogram use "bars":[{"label":"A","value":5}]; dot/box use "values":[1,2,2,3])
-    GROUPED/MULTI-SERIES (e.g. a bar chart with a legend, or several lines): use "categories":["north","central","south"] plus "series":[{"name":"cereals","values":[30,37,36]},{"name":"root crops","values":[17,20,19]}] — one value per category, in order. Works for type "bar" (grouped bars + legend) and type "line" (multiple lines + legend).
+    GROUPED/MULTI-SERIES (e.g. a bar chart with a legend, or several lines): use "categories":["north","central","south"] plus "series":[{"name":"cereals","values":[30,37,36]},{"name":"root crops","values":[17,20,19]}] — one value per category, in order. Works for type "bar" (grouped bars + legend), type "line" (multiple lines), type "dot" (a stacked-dot row per series), and type "box" (a box per series) — use series for ANY comparison of two+ groups.
 - table: { "kind":"table", "headers":["","Yes","No","Total"], "rows":[["Male",12,8,20],["Total",20,15,35]], "caption":"Survey results" }  (use for two-way probability tables and data tables)
 - number_line: { "kind":"number_line", "min":-5, "max":5, "points":[{"x":2,"open":true}], "segments":[{"from":2,"to":5,"openFrom":true}] }
-Every figure also gets an "alt" string (text description for accessibility/print). Only include a figure when the item genuinely needs one (geometry, graphs, scatterplots, data displays, two-way tables). Keep coordinates clean.`;
+Every figure also gets an "alt" string (text description for accessibility/print). Only include a figure when the item genuinely needs one (geometry, graphs, scatterplots, data displays, two-way tables). Keep coordinates clean.
+GENERAL FIGURE RULES:
+- "alt" must be a clean, static description of what is drawn — NEVER include reasoning, self-corrections, or meta-commentary ("wait", "recalculated", "corrected figure").
+- A point stated to lie on a circle of center O and radius r must be emitted at O + r·(cos θ, sin θ) for its angle θ, so it renders exactly on the circle (do not approximate).
+- The figure must be consistent with the stem and must not reveal the answer: option/label values in the figure must match the stem's, and a table for a "which option satisfies…" item must not include a worked answer column.
+- Dimension each edge/quantity exactly once (either a segment label or a free label, not both).`;
