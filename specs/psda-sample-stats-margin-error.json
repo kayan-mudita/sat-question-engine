@@ -5,9 +5,10 @@
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 17,
+    "source_corpus_size": 18,
     "scope_guard": "Inference from random samples: point estimates scaled to populations, margin-of-error interval construction and interpretation, sample-size effects on margin of error, and representative-sample reasoning. No hypothesis tests, no confidence-level formulas, no standard-deviation computation.",
-    "item_code_prefix": "SSME"
+    "item_code_prefix": "SSME",
+    "corpus_note": "Verified against the released CB corpus for this subsection (18 items vision-transcribed 2026-07; count corrected from 17). Spec type weights match the corpus. NOTE: most items are DETERMINISTICALLY checkable — scale-up estimates (sample_rate x population) and MOE intervals [est +/- MOE] — but lib/mathverify.ts currently abstains (no $...$ equations to parse). A scale-up + MOE-interval verifier extension could auto-confirm keys here. A real-item exemplar bank now few-shots generation."
   },
   "difficulty": {
     "tier_bands": {

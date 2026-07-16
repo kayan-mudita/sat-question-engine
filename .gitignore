@@ -17,6 +17,7 @@ corpus/exemplars/raw/**/*.jpg
 # Throwaway transpile output + generation comparison artifacts
 scripts/ingest/.build/
 scripts/ingest/.build-prompt/
+scripts/ingest/.build-ex/
 corpus/exemplars/compare/
 
 # Dev-only figure audit helper — carries an embedded dev token, keep untracked

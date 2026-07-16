@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 11,
     "scope_guard": "Evaluating observational studies and experiments: generalization scope, causal vs. correlational claims, bias/sampling-method critique, and must-be-true conclusions. No computation required; all items are reading + reasoning over a described study context.",
-    "item_code_prefix": "ESC"
+    "item_code_prefix": "ESC",
+    "corpus_note": "Verified against the FULL released CB corpus for this subsection (11 items, all vision-transcribed 2026-07). The spec's type weights already match the corpus distribution (generalize-scope 5/11, bias-identification 3/11, must-be-true 2/11, appropriate-inference 1/11) — no re-authoring needed; a real-item exemplar bank (corpus/exemplars/transcribed/) now few-shots generation."
   },
   "difficulty": {
     "tier_bands": {
