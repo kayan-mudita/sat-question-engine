@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 import { loadSpecPack, type Item } from "@/lib/specpack";
 import { assemblePrompt } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
-import { verifyBatch } from "@/lib/verify";
+import { verifyBatch, sanitizeItem } from "@/lib/verify";
 import { randomizeAnswerKey } from "@/lib/answer-balance";
 import { addUsage, getUsage } from "@/lib/store";
 
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const raw = await generateJSON(system, user, 6000);
-    let items = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey);
+    let items = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey).map(sanitizeItem);
     items = await verifyBatch(items.slice(0, 1), sp);
     await addUsage(session.org, 1).catch(() => {});
     return Response.json({ item: items[0] });

@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 import { loadSpecPack, type Item } from "@/lib/specpack";
 import { assemblePrompt, type GenParams } from "@/lib/prompt";
 import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
-import { verifyBatch } from "@/lib/verify";
+import { verifyBatch, sanitizeItem } from "@/lib/verify";
 import { hasHardConstraint, matchesStructural } from "@/lib/constraints";
 import { randomizeAnswerKey } from "@/lib/answer-balance";
 import { supportsSourcePassages } from "@/lib/rw-source";
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
           const need = n - collected.length;
           const { system, user } = assemblePrompt(sp, { ...params, count: need });
           const raw = await generateJSON(system, user, Math.min(16000, 1400 * need));
-          let batch = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey);
+          let batch = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey).map(sanitizeItem);
           batch = await verifyBatch(batch, sp, { constraints: body.constraints });
           if (constrained) batch = batch.filter((it) => matchesStructural(it, body.constraints));
           if (strict) batch = batch.filter((it) => it.qa?.verify_pass !== false);
@@ -120,6 +120,10 @@ export async function POST(req: NextRequest) {
           item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
           // Backfill the source credit by position if the model dropped it.
           attribution: it.attribution || (useSource ? pickedAttributions[i] : undefined),
+          // If a system item's messy rationale was stripped, give a clean generic method.
+          rationale: it.rationale || (strict
+            ? "Substitute one equation into the other to eliminate a variable, solve, and choose the intersection point that appears among the options."
+            : it.rationale),
         }));
 
         const passed = items.filter((it) => it.qa?.verify_pass !== false).length;

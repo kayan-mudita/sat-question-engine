@@ -11,6 +11,18 @@ import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
 // common phrasing like "let's substitute".
 const COT_MARKERS = /\bwait\b|\b(re-?engineer\w*|recomput\w*|recalculat\w*|reorder\w*|suppress\w*|scratch)\b|not clean|on second thought|let me (use|try|reorder)/i;
 
+// Strip a leaked chain-of-thought rationale/alt rather than dropping the whole item: keep
+// the clean text before the first scratch-work marker, else blank it (rationale/alt are
+// optional; a correct question with no explanation beats a confusing one).
+export function sanitizeItem(item: Item): Item {
+  // Blank entirely if it contains scratch work — the pre-marker text may itself be a wrong
+  // intermediate, so a clean question with no explanation is safer than a confusing one.
+  const clean = (s?: string): string | undefined => (s && COT_MARKERS.test(s) ? undefined : s);
+  const rationale = clean(item.rationale);
+  const figure = item.figure?.alt ? { ...item.figure, alt: clean(item.figure.alt) } : item.figure;
+  return { ...item, rationale, figure };
+}
+
 // For a "graph of a system → which point is the solution?" item: the correct answer must be
 // an actual intersection of the two plotted functions. Returns a note if it isn't.
 function checkGraphedSolution(item: Item): string | null {
@@ -80,10 +92,9 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
 
   notes.push(...structuralViolations(item, opts.constraints));
 
-  // Rationale/alt must not contain the model's scratch work or self-corrections.
-  if (item.rationale && COT_MARKERS.test(item.rationale)) notes.push("rationale contains leaked chain-of-thought / working");
-  if (item.figure?.alt && COT_MARKERS.test(item.figure.alt)) notes.push("figure alt text contains leaked chain-of-thought");
-  // A graphed system's marked answer must actually be a solution.
+  // A graphed system's marked answer must actually be a solution — this is a hard failure
+  // (drop/regenerate). Leaked chain-of-thought in the rationale/alt is NOT a hard failure;
+  // it is stripped by sanitizeItem so a math-correct question isn't thrown away.
   const solNote = checkGraphedSolution(item);
   if (solNote) notes.push(solNote);
 
