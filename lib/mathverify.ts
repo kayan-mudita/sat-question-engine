@@ -65,17 +65,51 @@ function asFnOf(L: string, R: string, v: string): ((x: number) => number) | null
   return compileExpr(`(${L})-(${R})`.replace(new RegExp(`\\b${v}\\b`, "g"), "x"));
 }
 
+function keyNums(item: Item): number[] {
+  const keyText = item.format === "MC" ? item.options?.[item.key as "A" | "B" | "C" | "D"] : item.key;
+  return String(keyText ?? "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+}
+
+// Case 0: function evaluation — "f is defined by f(x) = EXPR … what is f(k)?" Evaluate EXPR
+// at x=k and confirm the keyed value. Returns null if this isn't a function-evaluation item.
+function verifyFunctionEval(item: Item, stem: string): string | null {
+  const spans = (stem.match(/\$[^$]*\$/g) ?? []).map((s) => s.replace(/\$/g, "").replace(/\s+/g, ""));
+  let fname = "", vName = "", exprLatex = "";
+  for (const s of spans) {
+    const m = s.match(/^([a-zA-Z])\(([a-zA-Z])\)=(.+)$/);
+    if (m && !m[3].includes("=")) { fname = m[1]; vName = m[2]; exprLatex = m[3]; break; }
+  }
+  if (!fname) return null;
+  // The asked evaluation f(number) somewhere in the stem (take the last, i.e. the question).
+  const evals = [...stem.replace(/\$/g, "").matchAll(new RegExp(`${fname}\\(\\s*(-?\\d+(?:\\.\\d+)?)\\s*\\)`, "g"))].map((m) => Number(m[1]));
+  if (!evals.length) return null;
+  const input = evals[evals.length - 1];
+  const js = latexToExpr(exprLatex);
+  if (!js) return null;
+  const g = compileExpr(js.replace(new RegExp(`\\b${vName}\\b`, "g"), "x"));
+  if (!g) return null;
+  const nums = keyNums(item);
+  if (nums.length !== 1) return null;
+  let val: number;
+  try { val = g(input); } catch { return null; }
+  if (!Number.isFinite(val)) return null;
+  return nearlyEqual(val, nums[0]) ? "" : `the keyed value does not equal ${fname}(${input}) from the given definition`;
+}
+
 // Returns a note if the keyed answer is DEFINITELY wrong, "" if it checks out, or null if
 // the item couldn't be verified (unparseable, multi-variable, non-numeric key, etc.).
 export function verifyMathAnswer(item: Item): string | null {
   const stem = item.stem ?? "";
+
+  const feval = verifyFunctionEval(item, stem);
+  if (feval !== null) return feval;
+
   const asksSolution = /\b(solution|satisfies|solve|possible value|root of)\b|value of \$/i.test(stem);
   if (!asksSolution) return null;
   const eqs = extractEquations(stem);
   if (!eqs.length) return null;
 
-  const keyText = item.format === "MC" ? item.options?.[item.key as "A" | "B" | "C" | "D"] : item.key;
-  const nums = String(keyText ?? "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  const nums = keyNums(item);
   if (!nums.length) return null;
 
   // Case 1: a system of two "y = f(x)" equations → the answer is an intersection.
