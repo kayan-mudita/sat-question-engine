@@ -18,7 +18,7 @@ import type {
   PointRef,
 } from "../figure-spec";
 import katex from "katex";
-import { compileExpr as compileMathExpr } from "../mathexpr";
+import { compileExpr as compileMathExpr, findIntersections } from "../mathexpr";
 
 // ---------------------------------------------------------------------------
 // Shared constants & helpers
@@ -364,6 +364,30 @@ function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
     </g>
   ));
 
+  // Computed intersections — mark the ACTUAL crossings of the plotted functions so a
+  // system's solution is always drawn exactly on both curves (not where the model guessed).
+  const interElems: React.ReactNode[] = [];
+  if (spec.markIntersections && functions.length >= 2) {
+    const compiled = functions.map((f) => compileMathExpr(f.expr)).filter(Boolean) as ((x: number) => number)[];
+    const seen: { x: number; y: number }[] = [];
+    for (let i = 0; i < compiled.length; i++) {
+      for (let j = i + 1; j < compiled.length; j++) {
+        for (const p of findIntersections(compiled[i], compiled[j], xRange[0], xRange[1])) {
+          if (p.y < yRange[0] || p.y > yRange[1]) continue;
+          if (seen.some((q) => Math.abs(q.x - p.x) < 1e-3 && Math.abs(q.y - p.y) < 1e-3)) continue;
+          seen.push(p);
+          const lbl = `(${Number(p.x.toFixed(2))}, ${Number(p.y.toFixed(2))})`;
+          interElems.push(
+            <g key={`int${i}_${j}_${seen.length}`}>
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={4} fill="#1a7abf" stroke="#1a7abf" strokeWidth={1.5} />
+              <text x={sx(p.x) + 6} y={sy(p.y) - 6} fontSize={10} fill="#333">{lbl}</text>
+            </g>
+          );
+        }
+      }
+    }
+  }
+
   // Points — skip any that fall outside the plotted range, so a stray/mis-emitted point
   // can't render clipped below or beside the plot box.
   const ptElems: React.ReactNode[] = points.map((pt, pi) => {
@@ -405,6 +429,7 @@ function FunctionGraphRenderer({ spec }: { spec: FunctionGraph }) {
         {curves}
         {segElems}
         {ptElems}
+        {interElems}
         {axisLabels}
       </svg>
     </FigureCard>

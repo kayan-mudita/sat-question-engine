@@ -11,9 +11,9 @@
   },
   "difficulty": {
     "tier_bands": {
-      "easy":   "p >= 0.70",
+      "easy": "p >= 0.70",
       "medium": "p 0.45-0.69",
-      "hard":   "p 0.20-0.44"
+      "hard": "p 0.20-0.44"
     },
     "levers": [
       {
@@ -229,16 +229,33 @@
       "A4": "Overcomplicated / miscalculation — believable arithmetic slip: wrong sign under radical, forgot the 4 in 4ac, dropped a constant, off-by-one on a root, doubled or halved a coefficient"
     },
     "per_tier_proportions": {
-      "easy":   { "A1": 24, "A2": 24, "A3": 28, "A4": 24 },
-      "medium": { "A1": 13, "A2": 15, "A3": 30, "A4": 42 },
-      "hard":   { "A1": 20, "A2": 20, "A3": 27, "A4": 33 }
+      "easy": {
+        "A1": 24,
+        "A2": 24,
+        "A3": 28,
+        "A4": 24
+      },
+      "medium": {
+        "A1": 13,
+        "A2": 15,
+        "A3": 30,
+        "A4": 42
+      },
+      "hard": {
+        "A1": 20,
+        "A2": 20,
+        "A3": 27,
+        "A4": 33
+      }
     },
     "design_implication": "A3 is the only archetype that scales difficulty because its target climbs the ladder: Easy A3 = report x^2 instead of x; Medium A3 = report the partner coordinate or the sum when product is asked; Hard A3 = report a value you fully and correctly computed that answers a slightly different question (e.g., xy=36 when xy=0 is the answer; x=6 when the embedded constant b=6 is the answer). A1+A2 catch procedural non-starters and should not appear as the near-miss in Hard items. A4 amplifies difficulty where there are multiple sign/coefficient decision points (quadratic formula, multi-constant literals) but adds plausibility, not difficulty, in one-step items. SPR removes options and forces full construction for the deepest Hard concepts."
   },
   "shells": [
     {
       "tag": "LIT",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "c1*V = U + c2*W (or contextual variant T=PQ, P=W/t, s=(3/2)p); c1,c2 distinct positive ints 2–30; positive-number framing; sometimes rational coefficient (3/2)",
       "stem_template": "The given equation relates the [positive] numbers V, U, and W. Which equation correctly expresses V in terms of U and W?",
       "key": "V = (U + c2*W) / c1",
@@ -250,7 +267,9 @@
     },
     {
       "tag": "INEQ",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "2k*x - 3k*y > k*m with GCD k; options divide through by k (key), flip direction, divide partially, or swap sides",
       "stem_template": "Which of the following inequalities is equivalent to the inequality above?",
       "key": "2x - 3y > m  (divide both sides by k, direction preserved since k>0)",
@@ -262,7 +281,10 @@
     },
     {
       "tag": "ISO",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "variant A: x^2=k, k perfect square, ask for negative root (MC) or positive root (SPR); variant B: (x+a)^2=k, ask for one possible value of x (suppress other root from options); variant C: |x-a|=b, SPR 'one possible value'; variant D: sqrt(x+a)=b, SPR",
       "stem_template": "Which of the following values of x satisfies the given equation? [MC] / What is the [positive/one possible] solution to the given equation? [SPR]",
       "key": "A: x = -sqrt(k) [MC]; x = sqrt(k) [SPR] | B: x = -a + sqrt(k) or -a - sqrt(k), suppress the other | C: a+b or a-b | D: b^2 - a",
@@ -274,19 +296,24 @@
     },
     {
       "tag": "SUB",
-      "formats": ["MC", "SPR"],
-      "params": "pick integer roots r1, r2 first; construct system y=x+b and y=x^2+dx+e (or y=x^2) whose substitution gives (x-r1)(x-r2)=0; suppress the other true root from MC options — replace with its sign-flip (A2) or an A4 near-miss; for xy variant: compute xy for both roots, pick one to ask about",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "params": "CONSTRUCT KEY-FIRST. 1) Choose two integer intersection x-values r1 (the intended answer) and r2, both in [-5,5]. 2) Choose a linear function y=m*x+b (small integers). 3) Build the quadratic to meet the line EXACTLY at x=r1 and x=r2: with a in {1,-1}, quadratic = line + a*(x-r1)*(x-r2), i.e. y = a*x^2 + (m - a*(r1+r2))*x + (b + a*r1*r2). Both curves pass through (r1, m*r1+b) and (r2, m*r2+b). 4) The answer is the value the stem asks for AT the intersection x=r1 (x, y=m*r1+b, or xy). Options are the correct value plus non-solution distractors (a nearby integer, a sign flip, the value at r2 when it differs). Do NOT write about suppressing options — just emit clean options and a 1-sentence rationale.",
       "stem_template": "If (x,y) is a solution to the system of equations above, which of the following is a possible value of x? [MC] / what is one possible value of x? [SPR] / what is the value of xy? [MC/SPR] / what is the y-coordinate of the intersection? / which ordered pair (x,y) is a solution?",
       "key": "r1 (or r2); xy at the surviving root; y at the surviving root",
       "distractors": {
-        "A2": "-r2 or -r1 (sign-flip of the suppressed other root)",
-        "A3": "x^2 value (=r1^2 or r2^2) when xy is asked; the x-coordinate when y is asked; xy at BOTH roots when only one is listed",
-        "A4": "r1 ± 1 or r2 ± 1 (off-by-one arithmetic slip)"
+        "AC": "a nearby integer that is not r1 (off-by-one or sign flip)",
+        "OC": "the value at the OTHER intersection r2 when the stem asks specifically about r1",
+        "PU": "a coordinate mix-up (x used where y is asked, or x^2 instead of xy)"
       }
     },
     {
       "tag": "RAT-LIT",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "formula V=U/(1-H) or p=a+b/n or u-3=6/(t-2); solve for the denominator-trapped variable; one extra manipulation beyond linear",
       "stem_template": "Which of the following correctly expresses [target variable] in terms of [others]?",
       "key": "H = 1 - U/V | n = b/(p-a) | t = 6/(u-3) + 2",
@@ -298,7 +325,10 @@
     },
     {
       "tag": "FACT",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "choose integer roots r1, r2 first (r2 > 0 if 'positive solution' asked); expand to ax^2+bx+c; may be three-factor product for product-of-solutions variant",
       "stem_template": "Which of the following is a solution to the given equation? [MC] / What is the positive solution to the given equation? [SPR] / What is the product of the solutions to the given equation? [MC]",
       "key": "r1 or r2 (the one listed or positive one); r1*r2*r3 for triple-factor product",
@@ -310,7 +340,9 @@
     },
     {
       "tag": "QF",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "non-factorable ax^2+bx+c=0; options are four variants of the quadratic formula with systematic errors in sign of b, sign under radical, or denominator",
       "stem_template": "What are the solutions to the given equation?",
       "key": "(-b ± sqrt(b^2 - 4ac)) / (2a)",
@@ -322,7 +354,10 @@
     },
     {
       "tag": "VIETA",
-      "formats": ["SPR", "MC"],
+      "formats": [
+        "SPR",
+        "MC"
+      ],
       "params": "ax^2+bx+c=0 with clean -b/a and c/a; or (x-h)^2=k for sum=2h; ensure SPR grid-ability",
       "stem_template": "What is the sum of the solutions to the given equation? [SPR] / What is the product of the solutions? [SPR]",
       "key": "sum = -b/a; product = c/a; or sum = 2h for vertex form",
@@ -334,7 +369,10 @@
     },
     {
       "tag": "DISC",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "variant A (one solution): ax^2+bx+c=0, find c -> c=b^2/(4a), SPR or MC; variant B (no real solutions): ax^2+bx=t, find t -> t < -b^2/(4a), MC options straddle threshold; variant C (more than one real solution): find b for disc>0, MC; variant D (count): (x-a)^2=-k, zero solutions, MC",
       "stem_template": "In the given equation, c is a constant. The equation has exactly one [real] solution. What is the value of c? [SPR/MC] / In the given equation, t is a constant. If the equation has no real solutions, which of the following could be the value of t? [MC] / How many distinct real solutions does the given equation have? [MC]",
       "key": "A: c=b^2/(4a) | B: any option < -b^2/(4a) | C: any b with b^2>4ac | D: Zero",
@@ -346,19 +384,24 @@
     },
     {
       "tag": "GRAPH",
-      "formats": ["MC"],
-      "params": "graph shows intersection of a parabola and a line (or absolute-value and a line); stem asks for solution (x,y) or count; intersection is at a clean lattice point or clearly readable coordinate",
+      "formats": [
+        "MC"
+      ],
+      "params": "CONSTRUCT KEY-FIRST (same as SUB): choose intersections r1 (answer) and r2; line y=m*x+b; parabola = line + a*(x-r1)*(x-r2) with a in {1,-1}. Emit figure {kind:function_graph, xRange/yRange containing both intersections with margin, showGrid:true, markIntersections:true, functions:[{expr:parabola},{expr:line}]} and DO NOT hand-place points — the app marks the true intersections. Ask for the solution at (r1, m*r1+b). The answer MUST equal that intersection.",
       "stem_template": "The graph of a system of a linear equation and a [quadratic/absolute value] equation is shown. What is the solution (x,y) to this system? / How many solutions does this system have?",
-      "key": "the intersection coordinate(s) readable from the graph",
+      "key": "the intersection (r1, m*r1+b) which the app marks exactly on both curves",
       "distractors": {
-        "A3": "partner coordinate swapped: (y,x) instead of (x,y); or x-intercept instead of intersection",
-        "A2": "sign of one coordinate flipped: (-x, y) or (x, -y)",
-        "A4": "nearby lattice point that is not on both curves"
+        "A3": "the OTHER intersection (r2,...) or a swapped/partner coordinate",
+        "A2": "a sign-flipped coordinate that is not on both curves",
+        "A4": "a nearby lattice point not on both curves"
       }
     },
     {
       "tag": "RAT",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "simple variant: k/(x+a)=x -> x^2+ax-k=0, take positive root (SPR); hard variant: A*x^2/(x^2-h^2) - B*x/(x+h) = C/(x-h) -> clear (x+h)(x-h), solve quadratic, reject x=±h as excluded values",
       "stem_template": "What is the [positive] solution to the given equation? [SPR/MC] / What value of x satisfies the given equation? [MC]",
       "key": "simple: positive root of x^2+ax-k=0 | hard: surviving root after domain exclusion",
@@ -370,7 +413,10 @@
     },
     {
       "tag": "RECOG",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "three sub-types: (1) k/x = m*x -> ask m*x^2 (= k, direct recognition, no solve); (2) ax^2+bx+c=0 with a|b and a|c -> ask x^2+(b/a)x (= -c/a, divide through by a); (3) 1/(x+a)^2 = k -> ask x+a (= ±1/sqrt(k))",
       "stem_template": "If [equation], what is the value of [transformed expression]?",
       "key": "(1) k directly; (2) -c/a; (3) ±1/sqrt(k) or the specific one asked",
@@ -382,7 +428,9 @@
     },
     {
       "tag": "EXTR",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "sqrt(a*x+b)+c=x+d; engineer one algebraic root to fail RHS>=0 check or original substitution check; surviving root is the key; present options as solution sets {n}",
       "stem_template": "What is the solution set of the equation above?",
       "key": "{surviving_root}  (e.g., {5})",
@@ -394,7 +442,9 @@
     },
     {
       "tag": "TAN",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "line L: m*y=k (rewrite as y=k/m); parabola P: y=a*x^2+b*x (or +c*x^2+d); set equal, rearrange to quadratic in x, set discriminant=0, solve for the embedded constant b or c; choose a,k,m so the constant is a clean integer or simple fraction; SPR preferred (Desmos-resistant because asks for constant, not coordinate)",
       "stem_template": "In the xy-plane, a line with equation [L] intersects a parabola with equation [P] at exactly one point. What is the value of [b or c]?",
       "key": "b = sqrt(4*a*(k/m)) or c = (b^2)/(4a) — pre-solved to clean integer",
@@ -406,7 +456,9 @@
     },
     {
       "tag": "VIETA-SYN",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "Q1: x^2+p*x+q=0 with roots r<s; Q2: x^2+P*x+Q=0 with roots t<u; both discriminants are rational multiples of the same surd so r+t, s+u are conjugates; Q3: x^2+B*x+c=0 has roots r+t and s+u; B=r+s+t+u (sum of all four, read from Q1+Q2 Vieta); c=(r+t)(s+u) (conjugate product collapses to integer via (A-B)(A+B)=A^2-B^2); verify numerically",
       "stem_template": "The solutions to [Q1] are r and s, where r < s. The solutions to [Q2] are t and u, where t < u. The solutions to [Q3], where c is a constant, are r+t and s+u. What is the value of c?",
       "key": "c = (r+t)(s+u) = A^2 - B^2 where A and B are the rational and surd parts",
@@ -414,7 +466,9 @@
     },
     {
       "tag": "ROOT-PRES",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "k*(x+a) = m*(x-h)*(x+a); factor out (x+a) to get (x+a)*(k - m*(x-h))=0; roots: x=-a and x=k/m+h; sum = -a + k/m + h; choose parameters so sum is a clean fraction",
       "stem_template": "What is the sum of the solutions to the given equation?",
       "key": "-a + (k/m + h)  = clean fraction (e.g., 31/3)",
@@ -422,7 +476,9 @@
     },
     {
       "tag": "TRIPLE-PROD",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "(3x+p)(5x^2-45)(2x^2-16x+6p)=0 or similar; root of linear factor: x=-p/3; symmetric-roots factor (e.g., 5x^2-45=0) contributes sum 0; third factor sum via Vieta = 16/2=8 (from 2x^2-16x+...); total sum = -p/3 + 0 + 8 = given_sum; solve for p>0; verify all roots real",
       "stem_template": "In the given equation, p is a positive constant. The sum of the solutions to the equation is [S]. What is the value of p?",
       "key": "p = 3*(8 - given_sum) or equivalent — verify p>0 and roots real",
@@ -586,19 +642,54 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. NES-001" },
-    { "field": "type_tag", "notes": "one of: LIT, SUB, ISO, DISC, FACT, GRAPH, RAT-LIT, RAT, QF, VIETA, TAN, RECOG, EXTR, INEQ, VIETA-SYN, ROOT-PRES, TRIPLE-PROD" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier", "notes": "Easy / Medium / Hard" },
-    { "field": "stimulus", "notes": "the given equation(s)/relation as plain text" },
-    { "field": "stem", "notes": "the question sentence" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC: letter A–D; SPR: the grid value (e.g., 9/4, -50, 94)" },
-    { "field": "spr_accepted_forms", "notes": "SPR only: all equivalent grid-able forms (e.g., '11 or -5')" },
-    { "field": "visual_spec", "notes": "GRAPH items only: curve equations, window, intersection coordinates; blank otherwise" }
+    {
+      "field": "item_id",
+      "notes": "e.g. NES-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "one of: LIT, SUB, ISO, DISC, FACT, GRAPH, RAT-LIT, RAT, QF, VIETA, TAN, RECOG, EXTR, INEQ, VIETA-SYN, ROOT-PRES, TRIPLE-PROD"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy / Medium / Hard"
+    },
+    {
+      "field": "stimulus",
+      "notes": "the given equation(s)/relation as plain text"
+    },
+    {
+      "field": "stem",
+      "notes": "the question sentence"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC: letter A–D; SPR: the grid value (e.g., 9/4, -50, 94)"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "SPR only: all equivalent grid-able forms (e.g., '11 or -5')"
+    },
+    {
+      "field": "visual_spec",
+      "notes": "GRAPH items only: curve equations, window, intersection coordinates; blank otherwise"
+    }
   ],
   "calibration": {
     "tier_distribution": {

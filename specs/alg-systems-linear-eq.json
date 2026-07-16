@@ -165,16 +165,34 @@
       "OC": "overcomplicated / arithmetic slip — wrong arithmetic in elimination step, drops a coefficient, or applies the wrong multiplier"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 10, "AC": 30, "OO": 35, "OC": 25 },
-      "medium": { "PU": 22, "AC": 20, "OO": 18, "OC": 40 },
-      "hard": { "PU": 30, "AC": 22, "OO": 10, "OC": 38 }
+      "easy": {
+        "PU": 10,
+        "AC": 30,
+        "OO": 35,
+        "OC": 25
+      },
+      "medium": {
+        "PU": 22,
+        "AC": 20,
+        "OO": 18,
+        "OC": 40
+      },
+      "hard": {
+        "PU": 30,
+        "AC": 22,
+        "OO": 10,
+        "OC": 38
+      }
     },
     "design_implication": "Easy items rely on OO (coordinate swap, wrong variable) and AC (reusing a number from the stem). Hard items concentrate PU: the student solves the system correctly but answers x when x+y is asked, or finds the slope-matching constant for no-solution but reports the intercept-matching constant for infinite solutions instead. AC at Hard = the other-condition value (no-sol asks for slope-match; AC is the intercept-match value). OC and arithmetic errors do not carry difficulty on their own."
   },
   "shells": [
     {
       "tag": "solve-substitute",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "system: y=mx+b, x=k (or y=k); integers preferred; key is integer or simple fraction; ensure key_y != k and key_x != b",
       "stem_template": "[eq1]\n[eq2]\nThe solution to the given system of equations is (x, y). What is the value of [x or y]?",
       "key": "substitute x=k into y=mx+b -> y=mk+b; or if y=k given, substitute into second eq",
@@ -187,7 +205,10 @@
     },
     {
       "tag": "word-setup",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two items A (price p_A, count n_A) and B (price p_B, count n_B); total count N=n_A+n_B, total cost C=p_A*n_A+p_B*n_B; integers; solution count is integer",
       "stem_template": "[Person/place] sells/buys [item A] at $[p_A] and [item B] at $[p_B]. [N] total [items] for $[C]. [Which system / How many [item A] / How much was spent on [item A]?]",
       "key": "n_A=(C - p_B*N)/(p_A - p_B); total_A = p_A * n_A",
@@ -200,7 +221,10 @@
     },
     {
       "tag": "no-solution",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "system: y=mx+b1 and y=cx+b2 (or ax+by=c1 and dx+ey=c2); c=m (parallel slopes); b1!=b2 (unequal intercepts); constant k replaces one coefficient",
       "stem_template": "[eq1]\n[eq2]\nIn the given system of equations, [k] is a constant. If the system has no solution, what is the value of [k]?",
       "key": "set slope of eq2 = slope of eq1 after rearranging -> k=m; verify intercepts differ",
@@ -213,7 +237,10 @@
     },
     {
       "tag": "solve-expression",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "system ax+by=c1, dx+ey=c2; integer solution (x*,y*); asked expression E = px*+qy* with p+q!=1 and E(x*,y*)!=x* and !=y*",
       "stem_template": "[eq1]\n[eq2]\nIf (x, y) is the solution to the given system of equations, what is the value of [E]?",
       "key": "solve system for (x*,y*); compute E=px*+qy*",
@@ -226,7 +253,10 @@
     },
     {
       "tag": "eliminate-and-solve",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "ax+by=c1, dx+ey=c2 in standard form; gcd(a,d) or gcd(b,e) gives clean multiplier; integer or simple-fraction solution",
       "stem_template": "[eq1]\n[eq2]\nThe solution to the given system of equations is (x, y). What is the value of [x or y or expression]?",
       "key": "multiply eq1 by k1 and eq2 by k2 so one variable cancels; solve; back-substitute",
@@ -239,7 +269,10 @@
     },
     {
       "tag": "infinite-solutions",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "system: eq1 is y=(p/q)x+b OR (a/g)x+(b/g)y=c/g; eq2 is y=mx+d or Ax+By=C with literal constant k in slope or intercept; for inf-sol: slope1==slope2 AND intercept1==intercept2",
       "stem_template": "[eq1]\n[eq2]\nIn the given system of equations, [k] is a constant. If the system has infinitely many solutions, what is the value of [k]?",
       "key": "eq2 must be a scalar multiple of eq1; set slope (and intercept if second literal present) equal -> k",
@@ -252,10 +285,12 @@
     },
     {
       "tag": "graph-read",
-      "formats": ["MC"],
-      "params": "two lines graphed in xy-plane with clean integer intersection (x*,y*); x* in [1,10], y* in [1,10]; lines have distinct slopes; figure described in stem",
+      "formats": [
+        "MC"
+      ],
+      "params": "CONSTRUCT KEY-FIRST so the graph is guaranteed correct. 1) Choose the solution S=(s,t) with small integers (s in [-4,6], t in [-6,10]). 2) Choose two DIFFERENT integer slopes m1,m2; line1 is y=m1*x+(t-m1*s) and line2 is y=m2*x+(t-m2*s) — both pass through S by construction. 3) Emit figure {kind:function_graph, xRange/yRange containing S with margin, showGrid:true, markIntersections:true, functions:[{expr:line1},{expr:line2}]} and DO NOT hand-place any point (the app marks the true intersection). The answer is S. Distractors are lattice points NOT on both lines.",
       "stem_template": "The graph of a system of linear equations is shown. What is the solution (x, y) to the system?",
-      "key": "(x*, y*) = intersection point visible on graph",
+      "key": "S=(s,t), where the two lines meet by construction; verify t=m1*s+(t-m1*s) and t=m2*s+(t-m2*s)",
       "distractors": {
         "OO": "(y*, x*) — coordinates swapped",
         "AC": "a point on one line but not the other (a y-intercept or x-intercept)",
@@ -265,7 +300,9 @@
     },
     {
       "tag": "model-system",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two-variable scenario (variables x,y); two constraints C1 and C2; four options differ by: correct, swapped roles, wrong coefficient assignment, conflated total",
       "stem_template": "[Context assigning roles to x and y]. Which of the following systems of equations represents this situation?",
       "key": "eq1: correct count/total constraint; eq2: correct value constraint",
@@ -278,7 +315,9 @@
     },
     {
       "tag": "intersection-count",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "system has same slope, different intercepts (no solution); or same slope, same intercept (infinite); or different slopes (one); ask number of intersection points",
       "stem_template": "At how many points do the graphs of [eq1] and [eq2] intersect in the xy-plane? / Which of the following systems of linear equations has no solution?",
       "key": "0 (parallel, no intersection) / 1 (intersecting) / infinitely many (coincident)",
@@ -291,7 +330,10 @@
     },
     {
       "tag": "literal-constant-point",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "system ax+by=C1, dx+ey=C2 with literal constant k in one equation; intersection point (q, y0) given (y0 known, q unknown); use y0 to find k, then optionally find k or q",
       "stem_template": "[eq1 with literal k]\n[eq2]\nIn the given system of equations, [k] is a constant. The graphs of these equations in the xy-plane intersect at the point ([q], [y0]). What is the value of [k or q]?",
       "key": "substitute y=y0 into both equations to get two expressions; solve the resulting single-variable system for k (and optionally for q)",
@@ -429,17 +471,42 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. SYSLE-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR value" },
-    { "field": "spr_accepted_forms" }
+    {
+      "field": "item_id",
+      "notes": "e.g. SYSLE-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR value"
+    },
+    {
+      "field": "spr_accepted_forms"
+    }
   ],
   "calibration": {
     "tier_distribution": {

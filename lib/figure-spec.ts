@@ -14,6 +14,10 @@ export interface FunctionGraph {
   xLabel?: string;
   yLabel?: string;
   functions?: { expr: string; color?: string; label?: string }[]; // expr in x, mathjs syntax e.g. "x^2-2*x-3"
+  // When true, the renderer computes the ACTUAL intersections of the plotted functions and
+  // marks them — so a system's solution point is always drawn exactly on both curves, not
+  // where the model guessed. Use this instead of hand-placing solution points.
+  markIntersections?: boolean;
   points?: { x: number; y: number; label?: string; open?: boolean }[];
   segments?: { from: Pt; to: Pt; label?: string }[];
   showGrid?: boolean;
@@ -91,7 +95,8 @@ export type FigureSpec = FunctionGraph | GeometryFigure | DataPlot | DataTable |
 export const FIGURE_SPEC_PROMPT = `A "figure" is a JSON object the app renders deterministically (do NOT describe figures in prose when one is needed — emit the structured figure). Choose one kind:
 - function_graph: { "kind":"function_graph", "xRange":[-10,10], "yRange":[-10,10], "xLabel":"Hours", "yLabel":"Cost", "functions":[{"expr":"x^2-2*x-3","label":"y=x^2-2x-3"}], "points":[{"x":1,"y":-4,"label":"vertex"}], "showGrid":true }  (expr uses x, mathjs syntax: ^, *, /, sqrt(), abs(); set xLabel/yLabel when the axes represent quantities)
     FUNCTION_GRAPH RULES:
-    • Every "points" entry MUST lie on a plotted curve or be a real feature (intercept, vertex, intersection). For an intersection of two functions, SOLVE the system and emit the exact solution — verify y equals BOTH f(x) values. Never emit a point that isn't on a curve, and never emit stray/extra points.
+    • For a SYSTEM (two functions), set "markIntersections":true and do NOT hand-place the solution point — the app computes and marks the true intersection exactly on both curves. Build the two functions key-first (choose the intersection, then make both functions pass through it) so the marked point equals the keyed answer.
+    • Any other "points" entry MUST lie on a plotted curve or be a real feature (intercept, vertex). Never emit a point that isn't on a curve, and never emit stray/extra points.
     • Keep every emitted point inside xRange/yRange (points outside are dropped). Choose ranges that include all features you reference.
     • If the question asks for the solution of a graphed SYSTEM, the correct answer choice MUST be an ACTUAL intersection of the two functions: solve f1(x)=f2(x), and make one intersection a clean point that IS the keyed option. Verify the keyed (x,y) satisfies BOTH equations before emitting. Do not invent a "solution" that isn't on both curves. Only plot points that are real intersections or intercepts; the distractor options are non-solutions but are NOT plotted as marked points.
 - geometry: { "kind":"geometry", "points":[{"id":"A","x":0,"y":0,"label":"A"},{"id":"B","x":4,"y":0,"label":"B"},{"id":"C","x":0,"y":3,"label":"C"}], "segments":[{"from":"A","to":"B","label":"14 in"},{"from":"B","to":"C"},{"from":"C","to":"A","label":"9 in"}], "angles":[{"at":"A","from":"B","to":"C","right":true}] }  (also: circles:[{"center":"O","r":5}], polygons, labels)
