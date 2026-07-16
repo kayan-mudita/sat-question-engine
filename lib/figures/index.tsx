@@ -18,6 +18,7 @@ import type {
   PointRef,
 } from "../figure-spec";
 import katex from "katex";
+import { compileExpr as compileMathExpr } from "../mathexpr";
 
 // ---------------------------------------------------------------------------
 // Shared constants & helpers
@@ -1612,37 +1613,6 @@ export function Figure({ spec }: { spec: FigureSpec }) {
 // ---------------------------------------------------------------------------
 // Pure math / utility helpers
 // ---------------------------------------------------------------------------
-
-/**
- * Compile a mathjs-style expression (using ^ for power) into a JS function.
- * Falls back gracefully: returns null if the expression is invalid.
- */
-function compileMathExpr(expr: string): ((x: number) => number) | null {
-  try {
-    const js = expr
-      .replace(/\^/g, "**")
-      .replace(/\bsqrt\b/g, "Math.sqrt")
-      .replace(/\babs\b/g, "Math.abs")
-      .replace(/\bsin\b/g, "Math.sin")
-      .replace(/\bcos\b/g, "Math.cos")
-      .replace(/\btan\b/g, "Math.tan")
-      .replace(/\bexp\b/g, "Math.exp")
-      .replace(/\blog\b/g, "Math.log")
-      .replace(/\bln\b/g, "Math.log")
-      .replace(/\bpi\b/gi, "Math.PI")
-      // Replace bare `e` only when it is a standalone token (not part of Math.exp etc.)
-      .replace(/(?<![A-Za-z0-9_.])e(?![A-Za-z0-9_.])/g, "Math.E");
-
-    // eslint-disable-next-line no-new-func
-    const fn = new Function("x", `"use strict"; return (${js});`) as (x: number) => number;
-    // Validate with a probe call
-    const probe = fn(1);
-    if (typeof probe !== "number") return null;
-    return fn;
-  } catch {
-    return null;
-  }
-}
 
 function niceStep(roughStep: number): number {
   if (roughStep <= 0) return 1;

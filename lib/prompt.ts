@@ -238,7 +238,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Spread item types per the weights above.`,
     ...constraintDirectives(sp, params),
     `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
-    `The "key" field must contain ONLY the answer: a single letter A–D for MC, or the final numeric value for SPR. NEVER put working, scratch computation, "recompute", or explanation in "key" — all reasoning goes in "rationale" (1-2 sentences). Do your working silently before emitting; emit only clean final fields.`,
+    `Do ALL working silently before you emit anything; every field must be a clean final value with NO scratch work. The "key" field is ONLY the answer (a letter A–D, or the numeric value for SPR). The "rationale" is a clean 1-2 sentence explanation — it must NOT contain step-by-step computation, alternative attempts, self-corrections, or words like "wait", "let me", "re-engineer", "reorder", "suppress". Never mention choosing/reordering answer positions. If you realize a value is wrong, fix it silently and emit only the corrected final item.`,
     `ANSWER-POSITION BALANCE (MC with numeric options): keep the four options in ascending order (SAT convention), but choose the distractors so the correct answer does NOT always sit at one end. Do not make all three distractors smaller than the key (which forces the answer to option D) or all larger (which forces option A) — pick error-path values that STRADDLE the correct answer, some below and some above it, so the key falls at a varied position. Distractors must still be genuine, plausible miscomputations, not arbitrary padding.`,
     ``,
     sp.meta.test === "Reading and Writing"

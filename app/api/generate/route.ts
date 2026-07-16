@@ -12,6 +12,10 @@ import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from 
 
 export const maxDuration = 60;
 
+// Subsections whose items are dropped-and-regenerated on any verification failure (not
+// just flagged) — graph-of-a-system questions where a wrong answer is worse than a retry.
+const STRICT_SUBSECTIONS = new Set(["alg-systems-linear-eq", "adv-nonlinear-eq-systems"]);
+
 // Per-request cap. The client loops to reach larger totals. One item per request keeps
 // each serverless invocation well under the platform's ~26s execution limit — a 2-item
 // hard-math chunk was still running 24-28s and getting killed mid-stream. Tunable via
@@ -91,7 +95,11 @@ export async function POST(req: NextRequest) {
         // shortfall, so the caller reliably gets n matching items instead of best-effort.
         // Cap sequential LLM calls per request so a constrained top-up can't run long
         // enough to hit the platform execution limit.
-        const MAX_ATTEMPTS = constrained ? 2 : 1;
+        // Subsections where an unverified item (e.g. a graphed "solution" that isn't a real
+        // intersection, or a rationale full of scratch work) is dropped and regenerated,
+        // rather than shown — these were producing mathematically wrong questions.
+        const strict = STRICT_SUBSECTIONS.has(subsection_id);
+        const MAX_ATTEMPTS = strict ? 3 : constrained ? 2 : 1;
         let collected: Item[] = [];
         for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
           const need = n - collected.length;
@@ -100,6 +108,7 @@ export async function POST(req: NextRequest) {
           let batch = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey);
           batch = await verifyBatch(batch, sp, { constraints: body.constraints });
           if (constrained) batch = batch.filter((it) => matchesStructural(it, body.constraints));
+          if (strict) batch = batch.filter((it) => it.qa?.verify_pass !== false);
           collected = collected.concat(batch);
         }
         // Renumber to a clean contiguous sequence (multiple attempts may collide on ids).

@@ -4,6 +4,35 @@ import type { Item, SpecPack } from "./specpack";
 import type { FigureSpec } from "./figure-spec";
 import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
+import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
+
+// Leaked chain-of-thought / scratch work that must never appear in a rationale or alt text.
+const COT_MARKERS = /\b(wait|let me|let's|re-?engineer|recompute|recalculat\w*|scratch|reorder|suppress|not clean|i'll use|hmm|actually,|on second thought)\b/i;
+
+// For a "graph of a system → which point is the solution?" item: the correct answer must be
+// an actual intersection of the two plotted functions. Returns a note if it isn't.
+function checkGraphedSolution(item: Item): string | null {
+  const fig = item.figure;
+  if (!fig || fig.kind !== "function_graph") return null;
+  const exprs = (fig.functions ?? []).map((f) => f.expr).filter(Boolean);
+  if (exprs.length < 2) return null;
+  const stem = (item.stem ?? "").toLowerCase();
+  if (!/solution|intersect/.test(stem) || !/system/.test(stem)) return null;
+  const keyText = item.format === "MC" ? item.options?.[item.key as "A" | "B" | "C" | "D"] : item.key;
+  const nums = String(keyText ?? "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  if (!nums.length) return null;
+
+  const fA = compileExpr(exprs[0]); const fB = compileExpr(exprs[1]);
+  if (!fA || !fB) return null;
+  const [xMin, xMax] = fig.xRange;
+  const inters = findIntersections(fA, fB, xMin - 2, xMax + 2);
+  if (!inters.length) return null; // can't verify (no intersection found in range)
+
+  const isSolution = nums.length >= 2
+    ? inters.some((p) => nearlyEqual(p.x, nums[0]) && nearlyEqual(p.y, nums[1]))
+    : inters.some((p) => nearlyEqual(p.x, nums[0]) || nearlyEqual(p.y, nums[0]));
+  return isSolution ? null : "the marked correct answer is not an actual solution of the graphed system";
+}
 
 // Collect every numeric value a data figure actually contains (bars, series, points,
 // raw values, numeric table cells) — used to check a data question's answer is faithful.
@@ -48,6 +77,13 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
   const notes: string[] = [];
 
   notes.push(...structuralViolations(item, opts.constraints));
+
+  // Rationale/alt must not contain the model's scratch work or self-corrections.
+  if (item.rationale && COT_MARKERS.test(item.rationale)) notes.push("rationale contains leaked chain-of-thought / working");
+  if (item.figure?.alt && COT_MARKERS.test(item.figure.alt)) notes.push("figure alt text contains leaked chain-of-thought");
+  // A graphed system's marked answer must actually be a solution.
+  const solNote = checkGraphedSolution(item);
+  if (solNote) notes.push(solNote);
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
   // contain exactly one matching marker (so it renders emphasized). Conversely, a stray
