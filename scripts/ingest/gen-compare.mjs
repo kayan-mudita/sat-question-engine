@@ -22,13 +22,14 @@ process.env.SAT_GEN_TIMEOUT_MS ||= "180000";
 const build = path.join(__dirname, ".build-prompt");
 fs.mkdirSync(build, { recursive: true });
 const tsc = path.join(root, "node_modules/.bin/tsc");
-const entry = ["lib/prompt.ts", "lib/anthropic.ts", "lib/specpack.ts"].map((f) => path.join(root, f)).join(" ");
+const entry = ["lib/prompt.ts", "lib/anthropic.ts", "lib/specpack.ts", "lib/verify.ts"].map((f) => path.join(root, f)).join(" ");
 execSync(`${tsc} ${entry} --outDir ${build} --module commonjs --target es2020 --moduleResolution node --skipLibCheck --esModuleInterop --rootDir ${path.join(root, "lib")}`,
   { stdio: "inherit" });
 
 const { assemblePrompt } = await import(path.join(build, "prompt.js"));
 const { loadSpecPack } = await import(path.join(build, "specpack.js"));
 const { generateJSON, extractJSONArray, GEN_MODEL } = await import(path.join(build, "anthropic.js"));
+const { sanitizeItem } = await import(path.join(build, "verify.js"));
 
 const specId = process.argv[2];
 const count = Number(process.argv[3] || 6);
@@ -39,7 +40,7 @@ async function run(useExemplars) {
   const { system, user } = assemblePrompt(sp, { count, use_exemplars: useExemplars });
   const t0 = Date.now();
   const raw = await generateJSON(system, user, 16000);
-  const items = extractJSONArray(raw);
+  const items = extractJSONArray(raw).map((it) => sanitizeItem(it)); // production applies sanitizeItem
   return { items, ms: Date.now() - t0, systemLen: system.length };
 }
 

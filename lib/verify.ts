@@ -21,7 +21,35 @@ export function sanitizeItem(item: Item): Item {
   const clean = (s?: string): string | undefined => (s && COT_MARKERS.test(s) ? undefined : s);
   const rationale = clean(item.rationale);
   const figure = item.figure?.alt ? { ...item.figure, alt: clean(item.figure.alt) } : item.figure;
-  return { ...item, rationale, figure };
+  const passage = sanitizePassageFrame(item.passage);
+  return { ...item, rationale, figure, passage };
+}
+
+// Words-in-Context (and any literary R&W item) uses an attribution frame like
+// "The following text is from a 1912 essay …". When we generate an ORIGINAL passage we tell
+// the model to use an author-less frame, but it often hedges by naming "a fictional author"
+// — honest, but it breaks the illusion of a real test item. Deterministically strip that tell
+// from the FIRST line only (the frame), so real passage prose is never touched.
+const CONSTRUCTION_ADJ = "fictional|invented|imaginary|hypothetical|fictitious|made-up|unnamed|anonymous";
+export function sanitizePassageFrame(passage?: string): string | undefined {
+  if (!passage) return passage;
+  const nl = passage.indexOf("\n");
+  const frame = nl === -1 ? passage : passage.slice(0, nl);
+  const rest = nl === -1 ? "" : passage.slice(nl);
+  if (!/^\s*The following (?:text|passage|is\b)/i.test(frame)) return passage; // only touch the attribution frame
+  let f = frame
+    // "… by a/an/the fictional author, …"  ->  drop the whole by-clause up to the next comma/period
+    .replace(new RegExp(`\\s+(?:written |composed |told |narrated )?by (?:a|an|the) (?:${CONSTRUCTION_ADJ})\\b[^.,;]*`, "gi"), "")
+    // any remaining "fictional"/"invented"/… adjective on the frame line
+    .replace(new RegExp(`\\b(?:${CONSTRUCTION_ADJ})\\s+`, "gi"), "")
+    // tidy artifacts: doubled spaces, orphaned " ," / " ." , "a" left before a vowel is acceptable
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,.;])/g, "$1")
+    .replace(/,\s*,/g, ",")
+    // "an" left stranded before a number after dropping the adjective (e.g. "an 1923") -> "a"
+    .replace(/\ban (?=\d)/g, "a ")
+    .trim();
+  return f + rest;
 }
 
 // For a "graph of a system → which point is the solution?" item: the correct answer must be
