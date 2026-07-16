@@ -6,8 +6,9 @@ import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
 import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
 
-// Leaked chain-of-thought / scratch work that must never appear in a rationale or alt text.
-const COT_MARKERS = /\b(wait|let me|let's|re-?engineer|recompute|recalculat\w*|scratch|reorder|suppress|not clean|i'll use|hmm|actually,|on second thought)\b/i;
+// Unambiguous leaked scratch work / self-correction that must never appear in a rationale
+// or alt text. Deliberately narrow to avoid flagging legitimate explanations.
+const COT_MARKERS = /\b(wait[,—-]|re-?engineer|recompute|recalculat\w*|reorder|suppress|not clean|on second thought|let me (use|try|reorder)|scratch work)\b/i;
 
 // For a "graph of a system → which point is the solution?" item: the correct answer must be
 // an actual intersection of the two plotted functions. Returns a note if it isn't.

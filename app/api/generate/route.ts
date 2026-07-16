@@ -98,8 +98,11 @@ export async function POST(req: NextRequest) {
         // Subsections where an unverified item (e.g. a graphed "solution" that isn't a real
         // intersection, or a rationale full of scratch work) is dropped and regenerated,
         // rather than shown — these were producing mathematically wrong questions.
+        // NOTE: strict does NOT increase attempts — stacking multiple slow LLM calls in one
+        // serverless request blows the execution limit. It only DROPS failed items here; the
+        // client re-requests to refill (each client request = one LLM call, under the limit).
         const strict = STRICT_SUBSECTIONS.has(subsection_id);
-        const MAX_ATTEMPTS = strict ? 3 : constrained ? 2 : 1;
+        const MAX_ATTEMPTS = constrained ? 2 : 1;
         let collected: Item[] = [];
         for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
           const need = n - collected.length;

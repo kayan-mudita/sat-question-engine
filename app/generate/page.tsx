@@ -168,15 +168,20 @@ export default function GeneratePage() {
     try {
       let remaining = count;
       let chunkIdx = 0;
-      while (remaining > 0) {
+      // Cap total requests: some subsections drop-and-regenerate invalid items server-side
+      // and return fewer than asked, so we re-request — but never loop unbounded.
+      let guard = 0;
+      const maxRequests = count * 4 + 6;
+      while (remaining > 0 && guard < maxRequests) {
         if (cancel) break;
+        guard += 1;
         const want = Math.min(CHUNK, remaining);
-        setProgress(`Generating ${all.length + 1}–${all.length + want} of ${count}…`);
+        setProgress(`Generating ${all.length + 1}–${Math.min(count, all.length + want)} of ${count}…`);
         // Vary the seed per chunk so different chunks foreground different topic domains.
         let res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101);
         // One automatic retry if the chunk timed out mid-stream — these are transient.
         if (res.retryable && !cancel) {
-          setProgress(`Retrying ${all.length + 1}–${all.length + want} of ${count}…`);
+          setProgress(`Retrying ${all.length + 1} of ${count}…`);
           res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101 + 7);
         }
         if (res.error) { if (!all.length) setErr(res.error); break; }
@@ -187,7 +192,8 @@ export default function GeneratePage() {
         all = [...all, ...res.items];
         setItems([...all]);
         if (res.shortfall) anyShortfall = true;
-        remaining -= want;
+        // Only count what actually came back, so a dropped (invalid) item is re-requested.
+        remaining -= res.items.length;
         chunkIdx += 1;
       }
       if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verify_pass !== false).length, total: all.length, subsection });
