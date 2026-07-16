@@ -2,6 +2,7 @@
 import type { SpecPack } from "./specpack";
 import { FIGURE_SPEC_PROMPT } from "./figure-spec";
 import type { GenConstraints } from "./constraints";
+import { exemplarBlock } from "./exemplars";
 
 export type { GenConstraints } from "./constraints";
 
@@ -17,6 +18,7 @@ export interface GenParams {
   diversity_seed?: number;  // R&W: rotates which topic domains are foregrounded per chunk so runs don't converge
   constraints?: GenConstraints; // attribute filters (e.g. "every item must have a figure")
   source_passages?: SourcePassage[]; // R&W: real public-domain texts to build items on (1 per item; pairs for cross-text)
+  use_exemplars?: boolean; // few-shot the generator with real CB items from the corpus (default true when a bank exists)
 }
 
 // A real public-domain passage (single text) or a themed pair (cross-text), with its credit line.
@@ -209,6 +211,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
       ? `- This is a VISUAL subsection. Emit a structured "figure" for every item that references a diagram, graph, table, or data display (most items here). Do NOT describe the figure in prose — emit the figure object.`
       : `- Emit a "figure" object ONLY when an item genuinely needs a diagram/graph/number line.`,
     FIGURE_SPEC_PROMPT,
+    params.use_exemplars === false ? "" : exemplarBlock(sp.meta.id),
     ``,
     `# SELF-CHECK each item before emitting`,
     ...sp.verification_rules.map((r) => `- (${r.applies_to}) ${r.check}`),

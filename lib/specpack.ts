@@ -14,7 +14,7 @@ export interface VerificationRule { id: string; applies_to: string; check: strin
 export interface SpecPack {
   meta: {
     id: string; subsection: string; domain: string; test: "Math" | "Reading and Writing";
-    version: string; source_corpus_size?: number; scope_guard?: string; item_code_prefix?: string;
+    version: string; source_corpus_size?: number; scope_guard?: string; item_code_prefix?: string; corpus_note?: string;
   };
   difficulty: {
     tier_bands: { easy: string; medium: string; hard: string };
@@ -29,7 +29,7 @@ export interface SpecPack {
     design_implication?: string;
   };
   shells: Shell[];
-  fidelity: { mc_spr_ratio: string; difficulty_mix: string; spr_placement?: string; constraints?: string[]; default_blueprint?: string; };
+  fidelity: { mc_spr_ratio: string; difficulty_mix: string; spr_placement?: string; constraints?: string[]; passage_source_policy?: string[]; default_blueprint?: string; };
   phrasing_library: string[];
   skill_boundary_policy?: string[];
   avoid_list?: string[];

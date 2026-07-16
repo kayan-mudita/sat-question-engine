@@ -1,0 +1,101 @@
+{
+  "spec_id": "alg-linear-eq-one-var",
+  "results": [
+    {
+      "cb_id": "097e10f5",
+      "type": "solve-linear",
+      "human_key": "A",
+      "derived_key": "A",
+      "status": "CONFIRMED",
+      "method": "mathverify"
+    },
+    {
+      "cb_id": "6ac23de7",
+      "type": "solve-linear-fraction-coeff",
+      "human_key": "A",
+      "derived_key": "A",
+      "status": "CONFIRMED",
+      "method": "mathverify"
+    },
+    {
+      "cb_id": "7392dfc1",
+      "type": "equivalent-equation",
+      "human_key": "D",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "93954cfa",
+      "type": "word-to-expression",
+      "human_key": "A",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "550b352c",
+      "type": "number-of-solutions",
+      "human_key": "B",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "d9d83c02",
+      "type": "solve-linear-distribute",
+      "human_key": "D",
+      "derived_key": "D",
+      "status": "CONFIRMED",
+      "method": "mathverify"
+    },
+    {
+      "cb_id": "46f68129",
+      "type": "word-to-equation-solve",
+      "human_key": "B",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "7a5a74a6",
+      "type": "solve-then-evaluate",
+      "human_key": "B",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "12ee1edc",
+      "type": "no-solution-constant",
+      "human_key": "A",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "ce314070",
+      "type": "solve-then-evaluate-linear-combo",
+      "human_key": "D",
+      "derived_key": "D",
+      "status": "CONFIRMED",
+      "method": "mathverify"
+    },
+    {
+      "cb_id": "2937ef4f",
+      "type": "word-to-rate-solve",
+      "human_key": "D",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    },
+    {
+      "cb_id": "0cb57740",
+      "type": "word-to-equation-model",
+      "human_key": "B",
+      "derived_key": [],
+      "status": "ABSTAIN",
+      "method": "unverified (verifier abstains)"
+    }
+  ]
+}

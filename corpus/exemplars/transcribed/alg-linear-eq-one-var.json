@@ -1,0 +1,104 @@
+{
+  "subsection": "Linear Equations in One Variable",
+  "spec_id": "alg-linear-eq-one-var",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "key filled by human-vision, then independently confirmed/derived by lib/mathverify.ts where parseable (see key_method)",
+  "items": [
+    {
+      "cb_id": "097e10f5",
+      "item_type": "solve-linear",
+      "tier_est": "Easy",
+      "stem": "What value of $p$ satisfies the equation $5p+180=250$?",
+      "options": { "A": "14", "B": "65", "C": "86", "D": "250" },
+      "key": "A"
+    },
+    {
+      "cb_id": "6ac23de7",
+      "item_type": "solve-linear-fraction-coeff",
+      "tier_est": "Easy",
+      "stem": "$\\frac{4x}{5}=20$\n\nIn the equation above, what is the value of $x$?",
+      "options": { "A": "25", "B": "24", "C": "16", "D": "15" },
+      "key": "A"
+    },
+    {
+      "cb_id": "7392dfc1",
+      "item_type": "equivalent-equation",
+      "tier_est": "Medium",
+      "stem": "Which of the following is equivalent to $4x+6=12$?",
+      "options": { "A": "$2x+4=6$", "B": "$x+3=3$", "C": "$3x+2=4$", "D": "$2x+3=6$" },
+      "key": "D"
+    },
+    {
+      "cb_id": "93954cfa",
+      "item_type": "word-to-expression",
+      "tier_est": "Easy",
+      "stem": "One pound of grapes costs $2. At this rate, how many dollars will $c$ pounds of grapes cost?",
+      "options": { "A": "$2c$", "B": "$2+c$", "C": "$\\frac{2}{c}$", "D": "$\\frac{c}{2}$" },
+      "key": "A"
+    },
+    {
+      "cb_id": "550b352c",
+      "item_type": "number-of-solutions",
+      "tier_est": "Easy",
+      "stem": "$10=2x+4$\n\nHow many solutions exist to the equation shown above?",
+      "options": { "A": "None", "B": "Exactly 1", "C": "Exactly 3", "D": "Infinitely many" },
+      "key": "B"
+    },
+    {
+      "cb_id": "d9d83c02",
+      "item_type": "solve-linear-distribute",
+      "tier_est": "Medium",
+      "stem": "For what value of $w$ does $w-10=2(w+5)$?",
+      "options": { "A": "5", "B": "0", "C": "-15", "D": "-20" },
+      "key": "D"
+    },
+    {
+      "cb_id": "46f68129",
+      "item_type": "word-to-equation-solve",
+      "tier_est": "Medium",
+      "stem": "A librarian has 43 books to distribute to a group of children. If he gives each child 2 books, he will have 7 books left over. How many children are in the group?",
+      "options": { "A": "15", "B": "18", "C": "25", "D": "29" },
+      "key": "B"
+    },
+    {
+      "cb_id": "7a5a74a6",
+      "item_type": "solve-then-evaluate",
+      "tier_est": "Hard",
+      "stem": "$3(2x-6)-11=4(x-3)+6$\n\nIf $x$ is the solution to the equation above, what is the value of $x-3$?",
+      "options": { "A": "$\\frac{23}{2}$", "B": "$\\frac{17}{2}$", "C": "$\\frac{15}{2}$", "D": "$-\\frac{15}{2}$" },
+      "key": "B"
+    },
+    {
+      "cb_id": "12ee1edc",
+      "item_type": "no-solution-constant",
+      "tier_est": "Hard",
+      "stem": "$(b-2)x=8$\n\nIn the given equation, $b$ is a constant. If the equation has no solution, what is the value of $b$?",
+      "options": { "A": "2", "B": "4", "C": "6", "D": "10" },
+      "key": "A"
+    },
+    {
+      "cb_id": "ce314070",
+      "item_type": "solve-then-evaluate-linear-combo",
+      "tier_est": "Medium",
+      "stem": "If $4x-\\frac{1}{2}=-5$, what is the value of $8x-1$?",
+      "options": { "A": "2", "B": "$-\\frac{9}{8}$", "C": "$-\\frac{5}{2}$", "D": "-10" },
+      "key": "D"
+    },
+    {
+      "cb_id": "2937ef4f",
+      "item_type": "word-to-rate-solve",
+      "tier_est": "Hard",
+      "stem": "Hector used a tool called an auger to remove corn from a storage bin at a constant rate. The bin contained 24,000 bushels of corn when Hector began to use the auger. After 5 hours of using the auger, 19,350 bushels of corn remained in the bin. If the auger continues to remove corn at this rate, what is the total number of hours Hector will have been using the auger when 12,840 bushels of corn remain in the bin?",
+      "options": { "A": "3", "B": "7", "C": "8", "D": "12" },
+      "key": "D"
+    },
+    {
+      "cb_id": "0cb57740",
+      "item_type": "word-to-equation-model",
+      "tier_est": "Medium",
+      "stem": "Each side of a 30-sided polygon has one of three lengths. The number of sides with length 8 centimeters (cm) is 5 times the number of sides $n$ with length 3 cm. There are 6 sides with length 4 cm. Which equation must be true for the value of $n$?",
+      "options": { "A": "$5n+6=30$", "B": "$6n+6=30$", "C": "$8n+3n+4n=30$", "D": "$8(5n)+3n+4(6)=30$" },
+      "key": "B"
+    }
+  ]
+}

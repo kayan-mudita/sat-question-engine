@@ -1,0 +1,526 @@
+{
+  "subsection": "alg-linear-eq-one-var",
+  "count": 65,
+  "items": [
+    {
+      "cb_id": "097e10f5",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 0,
+      "width": 1836,
+      "height": 383,
+      "image": "097e10f5.jpg"
+    },
+    {
+      "cb_id": "997bec28",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 0,
+      "width": 1836,
+      "height": 150,
+      "image": "997bec28.jpg"
+    },
+    {
+      "cb_id": "6ac23de7",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 0,
+      "width": 1836,
+      "height": 522,
+      "image": "6ac23de7.jpg"
+    },
+    {
+      "cb_id": "7392dfc1",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 0,
+      "width": 1836,
+      "height": 491,
+      "image": "7392dfc1.jpg"
+    },
+    {
+      "cb_id": "93954cfa",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 1,
+      "width": 1836,
+      "height": 533,
+      "image": "93954cfa.jpg"
+    },
+    {
+      "cb_id": "3d04de9c",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 1,
+      "width": 1836,
+      "height": 427,
+      "image": "3d04de9c.jpg"
+    },
+    {
+      "cb_id": "60f71697",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 1,
+      "width": 1836,
+      "height": 429,
+      "image": "60f71697.jpg"
+    },
+    {
+      "cb_id": "550b352c",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 1,
+      "width": 1836,
+      "height": 492,
+      "image": "550b352c.jpg"
+    },
+    {
+      "cb_id": "ed18c4f7",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 2,
+      "width": 1836,
+      "height": 476,
+      "image": "ed18c4f7.jpg"
+    },
+    {
+      "cb_id": "12255364",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 2,
+      "width": 1836,
+      "height": 473,
+      "image": "12255364.jpg"
+    },
+    {
+      "cb_id": "d9d83c02",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 2,
+      "width": 1836,
+      "height": 571,
+      "image": "d9d83c02.jpg"
+    },
+    {
+      "cb_id": "7a987ae4",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 2,
+      "width": 1836,
+      "height": 492,
+      "image": "7a987ae4.jpg"
+    },
+    {
+      "cb_id": "9ff10b3b",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 3,
+      "width": 1836,
+      "height": 647,
+      "image": "9ff10b3b.jpg"
+    },
+    {
+      "cb_id": "4e77195b",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 3,
+      "width": 1836,
+      "height": 105,
+      "image": "4e77195b.jpg"
+    },
+    {
+      "cb_id": "4f7981a0",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 3,
+      "width": 1836,
+      "height": 164,
+      "image": "4f7981a0.jpg"
+    },
+    {
+      "cb_id": "46f68129",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 3,
+      "width": 1836,
+      "height": 472,
+      "image": "46f68129.jpg"
+    },
+    {
+      "cb_id": "e53870b6",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 3,
+      "width": 1836,
+      "height": 209,
+      "image": "e53870b6.jpg"
+    },
+    {
+      "cb_id": "70774aa4",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 4,
+      "width": 1836,
+      "height": 384,
+      "image": "70774aa4.jpg"
+    },
+    {
+      "cb_id": "a9c04a21",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 4,
+      "width": 1836,
+      "height": 443,
+      "image": "a9c04a21.jpg"
+    },
+    {
+      "cb_id": "590f2187",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 4,
+      "width": 1836,
+      "height": 425,
+      "image": "590f2187.jpg"
+    },
+    {
+      "cb_id": "59afe8db",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 4,
+      "width": 1836,
+      "height": 425,
+      "image": "59afe8db.jpg"
+    },
+    {
+      "cb_id": "c7d7980e",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 4,
+      "width": 1836,
+      "height": 115,
+      "image": "c7d7980e.jpg"
+    },
+    {
+      "cb_id": "40ba6288",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 424,
+      "image": "40ba6288.jpg"
+    },
+    {
+      "cb_id": "87071893",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 150,
+      "image": "87071893.jpg"
+    },
+    {
+      "cb_id": "3c4ce699",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 105,
+      "image": "3c4ce699.jpg"
+    },
+    {
+      "cb_id": "4de87c9a",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 386,
+      "image": "4de87c9a.jpg"
+    },
+    {
+      "cb_id": "8339793c",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 195,
+      "image": "8339793c.jpg"
+    },
+    {
+      "cb_id": "2f0a43b2",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 5,
+      "width": 1836,
+      "height": 113,
+      "image": "2f0a43b2.jpg"
+    },
+    {
+      "cb_id": "4f8bd093",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 6,
+      "width": 1836,
+      "height": 406,
+      "image": "4f8bd093.jpg"
+    },
+    {
+      "cb_id": "9b886541",
+      "source_pdf": "Linear Equations in One Variable 1",
+      "page": 6,
+      "width": 1836,
+      "height": 406,
+      "image": "9b886541.jpg"
+    },
+    {
+      "cb_id": "7a5a74a6",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 0,
+      "width": 1836,
+      "height": 768,
+      "image": "7a5a74a6.jpg"
+    },
+    {
+      "cb_id": "aa85b138",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 0,
+      "width": 1836,
+      "height": 583,
+      "image": "aa85b138.jpg"
+    },
+    {
+      "cb_id": "15daa8d6",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 0,
+      "width": 1836,
+      "height": 150,
+      "image": "15daa8d6.jpg"
+    },
+    {
+      "cb_id": "12ee1edc",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 0,
+      "width": 1836,
+      "height": 486,
+      "image": "12ee1edc.jpg"
+    },
+    {
+      "cb_id": "70e29454",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 1,
+      "width": 1836,
+      "height": 536,
+      "image": "70e29454.jpg"
+    },
+    {
+      "cb_id": "f09097b1",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 1,
+      "width": 1836,
+      "height": 374,
+      "image": "f09097b1.jpg"
+    },
+    {
+      "cb_id": "4f669597",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 1,
+      "width": 1836,
+      "height": 210,
+      "image": "4f669597.jpg"
+    },
+    {
+      "cb_id": "ce314070",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 1,
+      "width": 1836,
+      "height": 604,
+      "image": "ce314070.jpg"
+    },
+    {
+      "cb_id": "36ab4122",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "36ab4122.jpg"
+    },
+    {
+      "cb_id": "5ad9eff0",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 2,
+      "width": 1836,
+      "height": 522,
+      "image": "5ad9eff0.jpg"
+    },
+    {
+      "cb_id": "45bba652",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 2,
+      "width": 1836,
+      "height": 458,
+      "image": "45bba652.jpg"
+    },
+    {
+      "cb_id": "eafdbbbd",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 2,
+      "width": 1836,
+      "height": 431,
+      "image": "eafdbbbd.jpg"
+    },
+    {
+      "cb_id": "8c515062",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 3,
+      "width": 1836,
+      "height": 428,
+      "image": "8c515062.jpg"
+    },
+    {
+      "cb_id": "ce6b52d8",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 3,
+      "width": 1836,
+      "height": 107,
+      "image": "ce6b52d8.jpg"
+    },
+    {
+      "cb_id": "620abf36",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 3,
+      "width": 1836,
+      "height": 384,
+      "image": "620abf36.jpg"
+    },
+    {
+      "cb_id": "76f29fa5",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 3,
+      "width": 1836,
+      "height": 508,
+      "image": "76f29fa5.jpg"
+    },
+    {
+      "cb_id": "feb78194",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 3,
+      "width": 1836,
+      "height": 202,
+      "image": "feb78194.jpg"
+    },
+    {
+      "cb_id": "018a2704",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 4,
+      "width": 1836,
+      "height": 406,
+      "image": "018a2704.jpg"
+    },
+    {
+      "cb_id": "9d4270fe",
+      "source_pdf": "Linear Equations in One Variable 2",
+      "page": 4,
+      "width": 1836,
+      "height": 623,
+      "image": "9d4270fe.jpg"
+    },
+    {
+      "cb_id": "2937ef4f",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 0,
+      "width": 1836,
+      "height": 607,
+      "image": "2937ef4f.jpg"
+    },
+    {
+      "cb_id": "b7e6394d",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 0,
+      "width": 1836,
+      "height": 738,
+      "image": "b7e6394d.jpg"
+    },
+    {
+      "cb_id": "e6cb2402",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 0,
+      "width": 1836,
+      "height": 153,
+      "image": "e6cb2402.jpg"
+    },
+    {
+      "cb_id": "ae2287e2",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 1,
+      "width": 1836,
+      "height": 701,
+      "image": "ae2287e2.jpg"
+    },
+    {
+      "cb_id": "771bd0ca",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 1,
+      "width": 1836,
+      "height": 151,
+      "image": "771bd0ca.jpg"
+    },
+    {
+      "cb_id": "90095507",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 2,
+      "width": 1836,
+      "height": 1583,
+      "image": "90095507.jpg"
+    },
+    {
+      "cb_id": "0cb57740",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 2,
+      "width": 1836,
+      "height": 480,
+      "image": "0cb57740.jpg"
+    },
+    {
+      "cb_id": "aee9fd2d",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 3,
+      "width": 1836,
+      "height": 385,
+      "image": "aee9fd2d.jpg"
+    },
+    {
+      "cb_id": "3f8a701b",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 3,
+      "width": 1836,
+      "height": 661,
+      "image": "3f8a701b.jpg"
+    },
+    {
+      "cb_id": "628300a9",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 3,
+      "width": 1836,
+      "height": 701,
+      "image": "628300a9.jpg"
+    },
+    {
+      "cb_id": "38bf4e04",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 4,
+      "width": 1836,
+      "height": 517,
+      "image": "38bf4e04.jpg"
+    },
+    {
+      "cb_id": "25e1cfed",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 4,
+      "width": 1836,
+      "height": 382,
+      "image": "25e1cfed.jpg"
+    },
+    {
+      "cb_id": "f5ff91b2",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 4,
+      "width": 1836,
+      "height": 407,
+      "image": "f5ff91b2.jpg"
+    },
+    {
+      "cb_id": "429fb7c0",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 4,
+      "width": 1836,
+      "height": 107,
+      "image": "429fb7c0.jpg"
+    },
+    {
+      "cb_id": "f14484a5",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 5,
+      "width": 1836,
+      "height": 623,
+      "image": "f14484a5.jpg"
+    },
+    {
+      "cb_id": "ac472881",
+      "source_pdf": "Linear Equations in One Variable 3",
+      "page": 5,
+      "width": 1836,
+      "height": 153,
+      "image": "ac472881.jpg"
+    }
+  ]
+}

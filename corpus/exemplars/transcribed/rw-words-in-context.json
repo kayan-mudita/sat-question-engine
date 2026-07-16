@@ -1,0 +1,136 @@
+{
+  "subsection": "Words in Context",
+  "spec_id": "rw-words-in-context",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "R&W has no deterministic verifier; key is human-vision best answer. Passages reproduce the real CB item verbatim and are used ONLY as structural/style exemplars, NOT copied into generated output.",
+  "item_types_observed": {
+    "meaning-in-context": "Real literary text (fiction/poetry), one word underlined; stem 'As used in the text, what does the word \"X\" most nearly mean?'; four single-word or short synonyms.",
+    "completion": "Informational passage (often a mini-biography or science blurb) with a ______ blank; stem 'Which choice completes the text with the most logical and precise word or phrase?'; four word/phrase options."
+  },
+  "items": [
+    {
+      "cb_id": "45a109a3",
+      "item_type": "meaning-in-context",
+      "tier_est": "Medium",
+      "passage": "The following text is from Bram Stoker's 1897 novel Dracula. The narrator is being driven in a carriage through a remote region at night.\n\nThe baying of the wolves sounded nearer and nearer, as though they were closing round on us from every side. I grew dreadfully afraid, and the horses shared my fear. The driver, however, was not in the least [U]disturbed[/U]; he kept turning his head to left and right, but I could not see anything through the darkness.",
+      "stem": "As used in the text, what does the word \"disturbed\" most nearly mean?",
+      "options": { "A": "Disorganized", "B": "Alarmed", "C": "Offended", "D": "Interrupted" },
+      "key": "B",
+      "source_credit": "Bram Stoker, Dracula (1897)"
+    },
+    {
+      "cb_id": "0f040c50",
+      "item_type": "meaning-in-context",
+      "tier_est": "Medium",
+      "passage": "The following text is from Yann Martel's 2001 novel Life of Pi. The narrator's family owned a zoo when he was a child.\n\nIt was a huge zoo, [U]spread[/U] over numberless acres, big enough to require a train to explore it, though it seemed to get smaller as I grew older, train included.",
+      "stem": "As used in the text, what does the word \"spread\" most nearly mean?",
+      "options": { "A": "Hidden", "B": "Discussed", "C": "Extended", "D": "Coated" },
+      "key": "C",
+      "source_credit": "Yann Martel, Life of Pi (2001)"
+    },
+    {
+      "cb_id": "9ccf463e",
+      "item_type": "meaning-in-context",
+      "tier_est": "Hard",
+      "passage": "The following text is from Nella Larsen's 1928 novel Quicksand.\n\nThe trees in their spring beauty sent through her restive mind a sharp thrill of pleasure. Seductive, charming, and [U]beckoning[/U] as cities were, they had not this easy unhuman loveliness.",
+      "stem": "As used in the text, what does the word \"beckoning\" most nearly mean?",
+      "options": { "A": "Demanding", "B": "Signaling", "C": "Inviting", "D": "Shifting" },
+      "key": "C",
+      "source_credit": "Nella Larsen, Quicksand (1928)"
+    },
+    {
+      "cb_id": "4480fae9",
+      "item_type": "meaning-in-context",
+      "tier_est": "Hard",
+      "passage": "The following text is adapted from Sui Sin Far's 1912 short story \"Mrs. Spring Fragrance.\" Mr. and Mrs. Spring Fragrance immigrated to the United States from China.\n\nMrs. Spring Fragrance was unaware that Mr. Spring Fragrance, tired with the day's business, had thrown himself down on the bamboo settee on the veranda, and that although his eyes were engaged in scanning the pages of the Chinese World, his ears could not help [U]receiving[/U] the words which were borne to him through the open window.",
+      "stem": "As used in the text, what does the word \"receiving\" most nearly mean?",
+      "options": { "A": "Denying", "B": "Entering", "C": "Carrying", "D": "Hearing" },
+      "key": "D",
+      "source_credit": "Sui Sin Far, \"Mrs. Spring Fragrance\" (1912)"
+    },
+    {
+      "cb_id": "9671d61d",
+      "item_type": "meaning-in-context",
+      "tier_est": "Hard",
+      "passage": "The following text is from Claude McKay's 1922 poem \"Morning Joy.\" The speaker is looking out a window and observing a wold, or large area of land.\n\nAt night the wide and level stretch of wold,\nWhich at high noon had basked in quiet gold,\nFar as the eye could see was ghostly white;\nDark was the night save for the snow's weird light.\n\nI [U]drew[/U] the shades far down, crept into bed;\nHearing the cold wind moaning overhead\nThrough the sad pines, my soul, catching its pain,\nWent sorrowing with it across the plain.",
+      "stem": "As used in the text, what does the word \"drew\" most nearly mean?",
+      "options": { "A": "Pulled", "B": "Drained", "C": "Inspired", "D": "Sketched" },
+      "key": "A",
+      "source_credit": "Claude McKay, \"Morning Joy\" (1922)"
+    },
+    {
+      "cb_id": "d4a8f7cb",
+      "item_type": "completion",
+      "tier_est": "Medium",
+      "passage": "Dance choreographer Jawole Willa Jo Zollar aims to give people the opportunity to be ______ her creative process. For example, live performances of her dance HairStories, which debuted in 2001, featured videos of people across the United States talking about their hair and audience members sharing pictures of their interesting hairstyles.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "nervous about", "B": "completed by", "C": "delayed by", "D": "involved in" },
+      "key": "D"
+    },
+    {
+      "cb_id": "06b96bfc",
+      "item_type": "completion",
+      "tier_est": "Medium",
+      "passage": "A musician and member of the Quechua of Peru, Renata Flores Rivera was eager to promote the Quechua language in her music, but she was ______ speaking it. She met this challenge by asking her grandmother, a native speaker of Quechua, to help her pronounce words in her song lyrics and also by taking classes in the language.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "prepared for", "B": "inexperienced with", "C": "skilled in", "D": "excited about" },
+      "key": "B"
+    },
+    {
+      "cb_id": "359902ae",
+      "item_type": "meaning-in-context",
+      "tier_est": "Hard",
+      "passage": "The following text is adapted from Nathaniel Hawthorne's 1837 story \"Dr. Heidegger's Experiment.\" The main character, a physician, is experimenting with rehydrating a dried flower.\n\nAt first [the rose] lay lightly on the surface of the fluid, appearing to imbibe none of its moisture. Soon, however, [U]a singular[/U] change began to be visible. The crushed and dried petals stirred and assumed a deepening tinge of crimson, as if the flower were reviving from a deathlike slumber.",
+      "stem": "As used in the text, what does the phrase \"a singular\" most nearly mean?",
+      "options": { "A": "A lonely", "B": "A disagreeable", "C": "An acceptable", "D": "An extraordinary" },
+      "key": "D",
+      "source_credit": "Nathaniel Hawthorne, \"Dr. Heidegger's Experiment\" (1837)"
+    },
+    {
+      "cb_id": "9aa44886",
+      "item_type": "meaning-in-context",
+      "tier_est": "Hard",
+      "passage": "The following text is from F. Scott Fitzgerald's 1925 novel The Great Gatsby.\n\n[Jay Gatsby] was balancing himself on the dashboard of his car with that resourcefulness of movement that is so peculiarly American—that comes, I suppose, with the absence of lifting work in youth and, even more, with the formless grace of our nervous, sporadic games. This [U]quality[/U] was continually breaking through his punctilious manner in the shape of restlessness.",
+      "stem": "As used in the text, what does the word \"quality\" most nearly mean?",
+      "options": { "A": "Standard", "B": "Prestige", "C": "Characteristic", "D": "Accomplishment" },
+      "key": "C",
+      "source_credit": "F. Scott Fitzgerald, The Great Gatsby (1925)"
+    },
+    {
+      "cb_id": "d3ca5d59",
+      "item_type": "completion",
+      "tier_est": "Medium",
+      "passage": "Stephen Hannock's luminous landscape paintings are appealing to viewers but have elicited little commentary from contemporary critics, a phenomenon that may be due to the very fact that the paintings seem so ______. Many critics focus their attention on art that is cryptic or overtly challenging.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "innovative", "B": "subversive", "C": "profound", "D": "accessible" },
+      "key": "D"
+    },
+    {
+      "cb_id": "e0656211",
+      "item_type": "completion",
+      "tier_est": "Hard",
+      "passage": "In Nature Poem (2017), Kumeyaay poet Tommy Pico portrays his ______ the natural world by honoring the centrality of nature within his tribe's traditional beliefs while simultaneously expressing his distaste for being in wilderness settings himself.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "responsiveness to", "B": "ambivalence toward", "C": "renunciation of", "D": "mastery over" },
+      "key": "B"
+    },
+    {
+      "cb_id": "22a41819",
+      "item_type": "completion",
+      "tier_est": "Hard",
+      "passage": "Rejecting the premise that the literary magazine Ebony and Topaz (1927) should present a unified vision of Black American identity, editor Charles S. Johnson fostered his contributors' diverse perspectives by promoting their authorial autonomy. Johnson's self-effacement diverged from the editorial stances of W.E.B. Du Bois and Alain Locke, whose decisions for their publications were more ______.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "proficient", "B": "dogmatic", "C": "ambiguous", "D": "unpretentious" },
+      "key": "B"
+    },
+    {
+      "cb_id": "c14daa3c",
+      "item_type": "completion",
+      "tier_est": "Hard",
+      "passage": "Close analysis of the painting Girl with a Flute, long attributed to the seventeenth-century Dutch painter Johannes Vermeer, has revealed subtle deviations from the artist's signature techniques. These variations suggest that the work may be that of a student under Vermeer's tutelage—potentially ______ our understanding of Vermeer as a solitary artist.",
+      "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+      "options": { "A": "negating", "B": "prefiguring", "C": "entrenching", "D": "substantiating" },
+      "key": "A"
+    }
+  ]
+}

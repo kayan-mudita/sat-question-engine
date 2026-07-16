@@ -10,3 +10,14 @@ __pycache__/
 
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Fidelity ingestion: raw CB question images are College Board copyright — never commit
+# (only the metadata manifests and the transcribed exemplar bank are tracked).
+corpus/exemplars/raw/**/*.jpg
+# Throwaway transpile output + generation comparison artifacts
+scripts/ingest/.build/
+scripts/ingest/.build-prompt/
+corpus/exemplars/compare/
+
+# Dev-only figure audit helper — carries an embedded dev token, keep untracked
+scripts/audit-figures.ts

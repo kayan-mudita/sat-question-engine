@@ -4,101 +4,126 @@
     "subsection": "Words in Context",
     "domain": "Craft and Structure",
     "test": "Reading and Writing",
-    "version": "1.0",
-    "source_corpus_size": 0,
-    "scope_guard": "vocabulary-in-context: choose the word/phrase that best completes the text, or determine the meaning of a word as used. Short passage + 4 options, exactly one best. No grammar, no rhetoric.",
-    "item_code_prefix": "WIC"
+    "version": "2.0",
+    "source_corpus_size": 111,
+    "scope_guard": "vocabulary-in-context ONLY: either (a) choose the word/short phrase that most logically and precisely completes a blank, or (b) determine the meaning of an already-existing word/phrase as used in a short text. Exactly one best answer. Never test grammar, punctuation, transitions, or rhetoric.",
+    "item_code_prefix": "WIC",
+    "corpus_note": "Re-authored from 111 real College Board WIC items (question-only) vision-transcribed from the corpus. The two item types occur at roughly equal frequency; the meaning-in-context type is built on literary/poetic excerpts with an attribution line, and its options are single words (or a short parallel phrase). Completion items skew toward arts/humanities profiles of named people."
   },
   "difficulty": {
     "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
     "levers": [
-      { "name": "Word/concept frequency", "score_0": "high-frequency everyday word", "score_1": "mid-tier academic word", "score_2": "low-frequency or word with a shifted secondary sense" },
-      { "name": "Passage complexity", "score_0": "1-2 plain sentences, concrete", "score_1": "moderate, one abstract idea", "score_2": "dense/abstract, scholarly or older register" },
-      { "name": "Context-clue distance", "score_0": "clue in the same clause", "score_1": "clue elsewhere in the sentence", "score_2": "clue requires synthesizing the whole passage / a contrast cue" },
-      { "name": "Distractor closeness", "score_0": "distractors clearly wrong register/meaning", "score_1": "one near-synonym that misses the precise sense", "score_2": "two+ defensible-looking words; only one fits the exact contextual nuance" },
-      { "name": "Best-of-good nuance", "score_0": "one obviously correct", "score_1": "elimination needed", "score_2": "all four plausible; the answer is the most precise, not merely acceptable" }
+      { "name": "Word/concept frequency", "score_0": "high-frequency everyday word in its common sense", "score_1": "mid-tier academic word, or a common word used in a less common sense", "score_2": "low-frequency word, or a common word in a distinctly shifted secondary/figurative sense" },
+      { "name": "Passage complexity/register", "score_0": "1-2 plain concrete sentences, modern register", "score_1": "moderate; one abstract idea, or a mid-century literary register", "score_2": "dense/abstract scholarly prose, or a pre-1930 literary/poetic register with inverted syntax" },
+      { "name": "Context-clue distance", "score_0": "determining clue sits in the same clause as the target", "score_1": "clue elsewhere in the sentence", "score_2": "clue requires synthesizing the whole passage or reading a contrast/except cue" },
+      { "name": "Distractor closeness", "score_0": "distractors clearly wrong register/sense", "score_1": "one near-synonym (or one alternate real sense) that misses the precise contextual meaning", "score_2": "two+ options are genuine senses/synonyms; only one fits the exact contextual nuance" },
+      { "name": "Best-of-good nuance", "score_0": "one obviously correct", "score_1": "elimination needed", "score_2": "all four defensible; the answer is the MOST precise, not merely acceptable" }
     ],
     "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
     "overrides": [
-      { "condition": "all four options are real synonyms and only connotation/precision separates them", "action": "floor at Hard" },
-      { "condition": "the determining clue is a contrast/except cue easily missed", "action": "floor at Medium" }
+      { "condition": "all four options are real synonyms/senses and only connotation or precision separates them", "action": "floor at Hard" },
+      { "condition": "the determining clue is a contrast/except cue easily missed", "action": "floor at Medium" },
+      { "condition": "meaning-in-context on a pre-1930 literary or poetic passage", "action": "floor at Medium" }
     ]
   },
   "type_taxonomy": [
-    { "tag": "fill-blank-precise", "weight_pct": 60, "per_batch_20": "12", "definition": "Choose the word that most logically/precisely completes the blank in the text.", "shell_ref": "fill-blank" },
-    { "tag": "meaning-as-used", "weight_pct": 30, "per_batch_20": "6", "definition": "What does the word [X] most nearly mean as used in the text?", "shell_ref": "meaning-as-used" },
-    { "tag": "fill-blank-academic", "weight_pct": 10, "per_batch_20": "2", "definition": "Fill-the-blank in a dense scholarly passage with a low-frequency academic word.", "shell_ref": "fill-blank" }
+    { "tag": "completion", "weight_pct": 50, "per_batch_20": "10", "definition": "An informational passage (1-3 sentences), frequently profiling a named person in the arts, humanities, sciences, or public life, with a single blank. Choose the word or short phrase that most logically and precisely completes it.", "shell_ref": "completion" },
+    { "tag": "meaning-in-context", "weight_pct": 50, "per_batch_20": "10", "definition": "A short literary or poetic excerpt (introduced by an attribution/context line) in which one word or short phrase is the target. Choose the meaning that word/phrase carries AS USED in the text. Distractors are other genuine senses of the same word.", "shell_ref": "meaning-in-context" }
   ],
   "distractor_archetypes": {
     "definitions": {
-      "OPP": "opposite or contrary meaning to the correct sense",
-      "NEAR": "near-synonym that misses the precise contextual sense (wrong connotation/degree)",
-      "REG": "wrong register/part-of-speech or tonally off",
-      "ASSOC": "word associated with the passage topic but wrong meaning in the blank"
+      "SENSE": "another genuine dictionary sense of the SAME target word — real, but not the one active in this context (the signature meaning-in-context trap)",
+      "NEAR": "a near-synonym of the correct answer that misses its precise connotation, degree, or direction",
+      "OPP": "opposite or contrary sense",
+      "ASSOC": "a word associated with the passage's topic but wrong in the blank/context"
     },
     "per_tier_proportions": {
-      "easy": { "OPP": 33, "REG": 34, "ASSOC": 33 },
-      "medium": { "NEAR": 33, "OPP": 22, "ASSOC": 22, "REG": 23 },
-      "hard": { "NEAR": 67, "ASSOC": 22, "OPP": 11 }
+      "easy": { "OPP": 34, "ASSOC": 33, "SENSE": 33 },
+      "medium": { "SENSE": 34, "NEAR": 33, "ASSOC": 18, "OPP": 15 },
+      "hard": { "SENSE": 34, "NEAR": 44, "ASSOC": 22 }
     },
-    "design_implication": "Hard items live on the NEAR archetype: 2-3 real synonyms where only one matches the exact contextual nuance. Easy items use clearly-wrong register/opposite words."
+    "design_implication": "For meaning-in-context, at least two distractors should be SENSE traps — real alternate meanings of the target word (e.g. for 'disturbed': Disorganized/Offended/Interrupted are all real senses; only 'Alarmed' fits the context). For completion, Hard items live on NEAR: 2-3 options are defensible and only precise connotation/direction decides."
   },
   "shells": [
-    { "tag": "fill-blank", "formats": ["MC"], "params": "1-3 sentence passage with a single blank; one correct precise word; 3 distractors by archetype", "stem_template": "Which choice completes the text with the most logical and precise word or phrase?", "key": "the word matching the exact contextual sense", "distractors": { "NEAR": "near-synonym wrong connotation/degree", "OPP": "opposite sense", "ASSOC": "topic-associated but wrong meaning" } },
-    { "tag": "meaning-as-used", "formats": ["MC"], "params": "passage containing a polysemous word; ask its meaning as used", "stem_template": "As used in the text, what does the word \"[X]\" most nearly mean?", "key": "the sense active in this context", "distractors": { "NEAR": "another real definition of the word, not the one in use", "ASSOC": "a meaning suggested by the topic", "OPP": "a contrary sense" } }
+    { "tag": "completion", "formats": ["MC"], "params": "1-3 sentence informational passage with ONE blank rendered as a long underscore; subject is often a named individual and their creative or scholarly work; 3 distractors by archetype", "stem_template": "Which choice completes the text with the most logical and precise word or phrase?", "key": "the single word or short phrase whose meaning the passage's clue makes uniquely precise", "distractors": { "NEAR": "near-synonym, wrong connotation/degree/direction", "OPP": "opposite sense", "ASSOC": "topic-associated but wrong meaning" } },
+    { "tag": "meaning-in-context", "formats": ["MC"], "params": "short literary/poetic excerpt (2-5 sentences or a few verse lines) preceded by an attribution/context line; the target word or short phrase appears in the passage and is wrapped in [U]...[/U]; options are single words (or a short phrase parallel to the target)", "stem_template": "As used in the text, what does the word \"[X]\" most nearly mean?", "key": "the sense the target carries in THIS context", "distractors": { "SENSE": "a different genuine sense of the same word", "ASSOC": "a meaning suggested by the passage's imagery/topic", "OPP": "a contrary sense" } }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
     "difficulty_mix": "25:50:25",
     "spr_placement": "none — R&W is all multiple choice",
     "constraints": [
-      "exactly 4 options A-D, exactly one best answer",
-      "passage is short (1-4 sentences for WIC); self-contained; no outside knowledge required",
-      "options are single words or short phrases, parallel in form",
-      "answer is the MOST precise choice, not merely an acceptable one"
+      "exactly 4 options A-D, exactly one best answer; all four parallel in form",
+      "COMPLETION passage: 1-3 sentences of informational prose, self-contained, with a single blank shown as a long underscore (______). Options are single words or short phrases (e.g. a word plus a preposition: 'involved in', 'ambivalence toward'). Never a full explanatory clause.",
+      "MEANING-IN-CONTEXT passage: a literary or poetic excerpt introduced by an attribution/context line (e.g. 'The following text is from ...' or 'Adapted from ...'), with the target word/phrase wrapped in [U]...[/U]. Options are SINGLE WORDS (or a short phrase mirroring the target's form, e.g. 'A lonely' / 'An extraordinary'). NEVER long explanatory phrases.",
+      "meaning-in-context distractors must be genuine alternate senses of the target word, not random wrong words",
+      "the answer must be defensible from the passage alone; no outside/specialized knowledge",
+      "the answer is the MOST precise choice, not merely an acceptable one"
     ],
-    "default_blueprint": "20 items: all MC; E5/M10/H5; ~12 fill-blank-precise, 6 meaning-as-used, 2 academic"
+    "passage_source_policy": [
+      "When real public-domain source passages are supplied to the engine, build meaning-in-context items on them and use the provided attribution verbatim.",
+      "Otherwise, WRITE AN ORIGINAL literary-style passage with a clean, author-LESS frame. Use ONLY the form 'The following text is from a [optional period] [short story | novel | poem | essay].' — e.g. 'The following text is from an early-twentieth-century short story.' You MAY add a neutral one-line context gloss about the scene/speaker after that line. Do NOT include ANY author name or work title (no real ones — that is false attribution; and no made-up ones either). The words 'invented', 'fictional', 'hypothetical', 'original', 'sample', and 'author' must NEVER appear in the passage or its frame. Never reproduce or paraphrase a real copyrighted text.",
+      "Completion passages about real named people must state only widely-known, verifiable facts, kept general; when unsure, use an unnamed subject ('A certain choreographer ...')."
+    ],
+    "default_blueprint": "20 items: all MC; E5/M10/H5; ~10 completion, ~10 meaning-in-context"
   },
   "phrasing_library": [
     "Which choice completes the text with the most logical and precise word or phrase?",
     "As used in the text, what does the word \"[X]\" most nearly mean?",
-    "Which choice completes the text with the most logical and precise word or phrase? ____"
+    "As used in the text, what does the phrase \"[X]\" most nearly mean?",
+    "The following text is from [Author]'s [year] [novel/poem/short story] [Title].",
+    "The following text is adapted from [Author]'s [year] [work].",
+    "In [Title] ([year]), [name], a [role], ______"
   ],
   "skill_boundary_policy": [
-    "WIC is meaning/precision only — never test grammar, punctuation, or rhetoric here.",
-    "Keep passages topic-varied (science, humanities, social science, literature) like the real test.",
-    "The blank's answer must be defensible from the passage alone."
+    "WIC tests meaning/precision only — never grammar, punctuation, transitions, or rhetoric.",
+    "Meaning-in-context lives on literary/poetic passages; completion lives on informational prose. Keep the two types visibly distinct in passage style.",
+    "Topic palette should lean toward the arts, literature, and humanities (choreography, poetry, painting, editing, music) alongside social and natural science — matching the real test's spread. Avoid clustering on natural-science topics.",
+    "The determining clue must be present in the passage."
   ],
   "avoid_list": [
     "two genuinely-correct options",
     "answers requiring outside/specialized knowledge",
     "obscure words with no context clue",
-    "None/All of the above"
+    "None/All of the above",
+    "meaning-in-context options written as long explanatory clauses instead of single words/short phrases",
+    "attributing an original passage to a real author or a real published work",
+    "the words 'invented'/'fictional'/'hypothetical'/'sample' anywhere in a passage or attribution line (breaks the illusion of a real test item)",
+    "meaning-in-context distractors that are not real senses of the target word"
   ],
   "verification_rules": [
     { "id": "single-best", "applies_to": "all", "check": "exactly one option is fully supported by the passage's context clue; the other three each fail for a nameable reason", "on_fail": "regenerate" },
     { "id": "clue-present", "applies_to": "all", "check": "the passage contains a clue that determines the answer without outside knowledge", "on_fail": "regenerate" },
     { "id": "parallel-options", "applies_to": "MC", "check": "all four options are the same part of speech / parallel form", "on_fail": "repair" },
-    { "id": "near-archetype-hard", "applies_to": "fill-blank-academic", "check": "at least one distractor is a true near-synonym that misses the precise sense", "on_fail": "regenerate" }
+    { "id": "meaning-options-are-words", "applies_to": "meaning-in-context", "check": "each option is a single word or a short phrase parallel to the target — NOT a long explanatory clause", "on_fail": "repair" },
+    { "id": "sense-distractors", "applies_to": "meaning-in-context", "check": "at least two distractors are genuine alternate senses of the target word", "on_fail": "regenerate" },
+    { "id": "literary-source", "applies_to": "meaning-in-context", "check": "the passage is a literary/poetic excerpt with an attribution/context line and the target is wrapped in [U]...[/U]", "on_fail": "regenerate" },
+    { "id": "no-false-attribution", "applies_to": "meaning-in-context", "check": "an invented passage is NOT attributed to a real author/work; real attribution appears only when a real source text was supplied", "on_fail": "repair" }
   ],
   "output_schema": [
     { "field": "item_id", "notes": "e.g. WIC-001" },
-    { "field": "type_tag" }, { "field": "format", "notes": "MC" }, { "field": "tier" },
-    { "field": "passage" }, { "field": "stem" }, { "field": "option_A" }, { "field": "option_B" }, { "field": "option_C" }, { "field": "option_D" },
+    { "field": "type_tag", "notes": "completion | meaning-in-context" },
+    { "field": "format", "notes": "MC" }, { "field": "tier" },
+    { "field": "passage", "notes": "completion: informational prose with a ______ blank. meaning-in-context: attribution line + literary excerpt with the target in [U]...[/U]." },
+    { "field": "topic", "notes": "3-6 word subject label" },
+    { "field": "stem" }, { "field": "options", "notes": "{A,B,C,D}" },
     { "field": "key", "notes": "letter A-D" }
   ],
   "calibration": {
     "tier_distribution": { "easy_pct": 25, "medium_pct": 50, "hard_pct": 25 },
     "format_split": "100% MC",
     "anchors": [
-      "high-frequency word, clue in same clause -> Easy",
-      "mid academic word, clue elsewhere in sentence -> Medium",
-      "three real synonyms, only one fits the connotation -> Hard"
+      "completion, high-frequency word, clue in same clause -> Easy",
+      "completion, mid academic word, clue elsewhere in sentence -> Medium",
+      "meaning-in-context on a modern literary passage, common word in a mild figurative sense -> Medium",
+      "meaning-in-context on a pre-1930 literary/poetic passage where 2-3 options are real senses -> Hard",
+      "completion where three options are defensible and only precise connotation decides -> Hard"
     ],
     "hard_engines": [
-      "synonym cluster — 2-3 valid-seeming words, decide by precise connotation/degree",
-      "contrast-cue — a 'but/however/unlike' signal flips the needed sense",
-      "academic register — low-frequency word in a dense passage"
+      "sense cluster — 2-3 real senses of the target word; decide by exact contextual meaning",
+      "synonym cluster — 2-3 valid-seeming completion words; decide by precise connotation/degree/direction",
+      "contrast-cue — a 'but/however/unlike/rejecting' signal flips the needed sense",
+      "archaic/poetic register — a common word used in an older or figurative literary sense"
     ]
   }
 }

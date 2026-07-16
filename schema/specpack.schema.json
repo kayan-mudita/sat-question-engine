@@ -19,7 +19,8 @@
         "version": { "type": "string" },
         "source_corpus_size": { "type": "integer", "minimum": 0 },
         "scope_guard": { "type": "string", "description": "one line: what is in/out of this subsection" },
-        "item_code_prefix": { "type": "string", "description": "e.g. LEOV for item_ids" }
+        "item_code_prefix": { "type": "string", "description": "e.g. LEOV for item_ids" },
+        "corpus_note": { "type": "string", "description": "provenance note when the spec was calibrated from the real corpus" }
       }
     },
     "difficulty": {
@@ -144,6 +145,7 @@
         "difficulty_mix": { "type": "string", "description": "E:M:H, e.g. '22:49:29'" },
         "spr_placement": { "type": "string" },
         "constraints": { "type": "array", "items": { "type": "string" } },
+        "passage_source_policy": { "type": "array", "items": { "type": "string" }, "description": "R&W: rules for where passages come from (real public-domain vs. original), incl. no-false-attribution" },
         "default_blueprint": { "type": "string", "description": "default 20-slot plan in prose" }
       }
     },
