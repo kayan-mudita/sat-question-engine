@@ -13,11 +13,14 @@ import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from 
 export const maxDuration = 60;
 
 // Subsections whose items are dropped-and-regenerated on any verification failure (not
-// just flagged) — graph-of-a-system questions where a wrong answer is worse than a retry.
+// just flagged) — where a wrong answer is worse than a retry and we have a deterministic
+// answer check: graph-of-a-system, solvable algebra, and PSDA scale-up/margin-of-error
+// (verified by lib/statverify.ts).
 const STRICT_SUBSECTIONS = new Set([
   "alg-systems-linear-eq", "adv-nonlinear-eq-systems",
   "alg-linear-eq-one-var", "adv-nonlinear-functions",
   "adv-equivalent-expressions",
+  "psda-sample-stats-margin-error",
 ]);
 
 // Per-request cap. The client loops to reach larger totals. One item per request keeps
