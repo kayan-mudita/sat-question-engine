@@ -3,7 +3,7 @@
 // is actually correct. Deliberately CONSERVATIVE — if anything can't be parsed cleanly it
 // returns null (no opinion), so a valid item is never wrongly dropped.
 import type { Item } from "./specpack";
-import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
+import { compileExpr, findIntersections, nearlyEqual, expressionsEquivalent } from "./mathexpr";
 
 // Convert a LaTeX/SAT math fragment to a compileExpr-compatible expression, or null if it
 // contains anything we don't confidently understand.
@@ -11,14 +11,15 @@ export function latexToExpr(input: string): string | null {
   let t = input.trim();
   if (!t) return null;
   t = t.replace(/\$/g, "").replace(/\\left|\\right/g, "").replace(/\\[!,;:> ]/g, " ").trim();
-  // \frac{a}{b} -> ((a)/(b)), handle nesting
+  // Convert exponent/sqrt braces to parens FIRST so \frac's args are brace-free.
+  t = t.replace(/\^\s*\{([^{}]*)\}/g, "^($1)");   // x^{2} -> x^(2)
+  t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)");
+  t = t.replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/");
+  // \frac{a}{b} -> ((a)/(b)), iterate for nesting
   for (let i = 0; i < 6; i++) {
     const n = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "(($1)/($2))");
     if (n === t) break; t = n;
   }
-  t = t.replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/");
-  t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, "sqrt($1)");
-  t = t.replace(/\^\s*\{([^{}]*)\}/g, "^($1)"); // x^{2} -> x^(2)
   t = t.replace(/[{}]/g, "");
   if (/\\[a-zA-Z]+/.test(t)) return null; // unknown command remains → give up
   // implicit multiplication
@@ -96,10 +97,41 @@ function verifyFunctionEval(item: Item, stem: string): string | null {
   return nearlyEqual(val, nums[0]) ? "" : `the keyed value does not equal ${fname}(${input}) from the given definition`;
 }
 
+// Case E: "which is equivalent to <EXPR>?" — the keyed OPTION must be algebraically
+// equivalent to the source expression (checked by numeric identity sampling).
+function verifyEquivalence(item: Item, stem: string): string | null {
+  if (!/\bequivalent\b/i.test(stem) || item.format !== "MC") return null;
+  const spanExprs = (stem.match(/\$[^$]*\$/g) ?? [])
+    .map((s) => s.replace(/\$/g, ""))
+    .filter((s) => !s.includes("=") && !/[<>≤≥]/.test(s));
+  // Prefer the expression right after "equivalent to"; else the sole variable-bearing span.
+  let srcLatex: string | null = null;
+  const after = stem.match(/equivalent to\s*\$([^$]*)\$/i);
+  if (after) srcLatex = after[1];
+  else {
+    const withVar = spanExprs.filter((s) => /[a-zA-Z]/.test(s.replace(/\\(frac|cdot|times|sqrt|div|left|right|pi)/g, "")));
+    if (withVar.length === 1) srcLatex = withVar[0];
+  }
+  if (!srcLatex) return null;
+  const src = latexToExpr(srcLatex);
+  const keyText = item.options?.[item.key as "A" | "B" | "C" | "D"] ?? "";
+  const keyLatex = (keyText.match(/\$([^$]*)\$/)?.[1] ?? keyText).replace(/[<>≤≥]/g, "");
+  const cand = latexToExpr(keyLatex);
+  if (!src || !cand) return null;
+  const uniqVars = [...new Set([...varsIn(src), ...varsIn(cand)])];
+  if (uniqVars.length === 0) return null;
+  const eq = expressionsEquivalent(src, cand, uniqVars);
+  if (eq === null) return null;
+  return eq ? "" : "the keyed option is not equivalent to the expression in the stem";
+}
+
 // Returns a note if the keyed answer is DEFINITELY wrong, "" if it checks out, or null if
 // the item couldn't be verified (unparseable, multi-variable, non-numeric key, etc.).
 export function verifyMathAnswer(item: Item): string | null {
   const stem = item.stem ?? "";
+
+  const equiv = verifyEquivalence(item, stem);
+  if (equiv !== null) return equiv;
 
   const feval = verifyFunctionEval(item, stem);
   if (feval !== null) return feval;

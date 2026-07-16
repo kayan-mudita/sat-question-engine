@@ -17,6 +17,7 @@ export const maxDuration = 60;
 const STRICT_SUBSECTIONS = new Set([
   "alg-systems-linear-eq", "adv-nonlinear-eq-systems",
   "alg-linear-eq-one-var", "adv-nonlinear-functions",
+  "adv-equivalent-expressions",
 ]);
 
 // Per-request cap. The client loops to reach larger totals. One item per request keeps
