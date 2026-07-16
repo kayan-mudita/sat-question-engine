@@ -5,6 +5,7 @@ import type { FigureSpec } from "./figure-spec";
 import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
 import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
+import { verifyMathAnswer } from "./mathverify";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
 // rationale or alt text. Catches word variants ("suppressed", "reordering") but avoids
@@ -97,6 +98,13 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
   // it is stripped by sanitizeItem so a math-correct question isn't thrown away.
   const solNote = checkGraphedSolution(item);
   if (solNote) notes.push(solNote);
+
+  // Independently verify the answer for any solvable Math item by parsing the equation(s)
+  // from the stem and computing the true solution. Conservative: only fires when confident.
+  if (sp.meta.test === "Math") {
+    const mNote = verifyMathAnswer(item);
+    if (mNote) notes.push(mNote);
+  }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
   // contain exactly one matching marker (so it renders emphasized). Conversely, a stray

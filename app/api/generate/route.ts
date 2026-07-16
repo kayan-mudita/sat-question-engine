@@ -14,7 +14,10 @@ export const maxDuration = 60;
 
 // Subsections whose items are dropped-and-regenerated on any verification failure (not
 // just flagged) — graph-of-a-system questions where a wrong answer is worse than a retry.
-const STRICT_SUBSECTIONS = new Set(["alg-systems-linear-eq", "adv-nonlinear-eq-systems"]);
+const STRICT_SUBSECTIONS = new Set([
+  "alg-systems-linear-eq", "adv-nonlinear-eq-systems",
+  "alg-linear-eq-one-var", "adv-nonlinear-functions",
+]);
 
 // Per-request cap. The client loops to reach larger totals. One item per request keeps
 // each serverless invocation well under the platform's ~26s execution limit — a 2-item
