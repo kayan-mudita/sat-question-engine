@@ -1,0 +1,66 @@
+{
+  "subsection": "Circles",
+  "spec_id": "geo-circles",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "Keys human-computed. Many are deterministically checkable (circle equation<->center/radius, degree<->radian) — see lib/statverify.ts geometry checks. Diagram items carry a figure_note; the target renderer is the app's FigureSpec.",
+  "item_types_observed": {
+    "circle-equation": "Convert between a circle's center+radius (or a point on it) and its equation (x-h)^2+(y-k)^2=r^2; or read radius/center back from standard or general form. Text, MC. Computable.",
+    "angle-conversion": "Convert an angle between degrees and radians. MC or SPR. Computable.",
+    "arc-sector": "Use a central angle (from a diagram) with circumference/radius to get arc length or a radian measure. Diagram, MC.",
+    "trig-exact-value": "Evaluate cos/sin of a large multiple of pi/6 etc. via coterminal reduction. Text, MC. Computable."
+  },
+  "items": [
+    {
+      "cb_id": "23c5fcce", "item_type": "arc-sector", "tier_est": "Medium",
+      "figure_note": "Circle with center O; two diameters AC and BD (A top-left, C top-right) cross at O forming a right angle (small square marked at O). Minor arc AC subtends the 90 degree central angle.",
+      "stem": "The circle above with center $O$ has a circumference of 36. What is the length of minor arc $\\overset{\\frown}{AC}$?",
+      "options": { "A": "9", "B": "12", "C": "18", "D": "36" }, "key": "A"
+    },
+    {
+      "cb_id": "95ba2d09", "item_type": "arc-sector", "tier_est": "Hard",
+      "figure_note": "Unit circle centered at O; P(1,0) on the right, T(-1,0) on the left; Q in the first quadrant with angle POQ = 30 degrees; R in the second quadrant with angle ROT = 30 degrees.",
+      "stem": "In the $xy$-plane above, points $P$, $Q$, $R$, and $T$ lie on the circle with center $O$. The degree measures of angles $POQ$ and $ROT$ are each $30°$. What is the radian measure of angle $QOR$?",
+      "options": { "A": "$\\frac{5}{6}\\pi$", "B": "$\\frac{3}{4}\\pi$", "C": "$\\frac{2}{3}\\pi$", "D": "$\\frac{1}{3}\\pi$" }, "key": "C"
+    },
+    {
+      "cb_id": "8e7689e0", "item_type": "angle-conversion", "tier_est": "Easy", "format": "SPR",
+      "stem": "The number of radians in a 720-degree angle can be written as $a\\pi$, where $a$ is a constant. What is the value of $a$?",
+      "key": "4"
+    },
+    {
+      "cb_id": "74d8b897", "item_type": "angle-conversion", "tier_est": "Medium", "format": "SPR",
+      "stem": "An angle has a measure of $\\frac{9\\pi}{20}$ radians. What is the measure of the angle in degrees?",
+      "key": "81"
+    },
+    {
+      "cb_id": "856372ca", "item_type": "circle-equation", "tier_est": "Medium",
+      "stem": "In the $xy$-plane, a circle with radius 5 has center $(-8,6)$. Which of the following is an equation of the circle?",
+      "options": { "A": "$(x-8)^2+(y+6)^2=25$", "B": "$(x+8)^2+(y-6)^2=25$", "C": "$(x-8)^2+(y+6)^2=5$", "D": "$(x+8)^2+(y-6)^2=5$" }, "key": "B"
+    },
+    {
+      "cb_id": "82c8325f", "item_type": "circle-equation", "tier_est": "Hard",
+      "stem": "A circle in the $xy$-plane has its center at $(-4,5)$ and the point $(-8,8)$ lies on the circle. Which equation represents this circle?",
+      "options": { "A": "$(x-4)^2+(y+5)^2=5$", "B": "$(x+4)^2+(y-5)^2=5$", "C": "$(x-4)^2+(y+5)^2=25$", "D": "$(x+4)^2+(y-5)^2=25$" }, "key": "D"
+    },
+    {
+      "cb_id": "d03e29f1", "item_type": "circle-equation", "tier_est": "Easy",
+      "stem": "$(x-6)^2+(y-3)^2=81$\n\nThe graph of the given equation in the $xy$-plane is a circle. What is the length of the radius of this circle?",
+      "options": { "A": "3", "B": "6", "C": "9", "D": "81" }, "key": "C"
+    },
+    {
+      "cb_id": "ee540927", "item_type": "circle-equation", "tier_est": "Hard",
+      "stem": "$x^2+58x+y^2=0$\n\nIn the $xy$-plane, the graph of the given equation is a circle. What are the coordinates $(x,y)$ of the center of the circle?",
+      "options": { "A": "$(0,29)$", "B": "$(0,-29)$", "C": "$(29,0)$", "D": "$(-29,0)$" }, "key": "D"
+    },
+    {
+      "cb_id": "2d521ca9", "item_type": "angle-conversion", "tier_est": "Easy",
+      "stem": "The measure of angle $Z$ is $60°$. What is the measure, in radians, of angle $Z$?",
+      "options": { "A": "$\\frac{1}{6}\\pi$", "B": "$\\frac{1}{3}\\pi$", "C": "$\\frac{2}{3}\\pi$", "D": "$1\\pi$" }, "key": "B"
+    },
+    {
+      "cb_id": "f2495de4", "item_type": "trig-exact-value", "tier_est": "Hard",
+      "stem": "What is the value of $\\cos\\frac{565\\pi}{6}$?",
+      "options": { "A": "$\\frac{1}{2}$", "B": "1", "C": "$\\frac{\\sqrt{3}}{2}$", "D": "$\\sqrt{3}$" }, "key": "C"
+    }
+  ]
+}

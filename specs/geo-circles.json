@@ -5,9 +5,10 @@
     "domain": "Geometry and Trigonometry",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 25,
+    "source_corpus_size": 32,
     "scope_guard": "Circles in the xy-plane (standard/general form, center, radius, arc length, arc fraction, central angle, radian/degree conversion, tangent line, inscribed angle, diameter endpoints, interior/exterior points, translations). No ellipses, no parabolas, no 3-D geometry.",
-    "item_code_prefix": "CIRC"
+    "item_code_prefix": "CIRC",
+    "corpus_note": "Verified against the released CB corpus (32 items vision-transcribed 2026-07; count corrected from 25). Spec type weights match the corpus. Circle equation/radius/center + degree<->radian items are now deterministically answer-checked by lib/geoverify.ts; arc/sector and trig-from-figure items remain figure-dependent."
   },
   "difficulty": {
     "tier_bands": {
@@ -174,16 +175,37 @@
       "OC": "overcalculation / mis-step — correct setup but arithmetic error (wrong CTS constant, sign error in subtraction, factor-of-2 off)"
     },
     "per_tier_proportions": {
-      "easy": { "SR": 35, "RR": 30, "AC": 25, "PU": 5, "OC": 5 },
-      "medium": { "SR": 20, "RR": 20, "AC": 15, "PU": 25, "OC": 20 },
-      "hard": { "SR": 10, "RR": 10, "AC": 15, "PU": 30, "OC": 35 }
+      "easy": {
+        "SR": 35,
+        "RR": 30,
+        "AC": 25,
+        "PU": 5,
+        "OC": 5
+      },
+      "medium": {
+        "SR": 20,
+        "RR": 20,
+        "AC": 15,
+        "PU": 25,
+        "OC": 20
+      },
+      "hard": {
+        "SR": 10,
+        "RR": 10,
+        "AC": 15,
+        "PU": 30,
+        "OC": 35
+      }
     },
     "design_implication": "Easy items are dominated by sign-flip and r-vs-r² traps (SR+RR ~65%). Hard items shift to PU and OC: the student sets up the method but makes a downstream error (wrong CTS constant after dividing, miscounted arc complement, wrong endpoint reflection). Always include the r² value and √(r²) as two distinct distractors for radius items so both RR paths are present."
   },
   "shells": [
     {
       "tag": "circle-eq-read",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "h, k integers; r² = perfect square; r = integer ≥ 2; avoid h=0 or k=0 for Easy (SR trap needs both signs)",
       "stem_template": "The equation (x − [h])² + (y − [k])² = [r²] defines a circle in the xy-plane. What is the [radius | center] of this circle?",
       "key": "radius: r = √([r²]); center: ([h], [k])",
@@ -195,7 +217,10 @@
     },
     {
       "tag": "general-to-standard",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "start from x²+[B]x+y²+[C]y=[D]; h=−B/2, k=−C/2; r²=h²+k²+D must be positive integer; for harder variant: leading coefficient A≠1 requires dividing first",
       "stem_template": "The equation x² + [B]x + y² + [C]y = [D] defines a circle in the xy-plane. What are the coordinates of the center [or: what is the radius] of the circle?",
       "key": "complete the square: (x+B/2)²+(y+C/2)²=D+B²/4+C²/4; center=(−B/2, −C/2); r=√(D+B²/4+C²/4)",
@@ -208,7 +233,9 @@
     },
     {
       "tag": "circle-eq-write",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "center (h, k) with at least one negative; radius r given directly OR point P=(px,py) given (then r²=(px−h)²+(py−k)²); r² need not be a perfect square when point is given",
       "stem_template": "A circle in the xy-plane has center ([h], [k]) and radius [r] [OR: and passes through the point ([px], [py])]. Which of the following is an equation of the circle?",
       "key": "(x − [h])² + (y − [k])² = [r²]",
@@ -220,7 +247,10 @@
     },
     {
       "tag": "arc-length-central-angle",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "circle center O, radius r (or circumference C given); central angle θ_deg given or derivable from figure (arcs labeled, remaining arc = 360 − sum_of_given). Arc length s = (θ/360)·2πr. Figure described in stem when geometry requires it.",
       "stem_template": "In the circle shown [description: 'circle with center O; points A, B, C on the circle; the measure of arc ADC is [s1] and angle x = [x_deg]'], what is the length of arc [ABC]? [OR without figure: A circle has center O, and points A and B lie on the circle. The measure of arc AB is [θ]° and the length of arc AB is [s]. What is the circumference of the circle?]",
       "key": "arc_ABC = (θ_ABC/360)·2πr; or circumference = s·(360/θ) for reverse variant; central angle = arc measure (degrees)",
@@ -232,7 +262,10 @@
     },
     {
       "tag": "radian-degree-conversion",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "angle given in radians as (m/n)π where result in degrees is a clean integer; OR angle given in degrees (multiple of 30 or 45) → clean fraction of π; SPR preferred for degree→radian direction",
       "stem_template": "An angle has a measure of [m/n]π radians. What is the measure of the angle, in degrees? [OR: The measure of angle Z is [d]°. What is the measure, in radians, of angle Z?]",
       "key": "radians→degrees: (m/n)π × (180/π) = 180m/n; degrees→radians: d × (π/180)",
@@ -244,7 +277,10 @@
     },
     {
       "tag": "circle-translation",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "circle A: (x−h)²+(y−k)²=r². Translated Δx right (and/or Δy up) → circle B: (x−(h+Δx))²+(y−k)²=r². Sometimes asks for a derived quantity (e.g. 4a when equation is (x−h)²+(y−k)²=a).",
       "stem_template": "Circle A has equation (x − [h])² + (y − [k])² = [r²]. In the xy-plane, circle B is obtained by translating circle A [Δx] units to the right [and [Δy] units up]. Which equation represents circle B? [OR: what is the value of [4a]?]",
       "key": "(x − [h+Δx])² + (y − [k+Δy])² = [r²]",
@@ -256,7 +292,10 @@
     },
     {
       "tag": "point-on-circle",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "circle (x−h)²+(y−k)²=r²; point P=(px, py) with one unknown coordinate c. Substitute and solve for c. Variant: which point does NOT lie in the interior (compute distance² to center, compare to r²).",
       "stem_template": "In the xy-plane, the graph of the equation (x − [h])² + (y − [k])² = [r²] is a circle. The point ([px], c), where c is a constant, lies on this circle. What is the value of c? [OR: Which of the following points does NOT lie in the interior of the circle?]",
       "key": "([px]−h)² + (c−k)² = r²; c = k ± √(r²−(px−h)²). Interior: distance² to center < r².",
@@ -268,7 +307,9 @@
     },
     {
       "tag": "tangent-line",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "circle center (h,k); tangent at point P=(px,py) on circle; radius slope = (py−k)/(px−h); tangent slope = −(px−h)/(py−k)",
       "stem_template": "A circle in the xy-plane has its center at ([h], [k]). Line k is tangent to this circle at the point ([px], [py]). What is the slope of line k?",
       "key": "slope_radius = (py−k)/(px−h); slope_tangent = −1/slope_radius = −(px−h)/(py−k)",
@@ -280,7 +321,9 @@
     },
     {
       "tag": "diameter-endpoint",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "circle (x−h)²+(y−k)²=r²; point P=(px,py) on circle; PQ is diameter → Q is the reflection of P through center (h,k): Q=(2h−px, 2k−py)",
       "stem_template": "In the xy-plane, the graph of (x − [h])² + (y − [k])² = [r²] is a circle. Point P is on the circle and has coordinates ([px], [py]). If [segment PQ] is a diameter of the circle, what are the coordinates of point Q?",
       "key": "Q = (2·[h]−[px], 2·[k]−[py])",
@@ -292,7 +335,9 @@
     },
     {
       "tag": "radian-trig-evaluate",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "argument = (N/D)π where N is large; reduce: N mod (2D) gives equivalent angle in [0,2π); then evaluate standard trig value",
       "stem_template": "What is the value of [cos | sin | tan]([N/D]π)?",
       "key": "reduce [N/D]π mod 2π: [N/D] mod 2 = [reduced fraction] → cos/sin of reference angle = [value]",
@@ -304,7 +349,9 @@
     },
     {
       "tag": "general-form-coefficient",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "center (h,k), radius r; standard form: (x−h)²+(y−k)²=r²; expand: x²−2hx+h²+y²−2ky+k²=r²; rewrite as x²+y²+(−2h)x+(−2k)y+(h²+k²−r²)=0; ask for constant c=h²+k²−r²",
       "stem_template": "A circle in the xy-plane has its center at ([h], [k]) and has a radius of [r]. An equation of this circle is x² + y² + ax + by + c = 0, where a, b, and c are constants. What is the value of c?",
       "key": "c = [h]² + [k]² − [r]²",
@@ -461,18 +508,47 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. CIRC-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "figure_description", "notes": "null if no figure; prose string if figure required" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC: letter A-D; SPR: numeric value" },
-    { "field": "spr_accepted_forms", "notes": "list of accepted equivalent entries for SPR; null for MC" }
+    {
+      "field": "item_id",
+      "notes": "e.g. CIRC-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "figure_description",
+      "notes": "null if no figure; prose string if figure required"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC: letter A-D; SPR: numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list of accepted equivalent entries for SPR; null for MC"
+    }
   ],
   "calibration": {
     "tier_distribution": {

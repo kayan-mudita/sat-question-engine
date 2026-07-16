@@ -21,6 +21,7 @@ const STRICT_SUBSECTIONS = new Set([
   "alg-linear-eq-one-var", "adv-nonlinear-functions",
   "adv-equivalent-expressions",
   "psda-sample-stats-margin-error",
+  "geo-circles", "geo-right-triangles-trig",
 ]);
 
 // Per-request cap. The client loops to reach larger totals. One item per request keeps

@@ -1,0 +1,60 @@
+{
+  "subsection": "Right Triangles and Trigonometry",
+  "spec_id": "geo-right-triangles-trig",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "Keys human-computed. Pythagorean items (legs/hyp/diagonal given in TEXT) are deterministically checkable — see lib/statverify.ts geometry checks. Diagram-dependent trig-ratio items carry a figure_note.",
+  "item_types_observed": {
+    "pythagorean": "Given two sides of a right triangle (two legs, or hypotenuse/diagonal + one leg), find the third via a^2+b^2=c^2. Text or diagram, MC. Computable when sides are in the text.",
+    "trig-ratio-from-diagram": "Read sin/cos/tan of a labeled angle as a side ratio from a right-triangle diagram. MC. Needs the diagram's side labels.",
+    "similar-triangle-trig": "Corresponding angles of similar triangles share the same trig value. Text, MC. Computable.",
+    "special-right": "45-45-90 or 30-60-90 special triangle; find an angle or side. SPR/MC.",
+    "trig-side-from-angle": "Given an angle and one side, find another side via sin/cos/tan. Diagram, SPR."
+  },
+  "items": [
+    {
+      "cb_id": "e6f2ace7", "item_type": "pythagorean", "tier_est": "Easy",
+      "figure_note": "Right triangle, right angle at bottom-left; vertical leg labeled 3, horizontal (bottom) leg labeled 7; hypotenuse is the slanted side. 'Figure not drawn to scale.'",
+      "stem": "The lengths of the legs of a right triangle are shown. Which of the following is closest to the length of the triangle's hypotenuse?",
+      "options": { "A": "3.2", "B": "5", "C": "7.6", "D": "20" }, "key": "C"
+    },
+    {
+      "cb_id": "9ec76b54", "item_type": "pythagorean", "tier_est": "Medium",
+      "stem": "A right triangle has legs with lengths of 28 centimeters and 20 centimeters. What is the length of this triangle's hypotenuse, in centimeters?",
+      "options": { "A": "$8\\sqrt{6}$", "B": "$4\\sqrt{74}$", "C": "48", "D": "1,184" }, "key": "B"
+    },
+    {
+      "cb_id": "a5aee181", "item_type": "pythagorean", "tier_est": "Medium",
+      "stem": "The length of a rectangle's diagonal is $5\\sqrt{17}$, and the length of the rectangle's shorter side is 5. What is the length of the rectangle's longer side?",
+      "options": { "A": "$\\sqrt{17}$", "B": "20", "C": "$15\\sqrt{2}$", "D": "400" }, "key": "B"
+    },
+    {
+      "cb_id": "bbaac300", "item_type": "similar-triangle-trig", "tier_est": "Medium",
+      "stem": "Triangle $ABC$ is similar to triangle $DEF$, where angle $A$ corresponds to angle $D$, and angles $C$ and $F$ are right angles. If $\\cos B=\\frac{1}{22}$, what is the value of $\\cos E$?",
+      "options": { "A": "$\\frac{1}{22}$", "B": "$\\frac{1}{23}$", "C": "$\\frac{21}{22}$", "D": "$\\frac{22}{23}$" }, "key": "A"
+    },
+    {
+      "cb_id": "a6097ec2", "item_type": "trig-ratio-from-diagram", "tier_est": "Medium",
+      "figure_note": "Right triangle, right angle at bottom-left; angle x degrees at the top vertex; hypotenuse (top-right slanted side) labeled 73; bottom leg labeled 63 (the side opposite x). 'Figure not drawn to scale.'",
+      "stem": "In the right triangle shown, what is the value of $\\sin x°$?",
+      "options": { "A": "$\\frac{1}{73}$", "B": "$\\frac{10}{73}$", "C": "$\\frac{63}{73}$", "D": "$\\frac{136}{73}$" }, "key": "C"
+    },
+    {
+      "cb_id": "902dc959", "item_type": "trig-ratio-from-diagram", "tier_est": "Medium",
+      "figure_note": "Right triangle ABC, right angle at C (bottom-right). A bottom-left, B top-right. AB (hypotenuse) = 29, BC (vertical) = 20, AC (bottom) = 21.",
+      "stem": "In the figure above, what is the value of $\\tan(A)$?",
+      "options": { "A": "$\\frac{20}{29}$", "B": "$\\frac{21}{29}$", "C": "$\\frac{20}{21}$", "D": "$\\frac{21}{20}$" }, "key": "C"
+    },
+    {
+      "cb_id": "13d9a1c3", "item_type": "trig-side-from-angle", "tier_est": "Medium", "format": "SPR",
+      "figure_note": "Right triangle PQR, right angle at P (bottom-left); angle R = 30 degrees (bottom-right); hypotenuse QR = 8; PQ is the vertical leg opposite the 30 degree angle.",
+      "stem": "In the right triangle shown above, what is the length of $\\overline{PQ}$?",
+      "key": "4"
+    },
+    {
+      "cb_id": "a71617d3", "item_type": "special-right", "tier_est": "Medium", "format": "SPR",
+      "figure_note": "Right triangle, right angle at bottom-right; vertical leg 32 and horizontal (bottom) leg 32 (isosceles right triangle); angle x degrees at the top vertex. 'Figure not drawn to scale.'",
+      "stem": "In the triangle shown, what is the value of $x$?",
+      "key": "45"
+    }
+  ]
+}

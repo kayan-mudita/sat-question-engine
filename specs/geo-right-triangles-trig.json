@@ -5,12 +5,17 @@
     "domain": "Geometry and Trigonometry",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 26,
+    "source_corpus_size": 33,
     "scope_guard": "Right triangles only: Pythagorean theorem, SOH-CAH-TOA trig ratios, special triangles (30-60-90, 45-45-90), similar right triangles, cofunction identities. No oblique triangles, no unit circle, no radian measure.",
-    "item_code_prefix": "RTT"
+    "item_code_prefix": "RTT",
+    "corpus_note": "Verified against the released CB corpus (33 items vision-transcribed 2026-07; count corrected from 26). Spec type weights match the corpus. Pythagorean items with sides in the TEXT are deterministically checked by lib/geoverify.ts; trig-ratio-from-figure and special-triangle-from-figure items remain figure-dependent (numbers live in the diagram)."
   },
   "difficulty": {
-    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
     "levers": [
       {
         "name": "Figure dependency",
@@ -43,12 +48,28 @@
         "score_2": "plausible similar-triangle angle-role swap; or cofunction mis-direction; or perimeter/leg confusion"
       }
     ],
-    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
     "overrides": [
-      { "condition": "item requires cofunction identity algebraic solve (e.g. cos(Q)=sin(R) => Q+R=90)", "action": "floor at Hard" },
-      { "condition": "item requires deriving sin from tan via Pythagorean identity without numeric values", "action": "floor at Hard" },
-      { "condition": "composite figure with two embedded similar triangles and a parallel-line ratio chain", "action": "floor at Hard" },
-      { "condition": "item is fully Desmos/calculator cheatable (decimal hypotenuse read) but intended Hard; convert to SPR or exact-form answer", "action": "flag for repair" }
+      {
+        "condition": "item requires cofunction identity algebraic solve (e.g. cos(Q)=sin(R) => Q+R=90)",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item requires deriving sin from tan via Pythagorean identity without numeric values",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "composite figure with two embedded similar triangles and a parallel-line ratio chain",
+        "action": "floor at Hard"
+      },
+      {
+        "condition": "item is fully Desmos/calculator cheatable (decimal hypotenuse read) but intended Hard; convert to SPR or exact-form answer",
+        "action": "flag for repair"
+      }
     ]
   },
   "type_taxonomy": [
@@ -141,16 +162,33 @@
       "OC": "over-complicated / arithmetic slip — scales by wrong factor; simplifies radical incorrectly; uses wrong special-triangle multiplier"
     },
     "per_tier_proportions": {
-      "easy":   { "PU": 15, "AC": 20, "OO": 35, "OC": 30 },
-      "medium": { "PU": 20, "AC": 35, "OO": 15, "OC": 30 },
-      "hard":   { "PU": 28, "AC": 38, "OO": 10, "OC": 24 }
+      "easy": {
+        "PU": 15,
+        "AC": 20,
+        "OO": 35,
+        "OC": 30
+      },
+      "medium": {
+        "PU": 20,
+        "AC": 35,
+        "OO": 15,
+        "OC": 30
+      },
+      "hard": {
+        "PU": 28,
+        "AC": 38,
+        "OO": 10,
+        "OC": 24
+      }
     },
     "design_implication": "Hard items lean on AC (angle-role swap, similar-triangle correspondence confusion) and PU (stops at intermediate ratio or unsimplified radical). OO dominates Easy (additive instead of Pythagorean, inverse ratio). For cofunction/cross-ratio items, all distractors are AC variants — the wrong angle or wrong function from the same triangle."
   },
   "shells": [
     {
       "tag": "pythagorean-find-hyp",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "integer legs a, b; choose Pythagorean triples or near-triples so sqrt(a^2+b^2) is irrational; 'closest to' phrasing; a,b < 50",
       "stem_template": "[Figure: right triangle with legs labeled a and b, right-angle mark at the shared vertex. Caption: Note: Figure not drawn to scale.] The lengths of the legs of a right triangle are shown. Which of the following is closest to the length of the triangle's hypotenuse?",
       "key": "sqrt(a^2 + b^2), rounded to one decimal",
@@ -162,7 +200,9 @@
     },
     {
       "tag": "pythagorean-find-leg",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "hypotenuse c, one leg a given as integers; b^2 = c^2 - a^2; ask 'which expression represents b'",
       "stem_template": "[Figure: right triangle with hypotenuse labeled c and one leg labeled a, unknown leg labeled b. Right-angle mark at foot. Caption: Note: Figure not drawn to scale.] For the triangle shown, which expression represents the value of b?",
       "key": "sqrt(c^2 - a^2)",
@@ -174,7 +214,10 @@
     },
     {
       "tag": "trig-ratio-from-figure",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "right triangle with angle x° at top-left; opposite = opp, hypotenuse = hyp, adjacent = adj; ask sin x° or cos x° or tan x°; ensure all three sides labeled or two + Pythagorean derivable",
       "stem_template": "[Figure: right triangle with angle x° marked at top vertex, right-angle mark at lower-left, sides labeled opp (vertical), adj (horizontal), hyp (slant). Caption: Note: Figure not drawn to scale.] In the right triangle shown, what is the value of sin x°?",
       "key": "opp / hyp  (SOH)",
@@ -186,7 +229,9 @@
     },
     {
       "tag": "trig-ratio-apply",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "triangle ABC with right angle at B; given cos A = p/q (p,q small integers, p<q); BC = given length k; find AB; AB = k*(q/p) since cos A = AB/AC => need to find AC first then AB, or directly cos A = adj/hyp = AB/AC and BC/AC = sin A",
       "stem_template": "In triangle ABC, angle B is a right angle and the length of BC is k. If cos A = p/q, what is the length, in the same units, of AB?",
       "key": "AB = AC * cos A; AC = BC / sin A = BC * q / sqrt(q^2 - p^2); AB = p * k / sqrt(q^2 - p^2)",
@@ -198,7 +243,10 @@
     },
     {
       "tag": "similar-triangles-trig",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "triangle ABC similar to DEF; explicit correspondence stated (A<->D, C<->F, right angles at C and F); given trig ratio of B; ask ratio of corresponding angle E",
       "stem_template": "Triangle ABC is similar to triangle DEF, where angle A corresponds to angle D, and angles C and F are right angles. If cos B = p/q, what is the value of cos E?",
       "key": "cos E = cos B = p/q  (corresponding angles in similar triangles are congruent)",
@@ -210,7 +258,10 @@
     },
     {
       "tag": "cofunction-identity",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two acute complementary angles Q and R expressed as (ax+b)° and (cx+d)°; cos(Q) = sin(R) => Q + R = 90 => (a+c)x + (b+d) = 90; solve for x",
       "stem_template": "For two acute angles angle Q and angle R, cos(Q) = sin(R). The measures, in degrees, of angle Q and angle R are x + b and cx + d, respectively. What is the value of x?",
       "key": "x = (90 - b - d) / (1 + c)",
@@ -222,7 +273,10 @@
     },
     {
       "tag": "special-triangle-30-60-90",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "right triangle with 30° and 60° angles; one side given; sides in ratio 1:sqrt(3):2 (short-leg:long-leg:hyp); may be embedded as altitude in larger triangle; composite figures use altitude from vertex to opposite side",
       "stem_template": "[Figure: right triangle or triangle ABC with altitude AD creating sub-triangles; angles labeled 30° and 60°; one segment labeled with numeric value. Caption: Note: Figure not drawn to scale.] In the triangle above, what is the length of segment [target]?",
       "key": "apply 1:sqrt(3):2 ratio; if hyp = h then short = h/2, long = h*sqrt(3)/2",
@@ -234,7 +288,10 @@
     },
     {
       "tag": "special-triangle-45-45-90",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "isosceles right triangle; legs = L, hypotenuse = L*sqrt(2); given perimeter = P => 2L + L*sqrt(2) = P => L = P/(2+sqrt(2)); or given hypotenuse find leg; or angles both 45° give x=24",
       "stem_template": "[Figure: right triangle with both acute angles labeled 45°, one leg labeled with numeric value, unknown leg labeled x. OR: An isosceles right triangle has a hypotenuse of length h. What is the perimeter of this triangle?] In the triangle shown, what is the value of x? / What is the perimeter?",
       "key": "legs equal; leg = hyp / sqrt(2) = hyp * sqrt(2) / 2; perimeter = 2*leg + hyp = leg*(2 + sqrt(2))",
@@ -246,7 +303,9 @@
     },
     {
       "tag": "trig-cross-ratio",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "right triangle XYZ with right angle at Z; legs XZ=a, YZ=b, hypotenuse XY=c; sin(X) = b/c; ask which other ratio equals sin(X); answer is cos(Y) = b/c (cofunction) NOT tan(X)=b/a or tan(Y)=a/b",
       "stem_template": "[Figure: right triangle XYZ with right angle at Z, legs and hypotenuse labeled. Caption: Note: Figure not drawn to scale.] Triangle XYZ shown is a right triangle. Which of the following has the same value as sin X?",
       "key": "cos Y  (since X and Y are complementary; sin X = cos(90-X) = cos Y)",
@@ -258,7 +317,10 @@
     },
     {
       "tag": "similarity-side-find",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two nested similar triangles (e.g. CBD parallel to AE); given CB=m, BA=n, BD=p, find CE using ratio CE/CA = CB/CA or AA similarity scale factor",
       "stem_template": "[Figure: triangle with vertices C, E, A at base and B, D on interior segments; BD parallel to AE; numeric lengths labeled on segments. Caption: Note: Figure not drawn to scale.] In the figure above, BD is parallel to AE. What is the length of CE?",
       "key": "CE/CA = CB/CA => CE = CA * (CB/CA); scale = CB/(CB+BA); CE = (CB/(CB+BA)) * (CB + BD_proj); use CE/AE = CB/CA",
@@ -408,21 +470,54 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. RTT-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "figure_description", "notes": "text description of figure for renderer; null if no figure" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR numeric or radical value" },
-    { "field": "spr_accepted_forms", "notes": "list of equivalent griddable values" }
+    {
+      "field": "item_id",
+      "notes": "e.g. RTT-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "figure_description",
+      "notes": "text description of figure for renderer; null if no figure"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric or radical value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list of equivalent griddable values"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 28, "medium_pct": 43, "hard_pct": 29 },
+    "tier_distribution": {
+      "easy_pct": 28,
+      "medium_pct": 43,
+      "hard_pct": 29
+    },
     "format_split": "~20 MC / 6 SPR in corpus; SPR items are ~67% Medium, ~33% Hard; no Easy SPR observed",
     "anchors": [
       "legs 3,7 -> hyp closest to 7.6 (sqrt(58)~7.6) -> Easy (score ~2: figure read + one sqrt)",

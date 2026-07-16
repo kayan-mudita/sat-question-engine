@@ -7,6 +7,7 @@ import type { GenConstraints } from "./constraints";
 import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
 import { verifyMathAnswer } from "./mathverify";
 import { verifyStatAnswer } from "./statverify";
+import { verifyGeoAnswer } from "./geoverify";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
 // rationale or alt text. Catches word variants ("suppressed", "reordering") but avoids
@@ -137,6 +138,10 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     // can't parse — checked deterministically without needing $...$ equations.
     const sNote = verifyStatAnswer(item);
     if (sNote) notes.push(sNote);
+    // Geometry: circle equation/radius/center, Pythagorean, degree<->radian conversions
+    // that are fully determined by the stem text (figure-dependent cases abstain).
+    const gNote = verifyGeoAnswer(item);
+    if (gNote) notes.push(gNote);
   }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
