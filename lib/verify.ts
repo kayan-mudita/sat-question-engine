@@ -8,6 +8,7 @@ import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
 import { verifyMathAnswer } from "./mathverify";
 import { verifyStatAnswer } from "./statverify";
 import { verifyGeoAnswer } from "./geoverify";
+import { judgeRWBatch } from "./rwjudge";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
 // rationale or alt text. Catches word variants ("suppressed", "reordering") but avoids
@@ -152,10 +153,16 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     const stem = item.stem ?? "";
     const uCount = (passage.match(/\[U\][\s\S]*?\[\/U\]/g) ?? []).length;
     const bCount = (passage.match(/\[B\][\s\S]*?\[\/B\]/g) ?? []).length;
+    // A meaning-in-context item legitimately underlines the target the stem quotes
+    // (e.g. stem: what does the word "disturbed" mean?  passage: …not in the least [U]disturbed[/U]…),
+    // even though the stem never says the literal word "underlined".
+    const uText = (passage.match(/\[U\]([\s\S]*?)\[\/U\]/)?.[1] ?? "").trim().toLowerCase();
+    const stemQuotes = [...stem.matchAll(/["“”']([^"“”']+)["“”']/g)].map((m) => m[1].trim().toLowerCase());
+    const quotedMatchesU = !!uText && stemQuotes.some((q) => q === uText || uText.includes(q) || q.includes(uText));
     if (REFS_UNDERLINE.test(stem) && uCount === 0) notes.push("stem references an underlined portion but passage has no [U]...[/U] marker");
     if (REFS_BOLD.test(stem) && bCount === 0) notes.push("stem references a bolded portion but passage has no [B]...[/B] marker");
     if (uCount > 1) notes.push(`passage has ${uCount} underlined spans; expected exactly 1`);
-    if (uCount > 0 && !REFS_UNDERLINE.test(stem)) notes.push("passage has an [U] marker but the stem never references it");
+    if (uCount > 0 && !REFS_UNDERLINE.test(stem) && !quotedMatchesU) notes.push("passage has an [U] marker but the stem never references it");
     if ((HAS_U_MARK.test(stem) || HAS_B_MARK.test(stem))) notes.push("emphasis markers belong in the passage, not the stem");
 
     // Quantitative Command of Evidence: must carry a data figure, and the correct
@@ -244,11 +251,16 @@ export async function symbolicVerify(items: Item[]): Promise<Record<string, Veri
 
 export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts = {}): Promise<Item[]> {
   const sym = await symbolicVerify(items);
+  // R&W answer-correctness via an independent LLM judge (answers blind to the key, escalates
+  // to a vote before flagging). Gated by SAT_RW_JUDGE (default on); fail-open (errors -> {}).
+  const judgeOn = process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing";
+  const rwNotes = judgeOn ? await judgeRWBatch(items).catch(() => ({} as Record<string, string>)) : {};
   return items.map((it) => {
     const s = structuralVerify(it, sp, opts);
     const symRes = sym[it.item_id];
-    const notes = [...s.notes, ...(symRes?.notes ?? [])];
-    const pass = s.pass && (symRes ? symRes.pass : true);
+    const jNote = rwNotes[it.item_id];
+    const notes = [...s.notes, ...(symRes?.notes ?? []), ...(jNote ? [jNote] : [])];
+    const pass = s.pass && (symRes ? symRes.pass : true) && !jNote;
     return { ...it, qa: { ...(it.qa ?? {}), verify_pass: pass, verify_notes: notes } };
   });
 }

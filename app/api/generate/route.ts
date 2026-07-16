@@ -109,7 +109,9 @@ export async function POST(req: NextRequest) {
         // NOTE: strict does NOT increase attempts — stacking multiple slow LLM calls in one
         // serverless request blows the execution limit. It only DROPS failed items here; the
         // client re-requests to refill (each client request = one LLM call, under the limit).
-        const strict = STRICT_SUBSECTIONS.has(subsection_id);
+        // R&W items are strict too: the independent answer judge (in verifyBatch) sets
+        // verify_pass=false on a wrong/ambiguous key, and those are dropped-and-regenerated.
+        const strict = STRICT_SUBSECTIONS.has(subsection_id) || isRW;
         const MAX_ATTEMPTS = constrained ? 2 : 1;
         let collected: Item[] = [];
         for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
@@ -128,8 +130,9 @@ export async function POST(req: NextRequest) {
           item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
           // Backfill the source credit by position if the model dropped it.
           attribution: it.attribution || (useSource ? pickedAttributions[i] : undefined),
-          // If a system item's messy rationale was stripped, give a clean generic method.
-          rationale: it.rationale || (strict
+          // If a system (math) item's messy rationale was stripped, give a clean generic
+          // method. R&W is strict too now, but this math phrasing must never apply to it.
+          rationale: it.rationale || (strict && !isRW
             ? "Substitute one equation into the other to eliminate a variable, solve, and choose the intersection point that appears among the options."
             : it.rationale),
         }));
