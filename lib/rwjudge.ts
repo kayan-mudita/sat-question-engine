@@ -8,7 +8,7 @@
 // before dropping, so a single noisy judgement can't churn a good item. Fail-open: any error
 // or missing key -> abstain (never blocks generation).
 import type { Item } from "./specpack";
-import { generateJSON, hasKey } from "./anthropic";
+import { generateJSON, hasKey, JUDGE_MODEL } from "./anthropic";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 type Letter = (typeof LETTERS)[number];
@@ -60,7 +60,7 @@ function parseVote(raw: string): JudgeVote | null {
 async function judgeOnce(item: Item): Promise<JudgeVote | null> {
   const { system, user } = buildPrompt(item);
   try {
-    const raw = await generateJSON(system, user, 400);
+    const raw = await generateJSON(system, user, 400, JUDGE_MODEL);
     return parseVote(raw);
   } catch {
     return null;

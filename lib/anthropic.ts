@@ -2,13 +2,16 @@
 // Kept this filename/exports so callers are unchanged.
 
 export const GEN_MODEL = process.env.SAT_GEN_MODEL || "anthropic/claude-sonnet-4.6";
+// The R&W answer judge can run on a stronger/different model than the generator to avoid
+// shared blind spots (judging its own output). Defaults to the generation model.
+export const JUDGE_MODEL = process.env.SAT_RW_JUDGE_MODEL || GEN_MODEL;
 const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 export function hasKey(): boolean {
   return !!(process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY);
 }
 
-export async function generateJSON(system: string, user: string, maxTokens = 16000): Promise<string> {
+export async function generateJSON(system: string, user: string, maxTokens = 16000, model = GEN_MODEL): Promise<string> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
 
@@ -22,7 +25,7 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
         "X-Title": "SAT Question Engine",
       },
       body: JSON.stringify({
-        model: GEN_MODEL,
+        model,
         max_tokens: maxTokens,
         messages: [
           { role: "system", content: system },
