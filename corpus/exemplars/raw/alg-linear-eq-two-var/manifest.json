@@ -1,0 +1,654 @@
+{
+  "subsection": "alg-linear-eq-two-var",
+  "count": 81,
+  "items": [
+    {
+      "cb_id": "ee846db7",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 0,
+      "width": 1836,
+      "height": 518,
+      "image": "ee846db7.jpg"
+    },
+    {
+      "cb_id": "5b8a8475",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 0,
+      "width": 1836,
+      "height": 400,
+      "image": "5b8a8475.jpg"
+    },
+    {
+      "cb_id": "b23bba4c",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 0,
+      "width": 1836,
+      "height": 622,
+      "image": "b23bba4c.jpg"
+    },
+    {
+      "cb_id": "87322577",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 0,
+      "width": 1836,
+      "height": 537,
+      "image": "87322577.jpg"
+    },
+    {
+      "cb_id": "c6b151d4",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 1,
+      "width": 1836,
+      "height": 523,
+      "image": "c6b151d4.jpg"
+    },
+    {
+      "cb_id": "8c98c834",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 1,
+      "width": 1836,
+      "height": 532,
+      "image": "8c98c834.jpg"
+    },
+    {
+      "cb_id": "b2845d88",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 1,
+      "width": 1836,
+      "height": 752,
+      "image": "b2845d88.jpg"
+    },
+    {
+      "cb_id": "b450ab03",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 2,
+      "width": 1836,
+      "height": 480,
+      "image": "b450ab03.jpg"
+    },
+    {
+      "cb_id": "8368afd1",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 2,
+      "width": 1836,
+      "height": 1285,
+      "image": "8368afd1.jpg"
+    },
+    {
+      "cb_id": "8adf1335",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 2,
+      "width": 1836,
+      "height": 573,
+      "image": "8adf1335.jpg"
+    },
+    {
+      "cb_id": "dd797fe2",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 3,
+      "width": 1836,
+      "height": 537,
+      "image": "dd797fe2.jpg"
+    },
+    {
+      "cb_id": "789975b7",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 3,
+      "width": 1836,
+      "height": 663,
+      "image": "789975b7.jpg"
+    },
+    {
+      "cb_id": "2554b413",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 3,
+      "width": 1836,
+      "height": 498,
+      "image": "2554b413.jpg"
+    },
+    {
+      "cb_id": "52a8ef85",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 4,
+      "width": 1836,
+      "height": 429,
+      "image": "52a8ef85.jpg"
+    },
+    {
+      "cb_id": "dfa45424",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 4,
+      "width": 1836,
+      "height": 617,
+      "image": "dfa45424.jpg"
+    },
+    {
+      "cb_id": "520e6f5b",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 4,
+      "width": 1836,
+      "height": 1286,
+      "image": "520e6f5b.jpg"
+    },
+    {
+      "cb_id": "b2de69bd",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 5,
+      "width": 1836,
+      "height": 859,
+      "image": "b2de69bd.jpg"
+    },
+    {
+      "cb_id": "c5479c1a",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 5,
+      "width": 1836,
+      "height": 428,
+      "image": "c5479c1a.jpg"
+    },
+    {
+      "cb_id": "1efd8202",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 6,
+      "width": 1836,
+      "height": 1388,
+      "image": "1efd8202.jpg"
+    },
+    {
+      "cb_id": "b9839f9e",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 6,
+      "width": 1836,
+      "height": 628,
+      "image": "b9839f9e.jpg"
+    },
+    {
+      "cb_id": "f40552a9",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 7,
+      "width": 1836,
+      "height": 1178,
+      "image": "f40552a9.jpg"
+    },
+    {
+      "cb_id": "12ae3452",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 7,
+      "width": 1836,
+      "height": 150,
+      "image": "12ae3452.jpg"
+    },
+    {
+      "cb_id": "8b2a2a63",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 7,
+      "width": 1836,
+      "height": 108,
+      "image": "8b2a2a63.jpg"
+    },
+    {
+      "cb_id": "8da536c6",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 7,
+      "width": 1836,
+      "height": 602,
+      "image": "8da536c6.jpg"
+    },
+    {
+      "cb_id": "8a1544f1",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 8,
+      "width": 1836,
+      "height": 921,
+      "image": "8a1544f1.jpg"
+    },
+    {
+      "cb_id": "535fa6e6",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 8,
+      "width": 1836,
+      "height": 473,
+      "image": "535fa6e6.jpg"
+    },
+    {
+      "cb_id": "39571c77",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 8,
+      "width": 1836,
+      "height": 467,
+      "image": "39571c77.jpg"
+    },
+    {
+      "cb_id": "1fe778dc",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 9,
+      "width": 1836,
+      "height": 435,
+      "image": "1fe778dc.jpg"
+    },
+    {
+      "cb_id": "6a12efbb",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 9,
+      "width": 1836,
+      "height": 158,
+      "image": "6a12efbb.jpg"
+    },
+    {
+      "cb_id": "d1042cf8",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 9,
+      "width": 1836,
+      "height": 475,
+      "image": "d1042cf8.jpg"
+    },
+    {
+      "cb_id": "029c2dc2",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 9,
+      "width": 1836,
+      "height": 480,
+      "image": "029c2dc2.jpg"
+    },
+    {
+      "cb_id": "39617468",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 10,
+      "width": 1836,
+      "height": 623,
+      "image": "39617468.jpg"
+    },
+    {
+      "cb_id": "cea27ab2",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 10,
+      "width": 1836,
+      "height": 862,
+      "image": "cea27ab2.jpg"
+    },
+    {
+      "cb_id": "4d8ccb96",
+      "source_pdf": "Linear Equations in Two Variables 1",
+      "page": 10,
+      "width": 1836,
+      "height": 508,
+      "image": "4d8ccb96.jpg"
+    },
+    {
+      "cb_id": "002dba45",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 0,
+      "width": 1836,
+      "height": 111,
+      "image": "002dba45.jpg"
+    },
+    {
+      "cb_id": "9c7741c6",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 0,
+      "width": 1836,
+      "height": 311,
+      "image": "9c7741c6.jpg"
+    },
+    {
+      "cb_id": "d62ad380",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 0,
+      "width": 1836,
+      "height": 902,
+      "image": "d62ad380.jpg"
+    },
+    {
+      "cb_id": "431c3038",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 0,
+      "width": 1836,
+      "height": 562,
+      "image": "431c3038.jpg"
+    },
+    {
+      "cb_id": "265f2a53",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 1,
+      "width": 1836,
+      "height": 448,
+      "image": "265f2a53.jpg"
+    },
+    {
+      "cb_id": "f81a0503",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 1,
+      "width": 1836,
+      "height": 393,
+      "image": "f81a0503.jpg"
+    },
+    {
+      "cb_id": "28c2253f",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1328,
+      "image": "28c2253f.jpg"
+    },
+    {
+      "cb_id": "2e1a7f66",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 2,
+      "width": 1836,
+      "height": 477,
+      "image": "2e1a7f66.jpg"
+    },
+    {
+      "cb_id": "6f6dfe3e",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 2,
+      "width": 1836,
+      "height": 723,
+      "image": "6f6dfe3e.jpg"
+    },
+    {
+      "cb_id": "9ed4c1a2",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 2,
+      "width": 1836,
+      "height": 111,
+      "image": "9ed4c1a2.jpg"
+    },
+    {
+      "cb_id": "fb43b85f",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 2,
+      "width": 1836,
+      "height": 108,
+      "image": "fb43b85f.jpg"
+    },
+    {
+      "cb_id": "400798d6",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 3,
+      "width": 1836,
+      "height": 527,
+      "image": "400798d6.jpg"
+    },
+    {
+      "cb_id": "ca452900",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 3,
+      "width": 1836,
+      "height": 121,
+      "image": "ca452900.jpg"
+    },
+    {
+      "cb_id": "62ef6f73",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 3,
+      "width": 1836,
+      "height": 517,
+      "image": "62ef6f73.jpg"
+    },
+    {
+      "cb_id": "637022d2",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 3,
+      "width": 1836,
+      "height": 518,
+      "image": "637022d2.jpg"
+    },
+    {
+      "cb_id": "c307283c",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1175,
+      "image": "c307283c.jpg"
+    },
+    {
+      "cb_id": "00b9bd37",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1010,
+      "image": "00b9bd37.jpg"
+    },
+    {
+      "cb_id": "c39dbbdf",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 5,
+      "width": 1836,
+      "height": 406,
+      "image": "c39dbbdf.jpg"
+    },
+    {
+      "cb_id": "0d1b1e35",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 5,
+      "width": 1836,
+      "height": 508,
+      "image": "0d1b1e35.jpg"
+    },
+    {
+      "cb_id": "df78b361",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 5,
+      "width": 1836,
+      "height": 459,
+      "image": "df78b361.jpg"
+    },
+    {
+      "cb_id": "606cdce7",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 6,
+      "width": 1836,
+      "height": 902,
+      "image": "606cdce7.jpg"
+    },
+    {
+      "cb_id": "7625073d",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 6,
+      "width": 1836,
+      "height": 153,
+      "image": "7625073d.jpg"
+    },
+    {
+      "cb_id": "3c03cbd8",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 6,
+      "width": 1836,
+      "height": 587,
+      "image": "3c03cbd8.jpg"
+    },
+    {
+      "cb_id": "1087f6c4",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 6,
+      "width": 1836,
+      "height": 308,
+      "image": "1087f6c4.jpg"
+    },
+    {
+      "cb_id": "9b0a4eae",
+      "source_pdf": "Linear Equations in Two Variables 2",
+      "page": 7,
+      "width": 1836,
+      "height": 1285,
+      "image": "9b0a4eae.jpg"
+    },
+    {
+      "cb_id": "3cdbf026",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 0,
+      "width": 1836,
+      "height": 631,
+      "image": "3cdbf026.jpg"
+    },
+    {
+      "cb_id": "fdee0fbf",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 0,
+      "width": 1836,
+      "height": 220,
+      "image": "fdee0fbf.jpg"
+    },
+    {
+      "cb_id": "0b46bad5",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 0,
+      "width": 1836,
+      "height": 1086,
+      "image": "0b46bad5.jpg"
+    },
+    {
+      "cb_id": "c362c210",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 1,
+      "width": 1836,
+      "height": 749,
+      "image": "c362c210.jpg"
+    },
+    {
+      "cb_id": "98d3393a",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 1,
+      "width": 1836,
+      "height": 619,
+      "image": "98d3393a.jpg"
+    },
+    {
+      "cb_id": "0366d965",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 1,
+      "width": 1836,
+      "height": 478,
+      "image": "0366d965.jpg"
+    },
+    {
+      "cb_id": "c4ea43ef",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 2,
+      "width": 1836,
+      "height": 836,
+      "image": "c4ea43ef.jpg"
+    },
+    {
+      "cb_id": "cb58833c",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 2,
+      "width": 1836,
+      "height": 199,
+      "image": "cb58833c.jpg"
+    },
+    {
+      "cb_id": "a7a14e87",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 2,
+      "width": 1836,
+      "height": 558,
+      "image": "a7a14e87.jpg"
+    },
+    {
+      "cb_id": "a1fd2304",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 2,
+      "width": 1836,
+      "height": 145,
+      "image": "a1fd2304.jpg"
+    },
+    {
+      "cb_id": "49800634",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 3,
+      "width": 1836,
+      "height": 704,
+      "image": "49800634.jpg"
+    },
+    {
+      "cb_id": "5b7599a6",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 3,
+      "width": 1836,
+      "height": 1406,
+      "image": "5b7599a6.jpg"
+    },
+    {
+      "cb_id": "184ce5aa",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 4,
+      "width": 1836,
+      "height": 436,
+      "image": "184ce5aa.jpg"
+    },
+    {
+      "cb_id": "d0e614a6",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 4,
+      "width": 1836,
+      "height": 1420,
+      "image": "d0e614a6.jpg"
+    },
+    {
+      "cb_id": "9bbce683",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 5,
+      "width": 1836,
+      "height": 729,
+      "image": "9bbce683.jpg"
+    },
+    {
+      "cb_id": "2d54c272",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 5,
+      "width": 1836,
+      "height": 239,
+      "image": "2d54c272.jpg"
+    },
+    {
+      "cb_id": "b9835972",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 5,
+      "width": 1836,
+      "height": 153,
+      "image": "b9835972.jpg"
+    },
+    {
+      "cb_id": "94b48cbf",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 5,
+      "width": 1836,
+      "height": 447,
+      "image": "94b48cbf.jpg"
+    },
+    {
+      "cb_id": "05bb1af9",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 6,
+      "width": 1836,
+      "height": 1184,
+      "image": "05bb1af9.jpg"
+    },
+    {
+      "cb_id": "abcd0004",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 6,
+      "width": 1836,
+      "height": 865,
+      "image": "abcd0004.jpg"
+    },
+    {
+      "cb_id": "db422e7f",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 6,
+      "width": 1836,
+      "height": 107,
+      "image": "db422e7f.jpg"
+    },
+    {
+      "cb_id": "6d8ad460",
+      "source_pdf": "Linear Equations in Two Variables 3",
+      "page": 7,
+      "width": 1836,
+      "height": 992,
+      "image": "6d8ad460.jpg"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "subsection": "Nonlinear Equations and Systems",
+  "spec_id": "adv-nonlinear-eq-systems",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Keys human-computed; solve-type items are verified by lib/mathverify.ts (equivalence / root sampling). Already a STRICT subsection.",
+  "items": [
+    { "cb_id": "3c95093c", "item_type": "equivalent-inequality", "tier_est": "Medium",
+      "stem": "$6x-9y>12$\n\nWhich of the following inequalities is equivalent to the inequality above?",
+      "options": { "A": "$x-y>2$", "B": "$2x-3y>4$", "C": "$3x-2y>4$", "D": "$3y-2x>2$" }, "key": "B" },
+    { "cb_id": "3de7a7d7", "item_type": "solve-nonlinear", "tier_est": "Easy",
+      "stem": "Which of the following is a solution to the equation $2x^2-4=x^2$?",
+      "options": { "A": "1", "B": "2", "C": "3", "D": "4" }, "key": "B" },
+    { "cb_id": "70f98ab4", "item_type": "rearrange-formula", "tier_est": "Easy",
+      "stem": "$q-29r=s$\n\nThe given equation relates the positive numbers $q$, $r$, and $s$. Which equation correctly expresses $q$ in terms of $r$ and $s$?",
+      "options": { "A": "$q=s-29r$", "B": "$q=s+29r$", "C": "$q=29rs$", "D": "$q=-\\frac{s}{29r}$" }, "key": "B" }
+  ]
+}

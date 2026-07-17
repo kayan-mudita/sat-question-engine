@@ -1,0 +1,694 @@
+{
+  "subsection": "alg-linear-functions",
+  "count": 86,
+  "items": [
+    {
+      "cb_id": "84664a7c",
+      "source_pdf": "Linear Functions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 675,
+      "image": "84664a7c.jpg"
+    },
+    {
+      "cb_id": "06fc1726",
+      "source_pdf": "Linear Functions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 569,
+      "image": "06fc1726.jpg"
+    },
+    {
+      "cb_id": "6863c7ce",
+      "source_pdf": "Linear Functions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 484,
+      "image": "6863c7ce.jpg"
+    },
+    {
+      "cb_id": "bf36c815",
+      "source_pdf": "Linear Functions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 506,
+      "image": "bf36c815.jpg"
+    },
+    {
+      "cb_id": "3f5375d9",
+      "source_pdf": "Linear Functions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 939,
+      "image": "3f5375d9.jpg"
+    },
+    {
+      "cb_id": "13294295",
+      "source_pdf": "Linear Functions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 1241,
+      "image": "13294295.jpg"
+    },
+    {
+      "cb_id": "12983c1e",
+      "source_pdf": "Linear Functions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 619,
+      "image": "12983c1e.jpg"
+    },
+    {
+      "cb_id": "f79fffba",
+      "source_pdf": "Linear Functions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 383,
+      "image": "f79fffba.jpg"
+    },
+    {
+      "cb_id": "3462d850",
+      "source_pdf": "Linear Functions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 537,
+      "image": "3462d850.jpg"
+    },
+    {
+      "cb_id": "255996a6",
+      "source_pdf": "Linear Functions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 627,
+      "image": "255996a6.jpg"
+    },
+    {
+      "cb_id": "a1696f3e",
+      "source_pdf": "Linear Functions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 506,
+      "image": "a1696f3e.jpg"
+    },
+    {
+      "cb_id": "13909d78",
+      "source_pdf": "Linear Functions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 383,
+      "image": "13909d78.jpg"
+    },
+    {
+      "cb_id": "de6fe450",
+      "source_pdf": "Linear Functions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 581,
+      "image": "de6fe450.jpg"
+    },
+    {
+      "cb_id": "cee5b352",
+      "source_pdf": "Linear Functions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 480,
+      "image": "cee5b352.jpg"
+    },
+    {
+      "cb_id": "81390d6c",
+      "source_pdf": "Linear Functions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 389,
+      "image": "81390d6c.jpg"
+    },
+    {
+      "cb_id": "2eef7e61",
+      "source_pdf": "Linear Functions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 694,
+      "image": "2eef7e61.jpg"
+    },
+    {
+      "cb_id": "0ea7ef01",
+      "source_pdf": "Linear Functions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 1289,
+      "image": "0ea7ef01.jpg"
+    },
+    {
+      "cb_id": "1ecaa9c0",
+      "source_pdf": "Linear Functions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 519,
+      "image": "1ecaa9c0.jpg"
+    },
+    {
+      "cb_id": "8643d906",
+      "source_pdf": "Linear Functions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 612,
+      "image": "8643d906.jpg"
+    },
+    {
+      "cb_id": "a8e6bd75",
+      "source_pdf": "Linear Functions 1",
+      "page": 7,
+      "width": 1836,
+      "height": 1709,
+      "image": "a8e6bd75.jpg"
+    },
+    {
+      "cb_id": "fe6f9678",
+      "source_pdf": "Linear Functions 1",
+      "page": 7,
+      "width": 1836,
+      "height": 432,
+      "image": "fe6f9678.jpg"
+    },
+    {
+      "cb_id": "930c2990",
+      "source_pdf": "Linear Functions 1",
+      "page": 8,
+      "width": 1836,
+      "height": 1446,
+      "image": "930c2990.jpg"
+    },
+    {
+      "cb_id": "d11910d6",
+      "source_pdf": "Linear Functions 1",
+      "page": 9,
+      "width": 1836,
+      "height": 1312,
+      "image": "d11910d6.jpg"
+    },
+    {
+      "cb_id": "fe287f7e",
+      "source_pdf": "Linear Functions 1",
+      "page": 9,
+      "width": 1836,
+      "height": 475,
+      "image": "fe287f7e.jpg"
+    },
+    {
+      "cb_id": "4702da8f",
+      "source_pdf": "Linear Functions 1",
+      "page": 9,
+      "width": 1836,
+      "height": 425,
+      "image": "4702da8f.jpg"
+    },
+    {
+      "cb_id": "b51c173d",
+      "source_pdf": "Linear Functions 1",
+      "page": 10,
+      "width": 1836,
+      "height": 475,
+      "image": "b51c173d.jpg"
+    },
+    {
+      "cb_id": "27198699",
+      "source_pdf": "Linear Functions 1",
+      "page": 10,
+      "width": 1836,
+      "height": 520,
+      "image": "27198699.jpg"
+    },
+    {
+      "cb_id": "0d6ab461",
+      "source_pdf": "Linear Functions 1",
+      "page": 10,
+      "width": 1836,
+      "height": 468,
+      "image": "0d6ab461.jpg"
+    },
+    {
+      "cb_id": "6efcc0a3",
+      "source_pdf": "Linear Functions 1",
+      "page": 10,
+      "width": 1836,
+      "height": 390,
+      "image": "6efcc0a3.jpg"
+    },
+    {
+      "cb_id": "a73a5c22",
+      "source_pdf": "Linear Functions 1",
+      "page": 11,
+      "width": 1836,
+      "height": 383,
+      "image": "a73a5c22.jpg"
+    },
+    {
+      "cb_id": "0eae6be1",
+      "source_pdf": "Linear Functions 1",
+      "page": 11,
+      "width": 1836,
+      "height": 392,
+      "image": "0eae6be1.jpg"
+    },
+    {
+      "cb_id": "a9039591",
+      "source_pdf": "Linear Functions 1",
+      "page": 11,
+      "width": 1836,
+      "height": 720,
+      "image": "a9039591.jpg"
+    },
+    {
+      "cb_id": "a4d6fbec",
+      "source_pdf": "Linear Functions 1",
+      "page": 11,
+      "width": 1836,
+      "height": 107,
+      "image": "a4d6fbec.jpg"
+    },
+    {
+      "cb_id": "a396ed75",
+      "source_pdf": "Linear Functions 1",
+      "page": 12,
+      "width": 1836,
+      "height": 437,
+      "image": "a396ed75.jpg"
+    },
+    {
+      "cb_id": "1993561d",
+      "source_pdf": "Linear Functions 1",
+      "page": 12,
+      "width": 1836,
+      "height": 464,
+      "image": "1993561d.jpg"
+    },
+    {
+      "cb_id": "97eab129",
+      "source_pdf": "Linear Functions 1",
+      "page": 12,
+      "width": 1836,
+      "height": 807,
+      "image": "97eab129.jpg"
+    },
+    {
+      "cb_id": "9d9fe1e6",
+      "source_pdf": "Linear Functions 1",
+      "page": 13,
+      "width": 1836,
+      "height": 576,
+      "image": "9d9fe1e6.jpg"
+    },
+    {
+      "cb_id": "7b17f86a",
+      "source_pdf": "Linear Functions 1",
+      "page": 13,
+      "width": 1836,
+      "height": 116,
+      "image": "7b17f86a.jpg"
+    },
+    {
+      "cb_id": "7fac16fb",
+      "source_pdf": "Linear Functions 1",
+      "page": 13,
+      "width": 1836,
+      "height": 112,
+      "image": "7fac16fb.jpg"
+    },
+    {
+      "cb_id": "e62cfe5f",
+      "source_pdf": "Linear Functions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 240,
+      "image": "e62cfe5f.jpg"
+    },
+    {
+      "cb_id": "7e3f8363",
+      "source_pdf": "Linear Functions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 435,
+      "image": "7e3f8363.jpg"
+    },
+    {
+      "cb_id": "620fe971",
+      "source_pdf": "Linear Functions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 583,
+      "image": "620fe971.jpg"
+    },
+    {
+      "cb_id": "5cf1bbc9",
+      "source_pdf": "Linear Functions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1174,
+      "image": "5cf1bbc9.jpg"
+    },
+    {
+      "cb_id": "dae126d7",
+      "source_pdf": "Linear Functions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 695,
+      "image": "dae126d7.jpg"
+    },
+    {
+      "cb_id": "271f7e3f",
+      "source_pdf": "Linear Functions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 759,
+      "image": "271f7e3f.jpg"
+    },
+    {
+      "cb_id": "c651cc56",
+      "source_pdf": "Linear Functions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 598,
+      "image": "c651cc56.jpg"
+    },
+    {
+      "cb_id": "c22b5f25",
+      "source_pdf": "Linear Functions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 587,
+      "image": "c22b5f25.jpg"
+    },
+    {
+      "cb_id": "11e1ab81",
+      "source_pdf": "Linear Functions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 869,
+      "image": "11e1ab81.jpg"
+    },
+    {
+      "cb_id": "4fe4fd7c",
+      "source_pdf": "Linear Functions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 386,
+      "image": "4fe4fd7c.jpg"
+    },
+    {
+      "cb_id": "3122fc7b",
+      "source_pdf": "Linear Functions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 190,
+      "image": "3122fc7b.jpg"
+    },
+    {
+      "cb_id": "c01f4a95",
+      "source_pdf": "Linear Functions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 153,
+      "image": "c01f4a95.jpg"
+    },
+    {
+      "cb_id": "868fc236",
+      "source_pdf": "Linear Functions 2",
+      "page": 4,
+      "width": 1836,
+      "height": 786,
+      "image": "868fc236.jpg"
+    },
+    {
+      "cb_id": "042aa429",
+      "source_pdf": "Linear Functions 2",
+      "page": 4,
+      "width": 1836,
+      "height": 383,
+      "image": "042aa429.jpg"
+    },
+    {
+      "cb_id": "113b938e",
+      "source_pdf": "Linear Functions 2",
+      "page": 4,
+      "width": 1836,
+      "height": 762,
+      "image": "113b938e.jpg"
+    },
+    {
+      "cb_id": "441558e7",
+      "source_pdf": "Linear Functions 2",
+      "page": 5,
+      "width": 1836,
+      "height": 518,
+      "image": "441558e7.jpg"
+    },
+    {
+      "cb_id": "8a6de407",
+      "source_pdf": "Linear Functions 2",
+      "page": 5,
+      "width": 1836,
+      "height": 165,
+      "image": "8a6de407.jpg"
+    },
+    {
+      "cb_id": "41fdc0b8",
+      "source_pdf": "Linear Functions 2",
+      "page": 5,
+      "width": 1836,
+      "height": 679,
+      "image": "41fdc0b8.jpg"
+    },
+    {
+      "cb_id": "1c29bfd1",
+      "source_pdf": "Linear Functions 2",
+      "page": 5,
+      "width": 1836,
+      "height": 515,
+      "image": "1c29bfd1.jpg"
+    },
+    {
+      "cb_id": "295a41f0",
+      "source_pdf": "Linear Functions 2",
+      "page": 6,
+      "width": 1836,
+      "height": 1312,
+      "image": "295a41f0.jpg"
+    },
+    {
+      "cb_id": "2f34cd1c",
+      "source_pdf": "Linear Functions 2",
+      "page": 6,
+      "width": 1836,
+      "height": 515,
+      "image": "2f34cd1c.jpg"
+    },
+    {
+      "cb_id": "f0773a55",
+      "source_pdf": "Linear Functions 2",
+      "page": 7,
+      "width": 1836,
+      "height": 1232,
+      "image": "f0773a55.jpg"
+    },
+    {
+      "cb_id": "23dedddd",
+      "source_pdf": "Linear Functions 2",
+      "page": 7,
+      "width": 1836,
+      "height": 390,
+      "image": "23dedddd.jpg"
+    },
+    {
+      "cb_id": "a775af14",
+      "source_pdf": "Linear Functions 2",
+      "page": 7,
+      "width": 1836,
+      "height": 435,
+      "image": "a775af14.jpg"
+    },
+    {
+      "cb_id": "b2fe7ab6",
+      "source_pdf": "Linear Functions 2",
+      "page": 8,
+      "width": 1836,
+      "height": 828,
+      "image": "b2fe7ab6.jpg"
+    },
+    {
+      "cb_id": "a91a2b75",
+      "source_pdf": "Linear Functions 2",
+      "page": 8,
+      "width": 1836,
+      "height": 153,
+      "image": "a91a2b75.jpg"
+    },
+    {
+      "cb_id": "af711d1b",
+      "source_pdf": "Linear Functions 2",
+      "page": 8,
+      "width": 1836,
+      "height": 828,
+      "image": "af711d1b.jpg"
+    },
+    {
+      "cb_id": "17d80dc3",
+      "source_pdf": "Linear Functions 2",
+      "page": 8,
+      "width": 1836,
+      "height": 108,
+      "image": "17d80dc3.jpg"
+    },
+    {
+      "cb_id": "2b15d65f",
+      "source_pdf": "Linear Functions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 567,
+      "image": "2b15d65f.jpg"
+    },
+    {
+      "cb_id": "be9cb6a2",
+      "source_pdf": "Linear Functions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 480,
+      "image": "be9cb6a2.jpg"
+    },
+    {
+      "cb_id": "b988eeec",
+      "source_pdf": "Linear Functions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 155,
+      "image": "b988eeec.jpg"
+    },
+    {
+      "cb_id": "af2ba762",
+      "source_pdf": "Linear Functions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 597,
+      "image": "af2ba762.jpg"
+    },
+    {
+      "cb_id": "16889ef3",
+      "source_pdf": "Linear Functions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 694,
+      "image": "16889ef3.jpg"
+    },
+    {
+      "cb_id": "6989c80a",
+      "source_pdf": "Linear Functions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 475,
+      "image": "6989c80a.jpg"
+    },
+    {
+      "cb_id": "78391fcc",
+      "source_pdf": "Linear Functions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 832,
+      "image": "78391fcc.jpg"
+    },
+    {
+      "cb_id": "a04050d8",
+      "source_pdf": "Linear Functions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 959,
+      "image": "a04050d8.jpg"
+    },
+    {
+      "cb_id": "daad7c32",
+      "source_pdf": "Linear Functions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 598,
+      "image": "daad7c32.jpg"
+    },
+    {
+      "cb_id": "023c0a8d",
+      "source_pdf": "Linear Functions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 506,
+      "image": "023c0a8d.jpg"
+    },
+    {
+      "cb_id": "50f4cb9c",
+      "source_pdf": "Linear Functions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 713,
+      "image": "50f4cb9c.jpg"
+    },
+    {
+      "cb_id": "bbf9e5ce",
+      "source_pdf": "Linear Functions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 480,
+      "image": "bbf9e5ce.jpg"
+    },
+    {
+      "cb_id": "b3abf40f",
+      "source_pdf": "Linear Functions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 476,
+      "image": "b3abf40f.jpg"
+    },
+    {
+      "cb_id": "abcd0008",
+      "source_pdf": "Linear Functions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 815,
+      "image": "abcd0008.jpg"
+    },
+    {
+      "cb_id": "a309803e",
+      "source_pdf": "Linear Functions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 432,
+      "image": "a309803e.jpg"
+    },
+    {
+      "cb_id": "0bd33265",
+      "source_pdf": "Linear Functions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 205,
+      "image": "0bd33265.jpg"
+    },
+    {
+      "cb_id": "a7e2859a",
+      "source_pdf": "Linear Functions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 461,
+      "image": "a7e2859a.jpg"
+    },
+    {
+      "cb_id": "0b0fa68b",
+      "source_pdf": "Linear Functions 3",
+      "page": 5,
+      "width": 1836,
+      "height": 108,
+      "image": "0b0fa68b.jpg"
+    },
+    {
+      "cb_id": "e25f0807",
+      "source_pdf": "Linear Functions 3",
+      "page": 5,
+      "width": 1836,
+      "height": 384,
+      "image": "e25f0807.jpg"
+    }
+  ]
+}

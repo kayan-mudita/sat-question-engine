@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 86,
     "scope_guard": "linear functions f(x)=mx+b: evaluate, build from conditions, interpret slope/intercept in context, find intercepts, solve for unknown constants, read graphs and tables. No systems, no quadratics, no absolute value.",
-    "item_code_prefix": "LF"
+    "item_code_prefix": "LF",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
     "tier_bands": {
@@ -153,16 +154,34 @@
       "OC": "overcomplicated / arithmetic slip — correctly sets up but mis-executes; drops a term; wrong arithmetic on decimal or fractional slope"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 10, "AC": 30, "OO": 25, "OC": 35 },
-      "medium": { "PU": 18, "AC": 30, "OO": 15, "OC": 37 },
-      "hard": { "PU": 25, "AC": 30, "OO": 10, "OC": 35 }
+      "easy": {
+        "PU": 10,
+        "AC": 30,
+        "OO": 25,
+        "OC": 35
+      },
+      "medium": {
+        "PU": 18,
+        "AC": 30,
+        "OO": 15,
+        "OC": 37
+      },
+      "hard": {
+        "PU": 25,
+        "AC": 30,
+        "OO": 10,
+        "OC": 35
+      }
     },
     "design_implication": "AC is the dominant trap at all tiers because slope-intercept swap and wrong-variable confusion are universally tempting. In hard items, combine PU (stops at finding m, never computes requested quantity) with a strong AC (the other parameter value or the result of applying wrong intercept). OO is most salient at Easy where sign errors on negative slope dominate."
   },
   "shells": [
     {
       "tag": "evaluate",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "m,b rational; a integer or simple fraction; f(a)=m*a+b must be clean (integer or terminating decimal fitting grid)",
       "stem_template": "The function f is defined by f(x) = [m]x + [b]. What is the value of f([a])?",
       "key": "f(a) = m*a + b",
@@ -174,7 +193,9 @@
     },
     {
       "tag": "define-from-conditions",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two points (x1,y1),(x2,y2) with integer coords; or f(0)=b, f(1)=m+b; slope m=(y2-y1)/(x2-x1) rational",
       "stem_template": "In the xy-plane, the graph of the linear function f contains the points ([x1],[y1]) and ([x2],[y2]). Which equation defines f, where y=f(x)?",
       "key": "m=(y2-y1)/(x2-x1); b=y1-m*x1; f(x)=mx+b",
@@ -186,7 +207,9 @@
     },
     {
       "tag": "define-from-table",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "table with 2-3 (x,f(x)) pairs; slope m=(delta y)/(delta x); b=f(0) readable or derived",
       "stem_template": "Some values of the linear function f are shown in the table [table]. Which of the following defines f?",
       "key": "m=(f(x2)-f(x1))/(x2-x1); b=f(0); f(x)=mx+b",
@@ -198,7 +221,9 @@
     },
     {
       "tag": "model-build",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "fixed initial value F (y-intercept), per-unit rate R (slope), count variable n; final equation f(n)=R*n+F",
       "stem_template": "[Scenario: initial value F, rate R per unit.] Which of the following [equations / functions] [gives / represents] the [quantity], in [units], [for / after] [x / n]?",
       "key": "f(x) = R*x + F",
@@ -210,7 +235,9 @@
     },
     {
       "tag": "interpret-slope",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "linear model f(x)=m*x+b in real-world context; m has a clear per-unit meaning; b has a distinct meaning",
       "stem_template": "The [equation / function / graph] above [models / gives / represents] [quantity] as a linear function of [variable]. What is the best interpretation of [m / the slope] in this context?",
       "key": "correct per-unit contextual meaning of m (e.g. rate of change per [x-unit])",
@@ -222,7 +249,9 @@
     },
     {
       "tag": "interpret-intercept",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "linear model f(x)=m*x+b; x-intercept = -b/m has contextual meaning (e.g. time when quantity reaches zero)",
       "stem_template": "[Context: f(x)=m*x+b represents quantity in context.] What is the best interpretation of the x-intercept [/ y-intercept] of [the graph / the equation] in this context?",
       "key": "correct contextual reading of x-intercept (quantity equals zero) or y-intercept (initial value)",
@@ -234,7 +263,9 @@
     },
     {
       "tag": "graph-read",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "graph of f(x)=m*x+b shown; target value, slope, or intercept readable from graph; m may be non-integer but ratio visible from grid",
       "stem_template": "The graph [above / shown] [models / represents] [quantity]. [What is the estimated [slope / rate / value] / Which equation defines f?]",
       "key": "value read from graph: f(a), or slope from rise/run, or y-intercept at x=0",
@@ -246,7 +277,10 @@
     },
     {
       "tag": "find-constant",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "f(x)=m*x+b; one of m,b unknown (call it k); given f(a)=v, solve for k; key is clean integer or simple fraction",
       "stem_template": "The function f is defined by f(x) = [k]x + [b] [or f(x)=[m]x+[k]], where [k] is a constant and [condition, e.g. f([a])=[v]]. What is the value of [k]?",
       "key": "k = (v - m*a) / 1 or k = (v - b) / a depending on which is unknown",
@@ -258,7 +292,10 @@
     },
     {
       "tag": "find-intercept",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "f(x)=m*x+b or h(x)=f(x)+k; find x-intercept by setting to zero; or find y-intercept at x=0",
       "stem_template": "[For the function f(x)=[expr] / The graph of y=f(x)+[k] is shown.] What is the x-intercept [or y-coordinate of the y-intercept] of [the graph of y=f(x) / the given function] in the xy-plane?",
       "key": "x-intercept: x = -b/m; y-intercept: f(0) = b; transformed: set f(x)+k=0, solve x",
@@ -270,7 +307,10 @@
     },
     {
       "tag": "combined-functions",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "f(x)=m1*x+b1, g(x)=m2*x+b2; target is h(x)=f(x)+g(x) or af(n)+bg(n) at a specific value",
       "stem_template": "If f(x)=[m1]x+[b1] and g(x)=[m2]x+[b2], what is the value of [af([n])+bg([n])] / [x-intercept of h(x)=f(x)+g(x)]?",
       "key": "evaluate each function then combine: a*(m1*n+b1) + b*(m2*n+b2); or for intercept: set (m1+m2)x+(b1+b2)=0",
@@ -396,17 +436,42 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. LF-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR value" },
-    { "field": "spr_accepted_forms" }
+    {
+      "field": "item_id",
+      "notes": "e.g. LF-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR value"
+    },
+    {
+      "field": "spr_accepted_forms"
+    }
   ],
   "calibration": {
     "tier_distribution": {

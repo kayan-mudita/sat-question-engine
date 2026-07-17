@@ -1,0 +1,23 @@
+{
+  "subsection": "Linear Equations in Two Variables",
+  "spec_id": "alg-linear-eq-two-var",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Keys human-computed. Perpendicular/parallel slope and linear evaluation are deterministically checked by lib/linverify.ts; interpretation items (coefficient/constant/solution meaning) rely on the model.",
+  "items": [
+    { "cb_id": "ee846db7", "item_type": "interpret-coefficient", "tier_est": "Medium",
+      "stem": "A store sells two different-sized containers of a certain Greek yogurt. The store's sales of this Greek yogurt totaled 1,277.94 dollars last month. The equation $5.48x+7.30y=1{,}277.94$ represents this situation, where $x$ is the number of smaller containers sold and $y$ is the number of larger containers sold. According to the equation, which of the following represents the price, in dollars, of each smaller container?",
+      "options": { "A": "5.48", "B": "$7.30y$", "C": "7.30", "D": "$5.48x$" }, "key": "A" },
+    { "cb_id": "5b8a8475", "item_type": "perpendicular-slope", "tier_est": "Medium",
+      "stem": "Line $k$ is defined by $y=3x+15$. Line $j$ is perpendicular to line $k$ in the $xy$-plane. What is the slope of line $j$?",
+      "options": { "A": "$-\\frac{1}{3}$", "B": "$-\\frac{1}{12}$", "C": "$-\\frac{1}{18}$", "D": "$-\\frac{1}{45}$" }, "key": "A" },
+    { "cb_id": "87322577", "item_type": "interpret-constant", "tier_est": "Easy",
+      "stem": "$x+y=75$\n\nThe equation above relates the number of minutes, $x$, Maria spends running each day and the number of minutes, $y$, she spends biking each day. In the equation, what does the number 75 represent?",
+      "options": { "A": "The number of minutes spent running each day", "B": "The number of minutes spent biking each day", "C": "The total number of minutes spent running and biking each day", "D": "The number of minutes spent biking for each minute spent running" }, "key": "C" },
+    { "cb_id": "c6b151d4", "item_type": "interpret-solution", "tier_est": "Medium",
+      "stem": "A total of 364 paper straws of equal length were used to construct two types of polygons: triangles and rectangles. The triangles and rectangles were constructed so that no two polygons had a common side. The equation $3x+4y=364$ represents this situation, where $x$ is the number of triangles constructed and $y$ is the number of rectangles constructed. What is the best interpretation of $(x,y)=(24,73)$ in this context?",
+      "options": { "A": "If 24 triangles were constructed, then 73 rectangles were constructed.", "B": "If 24 triangles were constructed, then 73 paper straws were used.", "C": "If 73 triangles were constructed, then 24 rectangles were constructed.", "D": "If 73 triangles were constructed, then 24 paper straws were used." }, "key": "A" },
+    { "cb_id": "8c98c834", "item_type": "evaluate-linear", "tier_est": "Easy",
+      "stem": "The equation $y=0.1x$ models the relationship between the number of different pieces of music a certain pianist practices, $y$, during an $x$-minute practice session. How many pieces did the pianist practice if the session lasted 30 minutes?",
+      "options": { "A": "1", "B": "3", "C": "10", "D": "30" }, "key": "B" }
+  ]
+}

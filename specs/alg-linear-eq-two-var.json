@@ -7,10 +7,15 @@
     "version": "1.0",
     "source_corpus_size": 81,
     "scope_guard": "two-variable linear equations: slope, intercepts, equation-writing, interpretation, modeling, and mixture/abstract types. No systems-solving, no quadratics, no functions beyond linear f(x).",
-    "item_code_prefix": "LETV"
+    "item_code_prefix": "LETV",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
-    "tier_bands": { "easy": "p >= 0.70", "medium": "p 0.45-0.69", "hard": "p 0.20-0.44" },
+    "tier_bands": {
+      "easy": "p >= 0.70",
+      "medium": "p 0.45-0.69",
+      "hard": "p 0.20-0.44"
+    },
     "levers": [
       {
         "name": "Steps (operations to key)",
@@ -43,7 +48,11 @@
         "score_2": "Desmos-proof: nothing to plot (write-model, mixture, interpret, symbolic table, parametric, abstract-param)"
       }
     ],
-    "score_to_tier": { "easy_max": 2, "medium_max": 6, "max_possible": 10 },
+    "score_to_tier": {
+      "easy_max": 2,
+      "medium_max": 6,
+      "max_possible": 10
+    },
     "overrides": [
       {
         "condition": "item requires parametric/sign reasoning with 0<a<b and no concrete numbers",
@@ -225,16 +234,33 @@
       "PU": "partial understanding — completed step 1 of N, stopped early (e.g. read slope without negating for perp; found intercept without doing translation; identified correct formula but wrong RHS); MEDIUM specialist"
     },
     "per_tier_proportions": {
-      "easy":   { "AC": 26, "OC": 45, "OO": 19, "PU": 10 },
-      "medium": { "AC": 33, "OC": 25, "OO": 21, "PU": 20 },
-      "hard":   { "AC": 37, "OC": 28, "OO": 18, "PU": 17 }
+      "easy": {
+        "AC": 26,
+        "OC": 45,
+        "OO": 19,
+        "PU": 10
+      },
+      "medium": {
+        "AC": 33,
+        "OC": 25,
+        "OO": 21,
+        "PU": 20
+      },
+      "hard": {
+        "AC": 37,
+        "OC": 28,
+        "OO": 18,
+        "PU": 17
+      }
     },
     "design_implication": "To raise an item to Hard, deepen the AC distractor: engineer a role-swap (rate assignments, variable-label mapping, which intercept is which axis) that survives re-checking. OC and OO do not carry difficulty. PU requires multi-step items and carries Medium. For graph/slope items, Desmos collapses shortcut resistance — locate difficulty in the AC (sign/reciprocal/role-swap) or in a derived quantity the grapher cannot read off (ratio b/a, post-translation intercept, isolated parameter)."
   },
   "shells": [
     {
       "tag": "coeff-interpret",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Ax + By = C with A,B as per-unit prices/rates; x,y count of item types; C total; ask for price/rate of one item type",
       "stem_template": "[context sentence defining x and y]. The equation [Ax + By = C] represents this situation. Which of the following represents the [price/rate], in [units], of [one item type]?",
       "key": "A (the coefficient on x, if x is the asked item type)",
@@ -246,7 +272,9 @@
     },
     {
       "tag": "interpret-constant",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Ax + By = C; C is a grand total (dollars, straws, points); x,y are counts of two item types with per-unit values A,B",
       "stem_template": "[context]. The equation [Ax + By = C] represents this situation. Which of the following is the best interpretation of [C / the number N] in this context?",
       "key": "C is the total [quantity] combining both item types",
@@ -258,7 +286,10 @@
     },
     {
       "tag": "interpret-coeff",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "Ax + By = C with A,B as distinct per-unit costs (e.g. 24.5 and 24.75); ask how much more one unit costs",
       "stem_template": "[context]. The equation [Ax + By = C] represents the total cost. How much more, in dollars, did [one unit of y] cost [than one unit of x]?",
       "key": "|A - B|",
@@ -270,7 +301,9 @@
     },
     {
       "tag": "interpret-point",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "constraint line graphed in context with x=length/count of one thing, y=length/count of another; named point (p,q) on line",
       "stem_template": "The graph in the xy-plane models [context] for [a shape / scenario] with [x as first quantity] and [y as second quantity]. Which statement is the best interpretation of the point ([p],[q]) in this context?",
       "key": "p maps to x-quantity correctly AND q maps to y-quantity correctly",
@@ -282,7 +315,10 @@
     },
     {
       "tag": "slope-perp",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "line k with slope p/q (from equation y=(p/q)x+b or Ax+By=C rearranged); line j perpendicular to k; ask slope of j",
       "stem_template": "Line [k] is defined by [equation]. Line [j] is perpendicular to line [k] in the xy-plane. What is the slope of line [j]?",
       "key": "-q/p (negative reciprocal of p/q)",
@@ -294,7 +330,10 @@
     },
     {
       "tag": "slope-par",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "line r in standard form Ax - By = C (A,B positive integers); line s parallel; ask slope of s",
       "stem_template": "Line [r] is defined by the equation [Ax - By = C]. Line [s] is parallel to line [r] in the xy-plane. What is the slope of line [s]?",
       "key": "A/B (rearrange to y=(A/B)x - C/B, slope = A/B)",
@@ -306,7 +345,10 @@
     },
     {
       "tag": "slope-from-equation",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "y = (1/m)(ax+b) + cx; must distribute (a/m)x + b/m then combine with cx to get slope = a/m + c",
       "stem_template": "What is the slope of the graph of y = (1/[m])([a]x + [b]) + [c]x in the xy-plane?",
       "key": "a/m + c (combined x-coefficient after distributing)",
@@ -318,7 +360,10 @@
     },
     {
       "tag": "slope-from-table",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "concrete table: (x1,y1),(x2,y2),(x3,y3) with integer or simple-fraction Δy/Δx; OR symbolic table y = n+k1, n+k2, n for Hard variant (n cancels)",
       "stem_template": "The table shows [some/three] values of x and their corresponding values of y [, where n is a constant,] for the linear relationship between x and y. What is the slope of the line that represents this relationship in the xy-plane?",
       "key": "Δy/Δx from any two rows (concrete: numeric result; symbolic: k-difference/x-difference with n cancelled)",
@@ -330,7 +375,10 @@
     },
     {
       "tag": "slope-from-points",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two explicit points (x1,y1) and (x2,y2); integer or simple-fraction slope",
       "stem_template": "A line passes through the points ([x1],[y1]) and ([x2],[y2]) in the xy-plane. What is the slope of the line?",
       "key": "(y2-y1)/(x2-x1)",
@@ -342,7 +390,9 @@
     },
     {
       "tag": "eq-from-graph",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "graphed line with readable slope m and y-intercept b; options all y=mx+b form OR all standard form; Hard variant: axes labeled by context (not x/y), build Ax+By=C from two intercepts",
       "stem_template": "Which of the following is an equation of the graph shown in the xy-plane? [OR] Which equation could represent this relationship?",
       "key": "y = m*x + b (or Ax + By = C matching intercepts)",
@@ -354,7 +404,9 @@
     },
     {
       "tag": "eq-from-table",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "table of 3-4 (x,y) pairs; options in standard form Ax+By=C; compute slope then back-solve constant",
       "stem_template": "The table shows [some] values of x and their corresponding values of y. There is a linear relationship between x and y. Which of the following equations represents this relationship?",
       "key": "Ax + By = C (correct slope and intercept in standard form)",
@@ -366,7 +418,10 @@
     },
     {
       "tag": "eq-from-conditions",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two points OR slope + one point; may ask for equation OR for a specific parameter k in ax+ky=C; Hard: two points into ax+ky=C to isolate k",
       "stem_template": "[In the xy-plane, the graph of the equation ax+ky=6 is a line, where a and k are constants. If the line contains the points (p1,q1) and (p2,q2), what is the value of k?] OR [In the xy-plane, a line passes through (x1,y1) and has slope m. Which equation defines the line?]",
       "key": "k isolated by substituting both points and solving; or y=mx+b with b=y1-m*x1",
@@ -378,7 +433,9 @@
     },
     {
       "tag": "write-model",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two rates r1,r2 over counts x,y; total T; may include percent-to-decimal conversion, unit conversion (min→hr), or growth multipliers; Hard: two simultaneous decisions (correct rate assignment AND correct RHS)",
       "stem_template": "[scenario with two item types costing/using r1 and r2 per unit]. Which equation represents this situation?",
       "key": "r1*x + r2*y = T",
@@ -390,7 +447,10 @@
     },
     {
       "tag": "solve-for-var",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two-variable equation Ax+By=C; given one variable's value v, solve for the other; or read value off a context graph at a given x",
       "stem_template": "[The equation Ax+By=C describes the relationship between x and y in [context]. If [x/y] = [v], what is the value of [y/x]?]",
       "key": "(C - A*v) / B",
@@ -402,7 +462,10 @@
     },
     {
       "tag": "intercept",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "equation or table; x-intercept: set y=0 and solve; y-intercept: read off or set x=0; Hard variants: compose translation by k units then find new intercept, OR find ratio b/a of y-intercept to x-intercept",
       "stem_template": "[The line with equation Ax+By=C is graphed in the xy-plane. What is the x-coordinate of the x-intercept of the line?] OR [Line k is translated down [k] units to create line h. What is the x-intercept of line h?]",
       "key": "x-intercept: C/A (set y=0); translated x-intercept: solve (m*x + b - k = 0); ratio b/a: y-int divided by x-int",
@@ -414,7 +477,9 @@
     },
     {
       "tag": "table-select",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "equation (3/5)x + (3/4)y = 7 or similar fractional; 4 candidate tables; generate 3 correct (x,y) pairs by plugging in x values and computing messy-fraction y values",
       "stem_template": "[equation]. Which table gives three values of x and their corresponding values of y for the given equation?",
       "key": "table with correctly computed (x,y) pairs (messy fractions from fractional coefficients)",
@@ -426,7 +491,9 @@
     },
     {
       "tag": "mixture",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "c1% of x kg + c2% of y kg = c_f% of (x+y) total V kg; ask which equation; convert percents to decimals; c1 < c_f < c2",
       "stem_template": "A [chemist/scientist] mixes x [units] of a [c1]% [substance] with y [units] of a [c2]% [substance] to create [V] [units] of a mixture that is [c_f]% [substance]. Which equation represents this situation?",
       "key": "0.c1*x + 0.c2*y = (0.c_f)*V",
@@ -438,7 +505,9 @@
     },
     {
       "tag": "abstract-param",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "either (A) parametric: ax+by=b with 0<a<b, select correct graph (slope=-a/b negative, y-intercept=1 positive, steep because a/b small); or (B) two equivalent equations parametrized by r, select which (x,y) point lies on both for all real r",
       "stem_template": "[In the equation above, a and b are constants and 0 < a < b. Which of the following could represent the graph in the xy-plane?] OR [For each real number r, which of the following points lies on the graph of each equation in the given system?]",
       "key": "(A) correct slope/intercept sign combination; (B) the parametric point (r, f(r)) that satisfies both equations identically",
@@ -575,26 +644,80 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. LETV-001" },
-    { "field": "family", "notes": "one of: Interpretation | Slope | Equation-writing | Solve/Intercept | Abstract/Structural" },
-    { "field": "type_tag", "notes": "from type_taxonomy tag vocabulary" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier", "notes": "Easy / Medium / Hard" },
-    { "field": "lever_score", "notes": "integer 0-10 from 5-lever rubric" },
-    { "field": "stimulus", "notes": "equation / graph-description / table / scenario; for graph items give slope, intercept, axis labels sufficient to render" },
-    { "field": "stem" },
-    { "field": "option_A", "notes": "blank if SPR" },
-    { "field": "option_B", "notes": "blank if SPR" },
-    { "field": "option_C", "notes": "blank if SPR" },
-    { "field": "option_D", "notes": "blank if SPR" },
-    { "field": "key", "notes": "MC: letter A-D; SPR: gridded value" },
-    { "field": "key_value", "notes": "actual correct value/expression for QA (both formats)" },
-    { "field": "dist_archetypes", "notes": "e.g. B=AC; C=OO; D=PU (blank if SPR)" },
-    { "field": "skill_drift", "notes": "none | percent->decimal | unit-conversion | geometry-perimeter | growth-multiplier" },
-    { "field": "author_note", "notes": "<=1 line: intended solve path" }
+    {
+      "field": "item_id",
+      "notes": "e.g. LETV-001"
+    },
+    {
+      "field": "family",
+      "notes": "one of: Interpretation | Slope | Equation-writing | Solve/Intercept | Abstract/Structural"
+    },
+    {
+      "field": "type_tag",
+      "notes": "from type_taxonomy tag vocabulary"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy / Medium / Hard"
+    },
+    {
+      "field": "lever_score",
+      "notes": "integer 0-10 from 5-lever rubric"
+    },
+    {
+      "field": "stimulus",
+      "notes": "equation / graph-description / table / scenario; for graph items give slope, intercept, axis labels sufficient to render"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A",
+      "notes": "blank if SPR"
+    },
+    {
+      "field": "option_B",
+      "notes": "blank if SPR"
+    },
+    {
+      "field": "option_C",
+      "notes": "blank if SPR"
+    },
+    {
+      "field": "option_D",
+      "notes": "blank if SPR"
+    },
+    {
+      "field": "key",
+      "notes": "MC: letter A-D; SPR: gridded value"
+    },
+    {
+      "field": "key_value",
+      "notes": "actual correct value/expression for QA (both formats)"
+    },
+    {
+      "field": "dist_archetypes",
+      "notes": "e.g. B=AC; C=OO; D=PU (blank if SPR)"
+    },
+    {
+      "field": "skill_drift",
+      "notes": "none | percent->decimal | unit-conversion | geometry-perimeter | growth-multiplier"
+    },
+    {
+      "field": "author_note",
+      "notes": "<=1 line: intended solve path"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 27, "medium_pct": 41, "hard_pct": 32 },
+    "tier_distribution": {
+      "easy_pct": 27,
+      "medium_pct": 41,
+      "hard_pct": 32
+    },
     "format_split": "62 MC / 19 SPR (~3.3:1); SPR share rises across difficulty files (~9% in file 1 -> ~28% in file 2 -> ~41% in file 3); SPR on clean numeric keys only",
     "anchors": [
       "1.1 coeff-interpret (read 5.48 off coefficient) -> lever 0 -> Easy",

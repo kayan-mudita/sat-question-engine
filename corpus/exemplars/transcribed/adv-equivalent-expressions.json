@@ -1,0 +1,20 @@
+{
+  "subsection": "Equivalent Expressions",
+  "spec_id": "adv-equivalent-expressions",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Keys human-computed and cross-checked; 'which is equivalent' items are independently verified by lib/mathverify.ts (numeric identity sampling). Already a STRICT subsection.",
+  "items": [
+    { "cb_id": "e312081b", "item_type": "simplify-linear", "tier_est": "Easy",
+      "stem": "$(x+5)+(2x-3)$\n\nWhich of the following is equivalent to the given expression?",
+      "options": { "A": "$3x-2$", "B": "$3x+2$", "C": "$3x-8$", "D": "$3x+8$" }, "key": "B" },
+    { "cb_id": "1d3fee25", "item_type": "distribute", "tier_est": "Easy",
+      "stem": "Which of the following is equivalent to $3(x+5)-6$?",
+      "options": { "A": "$3x-3$", "B": "$3x-1$", "C": "$3x+9$", "D": "$15x-6$" }, "key": "C" },
+    { "cb_id": "60fdb4d4", "item_type": "subtract-polynomials", "tier_est": "Medium",
+      "stem": "Which expression is equivalent to $(2x^2-4)-(-3x^2+2x-7)$?",
+      "options": { "A": "$5x^2-2x+3$", "B": "$5x^2+2x-3$", "C": "$-x^2-2x-11$", "D": "$-x^2+2x-11$" }, "key": "A" },
+    { "cb_id": "49efde89", "item_type": "factor-coefficient", "tier_est": "Medium",
+      "stem": "The expression $2x^2+ax$ is equivalent to $x(2x+7)$ for some constant $a$. What is the value of $a$?",
+      "options": { "A": "2", "B": "3", "C": "4", "D": "7" }, "key": "D" }
+  ]
+}

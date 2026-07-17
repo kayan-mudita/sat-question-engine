@@ -1,0 +1,502 @@
+{
+  "subsection": "alg-systems-linear-eq",
+  "count": 62,
+  "items": [
+    {
+      "cb_id": "b86123af",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 0,
+      "width": 1836,
+      "height": 936,
+      "image": "b86123af.jpg"
+    },
+    {
+      "cb_id": "b0fc3166",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 0,
+      "width": 1836,
+      "height": 1164,
+      "image": "b0fc3166.jpg"
+    },
+    {
+      "cb_id": "dba8d38a",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 1,
+      "width": 1836,
+      "height": 908,
+      "image": "dba8d38a.jpg"
+    },
+    {
+      "cb_id": "aff28230",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 1,
+      "width": 1836,
+      "height": 474,
+      "image": "aff28230.jpg"
+    },
+    {
+      "cb_id": "8abed0fb",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 1,
+      "width": 1836,
+      "height": 587,
+      "image": "8abed0fb.jpg"
+    },
+    {
+      "cb_id": "e1259a5a",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 2,
+      "width": 1836,
+      "height": 1030,
+      "image": "e1259a5a.jpg"
+    },
+    {
+      "cb_id": "ca9bb527",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 2,
+      "width": 1836,
+      "height": 481,
+      "image": "ca9bb527.jpg"
+    },
+    {
+      "cb_id": "ece00725",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 2,
+      "width": 1836,
+      "height": 611,
+      "image": "ece00725.jpg"
+    },
+    {
+      "cb_id": "ee031767",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 3,
+      "width": 1836,
+      "height": 892,
+      "image": "ee031767.jpg"
+    },
+    {
+      "cb_id": "cd33b015",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 3,
+      "width": 1836,
+      "height": 545,
+      "image": "cd33b015.jpg"
+    },
+    {
+      "cb_id": "0d1dca87",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 3,
+      "width": 1836,
+      "height": 259,
+      "image": "0d1dca87.jpg"
+    },
+    {
+      "cb_id": "0df106df",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 4,
+      "width": 1836,
+      "height": 517,
+      "image": "0df106df.jpg"
+    },
+    {
+      "cb_id": "7d89376f",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 4,
+      "width": 1836,
+      "height": 748,
+      "image": "7d89376f.jpg"
+    },
+    {
+      "cb_id": "17f176ec",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 4,
+      "width": 1836,
+      "height": 855,
+      "image": "17f176ec.jpg"
+    },
+    {
+      "cb_id": "44d65912",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 5,
+      "width": 1836,
+      "height": 852,
+      "image": "44d65912.jpg"
+    },
+    {
+      "cb_id": "4b76c7f1",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 5,
+      "width": 1836,
+      "height": 522,
+      "image": "4b76c7f1.jpg"
+    },
+    {
+      "cb_id": "e6545fa8",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 6,
+      "width": 1836,
+      "height": 1312,
+      "image": "e6545fa8.jpg"
+    },
+    {
+      "cb_id": "f5563c26",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 6,
+      "width": 1836,
+      "height": 533,
+      "image": "f5563c26.jpg"
+    },
+    {
+      "cb_id": "608eeb6e",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 6,
+      "width": 1836,
+      "height": 473,
+      "image": "608eeb6e.jpg"
+    },
+    {
+      "cb_id": "317e80f9",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 7,
+      "width": 1836,
+      "height": 480,
+      "image": "317e80f9.jpg"
+    },
+    {
+      "cb_id": "4fb8adf7",
+      "source_pdf": "Systems of Linear Equations 1",
+      "page": 7,
+      "width": 1836,
+      "height": 508,
+      "image": "4fb8adf7.jpg"
+    },
+    {
+      "cb_id": "cb8f449f",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 0,
+      "width": 1836,
+      "height": 997,
+      "image": "cb8f449f.jpg"
+    },
+    {
+      "cb_id": "71189542",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 0,
+      "width": 1836,
+      "height": 517,
+      "image": "71189542.jpg"
+    },
+    {
+      "cb_id": "6e6a3241",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1127,
+      "image": "6e6a3241.jpg"
+    },
+    {
+      "cb_id": "f5929f7a",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 1,
+      "width": 1836,
+      "height": 477,
+      "image": "f5929f7a.jpg"
+    },
+    {
+      "cb_id": "ed92fb68",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 1,
+      "width": 1836,
+      "height": 551,
+      "image": "ed92fb68.jpg"
+    },
+    {
+      "cb_id": "19fdf387",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 2,
+      "width": 1836,
+      "height": 458,
+      "image": "19fdf387.jpg"
+    },
+    {
+      "cb_id": "c5082ce3",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 2,
+      "width": 1836,
+      "height": 239,
+      "image": "c5082ce3.jpg"
+    },
+    {
+      "cb_id": "092ad67d",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 2,
+      "width": 1836,
+      "height": 473,
+      "image": "092ad67d.jpg"
+    },
+    {
+      "cb_id": "e77a76ce",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 2,
+      "width": 1836,
+      "height": 569,
+      "image": "e77a76ce.jpg"
+    },
+    {
+      "cb_id": "5e422ff9",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 3,
+      "width": 1836,
+      "height": 673,
+      "image": "5e422ff9.jpg"
+    },
+    {
+      "cb_id": "2704399f",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 3,
+      "width": 1836,
+      "height": 1102,
+      "image": "2704399f.jpg"
+    },
+    {
+      "cb_id": "b544a348",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 3,
+      "width": 1836,
+      "height": 259,
+      "image": "b544a348.jpg"
+    },
+    {
+      "cb_id": "e53688cb",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 4,
+      "width": 1836,
+      "height": 197,
+      "image": "e53688cb.jpg"
+    },
+    {
+      "cb_id": "e3bbde69",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 4,
+      "width": 1836,
+      "height": 549,
+      "image": "e3bbde69.jpg"
+    },
+    {
+      "cb_id": "a0489274",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 4,
+      "width": 1836,
+      "height": 539,
+      "image": "a0489274.jpg"
+    },
+    {
+      "cb_id": "7efe5495",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 4,
+      "width": 1836,
+      "height": 473,
+      "image": "7efe5495.jpg"
+    },
+    {
+      "cb_id": "0dd6227f",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 5,
+      "width": 1836,
+      "height": 383,
+      "image": "0dd6227f.jpg"
+    },
+    {
+      "cb_id": "2875ba81",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 5,
+      "width": 1836,
+      "height": 474,
+      "image": "2875ba81.jpg"
+    },
+    {
+      "cb_id": "686b7cad",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 5,
+      "width": 1836,
+      "height": 524,
+      "image": "686b7cad.jpg"
+    },
+    {
+      "cb_id": "65833256",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 5,
+      "width": 1836,
+      "height": 508,
+      "image": "65833256.jpg"
+    },
+    {
+      "cb_id": "dcc4886a",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 6,
+      "width": 1836,
+      "height": 501,
+      "image": "dcc4886a.jpg"
+    },
+    {
+      "cb_id": "6e50ce28",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 6,
+      "width": 1836,
+      "height": 649,
+      "image": "6e50ce28.jpg"
+    },
+    {
+      "cb_id": "bd45df49",
+      "source_pdf": "Systems of Linear Equations 2",
+      "page": 6,
+      "width": 1836,
+      "height": 501,
+      "image": "bd45df49.jpg"
+    },
+    {
+      "cb_id": "d1b66ae6",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 0,
+      "width": 1836,
+      "height": 259,
+      "image": "d1b66ae6.jpg"
+    },
+    {
+      "cb_id": "70feb725",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 0,
+      "width": 1836,
+      "height": 517,
+      "image": "70feb725.jpg"
+    },
+    {
+      "cb_id": "e1248a5c",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 0,
+      "width": 1836,
+      "height": 876,
+      "image": "e1248a5c.jpg"
+    },
+    {
+      "cb_id": "52cb8ea4",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 1,
+      "width": 1836,
+      "height": 681,
+      "image": "52cb8ea4.jpg"
+    },
+    {
+      "cb_id": "d7bf55e1",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 1,
+      "width": 1836,
+      "height": 240,
+      "image": "d7bf55e1.jpg"
+    },
+    {
+      "cb_id": "f718c9cf",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 1,
+      "width": 1836,
+      "height": 198,
+      "image": "f718c9cf.jpg"
+    },
+    {
+      "cb_id": "466b87e3",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 1,
+      "width": 1836,
+      "height": 291,
+      "image": "466b87e3.jpg"
+    },
+    {
+      "cb_id": "e2e3942f",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 2,
+      "width": 1836,
+      "height": 683,
+      "image": "e2e3942f.jpg"
+    },
+    {
+      "cb_id": "1e11190a",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 2,
+      "width": 1836,
+      "height": 472,
+      "image": "1e11190a.jpg"
+    },
+    {
+      "cb_id": "567ac7ab",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 2,
+      "width": 1836,
+      "height": 543,
+      "image": "567ac7ab.jpg"
+    },
+    {
+      "cb_id": "a71b1bc1",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 2,
+      "width": 1836,
+      "height": 158,
+      "image": "a71b1bc1.jpg"
+    },
+    {
+      "cb_id": "1b1deebe",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "1b1deebe.jpg"
+    },
+    {
+      "cb_id": "ff501705",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 3,
+      "width": 1836,
+      "height": 199,
+      "image": "ff501705.jpg"
+    },
+    {
+      "cb_id": "f75bd744",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 3,
+      "width": 1836,
+      "height": 197,
+      "image": "f75bd744.jpg"
+    },
+    {
+      "cb_id": "adb0c96c",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 3,
+      "width": 1836,
+      "height": 197,
+      "image": "adb0c96c.jpg"
+    },
+    {
+      "cb_id": "fb5e7f59",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 3,
+      "width": 1836,
+      "height": 308,
+      "image": "fb5e7f59.jpg"
+    },
+    {
+      "cb_id": "1e0a46e4",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 4,
+      "width": 1836,
+      "height": 602,
+      "image": "1e0a46e4.jpg"
+    },
+    {
+      "cb_id": "f03465dc",
+      "source_pdf": "Systems of Linear Equations 3",
+      "page": 4,
+      "width": 1836,
+      "height": 528,
+      "image": "f03465dc.jpg"
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "subsection": "adv-nonlinear-eq-systems",
+  "count": 85,
+  "items": [
+    {
+      "cb_id": "3c95093c",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 0,
+      "width": 1836,
+      "height": 543,
+      "image": "3c95093c.jpg"
+    },
+    {
+      "cb_id": "4ca30186",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 0,
+      "width": 1836,
+      "height": 1209,
+      "image": "4ca30186.jpg"
+    },
+    {
+      "cb_id": "3de7a7d7",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 0,
+      "width": 1836,
+      "height": 447,
+      "image": "3de7a7d7.jpg"
+    },
+    {
+      "cb_id": "70f98ab4",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 1,
+      "width": 1836,
+      "height": 484,
+      "image": "70f98ab4.jpg"
+    },
+    {
+      "cb_id": "568aaf27",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 1,
+      "width": 1836,
+      "height": 541,
+      "image": "568aaf27.jpg"
+    },
+    {
+      "cb_id": "b76a2815",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 1,
+      "width": 1836,
+      "height": 679,
+      "image": "b76a2815.jpg"
+    },
+    {
+      "cb_id": "c7789423",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 1,
+      "width": 1836,
+      "height": 150,
+      "image": "c7789423.jpg"
+    },
+    {
+      "cb_id": "eb268057",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 2,
+      "width": 1836,
+      "height": 621,
+      "image": "eb268057.jpg"
+    },
+    {
+      "cb_id": "98f735f2",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 2,
+      "width": 1836,
+      "height": 647,
+      "image": "98f735f2.jpg"
+    },
+    {
+      "cb_id": "fcb78856",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 2,
+      "width": 1836,
+      "height": 492,
+      "image": "fcb78856.jpg"
+    },
+    {
+      "cb_id": "4236c5a3",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 3,
+      "width": 1836,
+      "height": 484,
+      "image": "4236c5a3.jpg"
+    },
+    {
+      "cb_id": "f11ffa93",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 3,
+      "width": 1836,
+      "height": 217,
+      "image": "f11ffa93.jpg"
+    },
+    {
+      "cb_id": "5639dd1a",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 3,
+      "width": 1836,
+      "height": 118,
+      "image": "5639dd1a.jpg"
+    },
+    {
+      "cb_id": "c1964c11",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 3,
+      "width": 1836,
+      "height": 486,
+      "image": "c1964c11.jpg"
+    },
+    {
+      "cb_id": "7cb3a8ee",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 3,
+      "width": 1836,
+      "height": 150,
+      "image": "7cb3a8ee.jpg"
+    },
+    {
+      "cb_id": "b8c4a1cd",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 4,
+      "width": 1836,
+      "height": 489,
+      "image": "b8c4a1cd.jpg"
+    },
+    {
+      "cb_id": "7a8cb72a",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 4,
+      "width": 1836,
+      "height": 551,
+      "image": "7a8cb72a.jpg"
+    },
+    {
+      "cb_id": "d0e8e8f5",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 5,
+      "width": 1836,
+      "height": 1909,
+      "image": "d0e8e8f5.jpg"
+    },
+    {
+      "cb_id": "d3f7c429",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 6,
+      "width": 1836,
+      "height": 1403,
+      "image": "d3f7c429.jpg"
+    },
+    {
+      "cb_id": "13e5a5d5",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 6,
+      "width": 1836,
+      "height": 153,
+      "image": "13e5a5d5.jpg"
+    },
+    {
+      "cb_id": "58443765",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 6,
+      "width": 1836,
+      "height": 508,
+      "image": "58443765.jpg"
+    },
+    {
+      "cb_id": "332cd67b",
+      "source_pdf": "Nonlinear Equations and Systems 1",
+      "page": 7,
+      "width": 1836,
+      "height": 453,
+      "image": "332cd67b.jpg"
+    },
+    {
+      "cb_id": "a5663025",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 0,
+      "width": 1836,
+      "height": 755,
+      "image": "a5663025.jpg"
+    },
+    {
+      "cb_id": "d0a7871e",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 0,
+      "width": 1836,
+      "height": 611,
+      "image": "d0a7871e.jpg"
+    },
+    {
+      "cb_id": "7f81d0c3",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 0,
+      "width": 1836,
+      "height": 743,
+      "image": "7f81d0c3.jpg"
+    },
+    {
+      "cb_id": "911383f2",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 1,
+      "width": 1836,
+      "height": 617,
+      "image": "911383f2.jpg"
+    },
+    {
+      "cb_id": "b80d10d7",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 1,
+      "width": 1836,
+      "height": 534,
+      "image": "b80d10d7.jpg"
+    },
+    {
+      "cb_id": "fcdf87b7",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 1,
+      "width": 1836,
+      "height": 268,
+      "image": "fcdf87b7.jpg"
+    },
+    {
+      "cb_id": "652054da",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 2,
+      "width": 1836,
+      "height": 742,
+      "image": "652054da.jpg"
+    },
+    {
+      "cb_id": "6e02cd78",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 2,
+      "width": 1836,
+      "height": 164,
+      "image": "6e02cd78.jpg"
+    },
+    {
+      "cb_id": "802549ac",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 2,
+      "width": 1836,
+      "height": 617,
+      "image": "802549ac.jpg"
+    },
+    {
+      "cb_id": "a4f61d75",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 2,
+      "width": 1836,
+      "height": 229,
+      "image": "a4f61d75.jpg"
+    },
+    {
+      "cb_id": "630897df",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 3,
+      "width": 1836,
+      "height": 712,
+      "image": "630897df.jpg"
+    },
+    {
+      "cb_id": "c77ef2fb",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 3,
+      "width": 1836,
+      "height": 795,
+      "image": "c77ef2fb.jpg"
+    },
+    {
+      "cb_id": "364a2d25",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 3,
+      "width": 1836,
+      "height": 259,
+      "image": "364a2d25.jpg"
+    },
+    {
+      "cb_id": "0980fcdd",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 4,
+      "width": 1836,
+      "height": 545,
+      "image": "0980fcdd.jpg"
+    },
+    {
+      "cb_id": "87a3de81",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 4,
+      "width": 1836,
+      "height": 214,
+      "image": "87a3de81.jpg"
+    },
+    {
+      "cb_id": "2683b5db",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 4,
+      "width": 1836,
+      "height": 587,
+      "image": "2683b5db.jpg"
+    },
+    {
+      "cb_id": "2f958af9",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 5,
+      "width": 1836,
+      "height": 756,
+      "image": "2f958af9.jpg"
+    },
+    {
+      "cb_id": "876a731c",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 5,
+      "width": 1836,
+      "height": 596,
+      "image": "876a731c.jpg"
+    },
+    {
+      "cb_id": "928498f3",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 5,
+      "width": 1836,
+      "height": 750,
+      "image": "928498f3.jpg"
+    },
+    {
+      "cb_id": "2d2ab76b",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 6,
+      "width": 1836,
+      "height": 822,
+      "image": "2d2ab76b.jpg"
+    },
+    {
+      "cb_id": "3b4b8831",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 6,
+      "width": 1836,
+      "height": 150,
+      "image": "3b4b8831.jpg"
+    },
+    {
+      "cb_id": "f5247e52",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 6,
+      "width": 1836,
+      "height": 550,
+      "image": "f5247e52.jpg"
+    },
+    {
+      "cb_id": "f76c1858",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 6,
+      "width": 1836,
+      "height": 115,
+      "image": "f76c1858.jpg"
+    },
+    {
+      "cb_id": "4e18fc5d",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 7,
+      "width": 1836,
+      "height": 524,
+      "image": "4e18fc5d.jpg"
+    },
+    {
+      "cb_id": "bef4b1c6",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 7,
+      "width": 1836,
+      "height": 154,
+      "image": "bef4b1c6.jpg"
+    },
+    {
+      "cb_id": "11ccf3e1",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 7,
+      "width": 1836,
+      "height": 440,
+      "image": "11ccf3e1.jpg"
+    },
+    {
+      "cb_id": "29ed5d39",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 7,
+      "width": 1836,
+      "height": 584,
+      "image": "29ed5d39.jpg"
+    },
+    {
+      "cb_id": "895628b5",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 8,
+      "width": 1836,
+      "height": 480,
+      "image": "895628b5.jpg"
+    },
+    {
+      "cb_id": "13e57f0a",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 8,
+      "width": 1836,
+      "height": 431,
+      "image": "13e57f0a.jpg"
+    },
+    {
+      "cb_id": "6acdcece",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 8,
+      "width": 1836,
+      "height": 542,
+      "image": "6acdcece.jpg"
+    },
+    {
+      "cb_id": "09e5e4d3",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 8,
+      "width": 1836,
+      "height": 407,
+      "image": "09e5e4d3.jpg"
+    },
+    {
+      "cb_id": "4b6f0a3f",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 9,
+      "width": 1836,
+      "height": 153,
+      "image": "4b6f0a3f.jpg"
+    },
+    {
+      "cb_id": "75a32330",
+      "source_pdf": "Nonlinear Equations and Systems 2",
+      "page": 9,
+      "width": 1836,
+      "height": 1391,
+      "image": "75a32330.jpg"
+    },
+    {
+      "cb_id": "fc3d783a",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 0,
+      "width": 1836,
+      "height": 152,
+      "image": "fc3d783a.jpg"
+    },
+    {
+      "cb_id": "4661e2a9",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 0,
+      "width": 1836,
+      "height": 581,
+      "image": "4661e2a9.jpg"
+    },
+    {
+      "cb_id": "f65288e8",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 0,
+      "width": 1836,
+      "height": 812,
+      "image": "f65288e8.jpg"
+    },
+    {
+      "cb_id": "f2f3fa00",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 0,
+      "width": 1836,
+      "height": 349,
+      "image": "f2f3fa00.jpg"
+    },
+    {
+      "cb_id": "6ce95fc8",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 1,
+      "width": 1836,
+      "height": 698,
+      "image": "6ce95fc8.jpg"
+    },
+    {
+      "cb_id": "c303ad23",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 1,
+      "width": 1836,
+      "height": 105,
+      "image": "c303ad23.jpg"
+    },
+    {
+      "cb_id": "7bd10ef3",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 1,
+      "width": 1836,
+      "height": 540,
+      "image": "7bd10ef3.jpg"
+    },
+    {
+      "cb_id": "66bce0c1",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 1,
+      "width": 1836,
+      "height": 551,
+      "image": "66bce0c1.jpg"
+    },
+    {
+      "cb_id": "97e50fa2",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 2,
+      "width": 1836,
+      "height": 609,
+      "image": "97e50fa2.jpg"
+    },
+    {
+      "cb_id": "3d12b1e0",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 2,
+      "width": 1836,
+      "height": 150,
+      "image": "3d12b1e0.jpg"
+    },
+    {
+      "cb_id": "71014fb1",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 2,
+      "width": 1836,
+      "height": 428,
+      "image": "71014fb1.jpg"
+    },
+    {
+      "cb_id": "e9349667",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 2,
+      "width": 1836,
+      "height": 608,
+      "image": "e9349667.jpg"
+    },
+    {
+      "cb_id": "b03adde3",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 3,
+      "width": 1836,
+      "height": 656,
+      "image": "b03adde3.jpg"
+    },
+    {
+      "cb_id": "30281058",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 3,
+      "width": 1836,
+      "height": 495,
+      "image": "30281058.jpg"
+    },
+    {
+      "cb_id": "5910bfff",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 3,
+      "width": 1836,
+      "height": 803,
+      "image": "5910bfff.jpg"
+    },
+    {
+      "cb_id": "1697ffcf",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 4,
+      "width": 1836,
+      "height": 170,
+      "image": "1697ffcf.jpg"
+    },
+    {
+      "cb_id": "ff2e5c76",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 4,
+      "width": 1836,
+      "height": 429,
+      "image": "ff2e5c76.jpg"
+    },
+    {
+      "cb_id": "2c5c22d0",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 4,
+      "width": 1836,
+      "height": 530,
+      "image": "2c5c22d0.jpg"
+    },
+    {
+      "cb_id": "fc3dfa26",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 4,
+      "width": 1836,
+      "height": 741,
+      "image": "fc3dfa26.jpg"
+    },
+    {
+      "cb_id": "58b109d4",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 5,
+      "width": 1836,
+      "height": 198,
+      "image": "58b109d4.jpg"
+    },
+    {
+      "cb_id": "7028c74f",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 5,
+      "width": 1836,
+      "height": 117,
+      "image": "7028c74f.jpg"
+    },
+    {
+      "cb_id": "e11294f9",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 5,
+      "width": 1836,
+      "height": 156,
+      "image": "e11294f9.jpg"
+    },
+    {
+      "cb_id": "f5aa5040",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 5,
+      "width": 1836,
+      "height": 152,
+      "image": "f5aa5040.jpg"
+    },
+    {
+      "cb_id": "7dbd46d9",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 5,
+      "width": 1836,
+      "height": 518,
+      "image": "7dbd46d9.jpg"
+    },
+    {
+      "cb_id": "6011a3f8",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 6,
+      "width": 1836,
+      "height": 474,
+      "image": "6011a3f8.jpg"
+    },
+    {
+      "cb_id": "77c0cced",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 6,
+      "width": 1836,
+      "height": 518,
+      "image": "77c0cced.jpg"
+    },
+    {
+      "cb_id": "3a9d60b2",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 6,
+      "width": 1836,
+      "height": 150,
+      "image": "3a9d60b2.jpg"
+    },
+    {
+      "cb_id": "abcd0012",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 6,
+      "width": 1836,
+      "height": 315,
+      "image": "abcd0012.jpg"
+    },
+    {
+      "cb_id": "88a0c425",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 7,
+      "width": 1836,
+      "height": 453,
+      "image": "88a0c425.jpg"
+    },
+    {
+      "cb_id": "722de804",
+      "source_pdf": "Nonlinear Equations and Systems 3",
+      "page": 7,
+      "width": 1836,
+      "height": 155,
+      "image": "722de804.jpg"
+    }
+  ]
+}

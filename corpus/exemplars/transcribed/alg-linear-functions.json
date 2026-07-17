@@ -1,0 +1,20 @@
+{
+  "subsection": "Linear Functions",
+  "spec_id": "alg-linear-functions",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Keys human-computed. Function evaluation f(k) is checked by lib/mathverify.ts; slope/perpendicular by lib/linverify.ts; interpretation and graph items rely on the model.",
+  "items": [
+    { "cb_id": "84664a7c", "item_type": "model-linear", "tier_est": "Medium",
+      "stem": "The front of a roller-coaster car is at the bottom of a hill and is 15 feet above the ground. If the front of the roller-coaster car rises at a constant rate of 8 feet per second, which of the following equations gives the height $h$, in feet, of the front of the roller-coaster car $s$ seconds after it starts up the hill?",
+      "options": { "A": "$h=8s+15$", "B": "$h=15s+\\frac{335}{8}$", "C": "$h=8s+\\frac{335}{15}$", "D": "$h=15s+8$" }, "key": "A" },
+    { "cb_id": "06fc1726", "item_type": "function-eval", "tier_est": "Medium",
+      "stem": "If $f$ is the function defined by $f(x)=\\frac{2x-1}{3}$, what is the value of $f(5)$?",
+      "options": { "A": "$\\frac{4}{3}$", "B": "$\\frac{7}{3}$", "C": "3", "D": "9" }, "key": "C" },
+    { "cb_id": "6863c7ce", "item_type": "interpret-slope", "tier_est": "Easy",
+      "stem": "$d=16t$\n\nThe given equation represents the distance $d$, in inches, where $t$ represents the number of seconds since an object started moving. Which of the following is the best interpretation of 16 in this context?",
+      "options": { "A": "The object moved a total of 16 inches.", "B": "The object moved a total of $16t$ inches.", "C": "The object is moving at a rate of 16 inches per second.", "D": "The object is moving at a rate of $\\frac{1}{16}$ inches per second." }, "key": "C" },
+    { "cb_id": "bf36c815", "item_type": "function-eval", "tier_est": "Easy",
+      "stem": "The function $g$ is defined by $g(x)=-x+8$. What is the value of $g(0)$?",
+      "options": { "A": "-8", "B": "0", "C": "4", "D": "8" }, "key": "D" }
+  ]
+}

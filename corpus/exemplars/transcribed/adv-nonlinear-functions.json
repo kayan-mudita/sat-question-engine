@@ -1,0 +1,17 @@
+{
+  "subsection": "Nonlinear Functions",
+  "spec_id": "adv-nonlinear-functions",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Keys human-computed; function-evaluation items are verified by lib/mathverify.ts. Already a STRICT subsection.",
+  "items": [
+    { "cb_id": "788bfd56", "item_type": "function-eval-radical", "tier_est": "Easy",
+      "stem": "The function $f$ is defined by $f(x)=4+\\sqrt{x}$. What is the value of $f(144)$?",
+      "options": { "A": "0", "B": "16", "C": "40", "D": "76" }, "key": "B" },
+    { "cb_id": "5377d9cf", "item_type": "function-eval-rational", "tier_est": "Medium",
+      "stem": "If $f(x)=\\frac{x^2-6x+3}{x-1}$, what is $f(-1)$?",
+      "options": { "A": "-5", "B": "-2", "C": "2", "D": "5" }, "key": "A" },
+    { "cb_id": "75915e3c", "item_type": "function-eval-exponential", "tier_est": "Medium",
+      "stem": "$f(x)=2(3^x)$\n\nFor the function $f$ defined above, what is the value of $f(2)$?",
+      "options": { "A": "9", "B": "12", "C": "18", "D": "36" }, "key": "C" }
+  ]
+}

@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 85,
     "scope_guard": "nonlinear equations in one variable (quadratic, radical, rational, absolute-value) and systems of one linear + one nonlinear equation in two variables; includes faithful linear-literal and linear-inequality drift items that appear in this drill; excludes purely linear systems, exponential/trig, and polynomial degree > 2",
-    "item_code_prefix": "NES"
+    "item_code_prefix": "NES",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
     "tier_bands": {

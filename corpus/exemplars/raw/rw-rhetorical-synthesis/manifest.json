@@ -1,0 +1,742 @@
+{
+  "subsection": "rw-rhetorical-synthesis",
+  "count": 92,
+  "items": [
+    {
+      "cb_id": "e2693197",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 0,
+      "width": 1836,
+      "height": 772,
+      "image": "e2693197.jpg"
+    },
+    {
+      "cb_id": "ca4ff52d",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 0,
+      "width": 1836,
+      "height": 822,
+      "image": "ca4ff52d.jpg"
+    },
+    {
+      "cb_id": "296801d2",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 0,
+      "width": 1836,
+      "height": 1021,
+      "image": "296801d2.jpg"
+    },
+    {
+      "cb_id": "a3204ab0",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 1,
+      "width": 1836,
+      "height": 829,
+      "image": "a3204ab0.jpg"
+    },
+    {
+      "cb_id": "00460c13",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 1,
+      "width": 1836,
+      "height": 681,
+      "image": "00460c13.jpg"
+    },
+    {
+      "cb_id": "f4b63a04",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 1,
+      "width": 1836,
+      "height": 822,
+      "image": "f4b63a04.jpg"
+    },
+    {
+      "cb_id": "1792fa73",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 2,
+      "width": 1836,
+      "height": 868,
+      "image": "1792fa73.jpg"
+    },
+    {
+      "cb_id": "ff3865b3",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 2,
+      "width": 1836,
+      "height": 777,
+      "image": "ff3865b3.jpg"
+    },
+    {
+      "cb_id": "6b5bc97d",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 2,
+      "width": 1836,
+      "height": 732,
+      "image": "6b5bc97d.jpg"
+    },
+    {
+      "cb_id": "fbffb352",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 3,
+      "width": 1836,
+      "height": 1067,
+      "image": "fbffb352.jpg"
+    },
+    {
+      "cb_id": "ba263620",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 3,
+      "width": 1836,
+      "height": 874,
+      "image": "ba263620.jpg"
+    },
+    {
+      "cb_id": "eaded344",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 3,
+      "width": 1836,
+      "height": 822,
+      "image": "eaded344.jpg"
+    },
+    {
+      "cb_id": "e3484c07",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 4,
+      "width": 1836,
+      "height": 873,
+      "image": "e3484c07.jpg"
+    },
+    {
+      "cb_id": "d7f31e68",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 4,
+      "width": 1836,
+      "height": 873,
+      "image": "d7f31e68.jpg"
+    },
+    {
+      "cb_id": "25adba4e",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 4,
+      "width": 1836,
+      "height": 741,
+      "image": "25adba4e.jpg"
+    },
+    {
+      "cb_id": "d436a2b2",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 5,
+      "width": 1836,
+      "height": 633,
+      "image": "d436a2b2.jpg"
+    },
+    {
+      "cb_id": "7f2781fd",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 5,
+      "width": 1836,
+      "height": 871,
+      "image": "7f2781fd.jpg"
+    },
+    {
+      "cb_id": "00bb356a",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 5,
+      "width": 1836,
+      "height": 824,
+      "image": "00bb356a.jpg"
+    },
+    {
+      "cb_id": "54227b8e",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 6,
+      "width": 1836,
+      "height": 871,
+      "image": "54227b8e.jpg"
+    },
+    {
+      "cb_id": "25a197dd",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 6,
+      "width": 1836,
+      "height": 846,
+      "image": "25a197dd.jpg"
+    },
+    {
+      "cb_id": "064c8999",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 6,
+      "width": 1836,
+      "height": 871,
+      "image": "064c8999.jpg"
+    },
+    {
+      "cb_id": "af76771f",
+      "source_pdf": "Rhetorical Synthesis 1",
+      "page": 7,
+      "width": 1836,
+      "height": 878,
+      "image": "af76771f.jpg"
+    },
+    {
+      "cb_id": "b46e0c8a",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 0,
+      "width": 1836,
+      "height": 963,
+      "image": "b46e0c8a.jpg"
+    },
+    {
+      "cb_id": "aa7e10d0",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 0,
+      "width": 1836,
+      "height": 976,
+      "image": "aa7e10d0.jpg"
+    },
+    {
+      "cb_id": "84e108cf",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 0,
+      "width": 1836,
+      "height": 1015,
+      "image": "84e108cf.jpg"
+    },
+    {
+      "cb_id": "883493d5",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 1,
+      "width": 1836,
+      "height": 732,
+      "image": "883493d5.jpg"
+    },
+    {
+      "cb_id": "6249b173",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1010,
+      "image": "6249b173.jpg"
+    },
+    {
+      "cb_id": "dd11e5ab",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1021,
+      "image": "dd11e5ab.jpg"
+    },
+    {
+      "cb_id": "74149724",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 2,
+      "width": 1836,
+      "height": 918,
+      "image": "74149724.jpg"
+    },
+    {
+      "cb_id": "8432a140",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 2,
+      "width": 1836,
+      "height": 866,
+      "image": "8432a140.jpg"
+    },
+    {
+      "cb_id": "bce57278",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 2,
+      "width": 1836,
+      "height": 970,
+      "image": "bce57278.jpg"
+    },
+    {
+      "cb_id": "1b94a80a",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 3,
+      "width": 1836,
+      "height": 873,
+      "image": "1b94a80a.jpg"
+    },
+    {
+      "cb_id": "56cad44a",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 3,
+      "width": 1836,
+      "height": 777,
+      "image": "56cad44a.jpg"
+    },
+    {
+      "cb_id": "81315093",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 3,
+      "width": 1836,
+      "height": 726,
+      "image": "81315093.jpg"
+    },
+    {
+      "cb_id": "49fe306b",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 4,
+      "width": 1836,
+      "height": 817,
+      "image": "49fe306b.jpg"
+    },
+    {
+      "cb_id": "164a32e7",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1066,
+      "image": "164a32e7.jpg"
+    },
+    {
+      "cb_id": "7aac173e",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1065,
+      "image": "7aac173e.jpg"
+    },
+    {
+      "cb_id": "34e1124f",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 5,
+      "width": 1836,
+      "height": 912,
+      "image": "34e1124f.jpg"
+    },
+    {
+      "cb_id": "ce282575",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 5,
+      "width": 1836,
+      "height": 822,
+      "image": "ce282575.jpg"
+    },
+    {
+      "cb_id": "1469d23a",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 5,
+      "width": 1836,
+      "height": 963,
+      "image": "1469d23a.jpg"
+    },
+    {
+      "cb_id": "3ea7372e",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 6,
+      "width": 1836,
+      "height": 964,
+      "image": "3ea7372e.jpg"
+    },
+    {
+      "cb_id": "ed80971c",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 6,
+      "width": 1836,
+      "height": 918,
+      "image": "ed80971c.jpg"
+    },
+    {
+      "cb_id": "5a5e22b5",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 6,
+      "width": 1836,
+      "height": 918,
+      "image": "5a5e22b5.jpg"
+    },
+    {
+      "cb_id": "efc19153",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 7,
+      "width": 1836,
+      "height": 918,
+      "image": "efc19153.jpg"
+    },
+    {
+      "cb_id": "835b101b",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 7,
+      "width": 1836,
+      "height": 770,
+      "image": "835b101b.jpg"
+    },
+    {
+      "cb_id": "92dec236",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 7,
+      "width": 1836,
+      "height": 866,
+      "image": "92dec236.jpg"
+    },
+    {
+      "cb_id": "7fa2b1ee",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 8,
+      "width": 1836,
+      "height": 838,
+      "image": "7fa2b1ee.jpg"
+    },
+    {
+      "cb_id": "28a46cb0",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 8,
+      "width": 1836,
+      "height": 880,
+      "image": "28a46cb0.jpg"
+    },
+    {
+      "cb_id": "72ae9bca",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 8,
+      "width": 1836,
+      "height": 880,
+      "image": "72ae9bca.jpg"
+    },
+    {
+      "cb_id": "804928b6",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 9,
+      "width": 1836,
+      "height": 687,
+      "image": "804928b6.jpg"
+    },
+    {
+      "cb_id": "35507eba",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 9,
+      "width": 1836,
+      "height": 934,
+      "image": "35507eba.jpg"
+    },
+    {
+      "cb_id": "6de02dfa",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 9,
+      "width": 1836,
+      "height": 784,
+      "image": "6de02dfa.jpg"
+    },
+    {
+      "cb_id": "94f48106",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 10,
+      "width": 1836,
+      "height": 795,
+      "image": "94f48106.jpg"
+    },
+    {
+      "cb_id": "ff8d2125",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 10,
+      "width": 1836,
+      "height": 934,
+      "image": "ff8d2125.jpg"
+    },
+    {
+      "cb_id": "2bf05ae9",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 10,
+      "width": 1836,
+      "height": 828,
+      "image": "2bf05ae9.jpg"
+    },
+    {
+      "cb_id": "48d0bb34",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 11,
+      "width": 1836,
+      "height": 1010,
+      "image": "48d0bb34.jpg"
+    },
+    {
+      "cb_id": "5d3177aa",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 11,
+      "width": 1836,
+      "height": 918,
+      "image": "5d3177aa.jpg"
+    },
+    {
+      "cb_id": "58281fc4",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 11,
+      "width": 1836,
+      "height": 770,
+      "image": "58281fc4.jpg"
+    },
+    {
+      "cb_id": "2b89bfe5",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 12,
+      "width": 1836,
+      "height": 1066,
+      "image": "2b89bfe5.jpg"
+    },
+    {
+      "cb_id": "61c0f7b3",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 12,
+      "width": 1836,
+      "height": 1042,
+      "image": "61c0f7b3.jpg"
+    },
+    {
+      "cb_id": "0778b4ac",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 12,
+      "width": 1836,
+      "height": 878,
+      "image": "0778b4ac.jpg"
+    },
+    {
+      "cb_id": "45eaf7fb",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 13,
+      "width": 1836,
+      "height": 846,
+      "image": "45eaf7fb.jpg"
+    },
+    {
+      "cb_id": "25755def",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 13,
+      "width": 1836,
+      "height": 954,
+      "image": "25755def.jpg"
+    },
+    {
+      "cb_id": "3c925481",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 13,
+      "width": 1836,
+      "height": 846,
+      "image": "3c925481.jpg"
+    },
+    {
+      "cb_id": "85c0c0f0",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 14,
+      "width": 1836,
+      "height": 979,
+      "image": "85c0c0f0.jpg"
+    },
+    {
+      "cb_id": "146233fc",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 14,
+      "width": 1836,
+      "height": 923,
+      "image": "146233fc.jpg"
+    },
+    {
+      "cb_id": "31ac4d2c",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 15,
+      "width": 1836,
+      "height": 824,
+      "image": "31ac4d2c.jpg"
+    },
+    {
+      "cb_id": "7298633c",
+      "source_pdf": "Rhetorical Synthesis 2",
+      "page": 15,
+      "width": 1836,
+      "height": 846,
+      "image": "7298633c.jpg"
+    },
+    {
+      "cb_id": "afec1a70",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 0,
+      "width": 1836,
+      "height": 1021,
+      "image": "afec1a70.jpg"
+    },
+    {
+      "cb_id": "16631d34",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 0,
+      "width": 1836,
+      "height": 918,
+      "image": "16631d34.jpg"
+    },
+    {
+      "cb_id": "6c9df5d1",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 0,
+      "width": 1836,
+      "height": 1021,
+      "image": "6c9df5d1.jpg"
+    },
+    {
+      "cb_id": "64e88c58",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 1,
+      "width": 1836,
+      "height": 912,
+      "image": "64e88c58.jpg"
+    },
+    {
+      "cb_id": "af88c47a",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 1,
+      "width": 1836,
+      "height": 867,
+      "image": "af88c47a.jpg"
+    },
+    {
+      "cb_id": "fdd9a360",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 1,
+      "width": 1836,
+      "height": 1066,
+      "image": "fdd9a360.jpg"
+    },
+    {
+      "cb_id": "10cd0327",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 2,
+      "width": 1836,
+      "height": 969,
+      "image": "10cd0327.jpg"
+    },
+    {
+      "cb_id": "1773fa73",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 2,
+      "width": 1836,
+      "height": 1061,
+      "image": "1773fa73.jpg"
+    },
+    {
+      "cb_id": "5b8b69a2",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 2,
+      "width": 1836,
+      "height": 970,
+      "image": "5b8b69a2.jpg"
+    },
+    {
+      "cb_id": "5222ffab",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 3,
+      "width": 1836,
+      "height": 1014,
+      "image": "5222ffab.jpg"
+    },
+    {
+      "cb_id": "3dcc7140",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 3,
+      "width": 1836,
+      "height": 913,
+      "image": "3dcc7140.jpg"
+    },
+    {
+      "cb_id": "622a351d",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 3,
+      "width": 1836,
+      "height": 912,
+      "image": "622a351d.jpg"
+    },
+    {
+      "cb_id": "db3ad406",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 4,
+      "width": 1836,
+      "height": 732,
+      "image": "db3ad406.jpg"
+    },
+    {
+      "cb_id": "c34d6bff",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 4,
+      "width": 1836,
+      "height": 1061,
+      "image": "c34d6bff.jpg"
+    },
+    {
+      "cb_id": "5fa51c86",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 4,
+      "width": 1836,
+      "height": 963,
+      "image": "5fa51c86.jpg"
+    },
+    {
+      "cb_id": "39ccb463",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 5,
+      "width": 1836,
+      "height": 912,
+      "image": "39ccb463.jpg"
+    },
+    {
+      "cb_id": "8fe4f4ab",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 5,
+      "width": 1836,
+      "height": 965,
+      "image": "8fe4f4ab.jpg"
+    },
+    {
+      "cb_id": "9551ef8b",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 5,
+      "width": 1836,
+      "height": 873,
+      "image": "9551ef8b.jpg"
+    },
+    {
+      "cb_id": "87d34a39",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 6,
+      "width": 1836,
+      "height": 1143,
+      "image": "87d34a39.jpg"
+    },
+    {
+      "cb_id": "b0620764",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 6,
+      "width": 1836,
+      "height": 1042,
+      "image": "b0620764.jpg"
+    },
+    {
+      "cb_id": "5645f119",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 7,
+      "width": 1836,
+      "height": 1143,
+      "image": "5645f119.jpg"
+    },
+    {
+      "cb_id": "964c6055",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 7,
+      "width": 1836,
+      "height": 1143,
+      "image": "964c6055.jpg"
+    },
+    {
+      "cb_id": "3fa48bf3",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 8,
+      "width": 1836,
+      "height": 1096,
+      "image": "3fa48bf3.jpg"
+    },
+    {
+      "cb_id": "b07a7634",
+      "source_pdf": "Rhetorical Synthesis 3",
+      "page": 8,
+      "width": 1836,
+      "height": 1204,
+      "image": "b07a7634.jpg"
+    }
+  ]
+}

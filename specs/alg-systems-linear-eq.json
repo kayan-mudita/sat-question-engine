@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 62,
     "scope_guard": "two-variable systems of linear equations only: solve, model, identify solution count, find constant for special solution behavior. No single-variable equations, no quadratics, no inequalities, no three-variable systems.",
-    "item_code_prefix": "SYSLE"
+    "item_code_prefix": "SYSLE",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
     "tier_bands": {

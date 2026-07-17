@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 46,
     "scope_guard": "single linear inequalities and systems of two or more linear inequalities: writing/modeling, solving for a max/min integer value, compound ranges, satisfying-pair checks, and interpretation. No quadratics, no absolute-value equations, no graphing of solution regions required.",
-    "item_code_prefix": "LINEQ"
+    "item_code_prefix": "LINEQ",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
     "tier_bands": {
@@ -47,7 +48,11 @@
         "score_2": "integer-constraint combined with a non-integer solve (e.g. 4,600/120 = 38.33 -> max 38 boxes) or a two-constraint system where both bounds must be checked"
       }
     ],
-    "score_to_tier": { "easy_max": 3, "medium_max": 6, "max_possible": 10 },
+    "score_to_tier": {
+      "easy_max": 3,
+      "medium_max": 6,
+      "max_possible": 10
+    },
     "overrides": [
       {
         "condition": "4-constraint system-model where all four directions must be correct",
@@ -133,16 +138,33 @@
       "OC": "overcomplicated / arithmetic slip — correct structure but wrong arithmetic (e.g. adds instead of multiplies rate by count; off-by-one on integer ceiling; uses 90% instead of 10%)"
     },
     "per_tier_proportions": {
-      "easy": { "OO": 45, "AC": 30, "PU": 15, "OC": 10 },
-      "medium": { "OO": 30, "AC": 25, "PU": 25, "OC": 20 },
-      "hard": { "AC": 30, "PU": 30, "OC": 25, "OO": 15 }
+      "easy": {
+        "OO": 45,
+        "AC": 30,
+        "PU": 15,
+        "OC": 10
+      },
+      "medium": {
+        "OO": 30,
+        "AC": 25,
+        "PU": 25,
+        "OC": 20
+      },
+      "hard": {
+        "AC": 30,
+        "PU": 30,
+        "OC": 25,
+        "OO": 15
+      }
     },
     "design_implication": "Direction errors (OO) dominate Easy items — the inequality sign is the only decision point. At Medium and Hard, swap of variable roles (AC) and missing one component of a two-part constraint (PU) become equally important. Hard items should offer the value that results from swapping coefficient assignments or missing a second condition as an AC trap, and the off-by-one integer as OC."
   },
   "shells": [
     {
       "tag": "model-ineq",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scenario with total T, rate rA on quantity A, rate rB on quantity B; direction 'at most' (<=) or 'at least' (>=); whole-number or decimal rates",
       "stem_template": "[Scenario]. [Quantity A has rate rA and quantity B has rate rB.] Which inequality represents this situation, where [var_A] is [unit_A] and [var_B] is [unit_B]?",
       "key": "rA*var_A + rB*var_B <= T  (or >= T depending on direction)",
@@ -154,7 +176,10 @@
     },
     {
       "tag": "solve-max-min",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "fixed cost F, per-unit cost c, budget B; ask for maximum n (integer) such that F + c*n <= B; or minimum n such that n*c >= B",
       "stem_template": "[Scenario with budget/target B, fixed component F, per-unit rate c.] What is the [maximum / minimum] number of [units] [that can be / needed to] [satisfy constraint]?",
       "key": "n = floor((B - F) / c)  for maximum;  n = ceil((B - F) / c)  for minimum",
@@ -166,7 +191,9 @@
     },
     {
       "tag": "compound-range",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "minimum value L, maximum value H, rate multiplier k (possibly 1); ask for compound inequality on derived quantity x = k * raw",
       "stem_template": "[Scenario states quantity is at least L and at most H.] Which inequality represents all possible values of [x]?",
       "key": "k*L <= x <= k*H  (both bounds multiplied by k, direction preserved)",
@@ -178,7 +205,9 @@
     },
     {
       "tag": "satisfy-pair",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "one or two linear inequalities in x and y; three candidate ordered pairs (x,y) listed as I/II/III or as option rows A-D; exactly one option is fully correct",
       "stem_template": "Which of the following ordered pairs (x, y) satisfies [the inequality / the system of inequalities above]?",
       "key": "the pair (a,b) where all displayed inequalities hold strictly as required",
@@ -190,7 +219,9 @@
     },
     {
       "tag": "table-satisfy",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "single linear inequality y [op] mx + b; four answer tables each with 3 (x,y) pairs; exactly one table has all pairs strictly satisfying",
       "stem_template": "For which of the following tables are all the values of x and their corresponding values of y solutions to the given inequality [y [op] mx + b]?",
       "key": "the table where y [op] m*x + b is TRUE for every row",
@@ -202,7 +233,9 @@
     },
     {
       "tag": "system-model",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "2-4 conditions: total count N (>=), budget/weight C (<=), minimum for category A (>=), minimum for category B (>=); variables x=count_A, y=count_B",
       "stem_template": "[Scenario with multiple constraints on x and y.] Which of the following systems of inequalities represents the conditions described?",
       "key": "correct direction for every constraint: total x+y>=N, cost ax+by<=C, x>=min_A, y>=min_B",
@@ -214,7 +247,9 @@
     },
     {
       "tag": "interpret",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "linear inequality displayed with two terms: coefficient_1 * var_1 + coefficient_2 * var_2 <= B; ask for meaning of coefficient_2 * var_2",
       "stem_template": "The given inequality represents this situation. Which of the following is the best interpretation of [coefficient*variable] in this context?",
       "key": "the total cost/amount attributed to var_2 items at rate coefficient_2 each",
@@ -226,7 +261,9 @@
     },
     {
       "tag": "system-solve",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "system: y > ax + b  AND  cx > d; ask for all y-values satisfying both",
       "stem_template": "Which of the following consists of the y-coordinates of all the points that satisfy the system of inequalities above?",
       "key": "from cx>d => x>d/c; substitute into y>ax+b => y > a*(d/c)+b",
@@ -362,20 +399,50 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. LINEQ-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR integer value" },
-    { "field": "spr_accepted_forms", "notes": "for SPR: list equivalent accepted grids, e.g. ['4', '04']" }
+    {
+      "field": "item_id",
+      "notes": "e.g. LINEQ-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR integer value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "for SPR: list equivalent accepted grids, e.g. ['4', '04']"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 25, "medium_pct": 55, "hard_pct": 20 },
+    "tier_distribution": {
+      "easy_pct": 25,
+      "medium_pct": 55,
+      "hard_pct": 20
+    },
     "format_split": "37 MC / 9 SPR; SPR ~78% solve-max-min, remainder compound-solve",
     "anchors": [
       "1.5 body temp 97.8<=t<=99 read-off -> score 451 -> Easy (direct compound range, no computation)",

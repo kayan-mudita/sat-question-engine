@@ -1,0 +1,334 @@
+{
+  "subsection": "rw-cross-text-connections",
+  "count": 41,
+  "items": [
+    {
+      "cb_id": "02fd3da7",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 0,
+      "width": 1836,
+      "height": 1014,
+      "image": "02fd3da7.jpg"
+    },
+    {
+      "cb_id": "8d802289",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 0,
+      "width": 1836,
+      "height": 880,
+      "image": "8d802289.jpg"
+    },
+    {
+      "cb_id": "835d1ae6",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 0,
+      "width": 1836,
+      "height": 1105,
+      "image": "835d1ae6.jpg"
+    },
+    {
+      "cb_id": "81da17d3",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 1,
+      "width": 1836,
+      "height": 925,
+      "image": "81da17d3.jpg"
+    },
+    {
+      "cb_id": "c68ceeff",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 1,
+      "width": 1836,
+      "height": 879,
+      "image": "c68ceeff.jpg"
+    },
+    {
+      "cb_id": "5a4b147c",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 1,
+      "width": 1836,
+      "height": 924,
+      "image": "5a4b147c.jpg"
+    },
+    {
+      "cb_id": "9645f55e",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 2,
+      "width": 1836,
+      "height": 1014,
+      "image": "9645f55e.jpg"
+    },
+    {
+      "cb_id": "dc043599",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 2,
+      "width": 1836,
+      "height": 1104,
+      "image": "dc043599.jpg"
+    },
+    {
+      "cb_id": "2c50ed1a",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 3,
+      "width": 1836,
+      "height": 1150,
+      "image": "2c50ed1a.jpg"
+    },
+    {
+      "cb_id": "22105871",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 3,
+      "width": 1836,
+      "height": 1015,
+      "image": "22105871.jpg"
+    },
+    {
+      "cb_id": "159ef46d",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 4,
+      "width": 1836,
+      "height": 1104,
+      "image": "159ef46d.jpg"
+    },
+    {
+      "cb_id": "7b55e895",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 4,
+      "width": 1836,
+      "height": 925,
+      "image": "7b55e895.jpg"
+    },
+    {
+      "cb_id": "c106b9f7",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 4,
+      "width": 1836,
+      "height": 880,
+      "image": "c106b9f7.jpg"
+    },
+    {
+      "cb_id": "88bb0f6f",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 5,
+      "width": 1836,
+      "height": 1149,
+      "image": "88bb0f6f.jpg"
+    },
+    {
+      "cb_id": "ed52a093",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 5,
+      "width": 1836,
+      "height": 919,
+      "image": "ed52a093.jpg"
+    },
+    {
+      "cb_id": "eb89dcc8",
+      "source_pdf": "Cross-Text Connections 1",
+      "page": 5,
+      "width": 1836,
+      "height": 885,
+      "image": "eb89dcc8.jpg"
+    },
+    {
+      "cb_id": "7bf79a90",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 0,
+      "width": 1836,
+      "height": 1104,
+      "image": "7bf79a90.jpg"
+    },
+    {
+      "cb_id": "8de51658",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 0,
+      "width": 1836,
+      "height": 1059,
+      "image": "8de51658.jpg"
+    },
+    {
+      "cb_id": "82c05b34",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 1,
+      "width": 1836,
+      "height": 969,
+      "image": "82c05b34.jpg"
+    },
+    {
+      "cb_id": "f1c9d2c1",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1014,
+      "image": "f1c9d2c1.jpg"
+    },
+    {
+      "cb_id": "eae66bf9",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 1,
+      "width": 1836,
+      "height": 1010,
+      "image": "eae66bf9.jpg"
+    },
+    {
+      "cb_id": "03080769",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 2,
+      "width": 1836,
+      "height": 1149,
+      "image": "03080769.jpg"
+    },
+    {
+      "cb_id": "12d81fc1",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 2,
+      "width": 1836,
+      "height": 969,
+      "image": "12d81fc1.jpg"
+    },
+    {
+      "cb_id": "27d9bb69",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 3,
+      "width": 1836,
+      "height": 1015,
+      "image": "27d9bb69.jpg"
+    },
+    {
+      "cb_id": "f52cc78c",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 3,
+      "width": 1836,
+      "height": 1015,
+      "image": "f52cc78c.jpg"
+    },
+    {
+      "cb_id": "faee8ec7",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1090,
+      "image": "faee8ec7.jpg"
+    },
+    {
+      "cb_id": "9a94eb77",
+      "source_pdf": "Cross-Text Connections 2",
+      "page": 4,
+      "width": 1836,
+      "height": 1096,
+      "image": "9a94eb77.jpg"
+    },
+    {
+      "cb_id": "97e5bf55",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 0,
+      "width": 1836,
+      "height": 970,
+      "image": "97e5bf55.jpg"
+    },
+    {
+      "cb_id": "105ea6de",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 0,
+      "width": 1836,
+      "height": 1104,
+      "image": "105ea6de.jpg"
+    },
+    {
+      "cb_id": "c4737d6a",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 1,
+      "width": 1836,
+      "height": 1060,
+      "image": "c4737d6a.jpg"
+    },
+    {
+      "cb_id": "a87c3925",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 1,
+      "width": 1836,
+      "height": 1194,
+      "image": "a87c3925.jpg"
+    },
+    {
+      "cb_id": "d72b325e",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 2,
+      "width": 1836,
+      "height": 924,
+      "image": "d72b325e.jpg"
+    },
+    {
+      "cb_id": "f3c45b4f",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 2,
+      "width": 1836,
+      "height": 1104,
+      "image": "f3c45b4f.jpg"
+    },
+    {
+      "cb_id": "f7c02e89",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 3,
+      "width": 1836,
+      "height": 1082,
+      "image": "f7c02e89.jpg"
+    },
+    {
+      "cb_id": "e4e2aeb3",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 3,
+      "width": 1836,
+      "height": 1054,
+      "image": "e4e2aeb3.jpg"
+    },
+    {
+      "cb_id": "6a1dc7c5",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 4,
+      "width": 1836,
+      "height": 1104,
+      "image": "6a1dc7c5.jpg"
+    },
+    {
+      "cb_id": "17bf10de",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 4,
+      "width": 1836,
+      "height": 1238,
+      "image": "17bf10de.jpg"
+    },
+    {
+      "cb_id": "de2c2f57",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 5,
+      "width": 1836,
+      "height": 1104,
+      "image": "de2c2f57.jpg"
+    },
+    {
+      "cb_id": "35e21b06",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 5,
+      "width": 1836,
+      "height": 1149,
+      "image": "35e21b06.jpg"
+    },
+    {
+      "cb_id": "d0198544",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 6,
+      "width": 1836,
+      "height": 1140,
+      "image": "d0198544.jpg"
+    },
+    {
+      "cb_id": "c885c38b",
+      "source_pdf": "Cross-Text Connections 3",
+      "page": 6,
+      "width": 1836,
+      "height": 1127,
+      "image": "c885c38b.jpg"
+    }
+  ]
+}

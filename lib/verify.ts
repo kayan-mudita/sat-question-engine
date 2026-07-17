@@ -10,6 +10,7 @@ import { verifyStatAnswer } from "./statverify";
 import { verifyGeoAnswer } from "./geoverify";
 import { verifyRatioAnswer } from "./ratioverify";
 import { verifyStatsAnswer } from "./statsverify";
+import { verifyLinearAnswer } from "./linverify";
 import { judgeRWBatch } from "./rwjudge";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
@@ -153,6 +154,9 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     // missing, compare-means (table/box-plot cases abstain).
     const dNote = verifyStatsAnswer(item);
     if (dNote) notes.push(dNote);
+    // Linear functions/equations: perpendicular/parallel slope, linear-model evaluation.
+    const lNote = verifyLinearAnswer(item);
+    if (lNote) notes.push(lNote);
   }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually

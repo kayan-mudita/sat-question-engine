@@ -19,7 +19,8 @@ export const maxDuration = 60;
 const STRICT_SUBSECTIONS = new Set([
   "alg-systems-linear-eq", "adv-nonlinear-eq-systems",
   "alg-linear-eq-one-var", "adv-nonlinear-functions",
-  "adv-equivalent-expressions",
+  "adv-equivalent-expressions", "alg-linear-functions", "alg-linear-eq-two-var",
+  "alg-linear-inequalities",
   "psda-sample-stats-margin-error", "psda-percentages",
   "psda-ratios-rates-proportions-units", "psda-one-variable-data", "psda-probability",
   "geo-circles", "geo-right-triangles-trig", "geo-area-volume",

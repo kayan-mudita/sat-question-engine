@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 70,
     "scope_guard": "algebraic manipulation and rewriting of expressions (polynomial operations, factoring, expansion, rational expressions, exponents/radicals, form-rewrites). No equation solving for x unless the answer is a constant extracted from an identity; no graphing; no systems of equations as the primary skill.",
-    "item_code_prefix": "EEAX"
+    "item_code_prefix": "EEAX",
+    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
   },
   "difficulty": {
     "tier_bands": {
@@ -273,16 +274,33 @@
       "OC": "Overcomplicated / Miscalculation — arithmetic slip or over-applied procedure; at Hard, takes the form of a near-miss (right method, one carried error, clean final-looking value) that is defeated only by re-deriving"
     },
     "per_tier_proportions": {
-      "easy": { "OC": 51, "PU": 20, "AC": 16, "OO": 13 },
-      "medium": { "OC": 38, "AC": 38, "PU": 17, "OO": 8 },
-      "hard": { "OC": 55, "PU": 18, "AC": 17, "OO": 11 }
+      "easy": {
+        "OC": 51,
+        "PU": 20,
+        "AC": 16,
+        "OO": 13
+      },
+      "medium": {
+        "OC": 38,
+        "AC": 38,
+        "PU": 17,
+        "OO": 8
+      },
+      "hard": {
+        "OC": 55,
+        "PU": 18,
+        "AC": 17,
+        "OO": 11
+      }
     },
     "design_implication": "OC is the workhorse at every tier. At Hard, make OC a near-miss (right method, one carried error, clean final value — defeated only by re-deriving). AC spikes at Medium driven by value-extraction stems and DOS-vs-PST confusion pairs. OO is the floor across all tiers — a lone sign flip is too catchable to anchor Medium or Hard. To push an item into Hard: engineer a near-miss OC plus a second foil (AC or PU) so the distractor field survives one mid-chain error."
   },
   "shells": [
     {
       "tag": "combine-like-terms",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "polynomials P(x) and Q(x) with integer coefficients; operator s (+ or -); when s=minus distribute the negative sign across ALL terms of Q",
       "stem_template": "Which of the following is equivalent to [P(x)] [s] [Q(x)]?",
       "key": "termwise combination: (a1+s*a2)x^n + ... + (b1+s*b2)",
@@ -294,7 +312,9 @@
     },
     {
       "tag": "distribute-and-collect",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scalar k, inner polynomial (ax+b) or (ax^n+b), optional additive constant c outside; stim = k(ax+b)+c",
       "stem_template": "Which of the following is equivalent to [k]([ax]+[b])+[c]? (or: 'equivalent to [expression]')",
       "key": "k*a*x + (k*b + c)",
@@ -306,7 +326,9 @@
     },
     {
       "tag": "multiply-monomials",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two or three monomials with integer coefficients and exponents; may use 2-3 variables; product coefficient = k1*k2(*k3)",
       "stem_template": "Which of the following expressions is equivalent to ([k1][x^a][y^b])([k2][x^c][y^d])?",
       "key": "(k1*k2) * x^(a+c) * y^(b+d)",
@@ -318,7 +340,9 @@
     },
     {
       "tag": "factor-gcf",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "expression G*t1 + G*t2 where G is a monomial GCF; t1, t2 are remaining terms after GCF extraction",
       "stem_template": "Which of the following is equivalent to [G*t1 + G*t2]?",
       "key": "G*(t1 + t2)",
@@ -330,7 +354,10 @@
     },
     {
       "tag": "factor-trinomial-a1",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "monic quadratic x^2 + (p+q)x + pq; choose integer roots p, q (distinct signs or same sign); ensure all four options share the constant term pq (CRACK-x0COLL: collide at x=0, separate at x=1)",
       "stem_template": "Which of the following is equivalent to [x^2 + bx + c]? (OR: 'which is a factor of [x^2+bx+c]?')",
       "key": "(x+p)(x+q)",
@@ -342,7 +369,9 @@
     },
     {
       "tag": "factor-quadratic-form",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "quartic x^4 + bx^2 + c where c = p*q and b = p+q with integer p, q; CRACK-x0COLL (all options share constant c, separate at x=1)",
       "stem_template": "Which of the following is equivalent to the expression [x^4 + bx^2 + c]?",
       "key": "(x^2+p)(x^2+q)",
@@ -354,7 +383,9 @@
     },
     {
       "tag": "perfect-square-trinomial",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "stimulus is (a + b/2)^2 form OR A^2x^2 + 2ABx + B^2; may use two literal variables (a, b)",
       "stem_template": "Which of the following is equivalent to [A^2x^2 + 2ABx + B^2]? (OR: '(a + b/2)^2')",
       "key": "(Ax+B)^2 expanded: A^2x^2 + 2ABx + B^2  (or collapsed to (Ax+B)^2 depending on stem form)",
@@ -366,7 +397,9 @@
     },
     {
       "tag": "difference-of-squares",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "A^2x^2 - B^2 where B may be irrational (sqrt(5)); if B irrational key must be MC; DOS-reasoning variant: x^2-c / (x-b) = x+b => c=b^2, ask which value of c",
       "stem_template": "Which of the following is equivalent to [A^2x^2 - B^2]?  (OR for reasoning: 'which could be the value of c?')",
       "key": "(Ax+B)(Ax-B)",
@@ -378,7 +411,10 @@
     },
     {
       "tag": "factor-trinomial-a-gt-1",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "ax^2 + bx + c with a > 1 (e.g. 2x^2+5x-12); factor via ac-method; if stem asks 'find k in form (2x-3)(x+k)' -> SPR if k is rational integer; CRACK-x0COLL",
       "stem_template": "The expression [ax^2+bx+c] can be rewritten in the form ([dx+e])(x+k), where k is a constant. What is the value of k?  (OR: 'Which of the following is equivalent to [ax^2+bx+c]?')",
       "key": "k derived from ac-method: k = c/(dx*sign) after factoring",
@@ -390,7 +426,9 @@
     },
     {
       "tag": "expand-and-combine",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "stimulus is a sum/difference of two products, e.g. (2x+5)^2 - (x-2) + 2(x+3); or two-variable form (x-11y)(2x-3y)-12y(-2x+3y); coefficients may be decimal for Hard variant",
       "stem_template": "Which of the following is equivalent to the expression [complex-product expression]?",
       "key": "full expansion and collection of all like terms across products and distributed groups",
@@ -402,7 +440,9 @@
     },
     {
       "tag": "substitute-and-expand",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "p = (linear expr in x), v = (linear expr in x); target = pv - 2p + v (or similar bilinear + linear combo); full simplification requires 3-4 steps",
       "stem_template": "If p = [3x+4] and v = [x+5], which of the following is equivalent to [pv - 2p + v]?",
       "key": "substitute both, expand product, collect all like terms: ax^2 + bx + c",
@@ -414,7 +454,9 @@
     },
     {
       "tag": "special-product-pattern",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "(1-p)(1+p+p^2+...+p^n) where n is 5 or 6; key is 1-p^(n+1); brute-force expansion is the trap; off-by-one exponent is the anchor near-miss",
       "stem_template": "Which of the following is equivalent to [(1-p)(1+p+p^2+p^3+p^4+p^5+p^6)]?",
       "key": "1 - p^(n+1) where n+1 = number of terms in the second factor",
@@ -426,7 +468,10 @@
     },
     {
       "tag": "coefficient-matching",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "product of two polynomials equals a given expanded polynomial; ask for a single coefficient, a product ab, or a sum a+b+c; decimal-GCF variant: decimal expr = a*(integer poly), find a",
       "stem_template": "The equation [(ax+3)(5x^2-bx+4) = 20x^3-9x^2-2x+12] is true for all x, where a and b are constants. What is the value of ab?  (OR: 'The expression [0.36x^2+0.63x+1.17] can be rewritten as a(4x^2+7x+13), where a is a constant. What is the value of a?')",
       "key": "match coefficients of each degree to form equations, solve the system for the unknowns, compute the asked quantity",
@@ -438,7 +483,10 @@
     },
     {
       "tag": "rational-expression-simplify",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "f(x)/g(x) where f is a cubic and g is quadratic, both sharing a common linear factor; domain restriction x != h needed; SPR-eligible when reduced form has a readable constant coefficient",
       "stem_template": "Which of the following expressions is equivalent to [f(x)/g(x)], for x > [h]?",
       "key": "factor numerator (GCF + trinomial) and denominator (trinomial), cancel common factor, read simplified form",
@@ -450,7 +498,10 @@
     },
     {
       "tag": "rational-expression-add-sub",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two fractions p/(x-h) + q/(x+k) or 4/(4x-5) - 1/(x+1); combine over common denominator (x-h)(x+k); result = (rx+t)/D; ask for product rt or simplified form; sign discipline on subtraction is the trap",
       "stem_template": "[2/(x-2)] + [3/(x+5)] = (rx+t)/((x-2)(x+5)) is true for all x > 2, where r and t are positive constants. What is the value of rt?",
       "key": "combine numerators over LCD: r*x + t by expanding and collecting; rt = product of those two constants",
@@ -462,7 +513,9 @@
     },
     {
       "tag": "polynomial-division",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "dividend is degree-2 poly (x^2+bx+c) or degree-3, divisor is (x-h); ask which expression is equivalent (quotient + remainder/(x-h) form); or derive a+d from polynomial-division result",
       "stem_template": "Which of the following expressions is equivalent to [(x^2-2x-5)/(x-3)]?",
       "key": "long division: quotient Q(x) with remainder R; answer = Q(x) + R/(x-3)",
@@ -474,7 +527,10 @@
     },
     {
       "tag": "complete-the-square",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "x^2 + bx + c; half of b is b/2; constant adjustment is c - (b/2)^2; SPR-eligible if vertex constant is rational and grid-legal",
       "stem_template": "Which of the following is equivalent to the expression [x^2 + 6x + 4]?",
       "key": "(x + b/2)^2 + (c - (b/2)^2)",
@@ -486,7 +542,10 @@
     },
     {
       "tag": "rational-exponents-radicals",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "expression involving cbrt(x^3*y^2), sqrt(16x^4y^8)/x^3, or product of radical-form expressions; TEDIOUS-RADICAL (verify at x=2,3 not 0/1); if two-variable negative-exponent distribution: TEDIOUS-MULTIVAR; SPR when reduced to clean rational exponent value",
       "stem_template": "Which of the following expressions is equivalent to [cbrt(x^3*y^2)], where x > 0?  (OR: 'If x != 0, which of the following is equivalent to [sqrt(16x^4y^8)/x^3]?')",
       "key": "convert all radicals to fractional exponents, apply product/quotient rule (add/subtract exponents), reduce fractions, re-render in target form",
@@ -498,7 +557,9 @@
     },
     {
       "tag": "rational-exponents-solve",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "sqrt(x^a)/cbrt(x^b) = x^(p/q) for all positive x; solve for p/q as a rational number; ensure p/q is rational and fits grid (e.g. 7/6 -> '7/6' = 3 chars, grid-legal)",
       "stem_template": "If [sqrt(x^5)/cbrt(x^4)] = x^(a/b) for all positive values of x, what is the value of a/b?",
       "key": "x^(5/2) / x^(4/3) = x^(5/2 - 4/3) = x^(15/6 - 8/6) = x^(7/6); so a/b = 7/6",
@@ -510,7 +571,9 @@
     },
     {
       "tag": "perfect-square-then-dos",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "stimulus contains c^2 + 2cd + d^2 as a sub-expression which simplifies to a^2 (where a = c+d); outer expression is x^2 - a^2 which factors as DOS",
       "stem_template": "If a = c + d, which of the following is equivalent to the expression [x^2 - c^2 - 2cd - d^2]?",
       "key": "collapse c^2+2cd+d^2 = (c+d)^2 = a^2, then x^2 - a^2 = (x+a)(x-a)",
@@ -522,7 +585,9 @@
     },
     {
       "tag": "factor-cubic",
-      "formats": ["SPR"],
+      "formats": [
+        "SPR"
+      ],
       "params": "cubic Gx^3 + Ax^2 + Bx; pull GCF = Gx (or 2x); remaining quadratic factors as trinomial with two positive integer roots; stem asks for smallest positive b in linear factor (x+b); SPR — no options",
       "stem_template": "One of the factors of [2x^3 + 42x^2 + 208x] is x + b, where b is a positive constant. What is the smallest possible value of b?",
       "key": "factor GCF first: 2x(x^2 + 21x + 104) = 2x(x+8)(x+13); smallest positive b = 8",
@@ -675,30 +740,95 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. EEAX-001" },
-    { "field": "skill_family", "notes": "one of: Linear Manipulation / Factoring / Multiplication-Expansion / Rational-Form-Rewrites / Exponents-Radicals" },
-    { "field": "type_tag", "notes": "one of the 21 type_taxonomy tags" },
-    { "field": "tier", "notes": "Easy / Medium / Hard" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "difficulty_score", "notes": "0-14 from 7-knob rubric" },
-    { "field": "p_band", "notes": ">=0.70 / 0.45-0.69 / 0.20-0.44" },
-    { "field": "stimulus", "notes": "expression or equation (plain text or LaTeX)" },
-    { "field": "stem" },
-    { "field": "domain_restriction", "notes": "e.g. x>0, x!=-7, or blank" },
-    { "field": "shortcut_class", "notes": "CRACK-x1 / CRACK-x0COLL / TEDIOUS-MULTIVAR / TEDIOUS-RADICAL / SUB-AS-METHOD / SPR-RESIST" },
-    { "field": "option_A", "notes": "MC only; blank for SPR" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC: letter A-D; SPR: the answer value" },
-    { "field": "key_canonical", "notes": "sympy-parseable form of the answer" },
-    { "field": "optA_arch", "notes": "PU / AC / OO / OC / KEY" },
-    { "field": "optB_arch" },
-    { "field": "optC_arch" },
-    { "field": "optD_arch" },
-    { "field": "spr_gridable", "notes": "TRUE / FALSE / NA" },
-    { "field": "grid_entry", "notes": "canonical SPR entry string or NA" },
-    { "field": "verify_status", "notes": "PASS or list of failed check IDs" }
+    {
+      "field": "item_id",
+      "notes": "e.g. EEAX-001"
+    },
+    {
+      "field": "skill_family",
+      "notes": "one of: Linear Manipulation / Factoring / Multiplication-Expansion / Rational-Form-Rewrites / Exponents-Radicals"
+    },
+    {
+      "field": "type_tag",
+      "notes": "one of the 21 type_taxonomy tags"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy / Medium / Hard"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "difficulty_score",
+      "notes": "0-14 from 7-knob rubric"
+    },
+    {
+      "field": "p_band",
+      "notes": ">=0.70 / 0.45-0.69 / 0.20-0.44"
+    },
+    {
+      "field": "stimulus",
+      "notes": "expression or equation (plain text or LaTeX)"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "domain_restriction",
+      "notes": "e.g. x>0, x!=-7, or blank"
+    },
+    {
+      "field": "shortcut_class",
+      "notes": "CRACK-x1 / CRACK-x0COLL / TEDIOUS-MULTIVAR / TEDIOUS-RADICAL / SUB-AS-METHOD / SPR-RESIST"
+    },
+    {
+      "field": "option_A",
+      "notes": "MC only; blank for SPR"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC: letter A-D; SPR: the answer value"
+    },
+    {
+      "field": "key_canonical",
+      "notes": "sympy-parseable form of the answer"
+    },
+    {
+      "field": "optA_arch",
+      "notes": "PU / AC / OO / OC / KEY"
+    },
+    {
+      "field": "optB_arch"
+    },
+    {
+      "field": "optC_arch"
+    },
+    {
+      "field": "optD_arch"
+    },
+    {
+      "field": "spr_gridable",
+      "notes": "TRUE / FALSE / NA"
+    },
+    {
+      "field": "grid_entry",
+      "notes": "canonical SPR entry string or NA"
+    },
+    {
+      "field": "verify_status",
+      "notes": "PASS or list of failed check IDs"
+    }
   ],
   "calibration": {
     "tier_distribution": {
