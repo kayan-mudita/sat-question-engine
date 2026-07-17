@@ -5,9 +5,10 @@
     "domain": "Geometry and Trigonometry",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 49,
+    "source_corpus_size": 48,
     "scope_guard": "Angle relationships (parallel lines/transversals, vertical, supplementary, complementary), triangle angle sum, exterior angle theorem, isosceles/congruence properties, similarity (AA/SAS/SSS), proportional sides, and real-world similar-figure problems. No trigonometric ratios, no coordinate geometry, no circle theorems.",
-    "item_code_prefix": "LAT"
+    "item_code_prefix": "LAT",
+    "corpus_note": "Verified against the released CB corpus. Triangle-angle-sum items with angle measures in the text are checked by lib/geoverify.ts; diagram-based angle-relationship items rely on the model."
   },
   "difficulty": {
     "tier_bands": {
@@ -153,16 +154,34 @@
       "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 10, "AC": 30, "OO": 35, "OC": 25 },
-      "medium": { "PU": 25, "AC": 20, "OO": 20, "OC": 35 },
-      "hard": { "PU": 35, "AC": 20, "OO": 10, "OC": 35 }
+      "easy": {
+        "PU": 10,
+        "AC": 30,
+        "OO": 35,
+        "OC": 25
+      },
+      "medium": {
+        "PU": 25,
+        "AC": 20,
+        "OO": 20,
+        "OC": 35
+      },
+      "hard": {
+        "PU": 35,
+        "AC": 20,
+        "OO": 10,
+        "OC": 35
+      }
     },
     "design_implication": "Easy items: the strongest trap is restating a given angle (AC) or applying supplement when the rule gives congruence (OO). Medium: PU rises — students apply the right rule to the wrong angle or stop before the final step. Hard: PU dominates (student identifies the right sub-triangle but solves for the wrong angle in the chain) and OC (correct chain, arithmetic slip on 180-sum). Desmos offers no shortcut: figures are non-coordinate. Back-substitution impossible for angle-chain items."
   },
   "shells": [
     {
       "tag": "angle-sum-basic",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "angles A=a, B=b given; C unknown; a+b < 180; key=180-a-b; ensure key not equal to a or b",
       "stem_template": "In triangle [ABC], the measure of angle [A] is [a]° and the measure of angle [B] is [b]°. What is the measure of angle [C]?",
       "key": "180 - a - b",
@@ -174,7 +193,10 @@
     },
     {
       "tag": "parallel-lines-angle",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "parallel lines m || n; transversal t; labeled angle on m is theta; find angle on n; relationship is ALTERNATE INTERIOR (equal) or CO-INTERIOR (supplement to 180); specify which in stem/figure",
       "stem_template": "[Figure: two horizontal parallel lines m and n cut by a transversal t. The angle between t and line m on the [left/right] is labeled [theta]°. Angle w° is formed between t and line n on the [left/right] side.] Note: Figure not drawn to scale. In the figure, line m is parallel to line n. What is the value of w?",
       "key": "alternate interior: w = theta; co-interior: w = 180 - theta",
@@ -187,7 +209,10 @@
     },
     {
       "tag": "exterior-angle",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "triangle with interior angles p, q, and (180-p-q); a side extended creates exterior angle e = p + q; give p and one interior angle = e - p; solve for variable or find e; ensure e in (90, 175)",
       "stem_template": "[Figure: triangle with interior angles labeled p° and q°; one side extended beyond vertex; exterior angle labeled e° or x°.] What is the value of [x / e]?",
       "key": "e = p + q (exterior angle = sum of two non-adjacent interior angles)",
@@ -200,7 +225,10 @@
     },
     {
       "tag": "isosceles-angles",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "triangle with AB = AC; base angles B = C (unknown); apex angle A given OR base angle given; if apex A given: B = C = (180 - A)/2; if base B given: C = B, A = 180 - 2B; often combined with exterior angle or linear pair",
       "stem_template": "[Figure: isosceles triangle with AB = AC labeled (tick marks); apex angle A labeled [a]° OR base angle B labeled [b]°.] In the given triangle, [AB = AC / RT = TU] and [angle info]. What is the value of [x / b]?",
       "key": "if apex given: base = (180 - apex)/2; if base given: other base = base, apex = 180 - 2*base",
@@ -213,7 +241,9 @@
     },
     {
       "tag": "similar-triangles-angles",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "triangles ABC ~ XYZ (stated or via AA with parallel lines or dilation); give angle A = alpha, angle B = beta; find angle X (= alpha) or angle Z (= 180 - alpha - beta); correspondence must be read from problem/figure",
       "stem_template": "[Triangle ABC is similar to / is a dilation of] triangle [XYZ], where [A, B, C] correspond to [X, Y, Z] respectively. [Angle info given.] What is the measure of angle [X / Z]?",
       "key": "corresponding angles are equal; third angle = 180 - sum of other two",
@@ -226,7 +256,10 @@
     },
     {
       "tag": "similar-triangles-sides",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "triangles ABC ~ XYZ; scale factor k = XY/AB; give AB = s; find XY = k*s; OR give all three sides of ABC and one side of XYZ, find another; correspondence stated explicitly",
       "stem_template": "Triangle [ABC] is similar to triangle [XYZ], such that [A, B, C] correspond to [X, Y, Z] respectively. The length of each side of triangle [XYZ] is [k] times the length of its corresponding side in triangle [ABC]. The measure of side [AB] is [s]. What is the measure of side [XY]?",
       "key": "XY = k * AB",
@@ -239,7 +272,9 @@
     },
     {
       "tag": "similar-triangles-word",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "object height H known; shadow length S_H known; second object shadow S_x known; find second height h = H * S_x / S_H; all positive; h typically a round number",
       "stem_template": "[Object A] is [H] [feet/meters] tall and casts a shadow that is [S_H] [feet/meters] long. At the same time, [Object B] casts a shadow that is [S_x] [feet/meters] long. Which of the following is closest to the height, in [feet/meters], of [Object B]?",
       "key": "h = H * S_x / S_H",
@@ -252,7 +287,10 @@
     },
     {
       "tag": "compound-angle-chain",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "compound figure: two or more triangles sharing sides / vertices, OR two transversals cutting two parallel lines, creating multiple labeled and unlabeled angles; minimum three sequential rule applications; figure note 'not drawn to scale'",
       "stem_template": "[Figure: compound geometry figure — e.g., parallel lines q and t intersected by lines r and s; or nested triangles sharing a vertex; multiple angle labels a°, b°, w°, x°.] Note: Figure not drawn to scale. [Given two or three angle values.] What is the value of [target angle]?",
       "key": "sequential: (1) identify vertical/alternate/corresponding angle; (2) apply triangle angle sum or exterior angle; (3) apply linear pair or isosceles property to reach target",
@@ -265,7 +303,9 @@
     },
     {
       "tag": "similarity-proof-condition",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two triangles with partial angle data given; one or two angles specified in each; student must identify which additional fact (an angle or a pair of sides) completes AA or SAS similarity; include a 'no additional info needed' option when AA is already provable from given data",
       "stem_template": "In triangle [DEF], the measure of angle [D] is [d]° and the measure of angle [E] is [e]°. In triangle [RST], the measure of angle [R] is [d]° and the measure of angle [S] is [e]°. Which of the following additional pieces of information is needed to determine whether triangle [DEF] is similar to triangle [RST]?",
       "key": "if sum of two known angles in each triangle < 180 and both triangles have same two angles: 'No additional information is needed' (AA already established); otherwise need the third angle or a side ratio",
@@ -415,18 +455,47 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. LAT-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "figure_description", "notes": "prose description of figure: shape, labeled points, tick marks, parallel arrows, angle labels, 'not drawn to scale'" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR numeric value" },
-    { "field": "spr_accepted_forms", "notes": "list of accepted equivalent forms for SPR" }
+    {
+      "field": "item_id",
+      "notes": "e.g. LAT-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "figure_description",
+      "notes": "prose description of figure: shape, labeled points, tick marks, parallel arrows, angle labels, 'not drawn to scale'"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list of accepted equivalent forms for SPR"
+    }
   ],
   "calibration": {
     "tier_distribution": {

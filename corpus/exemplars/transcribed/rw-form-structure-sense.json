@@ -1,0 +1,24 @@
+{
+  "subsection": "Form, Structure, and Sense",
+  "spec_id": "rw-form-structure-sense",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Standard English Conventions (grammar): verb tense/agreement, pronoun/possessive, parallelism. Keys human-vision. NOTE: the same-family R&W judge is ADVISORY here (not authoritative) unless SAT_RW_JUDGE_MODEL is set — see lib/verify.ts.",
+  "items": [
+    { "cb_id": "3580533b", "item_type": "verb-tense", "tier_est": "Medium",
+      "passage": "In recent years, economists around the world have created new tools that quantify the overall well-being of a country's citizens. Economists in India, for example, use an Ease of Living Index. This tool ______ economic potential, sustainability, and citizens' quality of life.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": { "A": "measures", "B": "had measured", "C": "would have measured", "D": "will have been measuring" }, "key": "A" },
+    { "cb_id": "77bf77cd", "item_type": "subject-verb-agreement", "tier_est": "Medium",
+      "passage": "Farouk El-Baz, a geologist and space scientist, ______ part of the team that selected the lunar landing sites for the Apollo program during the 1960s and 1970s.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": { "A": "are", "B": "was", "C": "have been", "D": "were" }, "key": "B" },
+    { "cb_id": "b7363ba2", "item_type": "possessive-pronoun", "tier_est": "Medium",
+      "passage": "Mathematician and meteorologist Edward Lorenz used the metaphor of the \"butterfly effect\" to explain how seemingly minor events can have major impacts on future weather. According to Lorenz's metaphor, the wind from a butterfly flapping ______ in Brazil might eventually grow into a storm elsewhere across the globe.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": { "A": "its wings", "B": "its wings'", "C": "it's wing's", "D": "it's wings'" }, "key": "A" },
+    { "cb_id": "dbd78791", "item_type": "parallel-verb", "tier_est": "Medium",
+      "passage": "Led by Syrian American astronomer Shadia Habbal, the Solar Wind Sherpas are an intrepid team of scientists who travel the globe to study solar winds, the streams of particles emanating from the Sun that are only visible from certain locations during a total solar eclipse. When such an eclipse is imminent, the Sherpas pack up their telescopes and ______ ready.",
+      "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "options": { "A": "get", "B": "had gotten", "C": "got", "D": "were getting" }, "key": "A" }
+  ]
+}

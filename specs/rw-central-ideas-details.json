@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 67,
     "scope_guard": "Central Ideas and Details: identify the main idea, a key supporting detail, the primary purpose, or what a passage most strongly suggests. Short passage + 4 MC options, exactly one best. No vocabulary, grammar, or rhetoric.",
-    "item_code_prefix": "CID"
+    "item_code_prefix": "CID",
+    "corpus_note": "Verified against the released CB corpus. Main-idea and supporting-detail items; correctness guarded by the R&W LLM judge (reliable on meaning-based R&W)."
   },
   "difficulty": {
     "tier_bands": {
@@ -122,16 +123,31 @@
       "PARTIAL": "Correctly identifies part of the main idea but omits a crucial qualifier, the second perspective, or the hedging language"
     },
     "per_tier_proportions": {
-      "easy": { "NEGATES": 34, "TOO-BROAD": 33, "TOO-NARROW": 33 },
-      "medium": { "TOO-NARROW": 34, "PARTIAL": 33, "OUT-OF-SCOPE": 22, "TOO-BROAD": 11 },
-      "hard": { "PARTIAL": 45, "TOO-NARROW": 33, "OUT-OF-SCOPE": 22 }
+      "easy": {
+        "NEGATES": 34,
+        "TOO-BROAD": 33,
+        "TOO-NARROW": 33
+      },
+      "medium": {
+        "TOO-NARROW": 34,
+        "PARTIAL": 33,
+        "OUT-OF-SCOPE": 22,
+        "TOO-BROAD": 11
+      },
+      "hard": {
+        "PARTIAL": 45,
+        "TOO-NARROW": 33,
+        "OUT-OF-SCOPE": 22
+      }
     },
     "design_implication": "Hard items live on PARTIAL and TOO-NARROW: two answers that partially capture the passage but each omit a key qualification, while the correct answer handles the full nuance. Easy items include at least one NEGATES distractor as a clear wrong answer."
   },
   "shells": [
     {
       "tag": "main-idea",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage 2-8 sentences covering one central claim with supporting detail. Correct answer states the overarching claim at the right scope — not a detail, not a generalization beyond the text.",
       "stem_template": "Which choice best describes the main idea of the text?",
       "key": "the option that captures the passage-level claim at the right scope — broad enough to cover the whole passage, narrow enough to not exceed it",
@@ -144,7 +160,9 @@
     },
     {
       "tag": "specific-detail",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage contains an explicit claim about a named subject. Stem asks what the text says about that subject. Correct answer paraphrases the explicit statement accurately.",
       "stem_template": "According to the text, [what is true about X / how does X work / what did researchers find about X]?",
       "key": "faithful paraphrase of the explicitly stated fact or finding in the passage",
@@ -157,7 +175,9 @@
     },
     {
       "tag": "strong-suggestion",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage implies a claim without stating it. Stem asks what the author 'most strongly suggests' or what is 'most directly supported.' Correct answer is the minimal defensible inference — one logical step from the text.",
       "stem_template": "Based on the text, which choice most accurately describes what [the author / the passage] suggests about [X]?",
       "key": "the inference one logical step beyond the explicit text, fully supported without over-reading",
@@ -170,7 +190,9 @@
     },
     {
       "tag": "purpose-function",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage has a clear rhetorical structure (e.g., introduces a theory then challenges it; presents a phenomenon and explains it). Correct answer describes this structure accurately.",
       "stem_template": "Which choice best describes the overall structure of the text?",
       "key": "accurate characterization of the passage's rhetorical move in two parts (e.g., 'presents a finding and describes its implications')",
@@ -183,7 +205,9 @@
     },
     {
       "tag": "analogy-comparison",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage uses an example, analogy, or comparison to illustrate a claim. Stem asks what the example is used to show.",
       "stem_template": "In the text, the author mentions [X] primarily to [illustrate / support / contrast with / provide an example of] ______",
       "key": "the specific claim or point the example is designed to support within the passage's argument",
@@ -265,20 +289,49 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. CID-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier" },
-    { "field": "passage" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A-D" }
+    {
+      "field": "item_id",
+      "notes": "e.g. CID-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "passage"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A-D"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 30, "medium_pct": 45, "hard_pct": 25 },
+    "tier_distribution": {
+      "easy_pct": 30,
+      "medium_pct": 45,
+      "hard_pct": 25
+    },
     "format_split": "100% MC",
     "anchors": [
       "3-sentence informational passage, explicit main idea in opening sentence, TOO-NARROW and NEGATES distractors → Easy",

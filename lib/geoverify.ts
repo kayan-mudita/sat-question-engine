@@ -284,5 +284,27 @@ export function verifyGeoAnswer(item: Item): string | null {
   if (a !== null) return a;
   const m = verifyMensuration(item, stem);
   if (m !== null) return m;
+  const t = verifyTriangleAngleSum(item, stem);
+  if (t !== null) return t;
   return null;
+}
+
+// "measure of angle X is A° and angle Y is B° ... measure of angle Z?" -> 180 - A - B.
+function verifyTriangleAngleSum(item: Item, stemRaw: string): string | null {
+  const stem = stemRaw.replace(/\$/g, "");
+  if (!/triangle|\\?angle|∠/i.test(stem)) return null;
+  if (!/measure of\s*(?:\\?angle|∠)/i.test(stem)) return null;
+  const given = [...stem.matchAll(/(?:\\?angle|∠)\s*[A-Z]+\s*(?:is|has a measure of|=)\s*(\d+(?:\.\d+)?)\s*(?:°|degree)?/gi)].map((mm) => Number(mm[1]));
+  // Need exactly two given interior angles and a question asking for a (third) angle measure.
+  if (given.length !== 2) return null;
+  if (!/what is the measure of/i.test(stem)) return null;
+  const target = 180 - given[0] - given[1];
+  if (target <= 0 || target >= 180) return null;
+  const os = opts(item);
+  if (os.length !== 4) return null;
+  const vals = os.map((o) => { const mm = o.s.match(/-?\d+(?:\.\d+)?/); return mm ? Number(mm[0]) : null; });
+  if (vals.some((v) => v == null)) return null;
+  const keyIdx = os.findIndex((o) => o.L === item.key);
+  if (keyIdx < 0) return null;
+  return nearlyEqual(vals[keyIdx] as number, target) ? "" : `keyed ${vals[keyIdx]}° ≠ 180−${given[0]}−${given[1]} = ${target}°`;
 }

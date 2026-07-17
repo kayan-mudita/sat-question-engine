@@ -1,0 +1,24 @@
+{
+  "subsection": "Two-Variable Data: Models and Scatterplots",
+  "spec_id": "psda-two-variable-data",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "Every item here reads a scatterplot or line graph; the data lives in a figure, so the deterministic verifiers abstain and the model is relied upon. Bank supplies real structure/style exemplars.",
+  "items": [
+    { "cb_id": "82aaa0a1", "item_type": "scatterplot-model", "tier_est": "Medium",
+      "figure_note": "Scatterplot of U-shaped (quadratic) data; points near (0,20),(1,14),(2,8),(2.5,5),(3,5),(4,9),(5,15),(5.5,20). Minimum near x≈2.75.",
+      "stem": "Of the following, which is the best model for the data in the scatterplot?",
+      "options": { "A": "$y=2x^2-11x-20$", "B": "$y=2x^2-11x+20$", "C": "$y=2x^2-5x-3$", "D": "$y=2x^2-5x+3$" }, "key": "B" },
+    { "cb_id": "74dee52b", "item_type": "read-line-graph", "tier_est": "Easy",
+      "figure_note": "Line graph of graduates enrolled in college, classes 2001-2007; lowest point at 2002 (~220).",
+      "stem": "The line graph shows the number of graduates from the classes of 2001 through 2007 at a certain school who enrolled in college within 24 months of graduation. Of the following, which class had the fewest graduates who enrolled in college within 24 months of graduation?",
+      "options": { "A": "2002", "B": "2004", "C": "2005", "D": "2007" }, "key": "A" },
+    { "cb_id": "9d88a3e3", "item_type": "read-graph-not-true", "tier_est": "Hard",
+      "figure_note": "Speed-vs-time graph: 0-5 rises 0→7, 5-10 constant 7, 10-20 falls 7→5, 20-25 rises 5→8, 25-30 falls 8→0.",
+      "stem": "Theresa ran on a treadmill for thirty minutes, and her time and speed are shown on the graph above. According to the graph, which of the following statements is NOT true concerning Theresa's run?",
+      "options": { "A": "Theresa ran at a constant speed for five minutes.", "B": "Theresa's speed was increasing for a longer period of time than it was decreasing.", "C": "Theresa's speed decreased at a constant rate during the last five minutes.", "D": "Theresa's speed reached its maximum during the last ten minutes." }, "key": "B" },
+    { "cb_id": "a6b2fcce", "item_type": "read-line-graph", "tier_est": "Medium",
+      "figure_note": "Line graph 'Number of 3-D Movies Released by Year' 2003-2011; sharpest rise 2010(26)→2011(45).",
+      "stem": "According to the line graph above, between which two consecutive years was there the greatest change in the number of 3-D movies released?",
+      "options": { "A": "2003–2004", "B": "2008–2009", "C": "2009–2010", "D": "2010–2011" }, "key": "D" }
+  ]
+}

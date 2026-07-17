@@ -5,9 +5,10 @@
     "domain": "Expression of Ideas",
     "test": "Reading and Writing",
     "version": "1.0",
-    "source_corpus_size": 89,
+    "source_corpus_size": 92,
     "scope_guard": "Given a bulleted list of student notes on a topic, choose the option that best uses the relevant notes to accomplish a stated rhetorical goal. Tests selection and synthesis of information, NOT grammar or transitions.",
-    "item_code_prefix": "RS"
+    "item_code_prefix": "RS",
+    "corpus_note": "Verified against the released CB corpus. Notes + rhetorical-goal synthesis items; correctness guarded by the R&W LLM judge."
   },
   "difficulty": {
     "tier_bands": {
@@ -133,16 +134,32 @@
       "IE": "Inverted-Emphasis — the option puts background/contextual information in the main clause and the goal-relevant content in a subordinate position, reversing the required emphasis"
     },
     "per_tier_proportions": {
-      "easy": { "OG": 55, "PE": 30, "OV": 15 },
-      "medium": { "OG": 30, "PE": 35, "OV": 20, "IE": 15 },
-      "hard": { "PE": 35, "IE": 35, "OV": 20, "OG": 10 }
+      "easy": {
+        "OG": 55,
+        "PE": 30,
+        "OV": 15
+      },
+      "medium": {
+        "OG": 30,
+        "PE": 35,
+        "OV": 20,
+        "IE": 15
+      },
+      "hard": {
+        "PE": 35,
+        "IE": 35,
+        "OV": 20,
+        "OG": 10
+      }
     },
     "design_implication": "Easy items are discriminated by goal-relevance alone (OG distractors are obviously off-target). Hard items require fine discrimination between options that all use relevant bullets: IE distractors bury the goal-relevant content in a subordinate clause; PE distractors omit exactly the one detail the goal specifies. Never write a distractor that introduces content not present in the bullet list."
   },
   "shells": [
     {
       "tag": "specify-detail-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 4–6 bullets on a single topic (person, place, object, organism, process). Goal: 'The student wants to [specify/identify/describe] [one concrete attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?' Correct answer: exactly the bullet(s) that contain the target attribute, synthesized into a single clear sentence. Typical bullet count for answer: 1–2. Topic breadth: science, history, arts equally common.",
       "stem_template": "The student wants to [specify/identify/describe] [concrete attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "Select bullet(s) that directly state the target attribute; compose a sentence where that attribute is in the main clause; omit bullets that address a different attribute. KEY RULE: the goal-relevant detail must be in the MAIN clause, not a subordinate phrase.",
@@ -154,7 +171,9 @@
     },
     {
       "tag": "similarity-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 6–8 bullets describing two entities (A and B), each with its own attribute set. One attribute is shared. Goal: 'The student wants to emphasize a similarity between [A] and [B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?' Correct answer: names both entities and states the shared attribute.",
       "stem_template": "The student wants to emphasize a similarity between [Entity A] and [Entity B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "Identify the bullet(s) describing the attribute shared by both entities; compose a sentence naming both entities with the shared attribute in subject/main position. The sentence must not describe a difference between the two.",
@@ -166,7 +185,9 @@
     },
     {
       "tag": "difference-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 6–8 bullets on two entities (A and B) with mostly parallel structure but one key difference. Goal: 'The student wants to emphasize a difference between [A] and [B].' Correct answer: names both entities and states the contrasting attributes in parallel structure. Wrong options confuse the direction of contrast or describe only one entity.",
       "stem_template": "The student wants to emphasize a difference between [Entity A] and [Entity B]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "Identify the bullets that describe the contrasting attributes of A and B; compose a sentence with parallel contrast structure (e.g., 'A does X, while B does Y'). The direction of contrast must be accurate — do not swap the attributes.",
@@ -178,7 +199,9 @@
     },
     {
       "tag": "introduce-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 5–7 bullets on a person or work, with varying levels of detail (background facts, defining achievements, specific works). Goal specifies an audience: either 'a new audience' (include defining background) or 'an audience already familiar with [concept X]' (skip the definition of X; focus on specifics). Correct answer calibrates its background information to the specified audience.",
       "stem_template": "The student wants to introduce [subject] to [audience specification]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "If audience = 'new': include who/what + defining attribute + most notable achievement. If audience = 'already familiar with X': skip the definition of X; lead with specifics not already known. In both cases, the most distinctive/notable information per the notes goes in the main clause.",
@@ -191,7 +214,9 @@
     },
     {
       "tag": "findings-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 5–7 bullets describing a study — includes who conducted it, the methodology, and the findings/results. Goal specifies either (a) 'present the study's findings/results' OR (b) 'present the study's aim and methodology' OR (c) 'present the study's findings to an audience already familiar with [concept].' Correct answer matches exactly what the goal requests and does not confuse findings with method.",
       "stem_template": "The student wants to [present the findings / present the aim and methodology / present the findings to an audience familiar with X]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "If goal = findings: center on what the study found/concluded, not how it was conducted. If goal = aim+method: center on what the study set out to do and how, not on the results. If goal = findings to familiar audience: omit definition of the familiar concept; begin with the finding itself.",
@@ -204,7 +229,9 @@
     },
     {
       "tag": "generalize-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 5–7 bullets mixing general background and specific examples/data. Goal: 'The student wants to make and support a generalization about [topic].' Correct answer: (1) states a general claim derived from the notes AND (2) provides a specific supporting example or data point from the notes in the same sentence. Both elements are required.",
       "stem_template": "The student wants to make and support a generalization about [topic]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "Compose a sentence that states a general claim (derivable from background bullets) and immediately supports it with a specific example or data point (from detail bullets). Neither the claim alone nor the example alone accomplishes this goal.",
@@ -217,7 +244,9 @@
     },
     {
       "tag": "overview-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Notes: 6–8 bullets describing a multi-part concept, process, or theory. Goal: 'The student wants to provide an overview / explain [concept].' Correct answer synthesizes the most essential defining bullets into a coherent summary sentence. Wrong options either omit the defining element, over-include peripheral details, or misstate the concept.",
       "stem_template": "The student wants to provide an overview of [concept] / explain what [concept] is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "key": "Identify the bullets that define the essential features of the concept; synthesize into one sentence that covers what the concept IS and its most important property or purpose. Do not include procedural or biographical bullets unless they are the defining feature.",
@@ -326,19 +355,54 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. RS-001" },
-    { "field": "type_tag", "notes": "one of: specify-detail | emphasize-similarity | emphasize-difference | introduce-subject | present-findings | generalize-support | overview-explain" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier", "notes": "Easy | Medium | Hard" },
-    { "field": "notes_passage", "notes": "bulleted list introduced by 'While researching a topic, a student has taken the following notes:'" },
-    { "field": "stem", "notes": "the full goal statement + 'Which choice most effectively uses relevant information from the notes to accomplish this goal?'" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A–D" },
-    { "field": "key_bullets_used", "notes": "which bullet numbers (1-indexed) the correct answer draws from" },
-    { "field": "distractor_archetypes", "notes": "label each wrong option: OG | PE | OV | IE" }
+    {
+      "field": "item_id",
+      "notes": "e.g. RS-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "one of: specify-detail | emphasize-similarity | emphasize-difference | introduce-subject | present-findings | generalize-support | overview-explain"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy | Medium | Hard"
+    },
+    {
+      "field": "notes_passage",
+      "notes": "bulleted list introduced by 'While researching a topic, a student has taken the following notes:'"
+    },
+    {
+      "field": "stem",
+      "notes": "the full goal statement + 'Which choice most effectively uses relevant information from the notes to accomplish this goal?'"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A–D"
+    },
+    {
+      "field": "key_bullets_used",
+      "notes": "which bullet numbers (1-indexed) the correct answer draws from"
+    },
+    {
+      "field": "distractor_archetypes",
+      "notes": "label each wrong option: OG | PE | OV | IE"
+    }
   ],
   "calibration": {
     "tier_distribution": {

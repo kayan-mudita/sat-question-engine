@@ -5,9 +5,10 @@
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 46,
+    "source_corpus_size": 39,
     "scope_guard": "Two-variable relationships shown in scatterplots, line graphs, and tables: reading data, line/curve of best fit (linear and nonlinear), slope interpretation, residuals, and model-type choice (linear vs exponential). No probability, no one-variable statistics, no hypothesis testing.",
-    "item_code_prefix": "TVDS"
+    "item_code_prefix": "TVDS",
+    "corpus_note": "Verified against the released CB corpus. Items read a scatterplot/line graph, so verifiers abstain (figure-based); the bank supplies real structure/style exemplars."
   },
   "difficulty": {
     "tier_bands": {
@@ -163,16 +164,35 @@
       "MT": "model-type error — picks linear when exponential fits, or picks wrong direction (growth vs decay)"
     },
     "per_tier_proportions": {
-      "easy": { "OR": 40, "SR": 35, "SW": 15, "SC": 10 },
-      "medium": { "OR": 25, "SR": 20, "SW": 20, "SC": 20, "RV": 15 },
-      "hard": { "SC": 35, "RV": 25, "SW": 20, "MT": 20 }
+      "easy": {
+        "OR": 40,
+        "SR": 35,
+        "SW": 15,
+        "SC": 10
+      },
+      "medium": {
+        "OR": 25,
+        "SR": 20,
+        "SW": 20,
+        "SC": 20,
+        "RV": 15
+      },
+      "hard": {
+        "SC": 35,
+        "RV": 25,
+        "SW": 20,
+        "MT": 20
+      }
     },
     "design_implication": "Easy items: load distractors with off-by-one gridline (OR) and wrong-sign slope (SR) — student is just reading the graph wrong. Medium: introduce the RV trap (data point vs LOBF) and slope-intercept swap. Hard: exploit scale confusion (SC) and model-type error (MT) — these require two-step reasoning, not graph misread."
   },
   "shells": [
     {
       "tag": "lobf-predict",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "scatterplot described: n data points, LOBF shown; target x_q is between axis bounds and falls between gridlines; key = y_q read off LOBF; distractors bracketing key by ~1 gridline unit",
       "stem_template": "The scatterplot shows the relationship between [x-variable] and [y-variable] for [n] [units]. A line of best fit for the data is also shown. At [x-variable] = [x_q], which of the following is closest to the [y-variable] predicted by the line of best fit?",
       "key": "y_q = m * x_q + b  (m and b estimated from two visible LOBF anchor points)",
@@ -185,7 +205,10 @@
     },
     {
       "tag": "graph-read",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "line graph or scatterplot; question asks for a specific labeled data value (minimum, maximum, fewest, greatest, value at given category); no LOBF required",
       "stem_template": "The [graph type] shows [context description] for [time/category range]. [Of the following, which / Based on the graph, in which] [category/time] [was / did] the [quantity] [greatest / fewest / equal to X]?",
       "key": "directly read from labeled data point at correct category/time",
@@ -197,7 +220,9 @@
     },
     {
       "tag": "curve-predict",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scatterplot with quadratic or exponential curve of best fit shown or equation given; target x_q within or near data range; key from curve shape; distractors include linear-misread values",
       "stem_template": "A study was done to determine [real-world quantity] when [condition]. The results are shown [below / in the graph], along with the graph of a [quadratic / exponential] function that models the data. According to the model, which of the following is the best estimate for [y-quantity] [when / if] [x-condition]?",
       "key": "y_q from curve at x = x_q (read graphically or from equation)",
@@ -210,7 +235,9 @@
     },
     {
       "tag": "lobf-equation",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scatterplot described with visible direction (positive/negative trend) and approximate y-intercept and slope magnitude; four equations with varying signs and magnitudes; key matches sign + plausible slope + plausible intercept",
       "stem_template": "Which of the following could be an equation for a line of best fit for the data in the scatterplot?",
       "key": "y = m*x + b where sign(m) matches trend, |m| plausible from rise/run, b plausible from graph y-intercept",
@@ -222,7 +249,9 @@
     },
     {
       "tag": "slope-interpret",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "LOBF equation y = m*x + b given or implied; question asks meaning of m (or k*m for a k-unit increase in x) in context; key is correct per-unit or per-k-unit contextual statement",
       "stem_template": "The scatterplot above shows [y-variable] and [x-variable] for [context]. A line of best fit is shown, and its equation is y = [m]*x [+/-] [b]. What does the line of best fit predict about the [increase/decrease] in [y-variable] [over/for each] [x-unit]?",
       "key": "each 1-unit increase in x predicts an increase of m in y (or k*m for every k units)",
@@ -234,7 +263,9 @@
     },
     {
       "tag": "lobf-slope-read",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scatterplot with LOBF drawn; options are {|m_correct|, |m_correct|/3, -|m_correct|, -|m_correct|/3}; correct option matches sign and magnitude visible from rise/run of LOBF",
       "stem_template": "In the given scatterplot, a line of best fit for the data is shown. Which of the following is closest to the slope of this line of best fit?",
       "key": "m = delta_y / delta_x estimated from two visible LOBF points",
@@ -246,7 +277,9 @@
     },
     {
       "tag": "model-type-choice",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scenario described in prose or table; rate-of-change behavior stated (constant -> linear; proportional to current value -> exponential); four options: linear positive, linear negative, exponential growth, exponential decay",
       "stem_template": "[Scenario description: actor does X at a constant/fixed/percentage rate]. What type of model is best to represent [quantity] at any given [time/stage] [throughout / after] [period]?",
       "key": "linear negative slope (constant decrease) OR exponential decay (percentage-based decrease) per scenario description",
@@ -258,7 +291,10 @@
     },
     {
       "tag": "rate-of-change",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two labeled data points (x1,y1) and (x2,y2) on scatterplot or line graph, not LOBF; key = (y2-y1)/(x2-x1); question asks for average rate of change with real-world units",
       "stem_template": "What is the average rate of change, in [y-units] per [x-unit], of [y-variable] from [x1-label] to [x2-label]?",
       "key": "(y2 - y1) / (x2 - x1)",
@@ -270,7 +306,9 @@
     },
     {
       "tag": "residual",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scatterplot with LOBF; data point at x_r has actual y_actual; LOBF at x_r predicts y_pred; key = |y_actual - y_pred| or y_actual - y_pred (signed); question specifies 'difference between actual and predicted'",
       "stem_template": "The scatterplot shows [context] along with the line of best fit. For the [data point / entity] with [x-variable] = [x_r], which of the following is closest to the difference between the [actual y] and the [y] predicted by the line of best fit?",
       "key": "y_actual - y_pred at x = x_r (read both from graph)",
@@ -282,7 +320,9 @@
     },
     {
       "tag": "lobf-equation-context",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "LOBF equation fully labeled with contextual variable names (not just x,y); slope m and intercept b given; question asks which statement correctly interprets m or asks which equation matches data",
       "stem_template": "The scatterplot above shows [y-context] and [x-context]. A line of best fit is shown, and its equation is [y_var] = [m]*[x_var] + [b]. Which of the following equations could be the line of best fit shown?",
       "key": "equation with matching m sign, |m| within plausible range, b matching y-axis intercept",
@@ -415,18 +455,47 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. TVDS-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem", "notes": "full text including graph description" },
-    { "field": "graph_description", "notes": "axis labels, scale, data point count, LOBF/curve presence, key anchor values" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR numeric value" },
-    { "field": "spr_accepted_forms" }
+    {
+      "field": "item_id",
+      "notes": "e.g. TVDS-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem",
+      "notes": "full text including graph description"
+    },
+    {
+      "field": "graph_description",
+      "notes": "axis labels, scale, data point count, LOBF/curve presence, key anchor values"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric value"
+    },
+    {
+      "field": "spr_accepted_forms"
+    }
   ],
   "calibration": {
     "tier_distribution": {

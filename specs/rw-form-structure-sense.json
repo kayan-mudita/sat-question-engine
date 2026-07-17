@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 92,
     "scope_guard": "Grammar of verb form/tense/agreement, pronoun reference/agreement, possessive apostrophe, modifier placement, and sentence logical subject. No punctuation, no vocabulary. Tested via a single blank in a short passage; exactly one option is conventionally correct in context.",
-    "item_code_prefix": "FSS"
+    "item_code_prefix": "FSS",
+    "corpus_note": "Verified against the released CB corpus. Grammar (tense/agreement/possessive/parallelism). Same-family judge is ADVISORY here unless SAT_RW_JUDGE_MODEL is set (see lib/verify.ts)."
   },
   "difficulty": {
     "tier_bands": {

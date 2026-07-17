@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 136,
     "scope_guard": "Command of Evidence: select the quotation, finding, or data point that best supports or weakens a specific claim in the passage. Two sub-formats — Textual (literary/research quotation) and Quantitative (table, bar chart, line graph with numeric data). All MC, no SPR.",
-    "item_code_prefix": "COE"
+    "item_code_prefix": "COE",
+    "corpus_note": "Verified against the released CB corpus (largest R&W subsection). Text-evidence-support items judged by the LLM judge; quantitative variants reference a figure and rely on the model."
   },
   "difficulty": {
     "tier_bands": {
@@ -120,16 +121,31 @@
       "TANGENTIAL-QUOTE": "For textual items: the quotation mentions the character/subject but illustrates a different trait or action than the one claimed"
     },
     "per_tier_proportions": {
-      "easy": { "CONTRADICTS-CLAIM": 34, "WRONG-TARGET": 33, "MISREAD": 33 },
-      "medium": { "WRONG-TARGET": 34, "PARTIAL-SUPPORT": 22, "MISREAD": 22, "WRONG-DIRECTION": 22 },
-      "hard": { "PARTIAL-SUPPORT": 45, "WRONG-TARGET": 33, "TOO-SPECIFIC": 22 }
+      "easy": {
+        "CONTRADICTS-CLAIM": 34,
+        "WRONG-TARGET": 33,
+        "MISREAD": 33
+      },
+      "medium": {
+        "WRONG-TARGET": 34,
+        "PARTIAL-SUPPORT": 22,
+        "MISREAD": 22,
+        "WRONG-DIRECTION": 22
+      },
+      "hard": {
+        "PARTIAL-SUPPORT": 45,
+        "WRONG-TARGET": 33,
+        "TOO-SPECIFIC": 22
+      }
     },
     "design_implication": "Hard items cluster on PARTIAL-SUPPORT: two or three options that each get half of the claim right but fail on the second component. The correct answer is the only option that satisfies ALL components of the claim. Easy items include at least one CONTRADICTS-CLAIM distractor."
   },
   "shells": [
     {
       "tag": "textual-quotation",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage (3-6 sentences) makes an assertion about a character trait, authorial technique, or scholarly position. Four quotation options from the named work; correct option directly demonstrates the asserted trait/technique. Options are verbatim excerpts of roughly equal length.",
       "stem_template": "Which quotation from [work title] most effectively illustrates the claim?",
       "key": "the excerpt that directly and specifically demonstrates the trait or position stated in the passage — not merely related to the subject",
@@ -142,7 +158,9 @@
     },
     {
       "tag": "quantitative-complete",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage ends with a blank sentence whose completion requires citing specific data from the accompanying figure (bar chart, line graph, or table). Correct option cites the precise data point(s) that complete the logical statement. Options are parallel prose descriptions of data.",
       "stem_template": "Which choice most effectively uses data from the [graph / table] to complete the text?",
       "key": "the option that accurately reads the relevant data point(s) from the figure and logically completes the stated sentence",
@@ -155,7 +173,9 @@
     },
     {
       "tag": "quantitative-describe",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage states a conclusion or hypothesis about data. Accompanying figure (bar chart, line graph, or table) provides the data. Stem asks which data description supports the stated claim. Correct option identifies the data pattern that aligns with the conclusion.",
       "stem_template": "Which choice best describes data from the [graph / table] that support [the researchers' conclusion / the student's assertion / the claim]?",
       "key": "the option that accurately describes the specific data pattern (trend, comparison, or magnitude) that is consistent with the passage's stated conclusion",
@@ -168,7 +188,9 @@
     },
     {
       "tag": "finding-support",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage presents a hypothesis, claim, or mechanism. Stem proposes four hypothetical findings; correct option is the specific finding that would confirm the stated mechanism — not merely the topic.",
       "stem_template": "Which finding, if true, would most directly support [the researchers' claim / the hypothesis / the team's conclusion]?",
       "key": "the hypothetical finding that confirms the specific causal mechanism, direction, or necessary condition stated in the passage",
@@ -181,7 +203,9 @@
     },
     {
       "tag": "finding-weaken",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage presents an explanation or hypothesis. Stem asks which hypothetical finding would most directly weaken it. Correct option targets the specific mechanism — not just fails to support, but actively undermines.",
       "stem_template": "Which finding, if true, would most directly weaken [the hypothesis / the potential explanation / the claim]?",
       "key": "the finding that specifically undermines the proposed mechanism or necessary condition — not merely an unrelated true fact",
@@ -267,22 +291,57 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. COE-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier" },
-    { "field": "figure_type", "notes": "none | table | bar_chart | line_graph" },
-    { "field": "passage" },
-    { "field": "figure_description", "notes": "structured description of the figure data if figure_type != none" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A-D" }
+    {
+      "field": "item_id",
+      "notes": "e.g. COE-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "figure_type",
+      "notes": "none | table | bar_chart | line_graph"
+    },
+    {
+      "field": "passage"
+    },
+    {
+      "field": "figure_description",
+      "notes": "structured description of the figure data if figure_type != none"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A-D"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 20, "medium_pct": 45, "hard_pct": 35 },
+    "tier_distribution": {
+      "easy_pct": 20,
+      "medium_pct": 45,
+      "hard_pct": 35
+    },
     "format_split": "100% MC",
     "anchors": [
       "Simple bar chart with two bars, passage claims one condition is higher; correct answer reads the taller bar directly → Easy",

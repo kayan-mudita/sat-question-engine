@@ -1,0 +1,16 @@
+{
+  "subsection": "Command of Evidence",
+  "spec_id": "rw-command-of-evidence",
+  "source": "College Board SAT corpus (question-only); vision-transcribed",
+  "answer_note": "R&W (Information and Ideas): choose the finding/quotation/data point that best supports or completes a claim. Text-evidence items are judged by the LLM judge; quantitative variants (not in this small bank) reference a table/graph and rely on the model.",
+  "items": [
+    { "cb_id": "e7dc27dc", "item_type": "text-evidence-support", "tier_est": "Hard",
+      "passage": "As a monthly newsletter formed in 1969 by a group of Asian American students at the University of California, Los Angeles, Gidra helped raise awareness about social and political issues concerning the Asian American community on campus and at large. The newsletter had an expansive reach for a publication of its kind: around 4,000 copies were published each month. A student writing a history paper, however, hypothesizes that Gidra's influence cannot be measured by the number of newsletters published monthly alone.",
+      "stem": "Which finding, if true, would most directly support the student's hypothesis?",
+      "options": { "A": "The students who initially formed Gidra each contributed financially to its creation.", "B": "In addition to covering current events, Gidra also featured works of art and literature.", "C": "Gidra was initially based out of the Asian American Studies Center at UCLA.", "D": "People would often give their copies of Gidra to others once they had finished reading an issue." }, "key": "D" },
+    { "cb_id": "85439572", "item_type": "text-evidence-support", "tier_est": "Hard",
+      "passage": "Roasted green chiles are a popular ingredient in Southwestern cuisine, but the traditional roasting method of burning propane is not environmentally friendly. To see if solar power could provide a better alternative, engineer Kenneth Armijo and his team roasted batches of green chiles using between 38 and 42 heliostats, which are devices that concentrate sunlight. The team was successful in reaching the same roasting temperature used in traditional propane roasting, but they found that propane yielded faster results. While the fastest solar-roasted green chiles took six minutes, batches using propane took only four. Armijo hypothesizes that they can reduce the roasting time for solar-roasted green chiles by using more heliostats.",
+      "stem": "Which finding, if true, would most directly support Armijo's hypothesis?",
+      "options": { "A": "The temperature inside the roasting drum is distributed more evenly when roasting green chiles with solar power than with propane.", "B": "Attempts to roast green chiles using 50 heliostats yields results in fewer than six minutes.", "C": "Green chile connoisseurs prefer the flavor of solar-roasted green chiles over the flavor of propane-roasted green chiles.", "D": "The skins of solar-roasted green chiles are easier to peel than the skins of propane-roasted green chiles." }, "key": "B" }
+  ]
+}
