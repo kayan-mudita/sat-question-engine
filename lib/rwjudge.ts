@@ -30,6 +30,7 @@ function buildPrompt(item: Item): { system: string; user: string } {
     `You will be given a passage, a question, and four options A-D. You are NOT told which option is correct — decide independently.`,
     `Apply strict SAT conventions: a well-formed item has EXACTLY ONE defensible best answer; the other three each fail for a specific, nameable reason (wrong sense, unsupported by the text, too broad/narrow, wrong logical relationship, etc.).`,
     `Answer only from the passage — no outside knowledge. Choose the MOST precise answer, not merely an acceptable one.`,
+    `If the options differ only in PUNCTUATION or joining words (a Boundaries / Standard-English item), test each by reading the whole sentence: the correct choice must NOT create a sentence fragment, comma splice, or run-on. An introductory or subordinate clause — one beginning with a word like While, Although, Because, When, If, Since, After — MUST attach to its main clause with a comma; it may never be cut off by a period or semicolon (that leaves a fragment). Use a semicolon or period only BETWEEN TWO INDEPENDENT clauses that could each stand alone; use a colon only after an independent clause; do not put punctuation between a verb/preposition and its object or list.`,
     `Return ONLY a JSON object, no prose:`,
     `{"best":"A"|"B"|"C"|"D", "alsoDefensible":[array of any OTHER letters that are ALSO genuinely defensible as the intended answer — normally empty], "confidence":0.0-1.0, "reason":"<=25 words"}`,
   ].join("\n");

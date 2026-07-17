@@ -9,6 +9,7 @@ import { verifyMathAnswer } from "./mathverify";
 import { verifyStatAnswer } from "./statverify";
 import { verifyGeoAnswer } from "./geoverify";
 import { verifyRatioAnswer } from "./ratioverify";
+import { verifyStatsAnswer } from "./statsverify";
 import { judgeRWBatch } from "./rwjudge";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
@@ -148,6 +149,10 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     // unit-conversion items determined by the stem text (density/indirect cases abstain).
     const rNote = verifyRatioAnswer(item);
     if (rNote) notes.push(rNote);
+    // One-variable data written as an inline list: mean/median/range/mode, mean-solve-for-
+    // missing, compare-means (table/box-plot cases abstain).
+    const dNote = verifyStatsAnswer(item);
+    if (dNote) notes.push(dNote);
   }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
@@ -258,7 +263,14 @@ export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts 
   const sym = await symbolicVerify(items);
   // R&W answer-correctness via an independent LLM judge (answers blind to the key, escalates
   // to a vote before flagging). Gated by SAT_RW_JUDGE (default on); fail-open (errors -> {}).
-  const judgeOn = process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing";
+  // The same-family judge is validated reliable on MEANING-based R&W (Words in Context,
+  // Transitions, Inferences, …) but has a residual bias on fine PUNCTUATION (Standard English
+  // Conventions), where a false drop churns correct items and a shared bias could pass a wrong
+  // one. So it is only authoritative on that domain when a stronger/different judge model is
+  // configured (SAT_RW_JUDGE_MODEL); otherwise it is skipped there.
+  const isMechanics = sp.meta.domain === "Standard English Conventions";
+  const judgeOn = process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing"
+    && (!isMechanics || !!process.env.SAT_RW_JUDGE_MODEL);
   const rwNotes = judgeOn ? await judgeRWBatch(items).catch(() => ({} as Record<string, string>)) : {};
   return items.map((it) => {
     const s = structuralVerify(it, sp, opts);

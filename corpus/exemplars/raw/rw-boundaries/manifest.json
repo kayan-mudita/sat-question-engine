@@ -1,0 +1,766 @@
+{
+  "subsection": "rw-boundaries",
+  "count": 95,
+  "items": [
+    {
+      "cb_id": "333b2b65",
+      "source_pdf": "Boundaries 1",
+      "page": 0,
+      "width": 1836,
+      "height": 476,
+      "image": "333b2b65.jpg"
+    },
+    {
+      "cb_id": "148be4da",
+      "source_pdf": "Boundaries 1",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "148be4da.jpg"
+    },
+    {
+      "cb_id": "6fece68e",
+      "source_pdf": "Boundaries 1",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "6fece68e.jpg"
+    },
+    {
+      "cb_id": "1724dac2",
+      "source_pdf": "Boundaries 1",
+      "page": 0,
+      "width": 1836,
+      "height": 515,
+      "image": "1724dac2.jpg"
+    },
+    {
+      "cb_id": "a1e0c981",
+      "source_pdf": "Boundaries 1",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "a1e0c981.jpg"
+    },
+    {
+      "cb_id": "b35cefb7",
+      "source_pdf": "Boundaries 1",
+      "page": 1,
+      "width": 1836,
+      "height": 520,
+      "image": "b35cefb7.jpg"
+    },
+    {
+      "cb_id": "aab78b25",
+      "source_pdf": "Boundaries 1",
+      "page": 1,
+      "width": 1836,
+      "height": 521,
+      "image": "aab78b25.jpg"
+    },
+    {
+      "cb_id": "26c8c88c",
+      "source_pdf": "Boundaries 1",
+      "page": 1,
+      "width": 1836,
+      "height": 470,
+      "image": "26c8c88c.jpg"
+    },
+    {
+      "cb_id": "89ab0d46",
+      "source_pdf": "Boundaries 1",
+      "page": 1,
+      "width": 1836,
+      "height": 515,
+      "image": "89ab0d46.jpg"
+    },
+    {
+      "cb_id": "ea8f4658",
+      "source_pdf": "Boundaries 1",
+      "page": 1,
+      "width": 1836,
+      "height": 515,
+      "image": "ea8f4658.jpg"
+    },
+    {
+      "cb_id": "c21df211",
+      "source_pdf": "Boundaries 1",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "c21df211.jpg"
+    },
+    {
+      "cb_id": "577b09fa",
+      "source_pdf": "Boundaries 1",
+      "page": 2,
+      "width": 1836,
+      "height": 516,
+      "image": "577b09fa.jpg"
+    },
+    {
+      "cb_id": "a466679a",
+      "source_pdf": "Boundaries 1",
+      "page": 2,
+      "width": 1836,
+      "height": 560,
+      "image": "a466679a.jpg"
+    },
+    {
+      "cb_id": "7b950fc2",
+      "source_pdf": "Boundaries 1",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "7b950fc2.jpg"
+    },
+    {
+      "cb_id": "96499989",
+      "source_pdf": "Boundaries 1",
+      "page": 2,
+      "width": 1836,
+      "height": 475,
+      "image": "96499989.jpg"
+    },
+    {
+      "cb_id": "b1e8b87f",
+      "source_pdf": "Boundaries 1",
+      "page": 3,
+      "width": 1836,
+      "height": 515,
+      "image": "b1e8b87f.jpg"
+    },
+    {
+      "cb_id": "603755a5",
+      "source_pdf": "Boundaries 1",
+      "page": 3,
+      "width": 1836,
+      "height": 520,
+      "image": "603755a5.jpg"
+    },
+    {
+      "cb_id": "1f39ab8b",
+      "source_pdf": "Boundaries 1",
+      "page": 3,
+      "width": 1836,
+      "height": 516,
+      "image": "1f39ab8b.jpg"
+    },
+    {
+      "cb_id": "9f0ac61d",
+      "source_pdf": "Boundaries 1",
+      "page": 3,
+      "width": 1836,
+      "height": 566,
+      "image": "9f0ac61d.jpg"
+    },
+    {
+      "cb_id": "6997261f",
+      "source_pdf": "Boundaries 1",
+      "page": 3,
+      "width": 1836,
+      "height": 525,
+      "image": "6997261f.jpg"
+    },
+    {
+      "cb_id": "eb03096e",
+      "source_pdf": "Boundaries 1",
+      "page": 4,
+      "width": 1836,
+      "height": 572,
+      "image": "eb03096e.jpg"
+    },
+    {
+      "cb_id": "b5ff8f8e",
+      "source_pdf": "Boundaries 1",
+      "page": 4,
+      "width": 1836,
+      "height": 476,
+      "image": "b5ff8f8e.jpg"
+    },
+    {
+      "cb_id": "60dd03bc",
+      "source_pdf": "Boundaries 1",
+      "page": 4,
+      "width": 1836,
+      "height": 570,
+      "image": "60dd03bc.jpg"
+    },
+    {
+      "cb_id": "02871a0d",
+      "source_pdf": "Boundaries 1",
+      "page": 4,
+      "width": 1836,
+      "height": 525,
+      "image": "02871a0d.jpg"
+    },
+    {
+      "cb_id": "a7fdf862",
+      "source_pdf": "Boundaries 1",
+      "page": 4,
+      "width": 1836,
+      "height": 523,
+      "image": "a7fdf862.jpg"
+    },
+    {
+      "cb_id": "8b002b08",
+      "source_pdf": "Boundaries 1",
+      "page": 5,
+      "width": 1836,
+      "height": 523,
+      "image": "8b002b08.jpg"
+    },
+    {
+      "cb_id": "155239cf",
+      "source_pdf": "Boundaries 1",
+      "page": 5,
+      "width": 1836,
+      "height": 566,
+      "image": "155239cf.jpg"
+    },
+    {
+      "cb_id": "4b0c7b62",
+      "source_pdf": "Boundaries 1",
+      "page": 5,
+      "width": 1836,
+      "height": 519,
+      "image": "4b0c7b62.jpg"
+    },
+    {
+      "cb_id": "cabe71d4",
+      "source_pdf": "Boundaries 1",
+      "page": 5,
+      "width": 1836,
+      "height": 565,
+      "image": "cabe71d4.jpg"
+    },
+    {
+      "cb_id": "5aa1fffd",
+      "source_pdf": "Boundaries 1",
+      "page": 5,
+      "width": 1836,
+      "height": 501,
+      "image": "5aa1fffd.jpg"
+    },
+    {
+      "cb_id": "b6de636f",
+      "source_pdf": "Boundaries 1",
+      "page": 6,
+      "width": 1836,
+      "height": 505,
+      "image": "b6de636f.jpg"
+    },
+    {
+      "cb_id": "667a0587",
+      "source_pdf": "Boundaries 1",
+      "page": 6,
+      "width": 1836,
+      "height": 548,
+      "image": "667a0587.jpg"
+    },
+    {
+      "cb_id": "7f48b098",
+      "source_pdf": "Boundaries 2",
+      "page": 0,
+      "width": 1836,
+      "height": 471,
+      "image": "7f48b098.jpg"
+    },
+    {
+      "cb_id": "083a35dc",
+      "source_pdf": "Boundaries 2",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "083a35dc.jpg"
+    },
+    {
+      "cb_id": "be34a3df",
+      "source_pdf": "Boundaries 2",
+      "page": 0,
+      "width": 1836,
+      "height": 516,
+      "image": "be34a3df.jpg"
+    },
+    {
+      "cb_id": "8f6d6ae6",
+      "source_pdf": "Boundaries 2",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "8f6d6ae6.jpg"
+    },
+    {
+      "cb_id": "870ae7ec",
+      "source_pdf": "Boundaries 2",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "870ae7ec.jpg"
+    },
+    {
+      "cb_id": "b0a525be",
+      "source_pdf": "Boundaries 2",
+      "page": 1,
+      "width": 1836,
+      "height": 560,
+      "image": "b0a525be.jpg"
+    },
+    {
+      "cb_id": "eef91a50",
+      "source_pdf": "Boundaries 2",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "eef91a50.jpg"
+    },
+    {
+      "cb_id": "548f4956",
+      "source_pdf": "Boundaries 2",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "548f4956.jpg"
+    },
+    {
+      "cb_id": "2c84f96a",
+      "source_pdf": "Boundaries 2",
+      "page": 1,
+      "width": 1836,
+      "height": 520,
+      "image": "2c84f96a.jpg"
+    },
+    {
+      "cb_id": "67667d72",
+      "source_pdf": "Boundaries 2",
+      "page": 1,
+      "width": 1836,
+      "height": 560,
+      "image": "67667d72.jpg"
+    },
+    {
+      "cb_id": "403d7bb5",
+      "source_pdf": "Boundaries 2",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "403d7bb5.jpg"
+    },
+    {
+      "cb_id": "6b49f5f1",
+      "source_pdf": "Boundaries 2",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "6b49f5f1.jpg"
+    },
+    {
+      "cb_id": "40c3589d",
+      "source_pdf": "Boundaries 2",
+      "page": 2,
+      "width": 1836,
+      "height": 521,
+      "image": "40c3589d.jpg"
+    },
+    {
+      "cb_id": "c8540a5b",
+      "source_pdf": "Boundaries 2",
+      "page": 2,
+      "width": 1836,
+      "height": 515,
+      "image": "c8540a5b.jpg"
+    },
+    {
+      "cb_id": "c101fc44",
+      "source_pdf": "Boundaries 2",
+      "page": 2,
+      "width": 1836,
+      "height": 566,
+      "image": "c101fc44.jpg"
+    },
+    {
+      "cb_id": "c04e9136",
+      "source_pdf": "Boundaries 2",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "c04e9136.jpg"
+    },
+    {
+      "cb_id": "a12e3b8a",
+      "source_pdf": "Boundaries 2",
+      "page": 3,
+      "width": 1836,
+      "height": 572,
+      "image": "a12e3b8a.jpg"
+    },
+    {
+      "cb_id": "7f226b4b",
+      "source_pdf": "Boundaries 2",
+      "page": 3,
+      "width": 1836,
+      "height": 572,
+      "image": "7f226b4b.jpg"
+    },
+    {
+      "cb_id": "fe41f258",
+      "source_pdf": "Boundaries 2",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "fe41f258.jpg"
+    },
+    {
+      "cb_id": "a427a52c",
+      "source_pdf": "Boundaries 2",
+      "page": 3,
+      "width": 1836,
+      "height": 520,
+      "image": "a427a52c.jpg"
+    },
+    {
+      "cb_id": "b6560e5a",
+      "source_pdf": "Boundaries 2",
+      "page": 4,
+      "width": 1836,
+      "height": 565,
+      "image": "b6560e5a.jpg"
+    },
+    {
+      "cb_id": "4ba99a6f",
+      "source_pdf": "Boundaries 2",
+      "page": 4,
+      "width": 1836,
+      "height": 520,
+      "image": "4ba99a6f.jpg"
+    },
+    {
+      "cb_id": "145d5ca7",
+      "source_pdf": "Boundaries 2",
+      "page": 4,
+      "width": 1836,
+      "height": 476,
+      "image": "145d5ca7.jpg"
+    },
+    {
+      "cb_id": "3ed5ebb4",
+      "source_pdf": "Boundaries 2",
+      "page": 4,
+      "width": 1836,
+      "height": 560,
+      "image": "3ed5ebb4.jpg"
+    },
+    {
+      "cb_id": "5cc85f01",
+      "source_pdf": "Boundaries 2",
+      "page": 4,
+      "width": 1836,
+      "height": 475,
+      "image": "5cc85f01.jpg"
+    },
+    {
+      "cb_id": "ac5536c1",
+      "source_pdf": "Boundaries 2",
+      "page": 5,
+      "width": 1836,
+      "height": 565,
+      "image": "ac5536c1.jpg"
+    },
+    {
+      "cb_id": "01a32c84",
+      "source_pdf": "Boundaries 2",
+      "page": 5,
+      "width": 1836,
+      "height": 565,
+      "image": "01a32c84.jpg"
+    },
+    {
+      "cb_id": "1aa3f174",
+      "source_pdf": "Boundaries 2",
+      "page": 5,
+      "width": 1836,
+      "height": 548,
+      "image": "1aa3f174.jpg"
+    },
+    {
+      "cb_id": "960dec02",
+      "source_pdf": "Boundaries 3",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "960dec02.jpg"
+    },
+    {
+      "cb_id": "fba5d8d1",
+      "source_pdf": "Boundaries 3",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "fba5d8d1.jpg"
+    },
+    {
+      "cb_id": "6ea8c23f",
+      "source_pdf": "Boundaries 3",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "6ea8c23f.jpg"
+    },
+    {
+      "cb_id": "aab74a3b",
+      "source_pdf": "Boundaries 3",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "aab74a3b.jpg"
+    },
+    {
+      "cb_id": "a9e5b788",
+      "source_pdf": "Boundaries 3",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "a9e5b788.jpg"
+    },
+    {
+      "cb_id": "790fc366",
+      "source_pdf": "Boundaries 3",
+      "page": 1,
+      "width": 1836,
+      "height": 520,
+      "image": "790fc366.jpg"
+    },
+    {
+      "cb_id": "2bb7416a",
+      "source_pdf": "Boundaries 3",
+      "page": 1,
+      "width": 1836,
+      "height": 515,
+      "image": "2bb7416a.jpg"
+    },
+    {
+      "cb_id": "0fa289a7",
+      "source_pdf": "Boundaries 3",
+      "page": 1,
+      "width": 1836,
+      "height": 516,
+      "image": "0fa289a7.jpg"
+    },
+    {
+      "cb_id": "59094d87",
+      "source_pdf": "Boundaries 3",
+      "page": 1,
+      "width": 1836,
+      "height": 521,
+      "image": "59094d87.jpg"
+    },
+    {
+      "cb_id": "ba8ebf49",
+      "source_pdf": "Boundaries 3",
+      "page": 1,
+      "width": 1836,
+      "height": 516,
+      "image": "ba8ebf49.jpg"
+    },
+    {
+      "cb_id": "594b4a94",
+      "source_pdf": "Boundaries 3",
+      "page": 2,
+      "width": 1836,
+      "height": 521,
+      "image": "594b4a94.jpg"
+    },
+    {
+      "cb_id": "fdb16e20",
+      "source_pdf": "Boundaries 3",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "fdb16e20.jpg"
+    },
+    {
+      "cb_id": "f868d438",
+      "source_pdf": "Boundaries 3",
+      "page": 2,
+      "width": 1836,
+      "height": 476,
+      "image": "f868d438.jpg"
+    },
+    {
+      "cb_id": "6d4b2e1e",
+      "source_pdf": "Boundaries 3",
+      "page": 2,
+      "width": 1836,
+      "height": 521,
+      "image": "6d4b2e1e.jpg"
+    },
+    {
+      "cb_id": "109d5bbb",
+      "source_pdf": "Boundaries 3",
+      "page": 2,
+      "width": 1836,
+      "height": 560,
+      "image": "109d5bbb.jpg"
+    },
+    {
+      "cb_id": "bb4557cf",
+      "source_pdf": "Boundaries 3",
+      "page": 3,
+      "width": 1836,
+      "height": 566,
+      "image": "bb4557cf.jpg"
+    },
+    {
+      "cb_id": "f45ae404",
+      "source_pdf": "Boundaries 3",
+      "page": 3,
+      "width": 1836,
+      "height": 572,
+      "image": "f45ae404.jpg"
+    },
+    {
+      "cb_id": "e9aee0d8",
+      "source_pdf": "Boundaries 3",
+      "page": 3,
+      "width": 1836,
+      "height": 613,
+      "image": "e9aee0d8.jpg"
+    },
+    {
+      "cb_id": "3a2d77d7",
+      "source_pdf": "Boundaries 3",
+      "page": 3,
+      "width": 1836,
+      "height": 566,
+      "image": "3a2d77d7.jpg"
+    },
+    {
+      "cb_id": "b15724fc",
+      "source_pdf": "Boundaries 3",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "b15724fc.jpg"
+    },
+    {
+      "cb_id": "78b88c04",
+      "source_pdf": "Boundaries 3",
+      "page": 4,
+      "width": 1836,
+      "height": 520,
+      "image": "78b88c04.jpg"
+    },
+    {
+      "cb_id": "c468db1c",
+      "source_pdf": "Boundaries 3",
+      "page": 4,
+      "width": 1836,
+      "height": 520,
+      "image": "c468db1c.jpg"
+    },
+    {
+      "cb_id": "a8fa749a",
+      "source_pdf": "Boundaries 3",
+      "page": 4,
+      "width": 1836,
+      "height": 520,
+      "image": "a8fa749a.jpg"
+    },
+    {
+      "cb_id": "62120607",
+      "source_pdf": "Boundaries 3",
+      "page": 4,
+      "width": 1836,
+      "height": 565,
+      "image": "62120607.jpg"
+    },
+    {
+      "cb_id": "c06af4d8",
+      "source_pdf": "Boundaries 3",
+      "page": 4,
+      "width": 1836,
+      "height": 565,
+      "image": "c06af4d8.jpg"
+    },
+    {
+      "cb_id": "f30a478e",
+      "source_pdf": "Boundaries 3",
+      "page": 5,
+      "width": 1836,
+      "height": 566,
+      "image": "f30a478e.jpg"
+    },
+    {
+      "cb_id": "78e978b5",
+      "source_pdf": "Boundaries 3",
+      "page": 5,
+      "width": 1836,
+      "height": 548,
+      "image": "78e978b5.jpg"
+    },
+    {
+      "cb_id": "a872c60a",
+      "source_pdf": "Boundaries 3",
+      "page": 5,
+      "width": 1836,
+      "height": 554,
+      "image": "a872c60a.jpg"
+    },
+    {
+      "cb_id": "5670a657",
+      "source_pdf": "Boundaries 3",
+      "page": 5,
+      "width": 1836,
+      "height": 552,
+      "image": "5670a657.jpg"
+    },
+    {
+      "cb_id": "80aa7690",
+      "source_pdf": "Boundaries 3",
+      "page": 5,
+      "width": 1836,
+      "height": 507,
+      "image": "80aa7690.jpg"
+    },
+    {
+      "cb_id": "aecdb820",
+      "source_pdf": "Boundaries 3",
+      "page": 6,
+      "width": 1836,
+      "height": 552,
+      "image": "aecdb820.jpg"
+    },
+    {
+      "cb_id": "5bed774c",
+      "source_pdf": "Boundaries 3",
+      "page": 6,
+      "width": 1836,
+      "height": 548,
+      "image": "5bed774c.jpg"
+    },
+    {
+      "cb_id": "f78997cf",
+      "source_pdf": "Boundaries 3",
+      "page": 6,
+      "width": 1836,
+      "height": 671,
+      "image": "f78997cf.jpg"
+    },
+    {
+      "cb_id": "626a1642",
+      "source_pdf": "Boundaries 3",
+      "page": 6,
+      "width": 1836,
+      "height": 548,
+      "image": "626a1642.jpg"
+    },
+    {
+      "cb_id": "707461d8",
+      "source_pdf": "Boundaries 3",
+      "page": 6,
+      "width": 1836,
+      "height": 555,
+      "image": "707461d8.jpg"
+    }
+  ]
+}

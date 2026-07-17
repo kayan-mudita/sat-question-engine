@@ -5,9 +5,10 @@
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 41,
+    "source_corpus_size": 36,
     "scope_guard": "Single-event probability, conditional probability, and relative frequency read from 1-way or 2-way frequency tables (or enumerated lists). No multi-event compound probability, no combinatorics, no Bayes theorem, no geometric probability.",
-    "item_code_prefix": "PROB"
+    "item_code_prefix": "PROB",
+    "corpus_note": "Verified against the released CB corpus (36 items). Basic single-event probability (favorable/total in text) and 'in terms of n' expressions are checked by lib/statverify.ts; frequency/two-way-table items abstain (counts live in a figure)."
   },
   "difficulty": {
     "tier_bands": {
@@ -137,16 +138,33 @@
       "OC": "over-computation / arithmetic slip — correct denominator and numerator identified, but arithmetic error (e.g., missing one cell in a sum, or using total-1 instead of marginal total)"
     },
     "per_tier_proportions": {
-      "easy": { "WD": 45, "WN": 30, "RC": 10, "OC": 15 },
-      "medium": { "WD": 35, "WN": 20, "RC": 30, "OC": 15 },
-      "hard": { "WD": 25, "WN": 20, "RC": 35, "OC": 20 }
+      "easy": {
+        "WD": 45,
+        "WN": 30,
+        "RC": 10,
+        "OC": 15
+      },
+      "medium": {
+        "WD": 35,
+        "WN": 20,
+        "RC": 30,
+        "OC": 15
+      },
+      "hard": {
+        "WD": 25,
+        "WN": 20,
+        "RC": 35,
+        "OC": 20
+      }
     },
     "design_implication": "WD (wrong denominator) is the workhorse distractor across all tiers: offer the row-total and column-total as two of the three wrong denominators. RC (row-column swap) is the dominant HARD distractor: reverse the condition to force students to re-read which group is conditioned on. WN (wrong numerator) catches students who pick an adjacent cell. In Easy items, use a large implausible WD (a row total much larger than the correct denominator) so the trap is obvious; in Hard items, use close-valued alternatives."
   },
   "shells": [
     {
       "tag": "simple-1way",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "K categories with counts c_1..c_K summing to N; ask for category i; ensure c_i != N/2 to avoid trivial 1/2 answer; c_i and N both positive integers",
       "stem_template": "The [table/list] shows the [context] for [N total items]. [Category descriptions and counts rendered as a 1-way table or plain list.] If one of these [items] is selected at random, what is the probability that the selected [item] will be [category i]?\n\n| [Category label] | [Count label] |\n|---|---|\n| Cat_1 | c_1 |\n| Cat_2 | c_2 |\n| ... | ... |\n| Cat_K | c_K |\n| Total | N |",
       "key": "c_i / N",
@@ -158,7 +176,9 @@
     },
     {
       "tag": "simple-2way",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "2-way table with row variable R (r=1..R) and column variable C (c=1..C); marginal totals and grand total N all provided; ask for P(row=r AND col=c) or P(row=r) using grand total N as denominator",
       "stem_template": "The table [below/above] summarizes [context] for [N] [items], classified by [Row variable] and [Column variable]. If one of these [items] is selected at random, what is the probability that the selected [item] [is row r / is in cell (r,c) / did not purchase X]?\n\n|  | Col_1 | Col_2 | Total |\n|---|---|---|---|\n| Row_1 | a | b | a+b |\n| Row_2 | c | d | c+d |\n| Total | a+c | b+d | N |",
       "key": "target_cell / N  (or marginal_row_total / N for a row-only question)",
@@ -170,7 +190,10 @@
     },
     {
       "tag": "conditional",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "2-way table with all cells and marginal totals given; condition specifies a row (or column) subset with marginal total M; event of interest is a column (or row) attribute with cell count k; k/M is the key; ensure k/M != k/N and k/M != M/N to separate from WD distractors",
       "stem_template": "The table [below/above] summarizes [context] for [N] [items], classified by [Row variable] and [Column variable]. If one of these [items] is selected at random, what is the probability that the [item] [event of interest], given that the [item] [stated condition]?\n\n|  | Col_1 | Col_2 | Total |\n|---|---|---|---|\n| Row_1 | a | b | R1_total |\n| Row_2 | c | d | R2_total |\n| Total | C1_total | C2_total | N |\n\n(Express your answer as a decimal or fraction, not as a percent.) [SPR variant only]",
       "key": "k / M  where M = marginal total of the conditioned-on subset, k = cell count at intersection of condition and event",
@@ -182,7 +205,9 @@
     },
     {
       "tag": "relative-freq",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "2-way table (or grouped frequency table); question asks 'what fraction / percent of [Row subset] are [Column attribute]'; denominator = row_total; numerator = intersection cell; convert to percent if phrased that way (multiply by 100)",
       "stem_template": "The table [below/above] shows [context] for [N total items]. [Table rendered as text.] To the nearest [tenth of a percent / whole percent], what percent of [row/column label] [have / are] [attribute]?\n\n|  | Attr_Yes | Attr_No |\n|---|---|---|\n| Subset_A | p | q |\n| Subset_B | r | s |\n| Total | p+r | q+s |",
       "key": "p / (p+q) * 100  (for 'percent of Subset_A that have Attr_Yes')",
@@ -194,7 +219,10 @@
     },
     {
       "tag": "back-solve",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "2-way (or 1-way) table where one cell or the grand total is a variable x (or a named quantity p or n); a conditional or simple probability is stated as a given fraction f=a/b; set up k/(M or N) = f and solve for x; ensure x is a positive integer or simple decimal",
       "stem_template": "[Context paragraph with N items or N stated as a quantity.] If [one of these items] is selected at random, the probability that [event] is [f]. [Optional: a table with one missing cell shown as x.] What is the value of x (or: to the nearest integer, what is the value of p)?",
       "key": "x = f * M - (sum of known cells in that row/column)  OR  x = f * N  depending on structure",
@@ -206,7 +234,9 @@
     },
     {
       "tag": "expression-prob",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "n items of category A and k items of category B (k fixed integer); ask for P(category A) in terms of n; key = n/(n+k); ensure n/k and k/(n+k) appear as distractors",
       "stem_template": "There are n [Category A items] and [k] [Category B items] [on a shelf / in a bag / in a collection]. If one of these [items] is selected at random, what is the probability of selecting a [Category A item], in terms of n?",
       "key": "n / (n + k)",
@@ -218,7 +248,10 @@
     },
     {
       "tag": "complementary",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "2-way table or multi-category 1-way table; event is 'neither A nor B' or 'not [category]'; complement count = N - (count_A + count_B); denominator = N; ensure complement count != any single cell to prevent trivial reading",
       "stem_template": "The table [below/above] shows [context]. In a [bag / collection / group], there are [count breakdown listed]. If one of these [items] is selected at random, what is the probability of selecting [one that is neither A nor B / one that is not X]?",
       "key": "(N - count_A - count_B) / N  [or equivalently sum of complement categories / N]",
@@ -351,17 +384,44 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. PROB-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem", "notes": "includes table rendered as pipe-delimited text" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR value" },
-    { "field": "spr_accepted_forms", "notes": "list decimal and fraction equivalents" }
+    {
+      "field": "item_id",
+      "notes": "e.g. PROB-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem",
+      "notes": "includes table rendered as pipe-delimited text"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list decimal and fraction equivalents"
+    }
   ],
   "calibration": {
     "tier_distribution": {

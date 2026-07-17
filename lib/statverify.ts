@@ -196,8 +196,51 @@ function verifyPercentage(item: Item, stemRaw: string): string | null {
 
 function round3(n: number): number { return Math.round(n * 1000) / 1000; }
 
+// ---- Probability ---------------------------------------------------------
+function verifyProbability(item: Item, stemRaw: string): string | null {
+  if (!/probability/i.test(stemRaw) || item.format !== "MC") return null;
+  if (/\btable\b|frequency|shown (?:above|below)|two-way/i.test(stemRaw)) return null; // counts in a figure
+  const stem = stemRaw.replace(/\$/g, "");
+
+  // probability-expression: "n X and M Y ... P(X) in terms of n" -> n/(n+M).
+  if (/in terms of\s+([a-z])/i.test(stem)) {
+    const v = stem.match(/in terms of\s+([a-z])/i)![1];
+    // The other (numeric) count M in "<var> ... and M ..." or "M ... and <var> ...".
+    const mm = stem.match(new RegExp(`${v}\\s+[a-z][a-z\\s]*?and\\s+(\\d+)`, "i")) || stem.match(new RegExp(`(\\d+)\\s+[a-z][a-z\\s]*?and\\s+${v}\\b`, "i"));
+    if (!mm) return null;
+    const M = Number(mm[1]);
+    const key = item.options?.[item.key as "A" | "B" | "C" | "D"];
+    if (!key) return null;
+    const e = latexToExpr(key.match(/\$([^$]*)\$/)?.[1] ?? key);
+    if (!e) return null;
+    const f = compileExpr(e.replace(new RegExp(`\\b${v}\\b`, "g"), "x"));
+    if (!f) return null;
+    const sample = 5; // P(select the <var>-type) = var/(var+M)
+    try { return nearlyEqual(f(sample), sample / (sample + M)) ? "" : `keyed expression ≠ ${v}/(${v}+${M})`; } catch { return null; }
+  }
+
+  // basic-probability: favorable K out of total N, both in the text -> K/N.
+  let N: number | null = null, K: number | null = null;
+  let m = stem.match(/(\d[\d,]*)[^.]*?\b(\d+)\s+of (?:which|them|these|those)\b/i);
+  if (m) { N = Number(m[1].replace(/,/g, "")); K = Number(m[2]); }
+  else { m = stem.match(/\bof the\s+(\d[\d,]*)[^.]*?\b(\d+)\s+(?:are|were|is|was)\b/i); if (m) { N = Number(m[1].replace(/,/g, "")); K = Number(m[2]); } }
+  if (N == null || K == null || N <= 0 || K > N) return null;
+  const target = K / N;
+  const os = (["A", "B", "C", "D"] as const).filter((L) => item.options?.[L] != null);
+  if (os.length !== 4) return null;
+  const vals = os.map((L) => optScalar(item.options![L]!));
+  if (vals.some((x) => x == null)) return null;
+  let best = 0, bestD = Infinity;
+  vals.forEach((x, i) => { const d = Math.abs((x as number) - target); if (d < bestD) { bestD = d; best = i; } });
+  const keyIdx = os.indexOf(item.key as "A");
+  if (keyIdx < 0) return null;
+  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${round3(target)} (= ${K}/${N}); closest option is ${os[best]}`;
+}
+
 export function verifyStatAnswer(item: Item): string | null {
   const stem = item.stem ?? "";
+  const prob = verifyProbability(item, stem);
+  if (prob !== null) return prob;
   const a = verifyMoeRange(item, stem);
   if (a !== null) return a;
   const b = verifyScaleUp(item, stem);

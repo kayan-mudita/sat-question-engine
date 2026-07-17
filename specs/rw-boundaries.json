@@ -5,9 +5,10 @@
     "domain": "Standard English Conventions",
     "test": "Reading and Writing",
     "version": "1.0",
-    "source_corpus_size": 88,
+    "source_corpus_size": 95,
     "scope_guard": "Sentence-boundary punctuation only: choosing the mark (comma, semicolon, colon, em-dash, period, or no mark) that correctly joins or separates clauses and phrases. Also includes: relative-clause punctuation (restrictive vs nonrestrictive), parenthetical/appositive punctuation, and word order in embedded/indirect questions after a colon. No grammar rules (verb tense, SVA, pronoun) — those belong to Form/Structure/Sense.",
-    "item_code_prefix": "BND"
+    "item_code_prefix": "BND",
+    "corpus_note": "Verified against the released CB corpus (95 items). Uniform punctuation/boundary structure. NOTE: the same-family R&W judge is only ~87% reliable on fine punctuation, so it is ADVISORY here (not a hard drop) unless SAT_RW_JUDGE_MODEL is set to a stronger model; see lib/verify.ts."
   },
   "difficulty": {
     "tier_bands": {

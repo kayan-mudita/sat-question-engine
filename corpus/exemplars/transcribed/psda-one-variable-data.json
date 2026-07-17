@@ -1,0 +1,42 @@
+{
+  "subsection": "One-Variable Data: Distributions and Measures of Center and Spread",
+  "spec_id": "psda-one-variable-data",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "Keys human-computed. Items with the data written as an inline list are deterministically checkable (lib/statsverify.ts: mean/median/range/mode, mean-solve-for-missing, compare-means). Items whose data lives in a table/box plot/dot plot abstain.",
+  "item_types_observed": {
+    "list-stat": "A data set is written inline (e.g. '2, 9, 14, 23, 32'); compute its mean/median/range/mode. Computable.",
+    "mean-solve-missing": "Two data sets with equal means, one containing an unknown x; solve for x. Computable.",
+    "compare-means": "Two inline data sets; choose the statement that correctly compares their means. Computable.",
+    "stat-from-figure": "The data is in a table, box plot, dot plot, or histogram; compute a center/spread/count. Figure-dependent — abstain.",
+    "which-stat-computable": "Conceptual: given only a total and a count, decide which statistic can be computed. Abstain (no arithmetic)."
+  },
+  "items": [
+    { "cb_id": "12dae628", "item_type": "list-stat", "tier_est": "Easy",
+      "stem": "$2, 9, 14, 23, 32$\n\nWhat is the mean of the data shown?",
+      "options": { "A": "14", "B": "16", "C": "17", "D": "32" }, "key": "B" },
+    { "cb_id": "f890dc20", "item_type": "list-stat", "tier_est": "Easy",
+      "stem": "$2, 2, 2, 3, 4, 4, 11$\n\nWhat is the median of the seven data values shown?",
+      "options": { "A": "2", "B": "3", "C": "4", "D": "9" }, "key": "B" },
+    { "cb_id": "8736334b", "item_type": "mean-solve-missing", "tier_est": "Medium",
+      "stem": "Data set A: $72, 73, 73, 76, 76$\nData set B: $61, 64, 74, 85, x$\n\nData set A and data set B each contain 5 numbers. If the mean of data set A is equal to the mean of data set B, what is the value of $x$?",
+      "options": { "A": "77", "B": "85", "C": "86", "D": "95" }, "key": "C" },
+    { "cb_id": "708590d7", "item_type": "compare-means", "tier_est": "Medium",
+      "stem": "Data set A: $1, 2, 3, 4, 5, 6, 7$\nData set B: $1, 1, 2, 2, 3, 3, 4$\n\nWhich of the following statements correctly compares the means of data set A and data set B?",
+      "options": { "A": "The mean of each data set is 2.", "B": "The mean of each data set is 4.", "C": "The mean of data set A is less than the mean of data set B.", "D": "The mean of data set A is greater than the mean of data set B." }, "key": "D" },
+    { "cb_id": "c88e0663", "item_type": "which-stat-computable", "tier_est": "Medium",
+      "stem": "For a school fund-raiser, 10 students sold a total of 90 boxes of cookies. Which of the following can be calculated from this information?",
+      "options": { "A": "The average number of boxes sold per student", "B": "The median number of boxes sold per student", "C": "The greatest number of boxes sold by one student", "D": "The least number of boxes sold by one student" }, "key": "A" },
+    { "cb_id": "374b18f9", "item_type": "stat-from-figure", "tier_est": "Medium",
+      "figure_note": "Box plot on an axis 'Acres of useful timberland' from 1,000 to 14,000; median line inside the box is near 8,800.",
+      "stem": "The number of acres of useful timberland in 13 counties in California is summarized in the box plot above. Which of the following is closest to the median number of acres?",
+      "options": { "A": "4,399", "B": "7,067", "C": "8,831", "D": "10,595" }, "key": "C" },
+    { "cb_id": "fa7a0164", "item_type": "stat-from-figure", "tier_est": "Medium",
+      "figure_note": "Table of Houston high/low temps Mon-Fri. Low: 49, 37, 41, 54, 63.",
+      "stem": "The table below shows the high and low temperatures in Houston, Texas, during a five-day period. What was the mean low temperature, in degrees Fahrenheit, during the five-day period?",
+      "options": { "A": "48.8", "B": "49", "C": "59", "D": "59.1" }, "key": "A" },
+    { "cb_id": "d1db8def", "item_type": "stat-from-figure", "tier_est": "Easy",
+      "figure_note": "Frequency table (movie-going): Once a week+ 3, 2-3/month 16, ~once/month 26, few times/year 73, almost never 53, never 29, Total 200.",
+      "stem": "The table gives the results of a survey of 200 people who were asked how often they see a movie in a theater. How many people responded either \"never\" or \"almost never\"?",
+      "options": { "A": "24", "B": "53", "C": "82", "D": "118" }, "key": "C" }
+  ]
+}

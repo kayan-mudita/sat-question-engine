@@ -1,0 +1,38 @@
+{
+  "subsection": "Probability and Conditional Probability",
+  "spec_id": "psda-probability",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "Keys human-computed. Basic single-event probability (favorable/total, both in the text) and 'in terms of n' probability expressions are deterministically checkable (lib/statverify.ts probability checks). Items whose counts live in a table abstain.",
+  "item_types_observed": {
+    "basic-probability": "Favorable count K out of total N, both stated in the text; P = K/N (decimal or reduced fraction). Computable.",
+    "probability-expression": "Counts given symbolically (n of one type, M of another); express P in terms of n as n/(n+M). Computable.",
+    "probability-from-table": "Counts are in a frequency or two-way table; compute a probability or a missing cell. Figure-dependent — abstain."
+  },
+  "items": [
+    { "cb_id": "12dbe3de", "item_type": "basic-probability", "tier_est": "Easy",
+      "stem": "A store received a shipment of 1,000 MP3 players, 4 of which were defective. If an MP3 player is randomly selected from this shipment, what is the probability that it is defective?",
+      "options": { "A": "0.004", "B": "0.04", "C": "0.4", "D": "4" }, "key": "A" },
+    { "cb_id": "e5b5fbdd", "item_type": "basic-probability", "tier_est": "Easy",
+      "stem": "Of the 8 planets in our solar system, 4 are considered rocky. If a student randomly selects 1 of those 8 planets as a topic for a report, what is the probability that the selected planet will be rocky?",
+      "options": { "A": "$\\frac{1}{8}$", "B": "$\\frac{1}{4}$", "C": "$\\frac{1}{2}$", "D": "2" }, "key": "C" },
+    { "cb_id": "2a08d878", "item_type": "probability-expression", "tier_est": "Medium",
+      "stem": "There are $n$ nonfiction books and 12 fiction books on a bookshelf. If one of these books is selected at random, what is the probability of selecting a nonfiction book, in terms of $n$?",
+      "options": { "A": "$\\frac{n}{12}$", "B": "$\\frac{n}{n+12}$", "C": "$\\frac{12}{n}$", "D": "$\\frac{12}{n+12}$" }, "key": "B" },
+    { "cb_id": "b680e76d", "item_type": "probability-from-table", "tier_est": "Medium",
+      "figure_note": "Two-way table (play school sport x sex). Play: M 312, F 220. Do not play: M ?, F 216. Total 1,000.",
+      "stem": "A survey taken by 1,000 students at a school asked whether they played school sports. The table below summarizes all 1,000 responses from the students surveyed. How many of the males surveyed responded that they do not play a school sport?",
+      "options": { "A": "109", "B": "252", "C": "468", "D": "688" }, "key": "B" },
+    { "cb_id": "60caadfd", "item_type": "probability-from-table", "tier_est": "Easy",
+      "figure_note": "Frequency table: igneous 10, metamorphic 33, sedimentary 27 (of 70 rocks).",
+      "stem": "Each rock in a collection of 70 rocks was classified as either igneous, metamorphic, or sedimentary, as shown in the frequency table. If one of these rocks is selected at random, what is the probability of selecting a rock that is igneous?",
+      "options": { "A": "$\\frac{10}{27}$", "B": "$\\frac{10}{33}$", "C": "$\\frac{10}{60}$", "D": "$\\frac{10}{70}$" }, "key": "D" },
+    { "cb_id": "16cea46c", "item_type": "probability-from-table", "tier_est": "Medium",
+      "figure_note": "Frequency table: Countertenor 4, Tenor 6, Baritone 10, Bass 5 (25 men total).",
+      "stem": "A total of 25 men registered for singing lessons. The frequency table shows how many of these singers have certain voice types. If one of these singers is selected at random, what is the probability he is a baritone?",
+      "options": { "A": "0.10", "B": "0.40", "C": "0.60", "D": "0.67" }, "key": "B" },
+    { "cb_id": "d89c1513", "item_type": "probability-from-table", "tier_est": "Medium",
+      "figure_note": "Two-way table 'Customer Purchases at a Gas Station': Gasoline purchased 60/25/85, not purchased 35/15/50, totals 90/40/135.",
+      "stem": "On Tuesday, a local gas station had 135 customers. The table above summarizes whether or not the customers on Tuesday purchased gasoline, a beverage, both, or neither. Based on the data in the table, what is the probability that a gas station customer selected at random on that day did not purchase gasoline?",
+      "options": { "A": "$\\frac{15}{50}$", "B": "$\\frac{15}{40}$", "C": "$\\frac{35}{50}$", "D": "$\\frac{50}{135}$" }, "key": "D" }
+  ]
+}

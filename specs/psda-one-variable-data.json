@@ -5,9 +5,10 @@
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
     "version": "1.0",
-    "source_corpus_size": 47,
+    "source_corpus_size": 49,
     "scope_guard": "Single-variable descriptive statistics: mean, median, mode, range, standard deviation (conceptual only), and effects of adding/removing/shifting values. No regression, no two-variable correlation, no probability calculation.",
-    "item_code_prefix": "OVDA"
+    "item_code_prefix": "OVDA",
+    "corpus_note": "Verified against the released CB corpus (49 items). Items with the data written as an inline list (mean/median/range/mode, mean-solve-for-missing, compare-means) are deterministically checked by lib/statsverify.ts; table/box-plot/dot-plot items abstain."
   },
   "difficulty": {
     "tier_bands": {
@@ -197,16 +198,33 @@
       "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 15, "AC": 45, "RV": 30, "OC": 10 },
-      "medium": { "PU": 25, "AC": 25, "RV": 20, "OC": 30 },
-      "hard": { "PU": 35, "AC": 20, "RV": 15, "OC": 30 }
+      "easy": {
+        "PU": 15,
+        "AC": 45,
+        "RV": 30,
+        "OC": 10
+      },
+      "medium": {
+        "PU": 25,
+        "AC": 25,
+        "RV": 20,
+        "OC": 30
+      },
+      "hard": {
+        "PU": 35,
+        "AC": 20,
+        "RV": 15,
+        "OC": 30
+      }
     },
     "design_implication": "Easy items live on AC (plausible nearby numbers from the display) and RV (median-for-mean swap). Hard items load on PU: stopping before the conceptual insight (e.g., assuming shifted data changes range, or that group means alone determine individual ordering). OC errors (arithmetic slips) carry minimal difficulty — use sparingly as the obvious wrong answer."
   },
   "shells": [
     {
       "tag": "graph-read",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "bar graph with k categories; target bar height V_target; distractor bars V_a, V_b; question asks for count of one category OR difference between two",
       "stem_template": "The bar graph shows [context]. [Question about a specific bar value OR 'how many more X than Y']?",
       "key": "V_target (direct read) OR V_target1 - V_target2 (difference)",
@@ -218,7 +236,10 @@
     },
     {
       "tag": "mean-list",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "n values v_1..v_n (n = 5-11); sum S = sum(v_i); key = S/n; key is integer or clean decimal",
       "stem_template": "[List of n values shown inline or in table]. What is the mean of the data shown?",
       "key": "S/n",
@@ -230,7 +251,10 @@
     },
     {
       "tag": "median-list",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "n values (n odd preferred for Easy; n even for Medium requiring average of middle two); list may be unsorted in stem",
       "stem_template": "[List of n values shown inline or sorted in table]. What is the median of the data shown?",
       "key": "middle value after sorting (odd n), or average of two middle values (even n)",
@@ -242,7 +266,10 @@
     },
     {
       "tag": "back-solve-removed",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "n players/items with original mean mu_0; after removing highest (or changing one value), new mean mu_1 with n-1 items; removed value R = n*mu_0 - (n-1)*mu_1",
       "stem_template": "The mean [statistic] of [n] [items] was [mu_0]. After [the highest/one specific value] was removed, the mean of the remaining [n-1] [items] became [mu_1]. What was the [removed value]?",
       "key": "R = n*mu_0 - (n-1)*mu_1",
@@ -254,7 +281,9 @@
     },
     {
       "tag": "outlier-effect",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "dataset of n values; one value is an error and is corrected to be lower (or an outlier is removed); ask which of {mean, median, range, SD} is unchanged",
       "stem_template": "The [statistic(s)] for [n] [items] were computed. [The lowest/highest] value was found to actually be [delta] [lower/higher] than reported. Which of the following [value/measure] remains unchanged when the [corrected/actual] value is used?",
       "key": "Range (if minimum corrected lower: range increases; if maximum corrected lower: range decreases — but median stays same when correction is to a non-middle value AND n is large enough). For 'lowest value corrected lower': median and SD unchanged if n is large.",
@@ -266,7 +295,9 @@
     },
     {
       "tag": "compare-distributions",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two groups A and B with data in tables, box plots, or given summary stats; two statements I and II about mean/median comparisons; answer options: I only / II only / I and II / Neither",
       "stem_template": "The [table/box plot] summarizes [variable] for [group A] and [group B]. Which of the following statements [is/are] true? I. [mean/median of A] [>/</=] [mean/median of B]. II. [mean/median of A] [>/</=] [mean/median of B].",
       "key": "Compute or read both measures for both groups; evaluate each statement independently",
@@ -278,7 +309,9 @@
     },
     {
       "tag": "shift-constant-effect",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "dataset A with n values; dataset B = A + k (add constant k to every value); k > 0 integer; ask which of {median, mean, range, SD} changes or stays same, or compare median(B) to median(A) and range(B) to range(A)",
       "stem_template": "Data set A has [n] values [shown in dot plot / listed]. Data set B is created by [adding k / subtracting k] to each of the values in data set A. Which of the following correctly compares the [medians and ranges / means and SDs] of data sets A and B?",
       "key": "median(B) = median(A) + k; range(B) = range(A); SD(B) = SD(A); mean(B) = mean(A) + k",
@@ -290,7 +323,9 @@
     },
     {
       "tag": "sd-reasoning",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two histograms with same x-axis range showing distributions that differ in spread (one concentrated near center, one bimodal/spread out); no numbers required",
       "stem_template": "The histograms summarize the distributions of [variable] for [company/group A] and [company/group B]. Which statement best compares the standard deviations?",
       "key": "The group with more concentrated/peaked histogram has lower SD; the more spread/bimodal group has higher SD",
@@ -302,7 +337,10 @@
     },
     {
       "tag": "mean-equality-solve",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "dataset A: n values, sum S_A known; dataset B: same n values except one unknown x; mean(A) = mean(B) constraint; solve x = n*mean(A) - (S_B minus x terms)",
       "stem_template": "Data set A: [v_1, v_2, ..., v_n]. Data set B: [w_1, w_2, ..., w_{n-1}, x]. Data set A and data set B each contain [n] numbers. If the mean of data set A is equal to the mean of data set B, what is the value of x?",
       "key": "x = sum(A) - sum(B without x)",
@@ -314,7 +352,10 @@
     },
     {
       "tag": "weighted-mean-combine",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "group 1: n1 objects, mean mu1; group 2: n2 objects, mean mu2; combined mean = (n1*mu1 + n2*mu2)/(n1+n2)",
       "stem_template": "Data set A consists of [n1] objects and has a mean of [mu1]. Data set B consists of [n2] objects and has a mean of [mu2]. Data set C consists of the [n1+n2] objects from data sets A and B. What is the mean of data set C?",
       "key": "(n1*mu1 + n2*mu2)/(n1+n2)",
@@ -326,7 +367,9 @@
     },
     {
       "tag": "mean-median-mode-order",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "frequency table with right-skew (low-value mode, outlier on high end inflating mean); compute mean = weighted sum / total_n; median = middle value by cumulative frequency; mode = most frequent value",
       "stem_template": "The [table/list] shows the [distribution/ages] of [n] [subjects]. Which of the following gives the correct order of the mean, median, and mode?",
       "key": "mode < median < mean (right-skewed) OR mode = median < mean if near-symmetric with one outlier",
@@ -338,7 +381,9 @@
     },
     {
       "tag": "what-can-be-calculated",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "scenario: n individuals produced total T of something; only n and T known (no individual values); ask which stat can be derived",
       "stem_template": "[Context: n [people] [did/made/sold] a total of T [items].] Which of the following can be calculated from this information?",
       "key": "The average (mean) = T/n; median/mode/max/min cannot be determined from only n and T",
@@ -350,7 +395,9 @@
     },
     {
       "tag": "median-position-reasoning",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "N total values partitioned into groups by range (group A: values < L, group B: L <= values <= U, group C: values > U) with counts n_A, n_B, n_C; median is at position ceil(N/2); ask which values could be the median",
       "stem_template": "[Context partitions N items into 3 groups by size/weight ranges.] Which of the following could be the [median] of the [variable] of these [N] [items]?",
       "key": "Median position = ceil(N/2); if position falls inside group B, only values in [L,U] are possible medians",
@@ -362,7 +409,9 @@
     },
     {
       "tag": "not-equal-stat",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "small dataset (5 values) where mean = median = mode but range differs, OR where range = mode but mean differs; ask which is NOT equal to target value V",
       "stem_template": "The [variable] was recorded for each of [n] days. The data are shown below. [table of n values]. Over this [n]-day period, which of the following is NOT equal to [V]?",
       "key": "The one statistic (mean / median / mode / range) that differs from V",
@@ -504,17 +553,43 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. OVDA-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR numeric value" },
-    { "field": "spr_accepted_forms", "notes": "list equivalent forms e.g. [0.2, .2]" }
+    {
+      "field": "item_id",
+      "notes": "e.g. OVDA-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list equivalent forms e.g. [0.2, .2]"
+    }
   ],
   "calibration": {
     "tier_distribution": {
