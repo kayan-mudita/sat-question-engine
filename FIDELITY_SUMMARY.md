@@ -48,9 +48,10 @@ ground-truth set missed, e.g. reverse/successive-percent, general-form leading c
 ## The R&W judge — reliability by domain
 
 - Validated on real CB-keyed items: **Words in Context 13/13, Transitions 8/8, Inferences
-  6/6, Text-Structure 6/6, Central Ideas 4/4, Cross-Text 1/1, Command-of-Evidence 2/2,
-  Rhetorical Synthesis 2/2** — 100% agreement on meaning-based R&W (and it catches wrong keys
-  when they're flipped).
+  6/6, Text-Structure 6/6, Central Ideas 4/4, Cross-Text 5/5, Command-of-Evidence 6/6,
+  Rhetorical Synthesis 6/6** — 100% agreement on meaning-based R&W (and it catches wrong keys
+  when they're flipped). The three formerly-thin banks were enlarged 2026-07-17 and every
+  new key was judge-confirmed (conf 0.92-1.00, 0 disagreements).
 - **Weaker on fine punctuation** (Standard English Conventions: boundaries, form-structure-
   sense): ~87% — it once preferred a sentence fragment over the correct comma. So the judge is
   only **authoritative** on that domain when `SAT_RW_JUDGE_MODEL` points at a stronger model;
@@ -75,7 +76,9 @@ ground-truth set missed, e.g. reverse/successive-percent, general-form leading c
 
 ## Next opportunities
 
-- Enlarge the thin R&W banks (cross-text/command/rhetorical currently have 1–2 exemplars).
+- ~~Enlarge the thin R&W banks (cross-text/command/rhetorical).~~ **DONE 2026-07-17** —
+  now 5/6/6 items respectively; command-of-evidence gained text-quotation + table/data
+  variants. All new keys judge-confirmed (0 disagreements).
 - Extend verifiers into figure-based items (would need figure parsing).
 - A vetted item-bank built from verifier/judge-confirmed items (cost/latency at scale).
 - Set `SAT_RW_JUDGE_MODEL` on Netlify to a strong model to re-enable grammar judging.
