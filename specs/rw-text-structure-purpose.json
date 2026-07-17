@@ -5,9 +5,10 @@
     "domain": "Craft and Structure",
     "test": "Reading and Writing",
     "version": "1.0",
-    "source_corpus_size": 62,
+    "source_corpus_size": 66,
     "scope_guard": "TSP: determine the main purpose of a whole text OR the function of an underlined portion OR the overall structure of a text. Passages are 3-8 sentences, drawn from literary, scientific, historical, and social-science sources. All MC; no grammar or vocabulary testing.",
-    "item_code_prefix": "TSP"
+    "item_code_prefix": "TSP",
+    "corpus_note": "Verified against the released CB corpus (66 items). Two types: function-of-underlined-portion and main-purpose. Judge agreed 6/6 on these ground-truth items."
   },
   "difficulty": {
     "tier_bands": {
@@ -129,7 +130,9 @@
   "shells": [
     {
       "tag": "main-purpose",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: 3–8 sentences from a literary, scientific, historical, or social-science source. The passage has a single dominant communicative purpose (to describe, to illustrate, to argue, to present, to convey). Passage must be fully self-contained. Correct option accurately names the purpose verb and subject. All four options share a parallel verb-phrase structure (e.g., 'To [verb] [noun phrase]').",
       "stem_template": "Which choice best states the main purpose of the text?",
       "key": "The option that correctly identifies what the author is primarily doing (the PURPOSE VERB — describe, illustrate, argue, present, convey, portray, demonstrate) AND correctly characterizes the subject and scope of the passage without overstating or understating.",
@@ -142,7 +145,9 @@
     },
     {
       "tag": "local-function",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: 3–8 sentences. One portion is underlined (a sentence, a clause, a phrase, a rhetorical question, a set of poetic lines). The underlined portion plays a clear structural role: e.g., provides context, introduces a term, gives an example, presents a contrasting prior view, limits or qualifies the preceding claim, answers a preceding question, elaborates on a character detail. Correct option names that specific role.",
       "stem_template": "Which choice best describes the function of the underlined [sentence / portion / phrase / question / lines] in the text as a whole?",
       "key": "The option that correctly names the structural role of the underlined portion relative to its surroundings AND accurately characterizes the content of that role (e.g., 'It provides context that clarifies the significance of the information that follows').",
@@ -155,7 +160,9 @@
     },
     {
       "tag": "overall-structure",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: 4–8 sentences with a discernible two- or three-part rhetorical structure. Each part performs a distinct move: introduction of claim or phenomenon, qualification or contrast, elaboration or resolution, illustration. Correct option describes each move accurately and in order. Distractors introduce wrong moves, wrong ordering, or wrong direction for one of the parts.",
       "stem_template": "Which choice best describes the overall structure of the text?",
       "key": "The option that accurately labels each rhetorical move in the passage in correct sequence, using precise verbs (describes, presents, introduces, argues, illustrates, explains, contrasts, qualifies). The option must be comprehensive — it must not omit a major move.",
@@ -264,18 +271,49 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. TSP-001" },
-    { "field": "type_tag", "notes": "main-purpose | local-function | overall-structure" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier", "notes": "Easy | Medium | Hard" },
-    { "field": "passage", "notes": "full passage text; underlined portion marked with [U]...[/U] if applicable" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A–D" },
-    { "field": "distractor_archetypes", "notes": "map of letter -> archetype code for wrong options" }
+    {
+      "field": "item_id",
+      "notes": "e.g. TSP-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "main-purpose | local-function | overall-structure"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy | Medium | Hard"
+    },
+    {
+      "field": "passage",
+      "notes": "full passage text; underlined portion marked with [U]...[/U] if applicable"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A–D"
+    },
+    {
+      "field": "distractor_archetypes",
+      "notes": "map of letter -> archetype code for wrong options"
+    }
   ],
   "calibration": {
     "tier_distribution": {

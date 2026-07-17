@@ -5,9 +5,10 @@
     "domain": "Information and Ideas",
     "test": "Reading and Writing",
     "version": "1.0",
-    "source_corpus_size": 67,
+    "source_corpus_size": 71,
     "scope_guard": "Inferences: passage ends with a blank; select the choice that most logically completes the text based on the information provided. One stem type only. All MC, no SPR, no figures.",
-    "item_code_prefix": "INF"
+    "item_code_prefix": "INF",
+    "corpus_note": "Verified against the released CB corpus (71 items). Uniform structure: informational passage ending in a blank; the key is the inference the passage best supports. Answer-correctness is guarded by the R&W LLM judge (lib/rwjudge.ts), which agreed 6/6 on these ground-truth items."
   },
   "difficulty": {
     "tier_bands": {
@@ -114,16 +115,31 @@
       "UNSUPPORTED-CAUSAL": "Invents a causal mechanism not stated or implied in the passage; adds a 'because' that the passage does not provide"
     },
     "per_tier_proportions": {
-      "easy": { "CONTRADICTS-EVIDENCE": 34, "OVER-INFERENCE": 33, "WRONG-ASPECT": 33 },
-      "medium": { "OVER-INFERENCE": 34, "WRONG-ASPECT": 33, "WRONG-SCOPE": 22, "CONTRADICTS-EVIDENCE": 11 },
-      "hard": { "OVER-INFERENCE": 34, "WRONG-SCOPE": 33, "WRONG-ASPECT": 33 }
+      "easy": {
+        "CONTRADICTS-EVIDENCE": 34,
+        "OVER-INFERENCE": 33,
+        "WRONG-ASPECT": 33
+      },
+      "medium": {
+        "OVER-INFERENCE": 34,
+        "WRONG-ASPECT": 33,
+        "WRONG-SCOPE": 22,
+        "CONTRADICTS-EVIDENCE": 11
+      },
+      "hard": {
+        "OVER-INFERENCE": 34,
+        "WRONG-SCOPE": 33,
+        "WRONG-ASPECT": 33
+      }
     },
     "design_implication": "Hard items concentrate OVER-INFERENCE and WRONG-SCOPE: two or three options that are in the right direction but go precisely one step too far or not quite far enough. The correct answer is the most defensible minimal inference — what the evidence actually supports, no more, no less. Easy items include at least one CONTRADICTS-EVIDENCE distractor."
   },
   "shells": [
     {
       "tag": "logical-completion",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage of 2-6 sentences ending with a blank or the word 'that ______'. Premises build toward a single conclusion; the blank is completed by the option that is most logically entailed by all the stated premises. Correct option is the minimal defensible inference — no unsupported additions.",
       "stem_template": "Which choice most logically completes the text?",
       "key": "the completion that is precisely and minimally entailed by all premises in the passage — correct direction, correct scope, no added causal steps",
@@ -201,20 +217,50 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. INF-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier" },
-    { "field": "passage" },
-    { "field": "stem", "notes": "always 'Which choice most logically completes the text?'" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A-D" }
+    {
+      "field": "item_id",
+      "notes": "e.g. INF-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "passage"
+    },
+    {
+      "field": "stem",
+      "notes": "always 'Which choice most logically completes the text?'"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A-D"
+    }
   ],
   "calibration": {
-    "tier_distribution": { "easy_pct": 20, "medium_pct": 55, "hard_pct": 25 },
+    "tier_distribution": {
+      "easy_pct": 20,
+      "medium_pct": 55,
+      "hard_pct": 25
+    },
     "format_split": "100% MC",
     "anchors": [
       "3-sentence science passage, one premise, blank is direct logical conclusion, one CONTRADICTS-EVIDENCE distractor → Easy",

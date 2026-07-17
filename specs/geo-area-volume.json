@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 59,
     "scope_guard": "Area and perimeter of 2-D figures (rectangle, square, triangle, circle, parallelogram, composite); volume and surface area of 3-D solids (rectangular prism, cube, cylinder, cone, sphere, hemisphere); scaling/similarity effects on area and volume. No coordinate-geometry proofs, no trig, no arc-length beyond C=2πr.",
-    "item_code_prefix": "GAOV"
+    "item_code_prefix": "GAOV",
+    "corpus_note": "Verified against the released CB corpus (59 items). Square/rectangle area & perimeter, missing-dimension, triangle-perimeter, and similar-triangle-perimeter items with measurements in the TEXT are deterministically checked by lib/geoverify.ts (mensuration); volume/area items whose dimensions live only in a diagram abstain."
   },
   "difficulty": {
     "tier_bands": {
@@ -201,16 +202,34 @@
       "OC": "overcomplicated / arithmetic slip — correct approach but arithmetic error or extra unneeded operation (computes 2lw+2lh+2wh for a volume item; multiples instead of divides in back-solve)"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 10, "AC": 30, "OO": 35, "OC": 25 },
-      "medium": { "AC": 35, "OO": 25, "PU": 20, "OC": 20 },
-      "hard": { "AC": 40, "PU": 30, "OC": 20, "OO": 10 }
+      "easy": {
+        "PU": 10,
+        "AC": 30,
+        "OO": 35,
+        "OC": 25
+      },
+      "medium": {
+        "AC": 35,
+        "OO": 25,
+        "PU": 20,
+        "OC": 20
+      },
+      "hard": {
+        "AC": 40,
+        "PU": 30,
+        "OC": 20,
+        "OO": 10
+      }
     },
     "design_implication": "Easy items trap with wrong operation (adds sides, multiplies when should divide). Medium items trap with plausible formula confusion (diameter-as-radius, forgets the 1/2 in triangle area). Hard items trap by offering the linear-scale answer instead of the squared-scale answer, or the wrong similar-figure ratio direction."
   },
   "shells": [
     {
       "tag": "rect-area-direct",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int l, w; l != w; l*w > 0; avoid l*w == l+w corner cases",
       "stem_template": "What is the area, in square [units], of a rectangle with a length of [l] [units] and a width of [w] [units]?",
       "key": "A = l * w",
@@ -222,7 +241,10 @@
     },
     {
       "tag": "cylinder-volume",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int r (or give diameter d=2r, or give base area B); int h; key is πr²h expressed as integer or fraction times π",
       "stem_template": "[FIGURE: right circular cylinder labeled with radius r and height h.] A right circular cylinder has a [radius of r / diameter of d / base area of B] [units] and a height of [h] [units]. What is the volume, in cubic [units], of the cylinder?",
       "key": "V = pi * r^2 * h  (if diameter given: r = d/2; if base area given: V = B*h)",
@@ -235,7 +257,9 @@
     },
     {
       "tag": "similar-figures",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two similar polygons P1, P2; P1 perimeter = per1; P2 perimeter = per2; known side s1 in P1 corresponding to unknown side s2 in P2; scale k = per2/per1; s2 = k*s1",
       "stem_template": "[TABLE or FIGURE: Triangle/rectangle P1 perimeter = per1; P2 perimeter = per2. Side [s1] in P1 corresponds to [s2] in P2. The length of [s1] is [val1].] What is the length of [s2]?",
       "key": "s2 = val1 * (per2 / per1)",
@@ -247,7 +271,10 @@
     },
     {
       "tag": "triangle-area",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int b, h; key = (b*h)/2; ensure key is integer or clean decimal",
       "stem_template": "A triangle has a base length of [b] [units] and a [corresponding] height of [h] [units]. What is the area, in square [units], of the triangle?",
       "key": "A = (1/2) * b * h",
@@ -259,7 +286,10 @@
     },
     {
       "tag": "prism-volume",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int l, w, h for rectangular prism OR int s for cube; back-solve variant: given V and two dims, find third; figure variant: labeled diagram supplies dims",
       "stem_template": "[FIGURE: right rectangular prism with labeled edge lengths l cm, w cm, h cm.] What is the volume, in cubic [units], of the prism? OR: Each base of a right rectangular prism has a length of [l] [units] and a width of [w] [units]. The prism has a volume of [V] cubic [units]. What is the height, in [units], of the prism?",
       "key": "V = l*w*h  (back-solve: h = V/(l*w))",
@@ -271,7 +301,10 @@
     },
     {
       "tag": "area-scaling",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "scale factor k rational (exact) or percent increase p; old area A0; new area = k^2 * A0; OR two similar polygons: area1, scale k, area2 = k^2 * area1",
       "stem_template": "A [rectangle/square/parallelogram] has an area of [A0] square [units]. A copy is made in which [each side / the length and width] [is/are] [increased by p% / k times as long]. What is the area, in square [units], of the copy?",
       "key": "A_new = (1 + p/100)^2 * A0  OR  A_new = k^2 * A0",
@@ -283,7 +316,10 @@
     },
     {
       "tag": "cone-volume",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int r (or give diameter d), int h; key = (1/3)*pi*r^2*h; SPR variant: V=n*pi, solve for n",
       "stem_template": "A right circular cone has a height of [h] [units] and a base with a [diameter of d / radius of r] [units]. What is the volume, in cubic [units], of the cone?",
       "key": "V = (1/3) * pi * r^2 * h",
@@ -295,7 +331,10 @@
     },
     {
       "tag": "surface-area",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "int l, w, h for prism OR int s for cube; reverse variant: SA given, find s then compute V",
       "stem_template": "A right rectangular prism has a length of [l] [units], a width of [w] [units], and a height of [h] [units]. What is the surface area, in square [units], of the prism? OR: A cube has a surface area of [SA] square [units]. What is the volume, in cubic [units], of the cube?",
       "key": "SA = 2*(l*w + l*h + w*h)  (cube: each face = SA/6; side = sqrt(SA/6); V = side^3)",
@@ -307,7 +346,10 @@
     },
     {
       "tag": "circle-area-circumference",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "C=2*pi*r or A=pi*r^2; variants: given C find diameter; given C=k*pi find k; given 3 coordinate points find circumference",
       "stem_template": "A circle has a circumference of [C_val]π [units]. What is the diameter, in [units], of the circle? OR: [FIGURE: xy-plane with 3 labeled points defining a circle. The circumference of this circle is kπ, where k is a constant.] What is the value of k?",
       "key": "d = C_val  (from C=2πr: r=C_val/2, d=C_val)  OR  k = 2r  (find center and radius from 3 pts)",
@@ -319,7 +361,10 @@
     },
     {
       "tag": "sphere-volume",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "r rational (int or simple fraction); full sphere V=(4/3)*pi*r^3 or hemisphere V=(2/3)*pi*r^3; 'closest to' framing triggers decimal approximation",
       "stem_template": "A sphere has a radius of [r] [units]. What is the volume, in cubic [units], of the sphere? OR: A hemisphere is half of a sphere. If a hemisphere has a radius of [r] [units], which of the following is closest to the volume, in cubic [units], of this hemisphere?",
       "key": "V = (4/3)*pi*r^3  OR  V_hemi = (2/3)*pi*r^3",
@@ -331,7 +376,9 @@
     },
     {
       "tag": "cylinder-volume-scaling",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "original cylinder radius r, height h, volume V0=pi*r^2*h; second cylinder volume = ratio * V0; enumerate factor pairs of ratio over r^2 and h",
       "stem_template": "[FIGURE: right circular cylinder with radius r and height h.] A second right circular cylinder (not shown) has a volume that is [ratio] times as large as the volume of the cylinder shown. Which of the following could represent the radius R, in terms of r, and the height H, in terms of h, of the second cylinder?",
       "key": "R^2 * H = ratio * r^2 * h  — pick the option satisfying this; e.g. ratio=392=8*49: R=7r,H=8h gives 49*8=392 ✓",
@@ -343,7 +390,9 @@
     },
     {
       "tag": "composite-area",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "two non-overlapping figures: A1 (triangle with base b1, height h1) and A2 (square with side s2); total = A1+A2",
       "stem_template": "[Figure/shape name] has an area of [A1] square [units]. [Second shape] has side lengths of [s] [units]. What is the total area, in square [units], of [figure 1] and [figure 2]?",
       "key": "A_total = A1 + s^2",
@@ -355,7 +404,10 @@
     },
     {
       "tag": "coordinate-area",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "3 coordinate-plane points forming a triangle; one leg is a named segment with irrational length; area = 36*sqrt(13) type; ask for the other leg",
       "stem_template": "[FIGURE: xy-plane with labeled line segment forming one leg of a right triangle. The area of this triangle is [A_expr] square units.] What is the length, in units, of the other leg of this triangle?",
       "key": "other_leg = 2*A_expr / known_leg_length",
@@ -367,7 +419,9 @@
     },
     {
       "tag": "area-expression",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "rectangle with explicit length l and width w; choose the expression for area",
       "stem_template": "A rectangle has a length of [l] units and a width of [w] units. Which expression gives the area, in square units, of this rectangle?",
       "key": "l * w  (expressed as 'l · w' or equivalent product)",
@@ -379,7 +433,10 @@
     },
     {
       "tag": "similar-area-ratio",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "two similar polygons P1 and P2; area_P1 and area_P2 given; one side of P1 given; scale factor k = sqrt(area_P1/area_P2); side_P2 = side_P1 / k",
       "stem_template": "Triangles [P1] and [P2] are similar. Each side length of [P1] is [k] times the corresponding side length of [P2]. The area of [P1] is [area_P1] square [units]. What is the area, in square [units], of [P2]? OR: Rectangles [ABCD] and [EFGH] are similar. The area of [ABCD] is [A1] square [units] and the area of [EFGH] is [A2] square [units]. The length of the longest side of [ABCD] is [s1] [units]. What is the length, in [units], of the longest side of [EFGH]?",
       "key": "area_P2 = area_P1 / k^2  OR  side_EFGH = s1 * sqrt(A2/A1)",
@@ -516,18 +573,47 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. GAOV-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "figure_description", "notes": "null if no figure; else '[FIGURE: ...]' string" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC letter; SPR numeric value" },
-    { "field": "spr_accepted_forms", "notes": "list of equivalent griddable forms" }
+    {
+      "field": "item_id",
+      "notes": "e.g. GAOV-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "figure_description",
+      "notes": "null if no figure; else '[FIGURE: ...]' string"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list of equivalent griddable forms"
+    }
   ],
   "calibration": {
     "tier_distribution": {

@@ -11,7 +11,9 @@ import { latexToExpr } from "./mathverify";
 
 // Numerically evaluate a scalar option like "4\sqrt{74}" or "\frac{\sqrt3}{2}" or "20".
 function evalScalar(s: string): number | null {
-  const inner = (s.match(/\$([^$]*)\$/)?.[1] ?? s).replace(/(\d),(\d)/g, "$1$2"); // 1,184 -> 1184
+  let inner = (s.match(/\$([^$]*)\$/)?.[1] ?? s).replace(/(\d),(\d)/g, "$1$2"); // 1,184 -> 1184
+  // Drop unit labels so "8\text{ cm}^2" or "8 cm^2" evaluates to 8.
+  inner = inner.replace(/\\text\{[^}]*\}\s*\^?\s*\{?\d*\}?/g, "").replace(/\b(?:cm|mm|km|in|inch(?:es)?|ft|feet|yd|units?)\b\s*\^?\s*\d?/gi, "").trim();
   const e = latexToExpr(inner);
   if (!e) return null;
   const f = compileExpr(e);
@@ -206,6 +208,72 @@ function piCoefficient(raw: string): number | null {
   return null;
 }
 
+// ---- Mensuration: square/rectangle area & perimeter, triangle & similar-triangle perimeter,
+// all when the measurements are stated in the TEXT (figure-only dimensions abstain). ----
+function checkClosest(item: Item, target: number): string | null {
+  if (item.format === "SPR") {
+    const kv = evalScalar(String(item.key));
+    return kv != null ? (nearlyEqual(kv, target, Math.max(0.02, Math.abs(target) * 0.005)) ? "" : `keyed ${kv} ≠ ${target}`) : null;
+  }
+  const os = opts(item);
+  if (os.length !== 4) return null;
+  const vals = os.map((o) => evalScalar(o.s));
+  if (vals.some((v) => v == null)) return null;
+  let best = 0, bestD = Infinity;
+  vals.forEach((v, i) => { const d = Math.abs((v as number) - target); if (d < bestD) { bestD = d; best = i; } });
+  const keyIdx = os.findIndex((o) => o.L === item.key);
+  if (keyIdx < 0) return null;
+  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000}; closest option is ${os[best].L}`;
+}
+
+function firstNum(re: RegExp, s: string): number | null {
+  const m = s.match(re);
+  return m ? Number(m[1].replace(/,/g, "")) : null;
+}
+
+function verifyMensuration(item: Item, stemRaw: string): string | null {
+  const stem = stemRaw.replace(/\$/g, "").replace(/\\text\{[^}]*\}/g, "");
+  const asksArea = /\barea\b/i.test(stem);
+  const asksPerim = /\bperimeter\b/i.test(stem);
+  const asksSide = /side length|length of.*side/i.test(stem);
+
+  // Square.
+  if (/\bsquare\b/i.test(stem) && !/square (?:inch|inches|cm|centimeter|feet|foot|meter|unit)/i.test(stem.replace(/square (?:inches|centimeters|feet|meters|units)\b/gi, ""))) {
+    const side = firstNum(/side length (?:of (?:a|the|this) square )?is\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
+    const area = firstNum(/area (?:of (?:a|the|this) square )?is\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
+    if (asksArea && side != null) return checkClosest(item, side * side);
+    if (asksSide && area != null) return checkClosest(item, Math.sqrt(area));
+  }
+
+  // Rectangle.
+  if (/\brectangle\b/i.test(stem)) {
+    const L = firstNum(/length (?:of (?:the|this|a) rectangle )?(?:is |of )?(\d[\d,]*(?:\.\d+)?)/i, stem);
+    const W = firstNum(/width (?:of (?:the|this|a) rectangle )?(?:is |of )?(\d[\d,]*(?:\.\d+)?)/i, stem);
+    const A = firstNum(/area (?:of (?:the|this|a) rectangle )?is\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
+    if (asksArea && L != null && W != null) return checkClosest(item, L * W);
+    if (asksPerim && L != null && W != null) return checkClosest(item, 2 * (L + W));
+    const asks = stem.match(/what is the\s+(width|length)/i)?.[1]?.toLowerCase();
+    if (asks === "width" && A != null && L != null) return checkClosest(item, A / L);
+    if (asks === "length" && A != null && W != null) return checkClosest(item, A / W);
+  }
+
+  // Triangle perimeter: missing side = P - (given sides).
+  if (/\btriangle\b/i.test(stem) && !/similar triangle/i.test(stem) && /perimeter of\s+(\d[\d,]*)/i.test(stem)) {
+    const P = firstNum(/perimeter of\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
+    // sides stated as "x = 9", "y = 7", etc.
+    const sides = [...stem.matchAll(/\b[a-z]\s*=\s*(\d+(?:\.\d+)?)/gi)].map((m) => Number(m[1]));
+    if (P != null && sides.length === 2) return checkClosest(item, P - sides[0] - sides[1]);
+  }
+
+  // Similar triangles: perimeter scales by the linear ratio (e.g. DE = 2 AB).
+  if (/similar triangle/i.test(stem) && asksPerim) {
+    const scale = stem.match(/[A-Z]{2}\s*=\s*(\d+(?:\.\d+)?)\s*[A-Z]{2}/);
+    const P = firstNum(/perimeter of triangle [A-Z]+ is\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
+    if (scale && P != null) return checkClosest(item, P * Number(scale[1]));
+  }
+  return null;
+}
+
 export function verifyGeoAnswer(item: Item): string | null {
   const stem = item.stem ?? "";
   const c = verifyCircle(item, stem);
@@ -214,5 +282,7 @@ export function verifyGeoAnswer(item: Item): string | null {
   if (p !== null) return p;
   const a = verifyAngleConversion(item, stem);
   if (a !== null) return a;
+  const m = verifyMensuration(item, stem);
+  if (m !== null) return m;
   return null;
 }

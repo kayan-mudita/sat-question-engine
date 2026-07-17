@@ -1,0 +1,574 @@
+{
+  "subsection": "rw-inferences",
+  "count": 71,
+  "items": [
+    {
+      "cb_id": "01989d77",
+      "source_pdf": "-Inferences 1",
+      "page": 0,
+      "width": 1836,
+      "height": 834,
+      "image": "01989d77.jpg"
+    },
+    {
+      "cb_id": "4603d1f7",
+      "source_pdf": "-Inferences 1",
+      "page": 0,
+      "width": 1836,
+      "height": 699,
+      "image": "4603d1f7.jpg"
+    },
+    {
+      "cb_id": "20000f5f",
+      "source_pdf": "-Inferences 1",
+      "page": 0,
+      "width": 1836,
+      "height": 655,
+      "image": "20000f5f.jpg"
+    },
+    {
+      "cb_id": "6bc0e595",
+      "source_pdf": "-Inferences 1",
+      "page": 0,
+      "width": 1836,
+      "height": 655,
+      "image": "6bc0e595.jpg"
+    },
+    {
+      "cb_id": "c4d43991",
+      "source_pdf": "-Inferences 1",
+      "page": 1,
+      "width": 1836,
+      "height": 700,
+      "image": "c4d43991.jpg"
+    },
+    {
+      "cb_id": "dbbbc5dd",
+      "source_pdf": "-Inferences 1",
+      "page": 1,
+      "width": 1836,
+      "height": 610,
+      "image": "dbbbc5dd.jpg"
+    },
+    {
+      "cb_id": "8a3ecac6",
+      "source_pdf": "-Inferences 1",
+      "page": 1,
+      "width": 1836,
+      "height": 655,
+      "image": "8a3ecac6.jpg"
+    },
+    {
+      "cb_id": "25893fc7",
+      "source_pdf": "-Inferences 1",
+      "page": 1,
+      "width": 1836,
+      "height": 610,
+      "image": "25893fc7.jpg"
+    },
+    {
+      "cb_id": "787729be",
+      "source_pdf": "-Inferences 1",
+      "page": 2,
+      "width": 1836,
+      "height": 611,
+      "image": "787729be.jpg"
+    },
+    {
+      "cb_id": "493c46bc",
+      "source_pdf": "-Inferences 1",
+      "page": 2,
+      "width": 1836,
+      "height": 655,
+      "image": "493c46bc.jpg"
+    },
+    {
+      "cb_id": "7a895def",
+      "source_pdf": "-Inferences 1",
+      "page": 2,
+      "width": 1836,
+      "height": 655,
+      "image": "7a895def.jpg"
+    },
+    {
+      "cb_id": "9077be25",
+      "source_pdf": "-Inferences 1",
+      "page": 2,
+      "width": 1836,
+      "height": 610,
+      "image": "9077be25.jpg"
+    },
+    {
+      "cb_id": "1d0b5bf4",
+      "source_pdf": "-Inferences 1",
+      "page": 3,
+      "width": 1836,
+      "height": 700,
+      "image": "1d0b5bf4.jpg"
+    },
+    {
+      "cb_id": "5b4829d2",
+      "source_pdf": "-Inferences 1",
+      "page": 3,
+      "width": 1836,
+      "height": 656,
+      "image": "5b4829d2.jpg"
+    },
+    {
+      "cb_id": "4025e00c",
+      "source_pdf": "-Inferences 1",
+      "page": 3,
+      "width": 1836,
+      "height": 718,
+      "image": "4025e00c.jpg"
+    },
+    {
+      "cb_id": "d748c3fd",
+      "source_pdf": "-Inferences 2",
+      "page": 0,
+      "width": 1836,
+      "height": 834,
+      "image": "d748c3fd.jpg"
+    },
+    {
+      "cb_id": "3190835d",
+      "source_pdf": "-Inferences 2",
+      "page": 0,
+      "width": 1836,
+      "height": 655,
+      "image": "3190835d.jpg"
+    },
+    {
+      "cb_id": "db876fd5",
+      "source_pdf": "-Inferences 2",
+      "page": 0,
+      "width": 1836,
+      "height": 879,
+      "image": "db876fd5.jpg"
+    },
+    {
+      "cb_id": "55688b3c",
+      "source_pdf": "-Inferences 2",
+      "page": 1,
+      "width": 1836,
+      "height": 789,
+      "image": "55688b3c.jpg"
+    },
+    {
+      "cb_id": "8fbed1cb",
+      "source_pdf": "-Inferences 2",
+      "page": 1,
+      "width": 1836,
+      "height": 655,
+      "image": "8fbed1cb.jpg"
+    },
+    {
+      "cb_id": "5432d1de",
+      "source_pdf": "-Inferences 2",
+      "page": 1,
+      "width": 1836,
+      "height": 745,
+      "image": "5432d1de.jpg"
+    },
+    {
+      "cb_id": "4e9afd7a",
+      "source_pdf": "-Inferences 2",
+      "page": 1,
+      "width": 1836,
+      "height": 610,
+      "image": "4e9afd7a.jpg"
+    },
+    {
+      "cb_id": "3882ddf6",
+      "source_pdf": "-Inferences 2",
+      "page": 2,
+      "width": 1836,
+      "height": 700,
+      "image": "3882ddf6.jpg"
+    },
+    {
+      "cb_id": "350e2336",
+      "source_pdf": "-Inferences 2",
+      "page": 2,
+      "width": 1836,
+      "height": 700,
+      "image": "350e2336.jpg"
+    },
+    {
+      "cb_id": "575e67df",
+      "source_pdf": "-Inferences 2",
+      "page": 2,
+      "width": 1836,
+      "height": 790,
+      "image": "575e67df.jpg"
+    },
+    {
+      "cb_id": "485962a6",
+      "source_pdf": "-Inferences 2",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "485962a6.jpg"
+    },
+    {
+      "cb_id": "299c5303",
+      "source_pdf": "-Inferences 2",
+      "page": 3,
+      "width": 1836,
+      "height": 745,
+      "image": "299c5303.jpg"
+    },
+    {
+      "cb_id": "bcf2f169",
+      "source_pdf": "-Inferences 2",
+      "page": 3,
+      "width": 1836,
+      "height": 610,
+      "image": "bcf2f169.jpg"
+    },
+    {
+      "cb_id": "cac82f9b",
+      "source_pdf": "-Inferences 2",
+      "page": 3,
+      "width": 1836,
+      "height": 700,
+      "image": "cac82f9b.jpg"
+    },
+    {
+      "cb_id": "df654a2b",
+      "source_pdf": "-Inferences 2",
+      "page": 3,
+      "width": 1836,
+      "height": 667,
+      "image": "df654a2b.jpg"
+    },
+    {
+      "cb_id": "25fc2534",
+      "source_pdf": "-Inferences 2",
+      "page": 4,
+      "width": 1836,
+      "height": 572,
+      "image": "25fc2534.jpg"
+    },
+    {
+      "cb_id": "3d505895",
+      "source_pdf": "-Inferences 2",
+      "page": 4,
+      "width": 1836,
+      "height": 714,
+      "image": "3d505895.jpg"
+    },
+    {
+      "cb_id": "5105ca38",
+      "source_pdf": "-Inferences 2",
+      "page": 4,
+      "width": 1836,
+      "height": 610,
+      "image": "5105ca38.jpg"
+    },
+    {
+      "cb_id": "7afdcca2",
+      "source_pdf": "-Inferences 2",
+      "page": 4,
+      "width": 1836,
+      "height": 860,
+      "image": "7afdcca2.jpg"
+    },
+    {
+      "cb_id": "d8b78a2b",
+      "source_pdf": "-Inferences 2",
+      "page": 5,
+      "width": 1836,
+      "height": 696,
+      "image": "d8b78a2b.jpg"
+    },
+    {
+      "cb_id": "7ae8065c",
+      "source_pdf": "-Inferences 2",
+      "page": 5,
+      "width": 1836,
+      "height": 932,
+      "image": "7ae8065c.jpg"
+    },
+    {
+      "cb_id": "6409016a",
+      "source_pdf": "-Inferences 2",
+      "page": 5,
+      "width": 1836,
+      "height": 671,
+      "image": "6409016a.jpg"
+    },
+    {
+      "cb_id": "f1bfbed3",
+      "source_pdf": "-Inferences 3",
+      "page": 0,
+      "width": 1836,
+      "height": 879,
+      "image": "f1bfbed3.jpg"
+    },
+    {
+      "cb_id": "ce4448b7",
+      "source_pdf": "-Inferences 3",
+      "page": 0,
+      "width": 1836,
+      "height": 610,
+      "image": "ce4448b7.jpg"
+    },
+    {
+      "cb_id": "f9bd4e61",
+      "source_pdf": "-Inferences 3",
+      "page": 0,
+      "width": 1836,
+      "height": 700,
+      "image": "f9bd4e61.jpg"
+    },
+    {
+      "cb_id": "4889580c",
+      "source_pdf": "-Inferences 3",
+      "page": 0,
+      "width": 1836,
+      "height": 700,
+      "image": "4889580c.jpg"
+    },
+    {
+      "cb_id": "aaddd60f",
+      "source_pdf": "-Inferences 3",
+      "page": 1,
+      "width": 1836,
+      "height": 874,
+      "image": "aaddd60f.jpg"
+    },
+    {
+      "cb_id": "08395130",
+      "source_pdf": "-Inferences 3",
+      "page": 1,
+      "width": 1836,
+      "height": 785,
+      "image": "08395130.jpg"
+    },
+    {
+      "cb_id": "cef77aa7",
+      "source_pdf": "-Inferences 3",
+      "page": 1,
+      "width": 1836,
+      "height": 655,
+      "image": "cef77aa7.jpg"
+    },
+    {
+      "cb_id": "2a075bd1",
+      "source_pdf": "-Inferences 3",
+      "page": 1,
+      "width": 1836,
+      "height": 655,
+      "image": "2a075bd1.jpg"
+    },
+    {
+      "cb_id": "95dbdf51",
+      "source_pdf": "-Inferences 3",
+      "page": 2,
+      "width": 1836,
+      "height": 700,
+      "image": "95dbdf51.jpg"
+    },
+    {
+      "cb_id": "a13c1c66",
+      "source_pdf": "-Inferences 3",
+      "page": 2,
+      "width": 1836,
+      "height": 610,
+      "image": "a13c1c66.jpg"
+    },
+    {
+      "cb_id": "f942646f",
+      "source_pdf": "-Inferences 3",
+      "page": 2,
+      "width": 1836,
+      "height": 740,
+      "image": "f942646f.jpg"
+    },
+    {
+      "cb_id": "0dccbf17",
+      "source_pdf": "-Inferences 3",
+      "page": 2,
+      "width": 1836,
+      "height": 610,
+      "image": "0dccbf17.jpg"
+    },
+    {
+      "cb_id": "61228830",
+      "source_pdf": "-Inferences 3",
+      "page": 3,
+      "width": 1836,
+      "height": 610,
+      "image": "61228830.jpg"
+    },
+    {
+      "cb_id": "d1539546",
+      "source_pdf": "-Inferences 3",
+      "page": 3,
+      "width": 1836,
+      "height": 655,
+      "image": "d1539546.jpg"
+    },
+    {
+      "cb_id": "9abc3ba5",
+      "source_pdf": "-Inferences 3",
+      "page": 3,
+      "width": 1836,
+      "height": 695,
+      "image": "9abc3ba5.jpg"
+    },
+    {
+      "cb_id": "22b3da87",
+      "source_pdf": "-Inferences 3",
+      "page": 3,
+      "width": 1836,
+      "height": 700,
+      "image": "22b3da87.jpg"
+    },
+    {
+      "cb_id": "cae97f58",
+      "source_pdf": "-Inferences 3",
+      "page": 4,
+      "width": 1836,
+      "height": 745,
+      "image": "cae97f58.jpg"
+    },
+    {
+      "cb_id": "03701ef3",
+      "source_pdf": "-Inferences 3",
+      "page": 4,
+      "width": 1836,
+      "height": 700,
+      "image": "03701ef3.jpg"
+    },
+    {
+      "cb_id": "5d20f560",
+      "source_pdf": "-Inferences 3",
+      "page": 4,
+      "width": 1836,
+      "height": 932,
+      "image": "5d20f560.jpg"
+    },
+    {
+      "cb_id": "5cd55c77",
+      "source_pdf": "-Inferences 3",
+      "page": 5,
+      "width": 1836,
+      "height": 838,
+      "image": "5cd55c77.jpg"
+    },
+    {
+      "cb_id": "e6e6be2d",
+      "source_pdf": "-Inferences 3",
+      "page": 5,
+      "width": 1836,
+      "height": 932,
+      "image": "e6e6be2d.jpg"
+    },
+    {
+      "cb_id": "1bf2173e",
+      "source_pdf": "-Inferences 3",
+      "page": 5,
+      "width": 1836,
+      "height": 885,
+      "image": "1bf2173e.jpg"
+    },
+    {
+      "cb_id": "58e9e497",
+      "source_pdf": "-Inferences 3",
+      "page": 6,
+      "width": 1836,
+      "height": 744,
+      "image": "58e9e497.jpg"
+    },
+    {
+      "cb_id": "e185a21f",
+      "source_pdf": "-Inferences 3",
+      "page": 6,
+      "width": 1836,
+      "height": 611,
+      "image": "e185a21f.jpg"
+    },
+    {
+      "cb_id": "0dba14e6",
+      "source_pdf": "-Inferences 3",
+      "page": 6,
+      "width": 1836,
+      "height": 699,
+      "image": "0dba14e6.jpg"
+    },
+    {
+      "cb_id": "f27559d4",
+      "source_pdf": "-Inferences 3",
+      "page": 6,
+      "width": 1836,
+      "height": 610,
+      "image": "f27559d4.jpg"
+    },
+    {
+      "cb_id": "b5e9f3c2",
+      "source_pdf": "-Inferences 3",
+      "page": 7,
+      "width": 1836,
+      "height": 880,
+      "image": "b5e9f3c2.jpg"
+    },
+    {
+      "cb_id": "3f236877",
+      "source_pdf": "-Inferences 3",
+      "page": 7,
+      "width": 1836,
+      "height": 835,
+      "image": "3f236877.jpg"
+    },
+    {
+      "cb_id": "a68fd3e7",
+      "source_pdf": "-Inferences 3",
+      "page": 7,
+      "width": 1836,
+      "height": 656,
+      "image": "a68fd3e7.jpg"
+    },
+    {
+      "cb_id": "65502c46",
+      "source_pdf": "-Inferences 3",
+      "page": 8,
+      "width": 1836,
+      "height": 860,
+      "image": "65502c46.jpg"
+    },
+    {
+      "cb_id": "e503ae04",
+      "source_pdf": "-Inferences 3",
+      "page": 8,
+      "width": 1836,
+      "height": 860,
+      "image": "e503ae04.jpg"
+    },
+    {
+      "cb_id": "5c7e0d62",
+      "source_pdf": "-Inferences 3",
+      "page": 8,
+      "width": 1836,
+      "height": 860,
+      "image": "5c7e0d62.jpg"
+    },
+    {
+      "cb_id": "4b3d6062",
+      "source_pdf": "-Inferences 3",
+      "page": 9,
+      "width": 1836,
+      "height": 907,
+      "image": "4b3d6062.jpg"
+    },
+    {
+      "cb_id": "6b8a7c74",
+      "source_pdf": "-Inferences 3",
+      "page": 9,
+      "width": 1836,
+      "height": 932,
+      "image": "6b8a7c74.jpg"
+    }
+  ]
+}

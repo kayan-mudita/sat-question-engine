@@ -22,7 +22,7 @@ const STRICT_SUBSECTIONS = new Set([
   "adv-equivalent-expressions",
   "psda-sample-stats-margin-error", "psda-percentages",
   "psda-ratios-rates-proportions-units", "psda-one-variable-data", "psda-probability",
-  "geo-circles", "geo-right-triangles-trig",
+  "geo-circles", "geo-right-triangles-trig", "geo-area-volume",
 ]);
 
 // Per-request cap. The client loops to reach larger totals. One item per request keeps
