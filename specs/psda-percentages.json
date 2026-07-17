@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 52,
     "scope_guard": "Percent-of, percent-change, percent-greater/less, reverse-percent, successive/chained percent, and percent-expression items. No exponential growth/decay, no probability, no unit-conversion-only items.",
-    "item_code_prefix": "PCTG"
+    "item_code_prefix": "PCTG",
+    "corpus_note": "Verified against the released CB corpus (52 items). Spec type weights match the corpus. percent-of, percent-greater/less, and percent-expression items are deterministically answer-checked by lib/statverify.ts; percent-change/reverse/successive and table-context items abstain (need reverse-ratio handling or figure data)."
   },
   "difficulty": {
     "tier_bands": {
@@ -137,16 +138,34 @@
       "OC": "overcalculation / arithmetic slip — correct method with a decimal-placement error, rounding mistake, or extraneous step (e.g. multiplying by 10 instead of 0.10)"
     },
     "per_tier_proportions": {
-      "easy": { "PU": 10, "AC": 30, "OO": 20, "OC": 40 },
-      "medium": { "PU": 25, "AC": 20, "OO": 15, "OC": 40 },
-      "hard": { "PU": 35, "AC": 25, "OO": 10, "OC": 30 }
+      "easy": {
+        "PU": 10,
+        "AC": 30,
+        "OO": 20,
+        "OC": 40
+      },
+      "medium": {
+        "PU": 25,
+        "AC": 20,
+        "OO": 15,
+        "OC": 40
+      },
+      "hard": {
+        "PU": 35,
+        "AC": 25,
+        "OO": 10,
+        "OC": 30
+      }
     },
     "design_implication": "Easy items: OC (decimal slip) and AC (takes percent rate as the answer) dominate. Medium items: PU rises — student finds the change-amount instead of the final value, or uses wrong base in percent-change. Hard items: PU is the primary trap — wrong sub-group, wrong stage in a successive chain, or stops one multiplicative step early."
   },
   "shells": [
     {
       "tag": "percent-of",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "integer base B in [50, 2000]; rate r in {4,8,10,15,20,23,25,37,40,89,96}%; key = r/100 * B; key integer or clean decimal",
       "stem_template": "There are [B] [objects] in [a container/group]. Of these [objects], [r]% are [property]. How many [objects] are [property]?",
       "key": "key = (r/100) * B",
@@ -159,7 +178,10 @@
     },
     {
       "tag": "percent-of-table",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "table gives percent distribution across categories and a total N; student must add two stated percents then multiply by N; categories p1, p2 with p1+p2 < 100",
       "stem_template": "The table above shows a summary of [N] responses to a survey question. Based on the table, how many of those surveyed [criterion combining two categories]?",
       "key": "key = round((p1 + p2) / 100 * N)",
@@ -172,7 +194,10 @@
     },
     {
       "tag": "percent-greater-less",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "base B integer; rate r in {6,13,20,36,40,60,70,80,89,147,190}%; direction either 'greater' or 'less'; key = B*(1 ± r/100); ensure key is integer or clean decimal",
       "stem_template": "What number is [r]% [greater/less] than [B]?",
       "key": "key = B * (1 + r/100)  [greater]  OR  B * (1 - r/100)  [less]",
@@ -185,7 +210,9 @@
     },
     {
       "tag": "percent-greater-less-expression",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "variable x > 0; rate r%; ask which expression represents the result of increasing (or decreasing) x by r%",
       "stem_template": "Which of the following represents the result of [increasing/decreasing] the quantity x by [r]%, where x > 0?",
       "key": "key = (1 + r/100)*x  [increase]  OR  (1 - r/100)*x  [decrease]",
@@ -197,7 +224,10 @@
     },
     {
       "tag": "percent-change",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "old value V_old, new value V_new both given (possibly via table/graph); key = (V_new - V_old)/V_old * 100; key clean integer or one decimal; V_new may exceed V_old (increase) or be less (decrease)",
       "stem_template": "What was the percent [increase/decrease] of [quantity] from [time1] to [time2]?",
       "key": "key = (V_new - V_old) / V_old * 100",
@@ -210,7 +240,10 @@
     },
     {
       "tag": "reverse-percent",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "given result R = p/100 * B; find B; or given R remains after p% removed, so R = (1 - p/100)*B, find B or find the amount removed; key = R / (p/100) or R / (1 - p/100)",
       "stem_template": "[R] is [p]% of what number?  OR  After [p]% of the original number of [items] were removed, [R] remained. How many [items] were removed?",
       "key": "key = R / (p/100)  [find base]  OR  R/(1-p/100)*p/100  [find removed amount]",
@@ -223,7 +256,10 @@
     },
     {
       "tag": "successive-percent",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "starting value V; two (or three) sequential percent changes r1, r2 (may be in same or opposite directions); key = V * (1 ± r1/100) * (1 ± r2/100); context may be depreciation, session-drop-off, or markup-then-discount",
       "stem_template": "[V] [items/dollars] at start. [First change: r1% increase/decrease]. [Second change: r2% increase/decrease of the new value]. What is the [final value / number remaining]?",
       "key": "key = V * (1 ± r1/100) * (1 ± r2/100)",
@@ -236,7 +272,10 @@
     },
     {
       "tag": "find-p-percent",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "given that X is p% [greater than / of] Y; both X and Y are known integers; solve for p; key = (X-Y)/Y * 100 or X/Y * 100; key may be a non-round integer",
       "stem_template": "[X] is [p]% greater than [Y]. What is the value of [p]?  OR  [X] is [p]% of [Y]. What is the value of [p]?",
       "key": "key = (X - Y) / Y * 100  [percent-greater]  OR  X / Y * 100  [percent-of]",
@@ -249,7 +288,10 @@
     },
     {
       "tag": "chained-successive-percent",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "three or more sequential multiplicative steps, or a percent-of-a-percent across sub-groups; typical context: 'p1% of group; of those, p2% also have property Q; of those, p3% attended stage 3'; key = N * (p1/100) * (p2/100) * (p3/100)",
       "stem_template": "[N] [people/items] at start. [p1]% [condition 1]. Of those, [p2]% [condition 2]. Of those, [p3]% [condition 3]. How many [items] satisfy all conditions?",
       "key": "key = round(N * (p1/100) * (p2/100) * (p3/100))",
@@ -262,7 +304,9 @@
     },
     {
       "tag": "percent-expression-model",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "real-world scenario where one quantity is a fixed percent of another quantity expressed as a variable x; ask which algebraic expression or equation represents the relationship; no numeric solve",
       "stem_template": "[Scenario: a serving of a food provides [r]% of daily allowance.] If [p] percent of [an adult's daily allowance] is provided by [x] servings, which of the following expresses [p] in terms of [x]?",
       "key": "key = r * x  [linear: p = r*x where each serving contributes r%]",
@@ -393,17 +437,43 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. PCTG-001" },
-    { "field": "type_tag" },
-    { "field": "format", "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "MC: letter A-D; SPR: numeric value" },
-    { "field": "spr_accepted_forms", "notes": "list all equivalent griddable representations" }
+    {
+      "field": "item_id",
+      "notes": "e.g. PCTG-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC: letter A-D; SPR: numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "list all equivalent griddable representations"
+    }
   ],
   "calibration": {
     "tier_distribution": {

@@ -7,14 +7,14 @@
     "version": "1.0",
     "source_corpus_size": 57,
     "scope_guard": "Ratios (part-to-part, part-to-whole), unit rates, proportional reasoning (set up and solve a/b=c/d), single- and multi-step dimensional analysis, density (mass=density×volume), and rate-expression scaling. No algebra beyond setting up and solving a single linear proportion; no percent change; no statistics.",
-    "item_code_prefix": "RRPU"
+    "item_code_prefix": "RRPU",
+    "corpus_note": "Verified against the released CB corpus (57 items). Spec type weights match the corpus. ratio-simplify, unit-rate, proportion-solve, and single-step unit-conversion items are deterministically answer-checked by lib/ratioverify.ts; multi-step conversions, density/rate-divide, and rate-expression items abstain."
   },
-
   "difficulty": {
     "tier_bands": {
-      "easy":   "p >= 0.70",
+      "easy": "p >= 0.70",
       "medium": "p 0.40-0.69",
-      "hard":   "p 0.20-0.39"
+      "hard": "p 0.20-0.39"
     },
     "levers": [
       {
@@ -76,7 +76,6 @@
       }
     ]
   },
-
   "type_taxonomy": [
     {
       "tag": "ratio-read",
@@ -167,146 +166,188 @@
       "shell_ref": "ratio-word-context"
     }
   ],
-
   "distractor_archetypes": {
     "definitions": {
       "INV": "inversion error — uses the reciprocal of the correct rate or ratio (e.g. divides where should multiply, or reads ratio backwards)",
-      "PU":  "partial understanding — stops one step early, answers an intermediate quantity (e.g. total ounces instead of pounds, or raw rate instead of scaled rate)",
-      "AC":  "attractive confusion — a number from the stimulus used in the wrong role (e.g. uses the wrong column of a table, or uses conversion factor as the answer)",
-      "OC":  "over-/mis-computation — correct approach but arithmetic slip, wrong order-of-magnitude (×10 vs ÷10), or forgot to square the linear factor for area conversion"
+      "PU": "partial understanding — stops one step early, answers an intermediate quantity (e.g. total ounces instead of pounds, or raw rate instead of scaled rate)",
+      "AC": "attractive confusion — a number from the stimulus used in the wrong role (e.g. uses the wrong column of a table, or uses conversion factor as the answer)",
+      "OC": "over-/mis-computation — correct approach but arithmetic slip, wrong order-of-magnitude (×10 vs ÷10), or forgot to square the linear factor for area conversion"
     },
     "per_tier_proportions": {
-      "easy":   { "INV": 40, "PU": 20, "AC": 25, "OC": 15 },
-      "medium": { "INV": 25, "PU": 25, "AC": 20, "OC": 30 },
-      "hard":   { "INV": 15, "PU": 30, "AC": 15, "OC": 40 }
+      "easy": {
+        "INV": 40,
+        "PU": 20,
+        "AC": 25,
+        "OC": 15
+      },
+      "medium": {
+        "INV": 25,
+        "PU": 25,
+        "AC": 20,
+        "OC": 30
+      },
+      "hard": {
+        "INV": 15,
+        "PU": 30,
+        "AC": 15,
+        "OC": 40
+      }
     },
     "design_implication": "Easy items live or die on INV (did the student divide in the right direction?). Medium items split between INV and PU (did they stop at the intermediate unit?). Hard items shift to OC for multi-step chain errors (squared factor, wrong subset from table) and PU for density/population items where mass or area is the intermediate. AC always present as a stimulus-number trap."
   },
-
   "shells": [
     {
       "tag": "ratio-read",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "given ratio a:b (small ints, a<b or a>b), given one quantity Q_a = N*a; find Q_b. Key = N*b. Params: a,b coprime small ints; N positive int; key is N*b.",
       "stem_template": "In a [context], the ratio of [A] to [B] is [a] to [b]. There are [N*a] [A]. How many [B] are there?",
       "key": "N*b",
       "distractors": {
         "INV": "N*a (confused which side of ratio to scale)",
-        "AC":  "a or b (raw ratio number)",
-        "OC":  "N*a*b (multiplies both ratio parts by N)"
+        "AC": "a or b (raw ratio number)",
+        "OC": "N*a*b (multiplies both ratio parts by N)"
       }
     },
     {
       "tag": "unit-rate",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "total T, count C (time/items); rate R=T/C. Ask for rate (MC) or derived quantity D=R*C2 (SPR). Params: T,C integers with clean quotient; C2 a different scale factor.",
       "stem_template": "[Context] travels/completes [T] [units] in [C] [time-units]. At this rate, how many [units] per [time-unit] does [subject] [verb]?",
       "key": "R = T/C",
       "distractors": {
         "INV": "C/T (inverted rate)",
-        "AC":  "T - C (subtraction confusion)",
-        "OC":  "T + C or T * C (wrong operation)"
+        "AC": "T - C (subtraction confusion)",
+        "OC": "T + C or T * C (wrong operation)"
       }
     },
     {
       "tag": "proportion-solve",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "ratio r = a/b constant; given new value of one quantity X2; find the other Y2 = r*X2 or X2/r. Table variant: y/x = const across rows; find k for new x.",
       "stem_template": "In the table [above/below], the ratio of [y] to [x] for each ordered pair is constant. What is the value of [k]?",
       "key": "k = (y/x)*x_new  where y/x = ratio from table",
       "distractors": {
         "INV": "x_new / (y/x)  (inverted: divides by constant instead of multiplying)",
-        "PU":  "(y/x) * (x_new / 2)  (uses wrong scale)",
-        "AC":  "one of the given y-values in the table"
+        "PU": "(y/x) * (x_new / 2)  (uses wrong scale)",
+        "AC": "one of the given y-values in the table"
       }
     },
     {
       "tag": "unit-conversion-single",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "given Q in unit_A; conversion factor F (unit_A per unit_B or unit_B per unit_A) provided in stem; find Q in unit_B. Key = Q * F or Q / F. Params: choose F so key is a clean integer or one decimal.",
       "stem_template": "How many [unit_B] are equivalent to [Q] [unit_A]? ([1 unit_A] = [F] [unit_B])",
       "key": "Q / F  (if converting to larger unit)  OR  Q * F  (if converting to smaller unit)",
       "distractors": {
         "INV": "Q * F  when key is Q/F, or vice versa",
-        "AC":  "Q + F or Q - F",
-        "OC":  "Q / F rounded wrong or off by factor of 10"
+        "AC": "Q + F or Q - F",
+        "OC": "Q / F rounded wrong or off by factor of 10"
       }
     },
     {
       "tag": "unit-conversion-multi",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "chain of 2-3 conversion factors all provided in stem or standard. Squared-unit variant: linear factor must be squared. Key must be exact or 'to the nearest tenth'. Params: at least one intermediate unit must cancel cleanly.",
       "stem_template": "A distance of [Q] [unit_1] is equivalent to how many [unit_3]? ([1 unit_1] = [F1] [unit_2] and [1 unit_2] = [F2] [unit_3])",
       "key": "Q * F1 * F2",
       "distractors": {
         "INV": "Q / (F1 * F2)  (inverted both factors)",
-        "PU":  "Q * F1  (stops after first conversion)",
-        "OC":  "Q * F1 / F2  (divides second factor instead of multiplying)"
+        "PU": "Q * F1  (stops after first conversion)",
+        "OC": "Q * F1 / F2  (divides second factor instead of multiplying)"
       }
     },
     {
       "tag": "unit-conversion-multi-rate",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "speed or rate given in unit_A/time_A; convert to unit_B/time_B using two conversion factors. E.g. mi/hr → yd/hr (×1760) or km/hr → m/s (×1000/3600). Key = rate * F_distance / F_time.",
       "stem_template": "[Subject] completed [leg] with an average speed of [R] [unit_dist] per [unit_time]. What was the average speed, in [unit_dist2] per [unit_time2], of [subject]? ([1 unit_dist] = [F_d] [unit_dist2])",
       "key": "R * F_d  (when only distance converts)  OR  R * F_d / F_t  (when both convert)",
       "distractors": {
         "INV": "R / F_d (divided instead of multiplied)",
-        "PU":  "R * F_d without adjusting time unit when time also converts",
-        "OC":  "R * F_d * F_t (multiplied both instead of dividing time factor)"
+        "PU": "R * F_d without adjusting time unit when time also converts",
+        "OC": "R * F_d * F_t (multiplied both instead of dividing time factor)"
       }
     },
     {
       "tag": "density-context",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "density D (given), volume V (given or computed from edge length e: V=e^3 for cube), mass M=D*V. Or find edge e = (M/D)^(1/3). Or find density D=M/V. Params: choose so key is 2-3 sig figs, griddable for SPR.",
       "stem_template": "The density of [material] is [D] [mass_unit] per [vol_unit]. A sample is in the shape of a cube and has [mass M kg / edge e cm]. What is the [mass / density / edge length] of this sample?",
       "key": "M = D * V  OR  D = M / V  OR  e = (M/D)^(1/3)",
       "distractors": {
         "INV": "M / D  when key is M*V (confuses formula rearrangement)",
-        "PU":  "volume V without applying density",
-        "OC":  "D * e  (uses edge not cubed)"
+        "PU": "volume V without applying density",
+        "OC": "D * e  (uses edge not cubed)"
       }
     },
     {
       "tag": "population-density",
-      "formats": ["MC", "SPR"],
+      "formats": [
+        "MC",
+        "SPR"
+      ],
       "params": "density d (people/sq mile), population P (or change ΔP), area A (or land area A_land < A_total). Easy: find A=P/d. Medium: find P=d*A or ΔP=Δd*A. Hard: A_land = A_total - A_water; use land area only.",
       "stem_template": "The population density of [place] is [d] people per square mile. [Place] has a population of [P] people. What is the area, in square miles, of [place]?",
       "key": "A = P / d",
       "distractors": {
         "INV": "P * d  (multiplied instead of divided)",
-        "AC":  "P - d  (subtraction confusion)",
-        "OC":  "d / P  (divided backwards)"
+        "AC": "P - d  (subtraction confusion)",
+        "OC": "d / P  (divided backwards)"
       }
     },
     {
       "tag": "rate-expression",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "rate R = p per w units. Find total earned for N*w units. Key = p*(N*w)/w = N*p (if p is per-w-block rate) OR = (p/w)*(N*w) = N*p. Common variant: earns $R per hour for z hours earns Rz; for 3z hours earns 3Rz. Params: choose concrete numbers for MC, symbolic for harder.",
       "stem_template": "[Person] earns [p] dollars for every [w] hours of work. Which expression represents the amount of money, in dollars, [person] earns for [N*w] hours of work?",
       "key": "N * p  (since rate = p per w hours, earnings = (p/w) * N*w = N*p)",
       "distractors": {
         "INV": "p / (N*w)  or  (N*w) / p",
-        "AC":  "p + N*w  (additive confusion)",
-        "OC":  "(p + N) * w  (distributive confusion)"
+        "AC": "p + N*w  (additive confusion)",
+        "OC": "(p + N) * w  (distributive confusion)"
       }
     },
     {
       "tag": "table-context-ratio",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "table with 2+ items listing quantity and cost (or other paired metrics). Must compute derived ratio (cost per gram) for each item, then compare. Key = correct ratio comparison. All needed values are read from table; no external formula.",
       "stem_template": "The table [above/below] shows [metric1] and [metric2] for [n] [items]. Based on the table, what is the ratio of the [derived_rate] for [item A] to the [derived_rate] for [item B]?",
       "key": "(cost_A / qty_A) : (cost_B / qty_B)  simplified to lowest terms",
       "distractors": {
         "INV": "(cost_B / qty_B) : (cost_A / qty_A)  (reversed order)",
-        "AC":  "cost_A : cost_B  (ignores quantity denominator)",
-        "PU":  "qty_A : qty_B  (reads quantity column only)"
+        "AC": "cost_A : cost_B  (ignores quantity denominator)",
+        "PU": "qty_A : qty_B  (reads quantity column only)"
       }
     },
     {
       "tag": "rate-scale-factor",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "proportional model Y = R*X. Compare Y(k*X1) to Y(m*X1): ratio is k/m independent of R or X1. Key = k/m (a small integer, typically 3). Distractors offer R, k, m, or k*m.",
       "stem_template": "The equation [Y = R*X] can be used to calculate [Y], the [quantity], at [rate R] per [unit X]. For any positive constant k, [Y(k*X1)] is how many times [Y(m*X1)]?",
       "key": "k / m  (e.g. 9k / 3k = 3)",
@@ -318,18 +359,19 @@
     },
     {
       "tag": "ratio-word-context",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "multi-step: read ratio or growth factor from a table OR two fraction-of-Earth weights; compute two target values; subtract or compare. Requires identifying correct table row AND performing arithmetic on fractions. Key = difference of two computed values.",
       "stem_template": "The [weight/value] of [A] is approximately [f1] of its [weight/value] on [reference]. The [weight/value] of [B] is approximately [f2] of its [weight/value] on [reference]. If [item] [weighs/costs] [N] on [reference], approximately how many more [units] does it [weigh/cost] on [B] than on [A]?",
       "key": "N*(f2 - f1)",
       "distractors": {
-        "PU":  "N*f2 alone (reports one quantity, forgets to subtract)",
-        "AC":  "N*f1 alone or N*(f1+f2)",
-        "OC":  "N*(f2-f1) computed with fraction arithmetic error"
+        "PU": "N*f2 alone (reports one quantity, forgets to subtract)",
+        "AC": "N*f1 alone or N*(f1+f2)",
+        "OC": "N*(f2-f1) computed with fraction arithmetic error"
       }
     }
   ],
-
   "fidelity": {
     "mc_spr_ratio": "68:32",
     "difficulty_mix": "28:44:28",
@@ -346,7 +388,6 @@
     ],
     "default_blueprint": "20 items: 14 MC / 6 SPR; E6/M9/H5; types: unit-rate x3-4, ratio-read x3, unit-conversion-multi x3 (mostly SPR), proportion-solve x2, unit-conversion-single x2 (SPR), density-context x2 (SPR), population-density x1, rate-expression x1, table-context-ratio x1, rate-scale-factor x1, ratio-word-context x1"
   },
-
   "phrasing_library": [
     "At this rate, how many [units] per [time-unit] does [subject] [verb]?",
     "How many [unit_B] are equivalent to [Q] [unit_A]? ([conversion])",
@@ -364,7 +405,6 @@
     "The total [mass / distance / cost] of [r] identical [objects] is [t]. Which expression represents the total [mass / distance / cost] of [N*r] of these [objects]?",
     "What is the [population density / area] of [place] at that time?"
   ],
-
   "skill_boundary_policy": [
     "Include corpus-faithful drift: density items (cube volume → mass) appear even though they blend geometry; include them, they are in-scope.",
     "Squared-unit conversions (sq yards → sq miles) are in-scope and should appear as Hard items; they are not geometry.",
@@ -375,7 +415,6 @@
     "Do not cross into: percent change, exponential growth (3.2 investment doubling is borderline — exclude from generation), or statistics.",
     "The 'how many times larger' scale-factor question (rate-scale-factor) is PSDA, not Algebra — the key insight is proportionality, not solving an equation."
   ],
-
   "avoid_list": [
     "None / All of the above, Both A and C",
     "negative-stem EXCEPT items",
@@ -389,7 +428,6 @@
     "items where Desmos can brute-force the answer without engaging the conversion chain",
     "ratio stated as a fraction without naming the units of numerator and denominator"
   ],
-
   "verification_rules": [
     {
       "id": "solve-independent",
@@ -464,22 +502,49 @@
       "on_fail": "flag"
     }
   ],
-
   "output_schema": [
-    { "field": "item_id",           "notes": "e.g. RRPU-001" },
-    { "field": "type_tag" },
-    { "field": "format",            "notes": "MC or SPR" },
-    { "field": "tier" },
-    { "field": "stem" },
-    { "field": "table",             "notes": "JSON array of rows if item has a table; null otherwise" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key",               "notes": "MC letter; SPR numeric value" },
-    { "field": "spr_accepted_forms","notes": "SPR only: list of accepted numeric forms" }
+    {
+      "field": "item_id",
+      "notes": "e.g. RRPU-001"
+    },
+    {
+      "field": "type_tag"
+    },
+    {
+      "field": "format",
+      "notes": "MC or SPR"
+    },
+    {
+      "field": "tier"
+    },
+    {
+      "field": "stem"
+    },
+    {
+      "field": "table",
+      "notes": "JSON array of rows if item has a table; null otherwise"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "MC letter; SPR numeric value"
+    },
+    {
+      "field": "spr_accepted_forms",
+      "notes": "SPR only: list of accepted numeric forms"
+    }
   ],
-
   "calibration": {
     "tier_distribution": {
       "easy_pct": 28,

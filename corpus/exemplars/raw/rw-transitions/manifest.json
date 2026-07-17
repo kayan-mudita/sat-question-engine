@@ -1,0 +1,606 @@
+{
+  "subsection": "rw-transitions",
+  "count": 75,
+  "items": [
+    {
+      "cb_id": "20733eac",
+      "source_pdf": "Transitions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "20733eac.jpg"
+    },
+    {
+      "cb_id": "f07570bb",
+      "source_pdf": "Transitions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "f07570bb.jpg"
+    },
+    {
+      "cb_id": "01c8c433",
+      "source_pdf": "Transitions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "01c8c433.jpg"
+    },
+    {
+      "cb_id": "db8fe023",
+      "source_pdf": "Transitions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "db8fe023.jpg"
+    },
+    {
+      "cb_id": "04ad68ca",
+      "source_pdf": "Transitions 1",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "04ad68ca.jpg"
+    },
+    {
+      "cb_id": "fc2bcc79",
+      "source_pdf": "Transitions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 521,
+      "image": "fc2bcc79.jpg"
+    },
+    {
+      "cb_id": "1b219d14",
+      "source_pdf": "Transitions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "1b219d14.jpg"
+    },
+    {
+      "cb_id": "47547d07",
+      "source_pdf": "Transitions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 520,
+      "image": "47547d07.jpg"
+    },
+    {
+      "cb_id": "b7571c0a",
+      "source_pdf": "Transitions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 566,
+      "image": "b7571c0a.jpg"
+    },
+    {
+      "cb_id": "0ee64efc",
+      "source_pdf": "Transitions 1",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "0ee64efc.jpg"
+    },
+    {
+      "cb_id": "63c73b50",
+      "source_pdf": "Transitions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "63c73b50.jpg"
+    },
+    {
+      "cb_id": "3831f2d7",
+      "source_pdf": "Transitions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "3831f2d7.jpg"
+    },
+    {
+      "cb_id": "2b5e0731",
+      "source_pdf": "Transitions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 521,
+      "image": "2b5e0731.jpg"
+    },
+    {
+      "cb_id": "1c36e3e1",
+      "source_pdf": "Transitions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "1c36e3e1.jpg"
+    },
+    {
+      "cb_id": "ac8eb085",
+      "source_pdf": "Transitions 1",
+      "page": 2,
+      "width": 1836,
+      "height": 520,
+      "image": "ac8eb085.jpg"
+    },
+    {
+      "cb_id": "37957752",
+      "source_pdf": "Transitions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 566,
+      "image": "37957752.jpg"
+    },
+    {
+      "cb_id": "90117366",
+      "source_pdf": "Transitions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 565,
+      "image": "90117366.jpg"
+    },
+    {
+      "cb_id": "4154a7a3",
+      "source_pdf": "Transitions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "4154a7a3.jpg"
+    },
+    {
+      "cb_id": "d3898d32",
+      "source_pdf": "Transitions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 565,
+      "image": "d3898d32.jpg"
+    },
+    {
+      "cb_id": "6916c8e5",
+      "source_pdf": "Transitions 1",
+      "page": 3,
+      "width": 1836,
+      "height": 521,
+      "image": "6916c8e5.jpg"
+    },
+    {
+      "cb_id": "de0bcf4f",
+      "source_pdf": "Transitions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 572,
+      "image": "de0bcf4f.jpg"
+    },
+    {
+      "cb_id": "b5a399f1",
+      "source_pdf": "Transitions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 570,
+      "image": "b5a399f1.jpg"
+    },
+    {
+      "cb_id": "bfb4e85e",
+      "source_pdf": "Transitions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 570,
+      "image": "bfb4e85e.jpg"
+    },
+    {
+      "cb_id": "c4f7f726",
+      "source_pdf": "Transitions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 570,
+      "image": "c4f7f726.jpg"
+    },
+    {
+      "cb_id": "e965fd73",
+      "source_pdf": "Transitions 1",
+      "page": 4,
+      "width": 1836,
+      "height": 572,
+      "image": "e965fd73.jpg"
+    },
+    {
+      "cb_id": "d10e46a2",
+      "source_pdf": "Transitions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 570,
+      "image": "d10e46a2.jpg"
+    },
+    {
+      "cb_id": "7f20374f",
+      "source_pdf": "Transitions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 570,
+      "image": "7f20374f.jpg"
+    },
+    {
+      "cb_id": "f33f0892",
+      "source_pdf": "Transitions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 520,
+      "image": "f33f0892.jpg"
+    },
+    {
+      "cb_id": "c78620ba",
+      "source_pdf": "Transitions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 565,
+      "image": "c78620ba.jpg"
+    },
+    {
+      "cb_id": "660d50dc",
+      "source_pdf": "Transitions 1",
+      "page": 5,
+      "width": 1836,
+      "height": 565,
+      "image": "660d50dc.jpg"
+    },
+    {
+      "cb_id": "87d8a2ff",
+      "source_pdf": "Transitions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 565,
+      "image": "87d8a2ff.jpg"
+    },
+    {
+      "cb_id": "a6155e60",
+      "source_pdf": "Transitions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 565,
+      "image": "a6155e60.jpg"
+    },
+    {
+      "cb_id": "420dea42",
+      "source_pdf": "Transitions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 552,
+      "image": "420dea42.jpg"
+    },
+    {
+      "cb_id": "b5972710",
+      "source_pdf": "Transitions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 576,
+      "image": "b5972710.jpg"
+    },
+    {
+      "cb_id": "56336696",
+      "source_pdf": "Transitions 1",
+      "page": 6,
+      "width": 1836,
+      "height": 552,
+      "image": "56336696.jpg"
+    },
+    {
+      "cb_id": "49ecf985",
+      "source_pdf": "Transitions 1",
+      "page": 7,
+      "width": 1836,
+      "height": 576,
+      "image": "49ecf985.jpg"
+    },
+    {
+      "cb_id": "fc5e83cc",
+      "source_pdf": "Transitions 1",
+      "page": 7,
+      "width": 1836,
+      "height": 554,
+      "image": "fc5e83cc.jpg"
+    },
+    {
+      "cb_id": "a40c7aa3",
+      "source_pdf": "Transitions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 520,
+      "image": "a40c7aa3.jpg"
+    },
+    {
+      "cb_id": "a819d8b6",
+      "source_pdf": "Transitions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 521,
+      "image": "a819d8b6.jpg"
+    },
+    {
+      "cb_id": "326017ce",
+      "source_pdf": "Transitions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "326017ce.jpg"
+    },
+    {
+      "cb_id": "221ecf0f",
+      "source_pdf": "Transitions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "221ecf0f.jpg"
+    },
+    {
+      "cb_id": "97e2e364",
+      "source_pdf": "Transitions 2",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "97e2e364.jpg"
+    },
+    {
+      "cb_id": "11df9b99",
+      "source_pdf": "Transitions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 521,
+      "image": "11df9b99.jpg"
+    },
+    {
+      "cb_id": "30438650",
+      "source_pdf": "Transitions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "30438650.jpg"
+    },
+    {
+      "cb_id": "388b45aa",
+      "source_pdf": "Transitions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 566,
+      "image": "388b45aa.jpg"
+    },
+    {
+      "cb_id": "0c13dea9",
+      "source_pdf": "Transitions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "0c13dea9.jpg"
+    },
+    {
+      "cb_id": "eea351c4",
+      "source_pdf": "Transitions 2",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "eea351c4.jpg"
+    },
+    {
+      "cb_id": "39d1a519",
+      "source_pdf": "Transitions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "39d1a519.jpg"
+    },
+    {
+      "cb_id": "9e3a215b",
+      "source_pdf": "Transitions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 620,
+      "image": "9e3a215b.jpg"
+    },
+    {
+      "cb_id": "25361ec6",
+      "source_pdf": "Transitions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 572,
+      "image": "25361ec6.jpg"
+    },
+    {
+      "cb_id": "17e49403",
+      "source_pdf": "Transitions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "17e49403.jpg"
+    },
+    {
+      "cb_id": "7c3f0145",
+      "source_pdf": "Transitions 2",
+      "page": 2,
+      "width": 1836,
+      "height": 552,
+      "image": "7c3f0145.jpg"
+    },
+    {
+      "cb_id": "f8c4591b",
+      "source_pdf": "Transitions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 554,
+      "image": "f8c4591b.jpg"
+    },
+    {
+      "cb_id": "3fd0ab63",
+      "source_pdf": "Transitions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 601,
+      "image": "3fd0ab63.jpg"
+    },
+    {
+      "cb_id": "cf11282b",
+      "source_pdf": "Transitions 2",
+      "page": 3,
+      "width": 1836,
+      "height": 552,
+      "image": "cf11282b.jpg"
+    },
+    {
+      "cb_id": "e3edc138",
+      "source_pdf": "Transitions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "e3edc138.jpg"
+    },
+    {
+      "cb_id": "00221c00",
+      "source_pdf": "Transitions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 566,
+      "image": "00221c00.jpg"
+    },
+    {
+      "cb_id": "8e9677e6",
+      "source_pdf": "Transitions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 566,
+      "image": "8e9677e6.jpg"
+    },
+    {
+      "cb_id": "6e0c60da",
+      "source_pdf": "Transitions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "6e0c60da.jpg"
+    },
+    {
+      "cb_id": "2df7b582",
+      "source_pdf": "Transitions 3",
+      "page": 0,
+      "width": 1836,
+      "height": 565,
+      "image": "2df7b582.jpg"
+    },
+    {
+      "cb_id": "00e0170f",
+      "source_pdf": "Transitions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "00e0170f.jpg"
+    },
+    {
+      "cb_id": "c071eca2",
+      "source_pdf": "Transitions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 566,
+      "image": "c071eca2.jpg"
+    },
+    {
+      "cb_id": "176edca6",
+      "source_pdf": "Transitions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 566,
+      "image": "176edca6.jpg"
+    },
+    {
+      "cb_id": "9f1a0d91",
+      "source_pdf": "Transitions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "9f1a0d91.jpg"
+    },
+    {
+      "cb_id": "47e238be",
+      "source_pdf": "Transitions 3",
+      "page": 1,
+      "width": 1836,
+      "height": 565,
+      "image": "47e238be.jpg"
+    },
+    {
+      "cb_id": "ad729337",
+      "source_pdf": "Transitions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "ad729337.jpg"
+    },
+    {
+      "cb_id": "ecb31049",
+      "source_pdf": "Transitions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 565,
+      "image": "ecb31049.jpg"
+    },
+    {
+      "cb_id": "1e31470f",
+      "source_pdf": "Transitions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 570,
+      "image": "1e31470f.jpg"
+    },
+    {
+      "cb_id": "9dc4e640",
+      "source_pdf": "Transitions 3",
+      "page": 2,
+      "width": 1836,
+      "height": 620,
+      "image": "9dc4e640.jpg"
+    },
+    {
+      "cb_id": "8112b7e3",
+      "source_pdf": "Transitions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 618,
+      "image": "8112b7e3.jpg"
+    },
+    {
+      "cb_id": "9502ec65",
+      "source_pdf": "Transitions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 565,
+      "image": "9502ec65.jpg"
+    },
+    {
+      "cb_id": "974b5a8c",
+      "source_pdf": "Transitions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 599,
+      "image": "974b5a8c.jpg"
+    },
+    {
+      "cb_id": "edf30612",
+      "source_pdf": "Transitions 3",
+      "page": 3,
+      "width": 1836,
+      "height": 599,
+      "image": "edf30612.jpg"
+    },
+    {
+      "cb_id": "f5959727",
+      "source_pdf": "Transitions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 599,
+      "image": "f5959727.jpg"
+    },
+    {
+      "cb_id": "7ce14583",
+      "source_pdf": "Transitions 3",
+      "page": 4,
+      "width": 1836,
+      "height": 601,
+      "image": "7ce14583.jpg"
+    }
+  ]
+}

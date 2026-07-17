@@ -7,7 +7,8 @@
     "version": "1.0",
     "source_corpus_size": 75,
     "scope_guard": "Select the single transition word/phrase that most logically connects two adjacent sentences or clauses in a short passage. The blank is always mid-passage; no grammar or mechanics tested.",
-    "item_code_prefix": "TRN"
+    "item_code_prefix": "TRN",
+    "corpus_note": "Verified against the released CB corpus (75 items). Uniform structure (2-3 sentence passage, one ______ transition blank, four transition options). Answer-correctness is guarded by the independent LLM judge (lib/rwjudge.ts), validated 8/8 on these ground-truth items."
   },
   "difficulty": {
     "tier_bands": {
@@ -125,16 +126,31 @@
       "SP": "Sequence Placeholder — a temporal or enumerative transition inserted where a logical relationship transition is needed (e.g., 'First,' 'Afterward,' 'Meanwhile' in a contrast or cause-effect slot)"
     },
     "per_tier_proportions": {
-      "easy": { "WC": 60, "WD": 30, "SP": 10 },
-      "medium": { "WC": 40, "WD": 35, "NS": 15, "SP": 10 },
-      "hard": { "WD": 40, "NS": 40, "WC": 20 }
+      "easy": {
+        "WC": 60,
+        "WD": 30,
+        "SP": 10
+      },
+      "medium": {
+        "WC": 40,
+        "WD": 35,
+        "NS": 15,
+        "SP": 10
+      },
+      "hard": {
+        "WD": 40,
+        "NS": 40,
+        "WC": 20
+      }
     },
     "design_implication": "Easy items use WC distractors (clearly different relationship classes). Hard items are dominated by WD and NS — two options feel logically possible; only the precise passage relationship eliminates them. NS distractors appear most at Hard because they belong to the same class as the key but misfit the strength, register, or direction. SP distractors (temporal/sequence words in non-sequence slots) appear at all tiers as a consistent foil."
   },
   "shells": [
     {
       "tag": "contrast-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: sentence A states claim/fact X; sentence B (begun by blank) states a fact that contradicts, qualifies, or undercuts X. Blank at start of sentence B. Correct key is a contrast marker. Typical Easy: 'X is true. _____ Y is the opposite.' Typical Hard: passage appears to build on X but then pivots; surface reading suggests elaboration.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Identify the directional relationship: sentence B moves opposite to or qualifies sentence A → select contrast marker (However / By contrast / Nevertheless / Conversely / That said / Granted / Though / Yet / On the other hand / All the same)",
@@ -146,7 +162,9 @@
     },
     {
       "tag": "example-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: sentence A makes a general claim; sentence B (begun by blank) provides a specific case, instance, or supporting detail. Correct key is an example marker. Easy: the word 'example' or 'such as' already appears near the blank. Hard: the general claim in sentence A is abstract; the student must infer that sentence B is particularizing it.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is a specific instance of the general claim in sentence A → select example marker (For example / For instance / Specifically / In particular / To illustrate)",
@@ -158,7 +176,9 @@
     },
     {
       "tag": "elaboration-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: sentence A states claim/fact X; sentence B adds information consistent with X (not an example, not a result, not a contrast). Easy: sentence B explicitly adds a new parallel fact. Hard: sentence B appears to contrast superficially but on close reading reinforces and extends A; or sentence B uses 'In fact' to intensify, not contradict.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B adds compatible, consistent information to sentence A → select addition/elaboration marker (In addition / Furthermore / Moreover / Additionally / In fact / Indeed / What's more / Also)",
@@ -170,7 +190,9 @@
     },
     {
       "tag": "cause-effect-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: sentence A describes a condition, action, or event; sentence B (begun by blank) states the outcome, consequence, or logical conclusion that follows. Easy: the causal chain is explicit ('because X, then Y'). Hard: the causal relationship is inferential; one distractor is a near-synonym from the same class (e.g., 'Hence' vs. 'Therefore'); another distractor is a contrast marker.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is the consequence or conclusion of sentence A → select cause-effect marker (As a result / Therefore / Thus / Consequently / Hence / Accordingly / For this reason)",
@@ -182,7 +204,9 @@
     },
     {
       "tag": "sequence-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: describes a multi-step process or chronological series; sentence A is one step/event; sentence B (begun by blank) is the immediately next step or a later/earlier event in that series. Easy: 'First... Next... Finally' pattern is explicit. Medium: only 'Then' or 'Subsequently' or 'Earlier' is signaled by the chronological order of facts.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is the temporally or procedurally next (or prior) step after sentence A → select sequence marker (Next / Then / Subsequently / Afterward / Later / Eventually / Finally / Earlier)",
@@ -194,7 +218,9 @@
     },
     {
       "tag": "concession-shell",
-      "formats": ["MC"],
+      "formats": [
+        "MC"
+      ],
       "params": "Passage: sentence A acknowledges a qualification, apparent counterpoint, or prior context; sentence B (begun by blank) either restates the idea in other terms OR pivots to the main point ('with this in mind', 'to that end', 'fittingly'). Most common at Medium–Hard. Distinguish from contrast: here sentence B does NOT oppose sentence A — it responds purposefully to it.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B responds purposefully to or rephrases sentence A without contradicting it → select restatement/purpose/fittingness marker (In other words / That is / Fittingly / With this in mind / To that end / Indeed)",
@@ -281,19 +307,54 @@
     }
   ],
   "output_schema": [
-    { "field": "item_id", "notes": "e.g. TRN-001" },
-    { "field": "type_tag", "notes": "one of: contrast | example | elaboration-addition | cause-effect | sequence-temporal | concession-restatement" },
-    { "field": "format", "notes": "MC" },
-    { "field": "tier", "notes": "Easy | Medium | Hard" },
-    { "field": "passage", "notes": "2-5 sentences with a single blank (___) at the transition point" },
-    { "field": "stem", "notes": "Which choice completes the text with the most logical transition?" },
-    { "field": "option_A" },
-    { "field": "option_B" },
-    { "field": "option_C" },
-    { "field": "option_D" },
-    { "field": "key", "notes": "letter A–D" },
-    { "field": "key_relation", "notes": "the logical relationship (e.g., contrast) and the specific transition word chosen" },
-    { "field": "distractor_archetypes", "notes": "label each wrong option: WD | WC | NS | SP" }
+    {
+      "field": "item_id",
+      "notes": "e.g. TRN-001"
+    },
+    {
+      "field": "type_tag",
+      "notes": "one of: contrast | example | elaboration-addition | cause-effect | sequence-temporal | concession-restatement"
+    },
+    {
+      "field": "format",
+      "notes": "MC"
+    },
+    {
+      "field": "tier",
+      "notes": "Easy | Medium | Hard"
+    },
+    {
+      "field": "passage",
+      "notes": "2-5 sentences with a single blank (___) at the transition point"
+    },
+    {
+      "field": "stem",
+      "notes": "Which choice completes the text with the most logical transition?"
+    },
+    {
+      "field": "option_A"
+    },
+    {
+      "field": "option_B"
+    },
+    {
+      "field": "option_C"
+    },
+    {
+      "field": "option_D"
+    },
+    {
+      "field": "key",
+      "notes": "letter A–D"
+    },
+    {
+      "field": "key_relation",
+      "notes": "the logical relationship (e.g., contrast) and the specific transition word chosen"
+    },
+    {
+      "field": "distractor_archetypes",
+      "notes": "label each wrong option: WD | WC | NS | SP"
+    }
   ],
   "calibration": {
     "tier_distribution": {

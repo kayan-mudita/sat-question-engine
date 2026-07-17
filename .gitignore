@@ -22,3 +22,11 @@ corpus/exemplars/compare/
 
 # Dev-only figure audit helper — carries an embedded dev token, keep untracked
 scripts/audit-figures.ts
+scripts/ingest/.build-judge/
+scripts/ingest/.build-s/
+scripts/ingest/.build-r/
+scripts/ingest/.build-g/
+scripts/ingest/.build-v/
+scripts/ingest/.build-vb/
+scripts/ingest/.build-m/
+scripts/ingest/.build-jm/

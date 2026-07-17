@@ -8,6 +8,7 @@ import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
 import { verifyMathAnswer } from "./mathverify";
 import { verifyStatAnswer } from "./statverify";
 import { verifyGeoAnswer } from "./geoverify";
+import { verifyRatioAnswer } from "./ratioverify";
 import { judgeRWBatch } from "./rwjudge";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
@@ -143,6 +144,10 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     // that are fully determined by the stem text (figure-dependent cases abstain).
     const gNote = verifyGeoAnswer(item);
     if (gNote) notes.push(gNote);
+    // Ratios/rates/proportions/units: proportion-solve, ratio-simplify, unit-rate, and
+    // unit-conversion items determined by the stem text (density/indirect cases abstain).
+    const rNote = verifyRatioAnswer(item);
+    if (rNote) notes.push(rNote);
   }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually

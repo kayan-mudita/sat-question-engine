@@ -1,0 +1,42 @@
+{
+  "subsection": "Ratios, Rates, Proportions, and Units",
+  "spec_id": "psda-ratios-rates-proportions-units",
+  "source": "College Board SAT corpus (question-only); vision-transcribed from question images",
+  "answer_note": "Keys human-computed. Proportion-solve, ratio-simplify, unit-rate, and unit-conversion (with an explicit factor) are deterministically checkable (lib/ratioverify.ts); indirect/contextual proportions and density-style divisions abstain.",
+  "item_types_observed": {
+    "proportion-solve": "A ratio A:B = p:q with one quantity known; find the other by cross-multiplying. Computable when the known value is stated directly.",
+    "ratio-simplify": "Given counts of two things, express their ratio in lowest terms ('a to b'). Computable.",
+    "unit-rate": "X of something in Y time -> rate = X/Y per unit time. Computable.",
+    "rate-divide": "A per-unit rate R and a total T -> number of units = T/R (e.g. population density). Direction-sensitive.",
+    "unit-conversion": "Convert a quantity between units using a stated factor (1 A = k B). Computable."
+  },
+  "items": [
+    { "cb_id": "312ba47c", "item_type": "proportion-solve", "tier_est": "Easy",
+      "stem": "In a box of pens, the ratio of black pens to red pens is 8 to 1. There are 40 black pens in the box. How many red pens are in the box?",
+      "options": { "A": "5", "B": "8", "C": "40", "D": "320" }, "key": "A" },
+    { "cb_id": "6310adbc", "item_type": "proportion-solve", "tier_est": "Easy",
+      "stem": "The ratio of $t$ to $u$ is 1 to 2, and $t=10$. What is the value of $u$?",
+      "options": { "A": "2", "B": "5", "C": "10", "D": "20" }, "key": "D" },
+    { "cb_id": "3f5398a6", "item_type": "proportion-solve", "tier_est": "Hard",
+      "stem": "For a person $m$ miles from a flash of lightning, the length of the time interval from the moment the person sees the lightning to the moment the person hears the thunder is $k$ seconds. The ratio of $m$ to $k$ can be estimated to be 1 to 5. According to this estimate, the person is how many miles from a flash of lightning if the time interval is 25 seconds?",
+      "options": { "A": "10", "B": "9", "C": "6", "D": "5" }, "key": "D" },
+    { "cb_id": "e9841407", "item_type": "ratio-simplify", "tier_est": "Easy",
+      "stem": "Shaquan has 7 red cards and 28 blue cards. What is the ratio of red cards to blue cards that Shaquan has?",
+      "options": { "A": "1 to 4", "B": "4 to 1", "C": "1 to 7", "D": "7 to 1" }, "key": "A" },
+    { "cb_id": "be35c117", "item_type": "unit-rate", "tier_est": "Easy",
+      "stem": "A wind turbine completes 900 revolutions in 50 minutes. At this rate, how many revolutions per minute does this turbine complete?",
+      "options": { "A": "18", "B": "850", "C": "950", "D": "1,400" }, "key": "A" },
+    { "cb_id": "000259aa", "item_type": "unit-rate", "tier_est": "Medium",
+      "stem": "A group of monarch butterflies migrated from Chicago, Illinois, to Michoacán, Mexico, flying a total of 2,100 miles. It took a single butterfly in the group 120 days to travel this route one way. On average, how many miles did the butterfly travel per day?",
+      "options": { "A": "0.057", "B": "0.729", "C": "17.5", "D": "24" }, "key": "C" },
+    { "cb_id": "15617f62", "item_type": "rate-divide", "tier_est": "Medium",
+      "stem": "The population density of Worthington is 290 people per square mile. Worthington has a population of 92,800 people. What is the area, in square miles, of Worthington?",
+      "options": { "A": "102,400", "B": "93,090", "C": "320", "D": "32" }, "key": "C" },
+    { "cb_id": "aeeaec96", "item_type": "unit-conversion", "tier_est": "Medium",
+      "stem": "How many yards are equivalent to 612 inches? (1 yard = 36 inches)",
+      "options": { "A": "0.059", "B": "17", "C": "576", "D": "22,032" }, "key": "B" },
+    { "cb_id": "ba62b0b0", "item_type": "unit-conversion", "tier_est": "Easy",
+      "stem": "A kangaroo has a mass of 28 kilograms. What is the kangaroo's mass, in grams? (1 kilogram = 1,000 grams)",
+      "options": { "A": "28,000", "B": "1,028", "C": "972", "D": "784" }, "key": "A" }
+  ]
+}

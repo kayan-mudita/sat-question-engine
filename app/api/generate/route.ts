@@ -20,7 +20,8 @@ const STRICT_SUBSECTIONS = new Set([
   "alg-systems-linear-eq", "adv-nonlinear-eq-systems",
   "alg-linear-eq-one-var", "adv-nonlinear-functions",
   "adv-equivalent-expressions",
-  "psda-sample-stats-margin-error",
+  "psda-sample-stats-margin-error", "psda-percentages",
+  "psda-ratios-rates-proportions-units",
   "geo-circles", "geo-right-triangles-trig",
 ]);
 
