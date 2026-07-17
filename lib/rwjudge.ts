@@ -44,11 +44,28 @@ function buildPrompt(item: Item): { system: string; user: string } {
   return { system, user };
 }
 
+// Extract the LAST balanced {...} object in the text. The judge is told to return only JSON,
+// but on harder (esp. quantitative) items the model often emits chain-of-thought first and the
+// JSON verdict last — sometimes with stray braces in the prose. A naive first-{ / last-} slice
+// then spans the reasoning and fails to parse. Scanning from the end for a brace-balanced object
+// robustly isolates the trailing verdict regardless of any prose (or braces) before it.
+function lastJsonObject(raw: string): string | null {
+  const end = raw.lastIndexOf("}");
+  if (end === -1) return null;
+  let depth = 0;
+  for (let i = end; i >= 0; i--) {
+    const c = raw[i];
+    if (c === "}") depth++;
+    else if (c === "{" && --depth === 0) return raw.slice(i, end + 1);
+  }
+  return null;
+}
+
 function parseVote(raw: string): JudgeVote | null {
-  const s = raw.indexOf("{"), e = raw.lastIndexOf("}");
-  if (s === -1 || e === -1) return null;
+  const json = lastJsonObject(raw);
+  if (!json) return null;
   let obj: any;
-  try { obj = JSON.parse(raw.slice(s, e + 1)); } catch { return null; }
+  try { obj = JSON.parse(json); } catch { return null; }
   const best = String(obj.best || "").trim().toUpperCase();
   if (!LETTERS.includes(best as Letter)) return null;
   const also = Array.isArray(obj.alsoDefensible)
@@ -61,7 +78,12 @@ function parseVote(raw: string): JudgeVote | null {
 async function judgeOnce(item: Item): Promise<JudgeVote | null> {
   const { system, user } = buildPrompt(item);
   try {
-    const raw = await generateJSON(system, user, 400, JUDGE_MODEL);
+    // 900 (not 400): verbose quantitative R&W items push the judge to emit variable-length
+    // chain-of-thought before the final JSON verdict. At 400 that reasoning truncated before
+    // the JSON ever appeared -> parseVote null -> a spurious abstain. 900 gives comfortable
+    // headroom (short items still finish in ~150); it only lets the JSON complete and can
+    // never change a verdict. Pairs with lastJsonObject(), which isolates the trailing verdict.
+    const raw = await generateJSON(system, user, 900, JUDGE_MODEL);
     return parseVote(raw);
   } catch {
     return null;
