@@ -9,6 +9,7 @@ import { randomizeAnswerKey } from "@/lib/answer-balance";
 import { supportsSourcePassages } from "@/lib/rw-source";
 import { pickPassages, pickPairs, needsPairs } from "@/lib/corpus";
 import { addUsage, getUsage, recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
+import { withdraw } from "@/lib/itembank";
 
 export const maxDuration = 60;
 
@@ -94,6 +95,29 @@ export async function POST(req: NextRequest) {
 
   // Stream keepalive whitespace while we work, then the final JSON line. This
   // prevents the platform's idle-connection timeout from killing a slow LLM call.
+  // Vetted item bank: a plain request (no hard constraints, no source passages, default
+  // type weights) is served instantly from the pre-verified pool when stocked. Bank items
+  // are single-use — consumed on withdraw — so no two orgs receive the same question.
+  // Any shortfall falls through to live generation below.
+  const bankEligible = !constrained && !useSource && !body.type_weights;
+  let bankItems: Item[] = [];
+  if (bankEligible) {
+    bankItems = await withdraw(subsection_id, n, body.difficulty_mix).catch(() => []);
+  }
+  if (bankItems.length >= n) {
+    const items = bankItems.slice(0, n).map((it, i) => ({
+      ...it,
+      item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${String(i + 1).padStart(3, "0")}`,
+    }));
+    await addUsage(session.org, items.length).catch(() => {});
+    await recordRun({
+      id: `${Date.now()}-${Math.round(Math.random() * 1e6)}`,
+      org: session.org, subsection_id, count: items.length, passed: items.length,
+      created_at: new Date().toISOString(), created_by: session.user,
+    }).catch(() => {});
+    return Response.json({ ok: true, subsection: sp.meta.subsection, items, passed: items.length, total: items.length, requested: n, shortfall: false, from_bank: true });
+  }
+
   const stream = new ReadableStream({
     async start(controller) {
       const ka = setInterval(() => {
@@ -115,7 +139,7 @@ export async function POST(req: NextRequest) {
         // verify_pass=false on a wrong/ambiguous key, and those are dropped-and-regenerated.
         const strict = STRICT_SUBSECTIONS.has(subsection_id) || isRW;
         const MAX_ATTEMPTS = constrained ? 2 : 1;
-        let collected: Item[] = [];
+        let collected: Item[] = bankItems; // partial bank hits count toward n; only the shortfall is generated live
         for (let attempt = 0; attempt < MAX_ATTEMPTS && collected.length < n; attempt++) {
           const need = n - collected.length;
           const { system, user } = assemblePrompt(sp, { ...params, count: need });

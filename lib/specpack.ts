@@ -50,6 +50,7 @@ export interface QA {
   resist_desmos?: boolean;
   verify_pass?: boolean;
   verify_notes?: string[];
+  from_bank?: boolean; // served instantly from the vetted item bank (pre-verified)
 }
 
 export interface Item {
