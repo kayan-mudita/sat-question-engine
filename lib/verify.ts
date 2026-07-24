@@ -11,6 +11,7 @@ import { verifyGeoAnswer } from "./geoverify";
 import { verifyRatioAnswer } from "./ratioverify";
 import { verifyStatsAnswer } from "./statsverify";
 import { verifyLinearAnswer } from "./linverify";
+import { verifyFigureAnswer } from "./figverify";
 import { judgeRWBatch } from "./rwjudge";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
@@ -157,6 +158,11 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     // Linear functions/equations: perpendicular/parallel slope, linear-model evaluation.
     const lNote = verifyLinearAnswer(item);
     if (lNote) notes.push(lNote);
+    // Figure-based answers: ground truth read from the FigureSpec JSON itself — f(k) off a
+    // plotted function, marked points on curves, data-display statistics, two-way-table
+    // probabilities. Abstains outside those families.
+    const fNote = verifyFigureAnswer(item);
+    if (fNote) notes.push(fNote);
   }
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
