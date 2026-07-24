@@ -2,13 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { background: #0d1117; color: #e6edf3; }
+html, body { background: #161210; color: #ece4d8; }
 * { box-sizing: border-box; }
+::selection { background: #b0492b; color: #fff; }
 
-.card { @apply bg-panel border border-line rounded-xl; }
-.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors; }
-.btn-primary { @apply btn bg-accent text-white hover:bg-blue-600 disabled:opacity-50; }
-.btn-ghost { @apply btn border border-line text-gray-200 hover:bg-white/5; }
-.input { @apply w-full rounded-lg bg-ink border border-line px-3 py-2 text-sm outline-none focus:border-accent; }
-.label { @apply block text-xs font-medium text-gray-400 mb-1; }
-.pill { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
+/* Sharp-cornered, ruled surfaces — printed-exam register, not SaaS cards. */
+.card { @apply bg-panel border border-line rounded-none; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-none px-4 py-2 text-sm font-medium transition-colors; }
+.btn-primary { @apply btn bg-accent text-white hover:bg-[#c05535] disabled:opacity-50; }
+.btn-ghost { @apply btn border border-line text-gray-200 hover:border-brass hover:text-brass; }
+.input { @apply w-full rounded-none bg-ink border border-line px-3 py-2 text-sm outline-none focus:border-brass; }
+.label { @apply block text-xs font-medium text-muted mb-1; }
+.pill { @apply inline-flex items-center rounded-none border border-line px-2 py-0.5 text-xs font-medium; }
+
+/* Neutral gray utilities used across pages get warmed to match the substrate. */
+.text-gray-200 { color: #ded4c6 !important; }
+.text-gray-300 { color: #c9bcab !important; }
+.text-gray-400 { color: #a49584 !important; }
+.text-gray-500 { color: #837563 !important; }
+.text-gray-600 { color: #6a5d4d !important; }

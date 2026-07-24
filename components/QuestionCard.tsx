@@ -35,6 +35,7 @@ export function QuestionCard({
         <span className={`pill ${tierColor[item.tier] ?? "bg-white/5"}`}>{item.tier}</span>
         <span className="pill bg-accent2/15 text-accent2">{item.type_tag}</span>
         {fail ? <span className="pill bg-bad/20 text-bad">verify ✗</span> : <span className="pill bg-ok/15 text-ok">verify ✓</span>}
+        {item.qa?.from_bank && <span className="pill bg-brass/15 text-brass">instant</span>}
         <span className="ml-auto text-gray-600">{item.item_id}</span>
       </div>
 

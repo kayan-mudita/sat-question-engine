@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAT Question Engine: What It Is + 50 Drastic Improvements (v3)</title>
+<style>
+  :root{
+    --ink:#1a1611; --paper:#faf7f1; --tone:#efe9dd; --line:#d8cfbe;
+    --accent:#8a3318; --muted:#6b6053;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif;padding:56px 24px 96px}
+  .page{max-width:860px;margin:0 auto}
+  header{border-bottom:3px solid var(--ink);padding-bottom:28px;margin-bottom:40px}
+  h1{font-size:2.4rem;line-height:1.1;font-weight:700;letter-spacing:-0.01em}
+  .sub{color:var(--muted);margin-top:10px;font-size:1.02rem}
+  h2{font-size:1.5rem;margin:48px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+  h3{font-size:1.05rem;margin:26px 0 8px;color:var(--accent)}
+  p{margin:10px 0;max-width:70ch}
+  .lede{font-size:1.12rem}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.95rem}
+  th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 10px;font-family:Georgia,serif}
+  td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  .flow{background:var(--tone);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;font-size:.98rem}
+  .flow b{color:var(--accent)}
+  ol.big{counter-reset:item;list-style:none;margin:18px 0}
+  ol.big li{counter-increment:item;padding:14px 0 14px 64px;position:relative;border-bottom:1px solid var(--line)}
+  ol.big li::before{content:counter(var(--start,item));position:absolute;left:0;top:12px;
+    font-size:1.6rem;font-weight:700;color:var(--accent);width:48px;text-align:right}
+  ol.big li b{display:block;font-size:1.04rem}
+  ol.big li span{color:var(--muted);font-size:.95rem;display:block;margin-top:3px;max-width:66ch}
+  .tiernote{color:var(--muted);font-style:italic;margin:4px 0 0}
+  .verdict{background:var(--ink);color:var(--paper);padding:22px 26px;margin:44px 0 0}
+  .verdict h2{border:0;margin:0 0 8px;padding:0;color:var(--paper)}
+  .verdict p{color:#d8cfbe}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--tone);padding:1px 5px;border-radius:2px}
+  @media print{body{padding:20px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>SAT Question Engine</h1>
+  <div class="sub">What it is, how it works, and 50 drastic improvements. v3, 2026-07-23. Supersedes the v2 list in <code>docs/IMPROVEMENTS.md</code> (largely built).</div>
+</header>
+
+<p class="lede"><b>What it is.</b> A SaaS that generates original, test-faithful SAT questions on demand. A tutor picks a subsection (say, Linear Equations or Words in Context), sets difficulty and count, and gets verified items with rendered math and figures. They edit, save to a Library, export printable worksheets with their own branding, or assign auto-graded student quizzes with analytics. Built to sell to tutoring companies. Live at <code>sat-question-engine1.netlify.app</code>.</p>
+
+<h2>How it works</h2>
+<div class="flow">
+  <b>SpecPack</b> (the IP: one JSON per subsection encoding difficulty rubric, item-type frequencies, distractor archetypes, phrasing rules, reverse-engineered from the real College Board corpus)
+  &nbsp;→&nbsp; <b>Prompt assembly</b> (<code>lib/prompt.ts</code> + real CB exemplar items few-shot injected)
+  &nbsp;→&nbsp; <b>LLM generation</b> (OpenRouter, Sonnet 4.6, chunked + keepalive-streamed)
+  &nbsp;→&nbsp; <b>Verification</b> (6 deterministic math verifiers + a blind LLM judge for Reading &amp; Writing; wrong items are dropped and regenerated, never shipped)
+  &nbsp;→&nbsp; <b>Render</b> (KaTeX math, deterministic SVG figures) → Library → worksheet PDF / student quiz / analytics.
+</div>
+<p>The engine is spec-agnostic: adding a new question style is a new JSON file, zero code change. 29 SpecPacks ship today (19 Math, 10 R&amp;W). Akash's July work added the fidelity layer: 186 real CB items transcribed into exemplar banks for all 29 subsections, plus answer verification covering every subsection family (17 subsections run strict drop-and-regenerate). Auth is JWT from seeded access codes; persistence is Netlify Blobs, org-scoped.</p>
+
+<table>
+  <tr><th>Layer</th><th>Today</th><th>Weak point</th></tr>
+  <tr><td>Question quality</td><td>Spec + exemplars + verifiers, 0 false positives on ground truth</td><td>Figure-dependent items and fine grammar still trust the model</td></tr>
+  <tr><td>Speed / cost</td><td>15-25s per 3 items, live-streamed</td><td>Everything generated on demand, every time</td></tr>
+  <tr><td>Selling it</td><td>Access codes seeded by hand in an env var</td><td>No signup, no billing: it literally cannot take money</td></tr>
+  <tr><td>Data</td><td>Netlify Blobs</td><td>No real queries; analytics won't scale</td></tr>
+</table>
+
+<h2>The 50, in three tiers</h2>
+<p class="tiernote">Tier 1 unlocks revenue and closes correctness gaps. Tier 2 deepens the product. Tier 3 scales and sells it. Bold = the five I'd start this week.</p>
+
+<h3>Tier 1: Unlocks (1-15)</h3>
+<ol class="big">
+  <li style="--start:1"><b>Deploy the sympy verification service.</b><span>It's already written (<code>verification-service/</code>, FastAPI). Deploy to Railway, set <code>VERIFY_SERVICE_URL</code>. Real symbolic re-solve on every math item instead of JS-only checks. ~1 hour.</span></li>
+  <li style="--start:2"><b>Set a strong grammar judge model.</b><span>Set <code>SAT_RW_JUDGE_MODEL</code> on Netlify. Re-enables authoritative judging on punctuation subsections (the judge's one weak domain, ~87%). ~10 minutes.</span></li>
+  <li style="--start:3"><b>Vetted item bank.</b><span>Pre-generate thousands of items overnight, keep only verifier/judge-confirmed ones, serve instantly from the bank. Kills the 15-25s wait AND cuts generation cost to near zero for repeat demand. The single highest-leverage build.</span></li>
+  <li style="--start:4"><b>Self-serve signup + Stripe billing.</b><span>Access codes are hand-seeded in an env var. No one can buy this product today. Signup, plan, meter, invoice.</span></li>
+  <li style="--start:5"><b>Verify figure-dependent answers from the FigureSpec.</b><span>Figures are generated from structured JSON, so the verifier can read the same JSON (not pixels) to check diagram-based keys: angles, arcs, table probability, plot reading. Closes the biggest remaining correctness gap.</span></li>
+  <li style="--start:6"><b>Real database.</b><span>Move Blobs to Postgres (Supabase). Banks, attempts, usage become queryable; analytics stop being a full-scan over blobs.</span></li>
+  <li style="--start:7"><b>Background job queue for generation.</b><span>Replace the keepalive-streaming dance with a worker + polling. No more serverless timeout engineering; large batches just work.</span></li>
+  <li style="--start:8"><b>Student accounts.</b><span>Magic-link email login for students instead of shared org codes. Prerequisite for per-student mastery, homework, and reports.</span></li>
+  <li style="--start:9"><b>Full-length adaptive practice test.</b><span>Bluebook-style: two-stage adaptive modules, real section timing, module 2 difficulty keyed off module 1. The product goes from "worksheet generator" to "test prep platform."</span></li>
+  <li style="--start:10"><b>Scaled 400-1600 score estimates.</b><span>Map performance to a score band with per-section curves. The number every parent asks for.</span></li>
+  <li style="--start:11"><b>Distractor-specific feedback.</b><span>SpecPacks already encode distractor archetypes. When a student picks the x-trap, tell them it's the x-trap. No one else can do this; it falls out of the existing IP.</span></li>
+  <li style="--start:12"><b>Nightly generation regression.</b><span>Cron: generate N items per subsection, run verifiers, alert on drift. Model updates silently change output quality; this catches it before customers do.</span></li>
+  <li style="--start:13"><b>Model router for COGS.</b><span>Draft on Haiku, escalate to Sonnet only when verification fails. Estimated 50-70% generation cost cut at equal shipped quality.</span></li>
+  <li style="--start:14"><b>Expand the corpus.</b><span>186 transcribed items is a proof. Ingest every released test and question bank: 1000+ exemplars, tighter calibration, per-item-type coverage.</span></li>
+  <li style="--start:15"><b>Homework assignment loop.</b><span>Tutor assigns a set → student gets a link → auto-graded → tutor notified with results. The core weekly workflow of every tutoring business.</span></li>
+</ol>
+
+<h3>Tier 2: Product depth (16-33)</h3>
+<ol class="big">
+  <li style="--start:16"><b>Per-skill mastery heatmap.</b><span>Track accuracy by skill/difficulty per student; show the weakness map that drives what to practice next.</span></li>
+  <li style="--start:17"><b>Spaced-repetition drill mode.</b><span>Missed skills resurface on a schedule. Turns one-off quizzes into a retention engine.</span></li>
+  <li style="--start:18"><b>Step-by-step walkthroughs on demand.</b><span>Tutor-voice explanation per item, generated once and cached with the item.</span></li>
+  <li style="--start:19"><b>Timed sprint mode with pacing analytics.</b><span>Seconds-per-question vs real SAT pacing, flagged by section. Pacing is half of test prep.</span></li>
+  <li style="--start:20"><b>Embedded Desmos-style calculator.</b><span>Calculator-allowed items get the tool students will actually have in Bluebook.</span></li>
+  <li style="--start:21"><b>Empirical difficulty calibration.</b><span>Feed real student attempt data back into spec p-values. The difficulty rubric stops being asserted and becomes measured.</span></li>
+  <li style="--start:22"><b>Item discrimination stats.</b><span>Flag items that strong students miss and weak students get (bad items) automatically from attempt data.</span></li>
+  <li style="--start:23"><b>PSAT SpecPacks.</b><span>Same engine, same corpus method, new market. Proves the "new style = new JSON" moat claim.</span></li>
+  <li style="--start:24"><b>ACT SpecPacks.</b><span>The bigger adjacent market. Science section = new figure types the SVG system mostly already renders.</span></li>
+  <li style="--start:25"><b>Mobile PWA polish.</b><span>Students practice on phones. Installable, offline-capable quiz mode.</span></li>
+  <li style="--start:26"><b>Bubble-sheet scan grading.</b><span>Print worksheets with answer bubbles; tutor photographs the sheet; vision model grades it into the same analytics.</span></li>
+  <li style="--start:27"><b>Passage-quality judge for R&amp;W.</b><span>The judge checks keys; nothing yet scores passage authenticity (register, length, topic mix) against the corpus. Add a passage-fidelity score.</span></li>
+  <li style="--start:28"><b>Figure options.</b><span>"Which graph shows..." items with SVG figures as the four answer choices. Common real-SAT format the engine can't do yet.</span></li>
+  <li style="--start:29"><b>Item flag-to-spec loop.</b><span>Tutor flags a bad item with a reason; flags cluster by subsection and surface as concrete spec edits. The specs become self-improving.</span></li>
+  <li style="--start:30"><b>Curriculum builder.</b><span>Pre-built 8-week SAT course: sequenced sets from the vetted bank, one click to assign the whole arc.</span></li>
+  <li style="--start:31"><b>Accessibility pass.</b><span>Alt text for every figure (generate from the FigureSpec), keyboard nav, screen-reader-clean quiz mode. Also a school-sales requirement.</span></li>
+  <li style="--start:32"><b>Anti-repeat memory.</b><span>Track shells/numbers a student has seen; never serve a near-duplicate to the same student.</span></li>
+  <li style="--start:33"><b>Parent progress reports.</b><span>Weekly auto-drafted PDF email: score trend, skills mastered, hours practiced. Tutors forward these to justify their invoice.</span></li>
+</ol>
+
+<h3>Tier 3: Scale + GTM (34-50)</h3>
+<ol class="big">
+  <li style="--start:34"><b>Org admin console.</b><span>Seats, student rosters, per-tutor usage, code rotation. Currently all of this is an env var.</span></li>
+  <li style="--start:35"><b>White-label domains.</b><span>Branding exists; extend to custom domain + branded emails so a tutoring company ships this as "their" platform.</span></li>
+  <li style="--start:36"><b>Public API.</b><span>The engine as an API product for test-prep platforms: POST params, get verified items. Second revenue line, zero UI work.</span></li>
+  <li style="--start:37"><b>Free diagnostic as lead magnet.</b><span>Public 20-minute adaptive diagnostic → score report → email capture → tutor-org handoff. Top of funnel for the SaaS.</span></li>
+  <li style="--start:38"><b>Programmatic SEO practice pages.</b><span>One indexable page per skill ("SAT linear inequalities practice questions") served from the vetted bank. Hundreds of pages from existing data.</span></li>
+  <li style="--start:39"><b>Demo mode.</b><span>Three free generations, no login. Right now a prospect cannot even see the product without a seeded code.</span></li>
+  <li style="--start:40"><b>Pricing tiers + annual prepay.</b><span>Per-seat vs metered generation, org tiers, annual discount. Design the packaging before the first sales call, not after.</span></li>
+  <li style="--start:41"><b>Referral credits.</b><span>Tutors know tutors. Both sides get generation credits; the invite lives on the empty-state of the Library.</span></li>
+  <li style="--start:42"><b>Weekly "hardest question" content engine.</b><span>Auto-generate + verify one brutal item weekly, post it with the walkthrough. Compounding content marketing at near-zero effort.</span></li>
+  <li style="--start:43"><b>LMS export.</b><span>Google Classroom share links and Canvas LTI. Meets school-adjacent tutors where they already work.</span></li>
+  <li style="--start:44"><b>Franchise white-label pitch kit.</b><span>Tutoring franchises (Huntington, Sylvan tier) buy per-center licenses. One deck + the white-label build above.</span></li>
+  <li style="--start:45"><b>Cost + margin telemetry.</b><span>Per-org, per-item generation cost vs plan revenue on one internal dashboard. Know the unit economics before scaling spend.</span></li>
+  <li style="--start:46"><b>Sentry + verifier observability.</b><span>Abstain-rate and drop-rate per subsection over time, on a chart. The quality system gets its own instrument panel.</span></li>
+  <li style="--start:47"><b>E2E test suite.</b><span>Playwright over the five core flows (generate, save, worksheet, quiz, analytics) in CI. Ship speed without regression fear.</span></li>
+  <li style="--start:48"><b>Rate limiting + abuse guard.</b><span>Per-code and per-IP caps on <code>/api/generate</code>. One leaked code shouldn't drain the OpenRouter account.</span></li>
+  <li style="--start:49"><b>Ongoing calibration productized.</b><span>Each newly released College Board test runs through the ingestion pipeline on a schedule; specs get a dated fidelity refresh. "Calibrated against the June 2027 SAT" becomes a selling line.</span></li>
+  <li style="--start:50"><b>Legal pass on corpus use.</b><span>Transcribed CB excerpts sit in the repo as calibration references (flagged in FIDELITY_SUMMARY). Resolve before selling hard: keep raw items private, ship only original generated content. Risk removal, not a feature.</span></li>
+</ol>
+
+<div class="verdict">
+  <h2>The blunt read</h2>
+  <p>The question-quality engine is now genuinely strong and defensible: specs + real-corpus exemplars + deterministic verifiers is a real moat. What's missing is everything around it that makes it a business: nobody can sign up, nobody can pay, every question is generated live at 20 seconds a pop, and the data layer is a blob store. Tier 1 items 3 and 4 (vetted bank + billing) convert this from an impressive engine into a sellable product. Start there.</p>
+</div>
+
+</div>
+</body>
+</html>

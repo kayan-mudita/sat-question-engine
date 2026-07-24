@@ -420,6 +420,9 @@ export default function GeneratePage() {
           <div className="flex flex-wrap items-center gap-3 mb-4 sticky top-0 z-10 bg-ink/80 backdrop-blur py-2">
             <h2 className="font-semibold">{meta?.subsection || selMeta?.subsection}</h2>
             {meta && <span className="pill bg-ok/15 text-ok">{meta.passed}/{meta.total} verified</span>}
+            {items.some((it) => it.qa?.from_bank) && (
+              <span className="pill bg-brass/15 text-brass">{items.filter((it) => it.qa?.from_bank).length} instant from bank</span>
+            )}
             {starred.size > 0 && <span className="pill bg-accent/15 text-accent">{starred.size} kept</span>}
             <label className="text-xs text-gray-400 flex items-center gap-1 ml-auto">
               <input type="checkbox" checked={showAnswers} onChange={(e) => setShowAnswers(e.target.checked)} /> answer key

@@ -18,6 +18,58 @@ function formatMonth(ym: string): string {
   return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
+// ─── Item Bank Section ────────────────────────────────────────────────────────
+// Owner view of the vetted item pool: stock per subsection + one-click fill.
+// Each fill click = one small server-side generate+verify batch into the pool.
+
+function BankSection() {
+  const [levels, setLevels] = useState<Record<string, number> | null>(null);
+  const [filling, setFilling] = useState<string | null>(null);
+  const [note, setNote] = useState("");
+
+  const load = () => fetch("/api/bank").then((r) => (r.ok ? r.json() : null)).then((d) => d && setLevels(d.levels)).catch(() => {});
+  useEffect(() => { load(); }, []);
+
+  async function fill(sub: string) {
+    setFilling(sub); setNote("");
+    try {
+      const r = await fetch("/api/bank", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ subsection_id: sub, count: 2 }) });
+      const d = await r.json();
+      setNote(d.ok ? `+${d.deposited} banked for ${sub}` : d.error || "fill failed");
+      load();
+    } catch { setNote("fill failed"); }
+    finally { setFilling(null); }
+  }
+
+  if (!levels) return null;
+  const entries = Object.entries(levels).sort(([a], [b]) => a.localeCompare(b));
+  const total = entries.reduce((s, [, n]) => s + n, 0);
+  return (
+    <div className="card p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-sm font-medium">Vetted item bank</p>
+          <p className="text-xs text-gray-500">{total} pre-verified questions ready to serve instantly. Low stock falls back to live generation.</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-1 text-xs max-h-56 overflow-y-auto pr-1">
+        {entries.map(([sub, n]) => (
+          <div key={sub} className="flex items-center justify-between gap-2 border border-line px-2 py-1">
+            <span className="truncate text-gray-400" title={sub}>{sub}</span>
+            <span className="flex items-center gap-2 shrink-0">
+              <span className={`tabular-nums ${n === 0 ? "text-gray-600" : "text-brass"}`}>{n}</span>
+              <button className="text-gray-500 hover:text-brass disabled:opacity-40" disabled={!!filling} onClick={() => fill(sub)} title="Generate + verify 2 into the bank">
+                {filling === sub ? "…" : "+"}
+              </button>
+            </span>
+          </div>
+        ))}
+      </div>
+      {note && <p className="text-xs text-gray-400">{note}</p>}
+    </div>
+  );
+}
+
 // ─── Branding Section ─────────────────────────────────────────────────────────
 
 function BrandingSection({ role }: { role: "owner" | "member" }) {
@@ -329,6 +381,20 @@ export default function AccountPage() {
           To adjust your limit, contact your administrator with your access code.
         </p>
       </div>
+
+      {/* Billing (Stripe-provisioned orgs; hidden when not applicable) */}
+      {data.role === "owner" && (
+        <form action="/api/stripe/portal" method="post" className="card p-4 flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium">Billing</p>
+            <p className="text-xs text-gray-500">Change plan, payment method, or cancel — in the Stripe portal.</p>
+          </div>
+          <button type="submit" className="btn-ghost">Manage billing</button>
+        </form>
+      )}
+
+      {/* Item bank (owner) */}
+      {data.role === "owner" && <BankSection />}
 
       {/* Branding */}
       <BrandingSection role={data.role} />
