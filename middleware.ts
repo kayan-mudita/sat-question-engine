@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { authSecret, validSession } from "./lib/session-config";
 
-const PUBLIC = ["/login", "/api/auth/login", "/_next", "/favicon", "/api/health", "/signup", "/api/stripe/checkout", "/api/stripe/webhook", "/quiz", "/api/quiz", "/api/attempts"];
+const PUBLIC = ["/students","/parents","/tutors","/join","/api/join","/engine","/plans", "/api/auth/email", "/api/auth/continue", "/api/auth/logout", "/api/stripe/portal", "/art", "/icon.svg", "/login", "/api/auth/login", "/_next", "/favicon", "/api/health", "/signup", "/api/stripe/checkout", "/api/stripe/webhook", "/quiz", "/api/quiz", "/api/attempts"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (PUBLIC.some((p) => (pathname === p || pathname.startsWith(`${p}/`)))) return NextResponse.next();
+  if (pathname === "/" || PUBLIC.some((p) => (pathname === p || pathname.startsWith(`${p}/`)))) return NextResponse.next();
 
   const token = req.cookies.get("sat_session")?.value;
   if (!token) return redirectLogin(req);

@@ -2,7 +2,7 @@
 import type { SpecPack } from "./specpack";
 import { FIGURE_SPEC_PROMPT } from "./figure-spec";
 import type { GenConstraints } from "./constraints";
-import { exemplarBlock } from "./exemplars";
+import { exemplarBlock, readingStats } from "./exemplars";
 import { allocateCounts } from "./generation-plan";
 
 export type { GenConstraints } from "./constraints";
@@ -172,14 +172,17 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
   const mcPct = params.mc_pct ?? mcFromRatio(sp.fidelity.mc_spr_ratio);
   const weights = params.type_weights ?? Object.fromEntries(sp.type_taxonomy.map((t) => [t.tag, t.weight_pct]));
 
+  const lengths=readingStats(sp.meta.id);
   const system = [
     `You are an expert SAT ${sp.meta.test} item writer for the subsection: "${sp.meta.subsection}" (${sp.meta.domain}).`,
     `Generate ORIGINAL, test-faithful items. Never reproduce real published items. Vary shell parameters.`,
+    lengths?"Use a 25–150 word passage. For this skill the local reference median is "+lengths.median+" words across "+lengths.n+" examples (range "+lengths.min+"–"+lengths.max+"). Aim near that skill median. Develop relevant evidence, not filler. Count paired passages together.":"",
+    "Provide a concise answer explanation. For each wrong choice include its error pattern in qa.distractor_archetypes. Score each rubric criterion using the named levels.",
     sp.meta.scope_guard ? `Scope guard: ${sp.meta.scope_guard}` : "",
     ``,
     `# DIFFICULTY MODEL`,
     `Tier bands (College Board p-value): Easy ${sp.difficulty.tier_bands.easy}; Medium ${sp.difficulty.tier_bands.medium}; Hard ${sp.difficulty.tier_bands.hard}.`,
-    `Score each item on these levers (0/1/2), sum, map to tier (Easy<=${sp.difficulty.score_to_tier.easy_max}, Medium<=${sp.difficulty.score_to_tier.medium_max}, else Hard):`,
+    `Use the exact lever names below as keys in qa.lever_scores. Score each item on these levers (0/1/2), sum, map to tier (Easy<=${sp.difficulty.score_to_tier.easy_max}, Medium<=${sp.difficulty.score_to_tier.medium_max}, else Hard):`,
     ...sp.difficulty.levers.map((l) => `- ${l.name}: 0=${l.score_0} | 1=${l.score_1} | 2=${l.score_2}`),
     sp.difficulty.overrides?.length ? `Overrides: ${sp.difficulty.overrides.map((o) => `${o.condition} => ${o.action}`).join("; ")}` : "",
     ``,

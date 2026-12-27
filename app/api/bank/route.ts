@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getSession, canManagePool } from "@/lib/auth";
+import { editorSession, canManagePool } from "@/lib/auth";
 import { listSpecPacks, loadSpecPack } from "@/lib/specpack";
 import { generateItems } from "@/lib/generation";
 import { bankLevels, deposit } from "@/lib/itembank";
@@ -7,13 +7,13 @@ import { metered, requestHash, RequestError } from "@/lib/quota";
 import { randomUUID } from "node:crypto";
 export const maxDuration = 60;
 export async function GET() {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
   try { return Response.json({ levels: await bankLevels(listSpecPacks().map((s) => s.id)), can_fill: canManagePool(session) }); }
   catch { return Response.json({ error: "Item pool unavailable" }, { status: 503 }); }
 }
 export async function POST(req: NextRequest) {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
   if (!canManagePool(session)) return Response.json({ error: "Service administrator access required" }, { status: 403 });
   const body = await req.json().catch(() => null);

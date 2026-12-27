@@ -1,7 +1,9 @@
+import { editorSession } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { listSpecPacks, loadSpecPack } from "@/lib/specpack";
 
 export async function GET(req: NextRequest) {
+  if(!await editorSession())return Response.json({error:"Private engine"},{status:403});
   const id = req.nextUrl.searchParams.get("id");
   if (id) {
     const sp = loadSpecPack(id);

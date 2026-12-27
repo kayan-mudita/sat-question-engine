@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { getOrgConfig, setOrgConfig, type OrgConfig } from "@/lib/orgconfig";
 
 export async function GET(): Promise<NextResponse> {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const config = await getOrgConfig(session.org);
@@ -11,7 +11,7 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function PUT(req: NextRequest): Promise<NextResponse> {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (session.role !== "owner") {
     return NextResponse.json({ error: "Forbidden: only owners may update branding" }, { status: 403 });

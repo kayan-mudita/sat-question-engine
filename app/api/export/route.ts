@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import type { Item } from "@/lib/specpack";
 import { itemsToXlsx, itemsToCsv } from "@/lib/export";
 import { getBank } from "@/lib/store";
@@ -20,7 +20,7 @@ function safeFilename(subsection?: string, ext = "xlsx"): string {
 
 // GET /api/export?id=<bankId>&format=xlsx|csv — export a saved bank by id.
 export async function GET(req: NextRequest) {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const url = new URL(req.url);
   const id = url.searchParams.get("id");
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }

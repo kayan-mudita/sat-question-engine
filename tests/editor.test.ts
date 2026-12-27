@@ -1,0 +1,37 @@
+import {it,expect,vi} from "vitest";
+import {NextRequest} from "next/server";
+import {resetMemory} from "./memory";
+import {editorSession} from "../lib/auth";
+import {saveBank} from "../lib/store";
+import {GET,POST} from "../app/api/editor/route";
+import {readCatalog} from "../lib/catalog";
+import {sampleQuestions} from "../lib/practice-samples";
+vi.mock("../lib/auth",()=>({editorSession:vi.fn()}));
+const url="http://localhost:3150";
+const query=()=>new NextRequest(url+"/api/editor?set=drafts");
+const post=(body:object)=>new NextRequest(url+"/api/editor",{method:"POST",headers:{origin:url},body:JSON.stringify(body)});
+it("requires an editor, checks the saved revision and only publishes the reviewed question without editorial notes",async()=>{
+  resetMemory();
+  vi.stubEnv("CATALOG_SECRET","local-testing-signature-only");
+  const q=sampleQuestions().find(q=>q.subsection_id==="rw-transitions")!;
+  const publish={set:"drafts",id:q.item_id,action:"publish",tier:"Hard",revision:"r1"};
+  vi.mocked(editorSession).mockResolvedValue(null);
+  expect((await GET(query())).status).toEqual(403);
+  expect((await POST(post(publish))).status).toEqual(403);
+  vi.mocked(editorSession).mockResolvedValue({source:"seeded",org:"private",user:"editor",role:"owner",limit:1000});
+  await saveBank({org:"private",id:"drafts",created_at:"r1",created_by:"editor",name:"Drafts",params:{},subsection_id:q.subsection_id!,
+    items:[{...q,qa:{distractor_archetypes:{B:"test"}}},{...q,item_id:"short",passage:"Much too short."}]});
+  const data=await (await GET(query())).json();
+  expect(data.skills["rw-transitions"].reference.median).toBe(53.5);
+  expect(data.questions[1].eligible).toBe(false);
+  expect((await POST(post({...publish,id:"short"}))).status).toBe(400);
+  expect((await POST(post({...publish,revision:"older"}))).status).toBe(409);
+  expect(await readCatalog()).toBeNull();
+  expect(await (await POST(post({...publish,action:"check",answer:q.key}))).json()).toEqual({correct:true});
+  expect((await POST(post(publish))).status).toBe(200);
+  const live=await readCatalog();
+  expect(live?.items).toHaveLength(1);
+  expect(live?.items[0].qa).toBeUndefined();
+  expect(live?.items[0].tier).toBe("Hard");
+  vi.unstubAllEnvs();
+});

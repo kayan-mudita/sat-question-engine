@@ -1,0 +1,108 @@
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { NextRequest, NextResponse } from "next/server";
+import { resetMemory } from "./memory";
+import { POST as login } from "../app/api/auth/email/route";
+import { POST as checkout } from "../app/api/stripe/checkout/route";
+import { POST as webhook } from "../app/api/stripe/webhook/route";
+import { POST as resume } from "../app/api/auth/continue/route";
+import { PUT as setup } from "../app/api/profile/route";
+import { getSession } from "../lib/auth";
+import { signIdentity, profile, sendCode, verifyCode, membership, customer } from "../lib/customer";
+import { stripe } from "../lib/billing";
+import type Stripe from "stripe";
+const jar = vi.hoisted(()=>new Map<string,string>());
+vi.mock("next/headers",()=>({cookies:async()=>({get:(key:string)=>({value:jar.get(key)})})}));
+const origin="https://setwise.test";
+const email="tutor@example.com";
+const payload=(body:unknown,from=origin)=>new NextRequest(origin+"/api/test",{method:"POST",headers:{origin:from,"content-type":"application/json"},body:JSON.stringify(body)});
+function capture(res:Response){
+  for(const cookie of (res as NextResponse).cookies.getAll())jar.set(cookie.name,cookie.value);
+}
+let code="";
+beforeEach(()=>{
+  jar.clear();resetMemory();
+  vi.stubEnv("AUTH_SECRET","test-only-secret-longer-than-32-characters");
+  vi.stubEnv("STRIPE_SECRET_KEY","sk_test_dummy");
+  vi.stubEnv("STRIPE_WEBHOOK_SECRET","test-webhook-secret");
+  vi.stubEnv("RESEND_API_KEY","test");
+  vi.stubEnv("AUTH_FROM_EMAIL","test@example.com");
+  vi.stubGlobal("fetch",vi.fn(async(url:string,opts:RequestInit)=>{
+    expect(url).toBe("https://api.resend.com/emails");
+    code=JSON.parse(String(opts.body)).text.match(/\d{6}/)[0];
+    return Response.json({id:"test"});
+  }));
+});
+afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();vi.useRealTimers();});
+it("does not let a checkout id, a forged email or a verified but unpaid account open a workspace",async()=>{
+  expect((await checkout(payload({plan:"starter",email}))).status).toBe(401);
+  expect((await resume(payload({session_id:"cs_123"}))).status).toBe(401);
+  expect((await login(payload({email},"https://other.test"))).status).toBe(403);
+  const identity=await signIdentity(email);
+  jar.set("sat_identity",identity);
+  jar.set("sat_session",identity);
+  expect(await getSession()).toBeNull();
+  expect((await setup(payload({name:"A",skill:"rw-boundaries",delivery:"quiz"}))).status).toBe(401);
+  expect((await resume(payload({}))).status).toBe(202);
+});
+it("uses single-use email codes even with concurrent requests",async()=>{
+  await sendCode(email);
+  await expect(sendCode(email)).rejects.toThrow();
+  expect((await Promise.all([verifyCode(email,code),verifyCode(email,code)])).sort()).toEqual([false,true]);
+});
+it("limits guesses and expires codes",async()=>{
+  vi.useFakeTimers();
+  await sendCode(email);
+  for(let n=0;n<5;n++)expect(await verifyCode(email,"000000")).toBe(false);
+  expect(await verifyCode(email,code)).toBe(false);
+  vi.advanceTimersByTime(61000);await sendCode(email);
+  vi.advanceTimersByTime(600000);
+  expect(await verifyCode(email,code)).toBe(false);
+});
+it("binds Checkout to verified email, waits for a signed payment, resumes onboarding, and revokes canceled access",async()=>{
+  const sent=await login(payload({email}));
+  expect(await sent.json()).toEqual({sent:true});
+  capture(await login(payload({email,code})));
+  expect(await getSession()).toBeNull();
+  const api=stripe();
+  const session={id:"cs_test",url:"https://checkout.stripe.com/test",status:"open"} as Stripe.Checkout.Session;
+  const create=vi.spyOn(api.checkout.sessions,"create").mockResolvedValue(session as any);
+  vi.spyOn(api.checkout.sessions,"retrieve").mockResolvedValue(session as any);
+  const post=()=>checkout(payload({plan:"pro",email:"other@example.com"}));
+  expect((await post()).status).toBe(200);
+  expect((await post()).status).toBe(200);
+  expect(create).toHaveBeenCalledTimes(1);
+  const args=create.mock.calls[0][0] as Stripe.Checkout.SessionCreateParams;
+  expect(args.customer_email).toBe(email);
+  expect(args.line_items![0].price_data!.unit_amount).toBe(14900);
+  expect((await resume(payload({}))).status).toBe(202);
+  const sub={customer:"cus_test",id:"sub_test",status:"active",items:{data:[{quantity:1,price:{unit_amount:14900,currency:"usd",recurring:{interval:"month",interval_count:1}}}]}};
+  vi.spyOn(api.subscriptions,"retrieve").mockImplementation(async()=>sub as any);
+  const deliver=async(type:string,object:unknown)=>{
+    const body=JSON.stringify({type,data:{object}});
+    const signature=api.webhooks.generateTestHeaderString({payload:body,secret:process.env.STRIPE_WEBHOOK_SECRET!});
+    return webhook(new NextRequest(origin+"/api/stripe/webhook",{method:"POST",headers:{"stripe-signature":signature},body}));
+  };
+  const complete={...args,id:"cs_test",status:"complete",payment_status:"paid",subscription:sub.id};
+  expect((await deliver("checkout.session.completed",{...complete,payment_status:"unpaid"})).status).toBe(200);
+  expect(await membership(email)).toBeNull();
+  expect((await deliver("checkout.session.completed",complete)).status).toBe(200);
+  expect((await deliver("checkout.session.completed",complete)).status).toBe(200);
+  expect((await customer(email))?.order).toBeUndefined();
+  capture(await resume(payload({})));
+  const s=await getSession();
+  expect(s?.limit).toBe(2500);
+  expect((await post()).status).toBe(409);
+  expect(await profile(s!)).toBeNull();
+  const prefs={name:"A",skill:"rw-boundaries",delivery:"print"};
+  expect((await setup(payload(prefs))).status).toBe(200);
+  expect(await profile(s!)).toEqual(prefs);
+  jar.set("sat_identity",await signIdentity("another@example.com"));
+  jar.delete("sat_session");
+  expect((await resume(payload({}))).status).toBe(202);
+  jar.set("sat_identity",await signIdentity(email));
+  capture(await resume(payload({})));
+  sub.status="canceled";
+  await deliver("customer.subscription.deleted",sub);
+  expect(await getSession()).toBeNull();
+  expect((await resume(payload({}))).status).toBe(202);
+});

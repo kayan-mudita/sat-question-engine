@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { loadSpecPack, type Tier } from "@/lib/specpack";
 import { hasKey } from "@/lib/anthropic";
 import { generateItems, parseParams } from "@/lib/generation";
@@ -8,7 +8,7 @@ import { validateItem } from "@/lib/item-validation";
 import { metered, requestHash, RequestError } from "@/lib/quota";
 export const maxDuration = 60;
 export async function POST(req: NextRequest) {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const body = await req.json().catch(() => null);
   const invalid = parseParams(body);

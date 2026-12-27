@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { validId } from "@/lib/item-validation";
 import { getBank } from "@/lib/store";
 
@@ -7,7 +7,7 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const s = await getSession();
+  const s = await editorSession();
   if (!s) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
   const { id } = await params;

@@ -105,3 +105,11 @@ export function exemplarBlock(specId: string): string {
   });
   return lines.join("\n");
 }
+
+export function readingStats(id:string){
+  if(!id.startsWith("rw-"))return;
+  const w=(load(id)?.items??[]).map(i=>i.passage?.trim().split(/\s+/).length||0).filter(Boolean).sort((a,b)=>a-b);
+  if(!w.length)return;
+  const mid=Math.floor(w.length/2);
+  return {n:w.length,min:w[0],max:w[w.length-1],median:(w[mid]+w[Math.floor((w.length-1)/2)])/2};
+}

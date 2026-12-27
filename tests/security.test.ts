@@ -4,7 +4,7 @@ import { compileExpr, compileMulti } from "../lib/mathexpr";
 import { validateItem, validateFigure, invalidateVerification } from "../lib/item-validation";
 import { escapeHtml } from "../lib/html";
 import { authSecret, codeTable } from "../lib/session-config";
-import { refreshSession, mintSession } from "../lib/auth";
+import { refreshSession, mintSession, isEditor } from "../lib/auth";
 import { store } from "../lib/atomic-store";
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 
@@ -55,4 +55,15 @@ describe("session configuration and live entitlement", () => {
 
 it("escapes HTML in typesetting error fallbacks", () => {
   expect(escapeHtml('<img src="x" onerror="alert(1)">')).toBe('&lt;img src=&quot;x&quot; onerror=&quot;alert(1)&quot;&gt;');
+});
+
+it("preserves configured legacy owners without granting customer editorial access",()=>{
+  vi.stubEnv("ENGINE_OWNER","");
+  vi.stubEnv("ACCESS_CODES","example:tenant:editor:owner:100");
+  const owner={org:"tenant",user:"editor",role:"owner" as const,limit:100,source:"seeded" as const};
+  expect(isEditor(owner)).toBe(true);
+  expect(isEditor({...owner,user:"stranger"})).toBe(false);
+  expect(isEditor({...owner,source:"billing"})).toBe(false);
+  vi.stubEnv("ENGINE_OWNER","named");
+  expect(isEditor(owner)).toBe(false);
 });

@@ -1,3 +1,4 @@
+import { learnerFor } from "./roster";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { authSecret, codeTable, validSession, type Session } from "./session-config";
@@ -16,6 +17,7 @@ export async function mintSession(s: Session): Promise<string> {
 }
 
 export async function refreshSession(s: Session): Promise<Session | null> {
+  if(s.source==="sponsored")return await learnerFor(s)?s:null;
   // Resolve current seeded entitlements too, so removing/changing a code takes effect.
   if (s.source !== "billing") {
     const seeded = [...codeTable().values()].find((v) => v.org === s.org && v.user === s.user);
@@ -43,4 +45,16 @@ export async function getSession(): Promise<Session | null> {
 export function canManagePool(session: Session): boolean {
   return session.role === "owner" && (process.env.BANK_ADMIN_USERS ?? "")
     .split(",").map((s) => s.trim()).filter(Boolean).includes(session.user);
+}
+
+// A Stripe owner manages a subscription, never the question engine.
+export function isEditor(session: Session) {
+  if(session.source!=="seeded"||session.role!=="owner")return false;
+  if(process.env.ENGINE_OWNER)return process.env.ENGINE_OWNER===session.user;
+  // Preserve explicitly configured legacy owner accounts during upgrades.
+  return [...codeTable().values()].some(s=>s.role==="owner"&&s.org===session.org&&s.user===session.user);
+}
+export async function editorSession(){
+  const s = await getSession();
+  return s && isEditor(s) ? s : null;
 }

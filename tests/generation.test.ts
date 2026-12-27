@@ -6,7 +6,7 @@ import { generateItems } from "../lib/generation";
 import { loadSpecPack } from "../lib/specpack";
 import { generateJSON } from "../lib/anthropic";
 import { POST } from "../app/api/generate/route";
-vi.mock("../lib/auth", () => ({ getSession: async () => ({ org: "tenant", user: "user", role: "owner", limit: 100 }) }));
+vi.mock("../lib/auth", () => ({ editorSession: async () => ({ org: "tenant", user: "user", role: "owner", limit: 100 }) }));
 vi.mock("../lib/anthropic", async (original) => ({ ...await original<typeof import("../lib/anthropic")>(), hasKey: () => true, GEN_MODEL: "test", JUDGE_MODEL: "test", generateJSON: vi.fn() }));
 beforeEach(() => { resetMemory(); vi.clearAllMocks(); });
 const item = { item_id: "q", type_tag: "solve-basic", tier: "Medium", format: "MC", stem: "What value of $x$ satisfies $x+1=3$?", options: { A: "1", B: "2", C: "3", D: "4" }, key: "B" };

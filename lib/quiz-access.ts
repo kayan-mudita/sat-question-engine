@@ -15,7 +15,7 @@ export async function readQuizToken(token: string): Promise<{ org: string; bank:
   } catch { return null; }
 }
 export function studentBank(bank: Bank) {
-  return { id: bank.id, name: bank.name, subsection_id: bank.subsection_id, items: bank.items.map((item) => ({
+  return { id: bank.id, created_at: bank.created_at, name: bank.name, subsection_id: bank.subsection_id, items: bank.items.map((item) => ({
     item_id: item.item_id, subsection_id: item.subsection_id, type_tag: item.type_tag,
     format: item.format, tier: item.tier, stem: item.stem, options: item.options,
     passage: item.passage, attribution: item.attribution, figure: item.figure, optionFigures: item.optionFigures,

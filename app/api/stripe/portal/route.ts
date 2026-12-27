@@ -1,18 +1,23 @@
-// Stripe billing portal for the signed-in owner of a dynamically provisioned org.
-import { NextRequest } from "next/server";
+import { appOrigin } from "@/lib/customer";
+import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { billingConfigured, getOrg, stripe } from "@/lib/billing";
+import { identity, membership, sameSite } from "@/lib/customer";
 
 export async function POST(req: NextRequest) {
+  if (!sameSite(req)) return new Response("Forbidden", { status: 403 });
   const session = await getSession();
-  if (!session) return Response.json({ error: "unauthorized" }, { status: 401 });
-  if (session.role !== "owner") return Response.json({ error: "owner only" }, { status: 403 });
-  if (!billingConfigured()) return Response.json({ error: "billing not configured" }, { status: 503 });
-  const rec = await getOrg(session.org);
-  if (!rec?.stripe_customer) return Response.json({ error: "no billing on this org" }, { status: 404 });
-  const portal = await stripe().billingPortal.sessions.create({
-    customer: rec.stripe_customer,
-    return_url: `${req.nextUrl.origin}/account`,
-  });
-  return Response.redirect(portal.url, 303);
+  const email = await identity();
+  if (session && session.role !== "owner") return new Response("Owner only", { status: 403 });
+  const back = session ? "/learn?tab=account" : "/plans";
+  try {
+    const rec = session?.source === "billing" ? await getOrg(session.org) : email && await membership(email);
+    if (rec && rec.stripe_customer && billingConfigured()) {
+      const portal = await stripe().billingPortal.sessions.create({
+        customer: rec.stripe_customer, return_url: appOrigin(req) + back,
+      });
+      return NextResponse.redirect(portal.url, 303);
+    }
+  } catch { console.error("Billing portal unavailable"); }
+  return NextResponse.redirect(new URL(back + (session ? "&billing=error" : "?billing=error"), appOrigin(req)), 303);
 }

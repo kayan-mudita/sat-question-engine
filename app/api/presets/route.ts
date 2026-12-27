@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { listPresets, savePreset, deletePreset, type Preset } from "@/lib/orgconfig";
 import { randomUUID } from "crypto";
 
 export async function GET(): Promise<NextResponse> {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const presets = await listPresets(session.org);
@@ -12,7 +12,7 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = (await req.json()) as Partial<Preset>;
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 }
 
 export async function DELETE(req: NextRequest): Promise<NextResponse> {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const id = new URL(req.url).searchParams.get("id");

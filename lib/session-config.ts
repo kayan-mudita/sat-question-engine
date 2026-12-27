@@ -3,7 +3,7 @@ export interface Session {
   user: string;
   role: "owner" | "member";
   limit: number;
-  source?: "seeded" | "billing";
+  source?: "seeded" | "billing" | "sponsored";
 }
 
 export function authSecret(): Uint8Array {
@@ -19,7 +19,7 @@ export function validSession(value: unknown): value is Session {
     && typeof s.user === "string" && s.user.length > 0 && s.user.length <= 320
     && (s.role === "owner" || s.role === "member")
     && Number.isSafeInteger(s.limit) && s.limit > 0
-    && (s.source == null || s.source === "seeded" || s.source === "billing");
+    && (s.source == null || s.source === "seeded" || s.source === "billing" || (s.source==="sponsored"&&s.role==="member"));
 }
 
 export function codeTable(): Map<string, Session> {

@@ -37,7 +37,7 @@ export async function listAttempts(org: string): Promise<Attempt[]> {
   return out.sort((a, b) => b.created_at.localeCompare(a.created_at));
 }
 
-// Normalize an SPR answer for comparison (mirror grid rules loosely).
+// Accept equivalent fractions and the grid-length decimal forms of recurring answers.
 export function answerMatches(format: "MC" | "SPR", key: unknown, accepted: unknown, given: unknown): boolean {
   if (given == null) return false;
   const g0 = String(given);
@@ -50,15 +50,27 @@ export function answerMatches(format: "MC" | "SPR", key: unknown, accepted: unkn
       : [];
   const forms = [String(key), ...acceptedList].map((s) => norm(String(s)));
   const g = norm(g0);
-  if (forms.includes(g)) return true;
-  // numeric equality fallback
+  if (!g) return false;
   const gv = toNum(g);
-  return gv !== null && forms.some((f) => { const fv = toNum(f); return fv !== null && Math.abs(fv - gv) < 1e-9; });
+  if(gv===null||!Number.isFinite(gv))return false;
+  return forms.some(f=>{
+    const fv=toNum(f);
+    if(fv===null||!Number.isFinite(fv))return false;
+    if(Math.abs(fv-gv)<1e-9)return true;
+    // A decimal too long for the grid may be rounded or truncated at
+    // the fourth digit. Do not grant a general tolerance to fractions.
+    if(g.includes("/")||!f.includes("/")||Math.sign(fv)!==Math.sign(gv))return false;
+    const value=Math.abs(fv);
+    const places=4-(value<1?0:Math.floor(Math.log10(value))+1);
+    if(places<=0)return false;
+    const scale=10**places;
+    return [Math.trunc(value*scale),Math.round(value*scale)].some(v=>v/scale===Math.abs(gv));
+  });
 }
 
 function toNum(s: string): number | null {
-  if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  if (/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return parseFloat(s);
   const f = s.match(/^(-?\d+)\/(\d+)$/);
-  if (f) return parseInt(f[1]) / parseInt(f[2]);
+  if (f && Number(f[2])!==0) return Number(f[1]) / Number(f[2]);
   return null;
 }

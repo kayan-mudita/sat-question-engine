@@ -1,3 +1,4 @@
+import { difficulty } from "./difficulty";
 import { randomUUID } from "node:crypto";
 import { assemblePrompt, type GenParams } from "./prompt";
 import { generateJSON, extractJSONArray } from "./anthropic";
@@ -13,7 +14,10 @@ export async function generateItems(sp: SpecPack, params: GenParams, signal?: Ab
   const raw = await generateJSON(system, instruction ? `${user}\n${instruction}` : user, Math.min(16000, Math.max(6000, 1400 * params.count)), undefined, signal);
   const parsed = extractJSONArray(raw).slice(0, params.count);
   const valid = (parsed.filter((item) => validateItem(item).length === 0) as Item[]).map((item) => ({ ...item, item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${randomUUID()}` }));
-  const checked = await verifyBatch(valid.map(randomizeAnswerKey).map(sanitizeItem), sp, { constraints: params.constraints, signal });
+  const checked = await verifyBatch(valid.map(item=>{
+    const rated=difficulty(sp,item.qa?.lever_scores);
+    return rated ? {...item,tier:rated.tier,qa:{...item.qa,rubric_score:rated.total}} : item;
+  }).map(randomizeAnswerKey).map(sanitizeItem), sp, { constraints: params.constraints, signal });
   return checked.filter((item) => item.qa?.verification !== "failed" && matchesStructural(item, params.constraints))
     .map((item) => ({ ...item, item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${randomUUID()}`, subsection_id: sp.meta.id }));
 }

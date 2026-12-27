@@ -3,19 +3,8 @@ import { randomBytes, createHash } from "node:crypto";
 import { createJSON, store, updateJSON } from "./atomic-store";
 import type { Session } from "./session-config";
 
-export interface Plan {
-  id: "starter" | "pro" | "studio";
-  name: string;
-  priceUsd: number;
-  monthlyItems: number;
-  blurb: string;
-}
-export const PLANS: Plan[] = [
-  { id: "starter", name: "Starter", priceUsd: 49, monthlyItems: 500, blurb: "Solo tutor. 500 questions a month." },
-  { id: "pro", name: "Pro", priceUsd: 149, monthlyItems: 2500, blurb: "Busy practice. 2,500 questions, quizzes, analytics." },
-  { id: "studio", name: "Studio", priceUsd: 399, monthlyItems: 10000, blurb: "Tutoring company. 10,000 questions, full branding." },
-];
-export function getPlan(id: string): Plan | null { return PLANS.find((p) => p.id === id) ?? null; }
+import { PLANS, getPlan, type Plan } from "./plans";
+export { PLANS, getPlan, type Plan };
 export function billingConfigured(): boolean { return !!process.env.STRIPE_SECRET_KEY && !!process.env.STRIPE_WEBHOOK_SECRET; }
 let client: Stripe | undefined;
 export function stripe(): Stripe {
@@ -26,6 +15,7 @@ export function stripe(): Stripe {
 export interface OrgRecord {
   org: string; name: string; email: string; plan: Plan["id"]; access_code: string;
   stripe_customer?: string; stripe_subscription?: string;
+  subscription_status?: string;
   active: boolean; created_at: string;
 }
 type ProvisionOptions = { checkoutId: string; name: string; email: string; plan: Plan["id"]; customer?: string; subscription?: string };
@@ -74,8 +64,8 @@ export async function syncSubscription(subscription: Stripe.Subscription): Promi
   const org = await getOrgByCustomer(customer);
   if (!org || org.stripe_subscription !== subscription.id) return;
   const plan = subscriptionPlan(subscription);
-  await updateJSON<OrgRecord>("orgs", `org/${org.org}`, () => org, (current) => ({
-    ...current, plan: plan?.id ?? current.plan,
+  await updateJSON<OrgRecord>("orgs", `org/${org.org}`, () => org, (current) => current.stripe_subscription !== subscription.id ? current : ({
+    ...current, subscription_status: subscription.status, plan: plan?.id ?? current.plan,
     active: !!plan && ["active", "trialing"].includes(subscription.status),
   }));
 }

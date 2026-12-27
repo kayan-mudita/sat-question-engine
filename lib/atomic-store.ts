@@ -18,8 +18,16 @@ export async function updateJSON<T>(
 ): Promise<T> {
   const db = store(name);
   for (let attempt = 0; attempt < 12; attempt++) {
-    const previous = await db.getWithMetadata(key, { type: "json" });
-    if (previous && !previous.etag) throw new Error("Storage response missing ETag");
+    let previous = await db.getWithMetadata(key, { type: "json" });
+    if (previous && !previous.etag) {
+      // The local Blobs server supplies ETags on list and PUT, but omits them on GET.
+      // Read again AFTER obtaining the tag so a concurrent write causes a failed CAS.
+      const tag = (await db.list({ prefix: key })).blobs.find(b => b.key === key)?.etag;
+      if (!tag) throw new Error("Storage response missing ETag");
+      previous = await db.getWithMetadata(key, { type: "json" });
+      if (!previous) continue;
+      previous = { ...previous, etag: tag };
+    }
     const next = change(previous ? previous.data as T : initial());
     const result = await db.setJSON(key, next, previous
       ? { onlyIfMatch: previous.etag! }

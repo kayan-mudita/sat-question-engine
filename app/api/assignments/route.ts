@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { getBank } from "@/lib/store";
 import { quizToken } from "@/lib/quiz-access";
 import { validId } from "@/lib/item-validation";
 export async function POST(req: NextRequest) {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const body = await req.json().catch(() => null);
   if (!validId(body?.bank_id)) return Response.json({ error: "Invalid bank" }, { status: 400 });

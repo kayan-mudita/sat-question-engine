@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { editorSession } from "@/lib/auth";
 import { listAttempts } from "@/lib/attempts";
 import type { Attempt, PerItem } from "@/lib/attempts";
 
@@ -37,7 +37,7 @@ interface RecentAttempt {
 }
 
 export async function GET() {
-  const session = await getSession();
+  const session = await editorSession();
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
