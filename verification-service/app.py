@@ -9,6 +9,7 @@ All checks are faithful to §11 verification_rules in alg-linear-eq-one-var.json
 from __future__ import annotations
 
 import re
+import ast
 import sys
 from fractions import Fraction
 from typing import Any, Optional
@@ -170,6 +171,38 @@ def _check_symbolic(item: Item, notes: list[str]) -> Optional[bool]:
         return None
 
 
+def _safe_math(text: str, symbols: dict):
+    """Parse a bounded arithmetic AST without SymPy's eval-based parse_expr."""
+    if len(text) > 2048:
+        raise ValueError("expression too long")
+    clean = text.replace("^", "**")
+    clean = re.sub(r"(\d)\s*([a-zA-Z(])", r"\1*\2", clean)
+    clean = re.sub(r"([a-zA-Z)])\s*\(", r"\1*(", clean)
+    clean = re.sub(r"\)\s*([a-zA-Z0-9])", r")*\1", clean)
+    tree = ast.parse(clean, mode="eval")
+    if sum(1 for _ in ast.walk(tree)) > 256:
+        raise ValueError("expression too complex")
+    def visit(node, depth=0):
+        if depth > 32:
+            raise ValueError("expression too deep")
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float) and abs(node.value) <= 1e9:
+            return node.value
+        if isinstance(node, ast.Name) and node.id in symbols:
+            return symbols[node.id]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            value = visit(node.operand, depth + 1)
+            return -value if isinstance(node.op, ast.USub) else value
+        if isinstance(node, ast.BinOp):
+            left, right = visit(node.left, depth + 1), visit(node.right, depth + 1)
+            if isinstance(node.op, ast.Add): return left + right
+            if isinstance(node.op, ast.Sub): return left - right
+            if isinstance(node.op, ast.Mult): return left * right
+            if isinstance(node.op, ast.Div): return left / right
+            if isinstance(node.op, ast.Pow) and type(right) in (int, float) and abs(right) <= 10: return left ** right
+        raise ValueError("unsupported expression")
+    return visit(tree.body)
+
+
 def _try_symbolic_solve(item: Item) -> Optional[tuple[Any, Any]]:
     """
     Attempt to extract + solve a linear/quadratic equation from the stem.
@@ -208,13 +241,6 @@ def _try_symbolic_solve(item: Item) -> Optional[tuple[Any, Any]]:
 
     # Try to solve with sympy
     try:
-        from sympy.parsing.sympy_parser import (
-            parse_expr,
-            standard_transformations,
-            implicit_multiplication_application,
-        )
-        transformations = standard_transformations + (implicit_multiplication_application,)
-
         x = sp.Symbol("x")
         # Support common variable names in stems
         for var_name in ("x", "n", "t", "p", "w", "k", "a", "b", "s", "r"):
@@ -222,8 +248,8 @@ def _try_symbolic_solve(item: Item) -> Optional[tuple[Any, Any]]:
             try:
                 lhs_str, rhs_str = eq_str.split("=", 1)
                 local_dict = {var_name: sym_var}
-                lhs = parse_expr(lhs_str, local_dict=local_dict, transformations=transformations)
-                rhs = parse_expr(rhs_str, local_dict=local_dict, transformations=transformations)
+                lhs = _safe_math(lhs_str, local_dict)
+                rhs = _safe_math(rhs_str, local_dict)
                 eq = sp.Eq(lhs, rhs)
 
                 # Check if equation actually contains a variable
@@ -405,12 +431,6 @@ def _extract_asked_expression_value(stem: str, x_sol, sym_var) -> Optional[float
     """
     try:
         import sympy as sp
-        from sympy.parsing.sympy_parser import (
-            parse_expr,
-            standard_transformations,
-            implicit_multiplication_application,
-        )
-        transformations = standard_transformations + (implicit_multiplication_application,)
         var_name = str(sym_var)
 
         # Patterns: "what is the value of (expr)?" or "find (expr)"
@@ -431,7 +451,7 @@ def _extract_asked_expression_value(stem: str, x_sol, sym_var) -> Optional[float
                 if re.search(r'[a-zA-Z]{3,}', expr_str):
                     continue
                 local_dict = {var_name: sym_var}
-                expr = parse_expr(expr_str, local_dict=local_dict, transformations=transformations)
+                expr = _safe_math(expr_str, local_dict)
                 val = float(expr.subs(sym_var, x_sol))
                 return val
         return None
@@ -666,6 +686,8 @@ def _run_self_test():
 
 if __name__ == "__main__":
     results = _run_self_test()
+    if "--self-test" in sys.argv:
+        sys.exit(0 if {r["item_id"] for r in results if not r["pass"]} == {"TEST-003"} else 1)
     print("\nStarting FastAPI server on http://localhost:8000 ...")
     print("Press Ctrl+C to stop.\n")
     import uvicorn

@@ -1,28 +1,22 @@
-// Post-checkout landing: verifies the session with Stripe server-side and shows the org's
-// access code. Provisioning is idempotent with the webhook (first caller wins).
-import { billingConfigured, provisionOrg, stripe } from "@/lib/billing";
+// Post-checkout landing: verifies the session with Stripe server-side and reads the provisioned org's
+// access code. Only the signed webhook provisions accounts; GET has no writes.
+import { billingConfigured, getOrgByCheckout, stripe } from "@/lib/billing";
 
 export const metadata = { title: "Welcome — SAT Question Engine" };
 export const dynamic = "force-dynamic";
 
-export default async function SuccessPage({ searchParams }: { searchParams?: { session_id?: string } }) {
-  const sid = searchParams?.session_id;
+export default async function SuccessPage({ searchParams }: { searchParams?: Promise<{ session_id?: string }> }) {
+  const sid = (await searchParams)?.session_id;
   if (!billingConfigured() || !sid) {
-    return <Err msg="Missing checkout session. If you just paid, check your email or contact support." />;
+    return <Err msg="Missing checkout session. If you just paid, contact support with your receipt." />;
   }
   let code: string | null = null;
   let orgName = "";
   try {
     const s = await stripe().checkout.sessions.retrieve(sid);
-    if (s.payment_status === "paid" || s.status === "complete") {
-      const rec = await provisionOrg({
-        checkoutId: s.id,
-        name: s.metadata?.org_name || "New Org",
-        email: s.metadata?.email || s.customer_details?.email || "",
-        plan: (s.metadata?.plan as "starter" | "pro" | "studio") || "starter",
-        customer: typeof s.customer === "string" ? s.customer : s.customer?.id,
-        subscription: typeof s.subscription === "string" ? s.subscription : s.subscription?.id,
-      });
+    if (s.mode === "subscription" && s.payment_status === "paid" && s.status === "complete") {
+      const rec = await getOrgByCheckout(s.id);
+      if (!rec) return <Err msg="Payment received. Your account is being prepared; refresh this page in a moment." />;
       code = rec.access_code;
       orgName = rec.name;
     }

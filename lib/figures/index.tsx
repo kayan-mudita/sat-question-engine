@@ -18,6 +18,8 @@ import type {
   PointRef,
 } from "../figure-spec";
 import katex from "katex";
+import { escapeHtml } from "../html";
+import { validateFigure } from "../item-validation";
 import { compileExpr as compileMathExpr, findIntersections } from "../mathexpr";
 
 // ---------------------------------------------------------------------------
@@ -39,7 +41,7 @@ function InlineMath({ text }: { text: string }): JSX.Element {
     if (/^-?\d[\d.,]*$/.test(inner)) {
       parts.push(inner);
     } else {
-      let html = inner;
+      let html = escapeHtml(inner);
       try { html = katex.renderToString(inner, { throwOnError: false, output: "html" }); } catch { /* fall back to raw */ }
       parts.push(<span key={key++} dangerouslySetInnerHTML={{ __html: html }} />);
     }
@@ -1611,7 +1613,16 @@ function NumberLineRenderer({ spec }: { spec: NumberLine }) {
 // Main Figure component
 // ---------------------------------------------------------------------------
 
+class FigureErrorBoundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <FigureUnavailable /> : this.props.children; }
+}
 export function Figure({ spec }: { spec: FigureSpec }) {
+  if (validateFigure(spec).length) return <FigureUnavailable reason="invalid figure data" />;
+  return <FigureErrorBoundary><FigureBody spec={spec} /></FigureErrorBoundary>;
+}
+function FigureBody({ spec }: { spec: FigureSpec }) {
   try {
     switch (spec.kind) {
       case "function_graph":

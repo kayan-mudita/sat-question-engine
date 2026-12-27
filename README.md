@@ -1,37 +1,53 @@
 # SAT Question Engine
 
-Generate original, test-faithful SAT questions in any subsection style. Built for tutoring — pick a subsection + parameters, generate verified items, export to xlsx/print.
+A tutoring authoring application with 29 Math and Reading & Writing SpecPacks. It generates original questions, renders math/figures, saves org-scoped sets, exports worksheets/data, and supports quizzes with answer analytics.
 
-**Live:** https://sat-question-engine1.netlify.app · access code seeded via `ACCESS_CODES` env.
+## Run and verify
 
-## How it works
-The IP is the **SpecPack** — one canonical JSON per SAT subsection (`specs/*.json`) encoding the difficulty rubric (p-value-anchored levers), item-type taxonomy + faithful frequency weights, distractor archetypes, parameterized shells (key-first), fidelity constraints, CB phrasing library, and code-verification rules. The engine is **spec-agnostic**: add a new style = drop in a new SpecPack, zero code change.
+Node 22.12+ and npm are required. Install with `npm ci`.
 
-Flow: SpecPack + params → `lib/prompt.ts` assembles the prompt → OpenRouter (Claude Sonnet 4.6) generates → `lib/verify.ts` runs structural checks (and the Python sympy service if `VERIFY_SERVICE_URL` is set) → items render, save to Library, export.
+- `npm run dev`: local Next.js app. Use `netlify dev` for Netlify Blobs integration.
+- `npm test`: validate all SpecPacks and run regression tests against production modules and UI flows.
+- `npm run typecheck`: TypeScript check.
+- `npm run build` / `npm start`: production build / local production server.
+- `npm run coverage`: content inventory, not test coverage.
 
-## Coverage
-19 Math SpecPacks: Algebra (5), Advanced Math (3), Geometry & Trigonometry (4), Problem-Solving & Data Analysis (7). Reading & Writing = next wave.
+CI runs JavaScript and Python regression tests, type checking, a blocking production build, and HTTP smoke checks against that build. Tests use an in-memory conditional-write store and mock only external providers; they do not read production credentials or write production data.
 
-## Stack
-Next.js 14 (App Router, TS, Tailwind) on Netlify · Netlify Blobs (banks/runs/usage) · jose JWT auth (access codes, multi-tenant by org) · OpenRouter generation · Python FastAPI + sympy verifier (`verification-service/`, deploy separately).
+## Configuration
 
-## Env vars (Netlify)
-- `OPENROUTER_API_KEY` — generation (required)
-- `AUTH_SECRET` — JWT signing (required)
-- `ACCESS_CODES` — `code:org:user:role:monthlyLimit,...` (required; gates access + sets per-org limits)
-- `SAT_GEN_MODEL` — default `anthropic/claude-sonnet-4.6`
-- `VERIFY_SERVICE_URL` — optional; faithful sympy re-solve. Without it, JS structural verification runs.
+Set these explicitly in the deployment environment; there are no fallback login codes or signing secrets:
 
-## Dev
-```
-npm install
-npm run validate-specs   # validate all SpecPacks
-npm run smoke            # structural smoke over all specs
-npm run coverage         # coverage report
-npm run build
-```
+- `AUTH_SECRET`: random signing secret, at least 32 characters.
+- `ACCESS_CODES`: optional seeded accounts, `code:org:user:owner|member:monthlyLimit`, comma-separated.
+- `OPENROUTER_API_KEY`: required for generation.
+- `SAT_GEN_MODEL`, `SAT_GEN_TIMEOUT_MS`: optional generation model and timeout.
+- `SAT_CHUNK_CAP`: optional per-request cap (1 by default, maximum 3).
+- `SAT_RW_JUDGE`, `SAT_RW_JUDGE_MODEL`, `SAT_RW_JUDGE_CONF`: optional R&W judge controls. Grammar judging requires an explicit judge model.
+- `VERIFY_SERVICE_URL`: optional Python verifier URL.
+- `STRIPE_SECRET_KEY` **and** `STRIPE_WEBHOOK_SECRET`: both required to enable self-serve billing. Webhooks always require signatures.
+- `BANK_ADMIN_USERS`: optional comma-separated user identities permitted to fill the shared item pool. Customer owner status alone does not grant this permission.
 
-## Notes
-- Generation is keepalive-streamed and the client requests in chunks of 5 to stay under the serverless idle timeout.
-- The Python verifier deploys to Railway/Render — see `verification-service/README.md`. Then set `VERIFY_SERVICE_URL`.
-- Adding a subsection: author `specs/<id>.json` to the schema (`schema/specpack.schema.json`) using `docs/SPEC_AUTHORING_GUIDE.md`; it appears in the UI automatically.
+The Python service uses `verification-service/requirements.txt` and runs with `uvicorn app:app --host 0.0.0.0 --port $PORT`.
+
+## Data and verification contracts
+
+Generation goes through `lib/generation.ts`: bounded input validation, safe arithmetic expression parsing, prompt generation, sanitization, and one shared rejection policy. Failed items are dropped; unconfirmed questions remain usable but explicitly require review.
+
+QA distinguishes `confirmed`, `failed`, `unchecked`, and `unavailable`. A successful structural check alone is **not** answer confirmation. Numerical checks abstain when they cannot prove a result. The item pool accepts only confirmed questions from the current verifier version. Editing/importing clears previous QA claims; saving reruns local checks without a paid model call.
+
+The browser allocates difficulty/format targets for the entire batch before issuing single-item requests. Count progress reflects returned items. Stop aborts the current request and prevents subsequent chunks.
+
+Blobs store banks, attempts, org configuration, billing records, pool items, generation results, and monthly quota records. Quotas are reserved with conditional writes before provider work. Reusing a request identifier replays a durable result without charging/generating again. An interrupted worker with an unknown outcome keeps its reservation; operators should inspect pending reservations rather than blindly release them. Completed result writes repair quota settlement on retry.
+
+Pool withdrawals atomically claim IDs before returning questions. Provisioning uses a create-only checkout checkpoint and deterministic org ID; a webhook retry repairs missing mappings. Existing subscriptions are rechecked locally on every protected request. Webhooks retrieve current Stripe subscription state before applying updates.
+
+## Delivery
+
+- Worksheet / Teacher PDF: rendered diagrams and math via browser print.
+- XLSX / CSV: complete passages, attribution, and serialized figure data. These are data exports, not rendered-diagram documents. Teacher export is the default; `edition=student` excludes answers and QA.
+- Library → Share quiz: a seven-day, bank-revision-scoped quiz link. It cannot authorize other app routes. The quiz API withholds answers until submission.
+
+## Release notes
+
+See `docs/REMEDIATION.md` for compatibility notes and deployment checks. Historical handoff/QA documents describe earlier versions and are not current acceptance evidence.

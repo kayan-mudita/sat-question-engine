@@ -99,7 +99,7 @@ export function verifyLinearAnswer(item: Item): string | null {
       let best = 0, bestD = Infinity;
       vals.forEach((v, i) => { const d = Math.abs((v as number) - target); if (d < bestD) { bestD = d; best = i; } });
       const keyIdx = ["A", "B", "C", "D"].indexOf(item.key);
-      return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${target} (= ${slope}·${x}${intercept ? `+${intercept}` : ""})`;
+      return keyIdx === best && (nearlyEqual(vals[best] as number, target) || /closest|approximately|estimate|about/i.test(stem)) ? "" : `keyed ${vals[keyIdx]} is not ${target} (= ${slope}·${x}${intercept ? `+${intercept}` : ""})`;
     }
     return nearlyEqual(kv, target) ? "" : `keyed ${kv} ≠ ${target}`;
   }

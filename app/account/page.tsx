@@ -24,10 +24,11 @@ function formatMonth(ym: string): string {
 
 function BankSection() {
   const [levels, setLevels] = useState<Record<string, number> | null>(null);
+  const [canFill, setCanFill] = useState(false);
   const [filling, setFilling] = useState<string | null>(null);
   const [note, setNote] = useState("");
 
-  const load = () => fetch("/api/bank").then((r) => (r.ok ? r.json() : null)).then((d) => d && setLevels(d.levels)).catch(() => {});
+  const load = () => fetch("/api/bank").then((r) => (r.ok ? r.json() : null)).then((d) => d && (setLevels(d.levels), setCanFill(d.can_fill === true))).catch(() => {});
   useEffect(() => { load(); }, []);
 
   async function fill(sub: string) {
@@ -58,7 +59,7 @@ function BankSection() {
             <span className="truncate text-gray-400" title={sub}>{sub}</span>
             <span className="flex items-center gap-2 shrink-0">
               <span className={`tabular-nums ${n === 0 ? "text-gray-600" : "text-brass"}`}>{n}</span>
-              <button className="text-gray-500 hover:text-brass disabled:opacity-40" disabled={!!filling} onClick={() => fill(sub)} title="Generate + verify 2 into the bank">
+              <button className="text-gray-500 hover:text-brass disabled:opacity-40" disabled={!!filling || !canFill} onClick={() => fill(sub)} title="Generate + verify 2 into the bank">
                 {filling === sub ? "…" : "+"}
               </button>
             </span>
@@ -108,7 +109,7 @@ function BrandingSection({ role }: { role: "owner" | "member" }) {
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch {
-      // keep saving=false, show nothing — could add toast later
+      setLoadError("Branding could not be saved. Please retry.");
     } finally {
       setSaving(false);
     }

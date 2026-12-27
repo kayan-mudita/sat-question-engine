@@ -2,7 +2,7 @@ import { PLANS, billingConfigured } from "@/lib/billing";
 
 export const metadata = { title: "Sign up — SAT Question Engine" };
 
-export default function SignupPage({ searchParams }: { searchParams?: { cancelled?: string } }) {
+export default async function SignupPage({ searchParams }: { searchParams?: Promise<{ cancelled?: string }> }) {
   const configured = billingConfigured();
   return (
     <div className="mx-auto max-w-4xl">
@@ -14,7 +14,7 @@ export default function SignupPage({ searchParams }: { searchParams?: { cancelle
         </p>
       </div>
 
-      {searchParams?.cancelled && (
+      {(await searchParams)?.cancelled && (
         <p className="mb-6 border-l-4 border-accent bg-tone px-4 py-3 text-sm">Checkout cancelled. Pick a plan whenever you're ready.</p>
       )}
       {!configured && (

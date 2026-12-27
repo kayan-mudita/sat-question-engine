@@ -1,3 +1,5 @@
+# Historical context — see README.md for current behavior
+
 # SAT Question Engine — Cold-Start Context
 
 Pick-up doc for someone with zero prior context. Last updated 2026-06-21.
@@ -6,7 +8,7 @@ Pick-up doc for someone with zero prior context. Last updated 2026-06-21.
 A SaaS that generates original, test-faithful **SAT questions** in any subsection style. A tutor picks a subsection + parameters, generates verified items (with rendered math + figures), edits/keeps them, saves to a Library, exports to printable worksheets, and can assign them as auto-graded student quizzes with analytics. Built to sell to tutoring customers.
 
 **Live:** https://sat-question-engine1.netlify.app
-**Access code:** `kayan-admin` (seeded via `ACCESS_CODES` env; format `code:org:user:role:monthlyLimit`).
+**Access code:** `<configured-access-code>` (seeded via `ACCESS_CODES` env; format `code:org:user:role:monthlyLimit`).
 **Netlify site:** `sat-question-engine1` (GitHub-connected, auto-deploys from `main`; fill in site id/team). An older manual-deploy site `sat-question-engine` (id `60c83df5-2dcb-49ca-b1c0-3b52564caf2f`) also exists.
 
 ## The core idea (the moat)
@@ -40,7 +42,7 @@ npm install
 # .env.local:
 #   OPENROUTER_API_KEY=sk-or-...
 #   AUTH_SECRET=<random 32+ hex>
-#   ACCESS_CODES=kayan-admin:mudita:kayan:owner:100000
+#   ACCESS_CODES=<configured-access-code>:mudita:kayan:owner:100000
 #   SAT_GEN_MODEL=anthropic/claude-sonnet-4.6
 npm run dev          # http://localhost:3000
 npm run validate-specs   # validate all SpecPacks

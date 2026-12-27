@@ -65,8 +65,8 @@ function verifyMoeRange(item: Item, stem: string): string | null {
     const [lo, hi] = kn[0] <= kn[1] ? [kn[0], kn[1]] : [kn[1], kn[0]];
     if (hi <= 0) return null;
     const ratio = lo / hi;
-    const ok = Math.abs(ratio - targetRatio) <= 0.01;
-    return ok ? "" : `keyed range ${lo}-${hi} is not the ${P}%±${Q}% interval (bounds should be in ratio ${(P - Q)}:${(P + Q)}, i.e. include estimate±MOE, not estimate alone)`;
+    const ok = nearlyEqual(ratio, targetRatio);
+    return ok ? null : `keyed range ${lo}-${hi} is not the ${P}%±${Q}% interval (bounds should be in ratio ${(P - Q)}:${(P + Q)}, i.e. include estimate±MOE, not estimate alone)`;
   }
   // One-sided keyed option (r < X or r > X): wrong for a two-sided plausible-range item IF a
   // correctly-shaped two-sided option exists among the choices. Otherwise abstain.
@@ -181,7 +181,7 @@ function verifyPercentage(item: Item, stemRaw: string): string | null {
 
   if (item.format === "SPR") {
     const kv = Number(String(item.key).replace(/[$,]/g, "").trim());
-    return Number.isFinite(kv) ? (nearlyEqual(kv, target, Math.max(0.02, target * 0.005)) ? "" : `keyed ${kv} ≠ ${round3(target)}`) : null;
+    return Number.isFinite(kv) ? (nearlyEqual(kv, target) ? "" : `keyed ${kv} ≠ ${round3(target)}`) : null;
   }
   const os = (["A", "B", "C", "D"] as const).filter((L) => item.options?.[L] != null);
   if (os.length !== 4) return null;
@@ -191,7 +191,7 @@ function verifyPercentage(item: Item, stemRaw: string): string | null {
   vals.forEach((v, i) => { const d = Math.abs((v as number) - target); if (d < bestD) { bestD = d; best = i; } });
   const keyIdx = os.indexOf(item.key as "A");
   if (keyIdx < 0) return null;
-  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${round3(target)} (= ${P}% ${inc ? "increase of" : dec ? "decrease of" : "of"} ${N}); closest option is ${os[best]}`;
+  return keyIdx === best && (nearlyEqual(vals[best] as number, target) || /closest|approximately|estimate|about/i.test(stem)) ? "" : `keyed ${vals[keyIdx]} is not ${round3(target)} (= ${P}% ${inc ? "increase of" : dec ? "decrease of" : "of"} ${N}); closest option is ${os[best]}`;
 }
 
 function round3(n: number): number { return Math.round(n * 1000) / 1000; }
@@ -234,7 +234,7 @@ function verifyProbability(item: Item, stemRaw: string): string | null {
   vals.forEach((x, i) => { const d = Math.abs((x as number) - target); if (d < bestD) { bestD = d; best = i; } });
   const keyIdx = os.indexOf(item.key as "A");
   if (keyIdx < 0) return null;
-  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${round3(target)} (= ${K}/${N}); closest option is ${os[best]}`;
+  return keyIdx === best && (nearlyEqual(vals[best] as number, target) || /closest|approximately|estimate|about/i.test(stem)) ? "" : `keyed ${vals[keyIdx]} is not ${round3(target)} (= ${K}/${N}); closest option is ${os[best]}`;
 }
 
 export function verifyStatAnswer(item: Item): string | null {

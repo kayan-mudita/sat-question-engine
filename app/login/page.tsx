@@ -1,4 +1,5 @@
-export default function Login({ searchParams }: { searchParams: { e?: string } }) {
+export default async function Login({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
+  const params = await searchParams;
   return (
     <div className="mx-auto max-w-sm mt-24">
       {/* Exam-cover box: double rule, serif title. */}
@@ -8,7 +9,7 @@ export default function Login({ searchParams }: { searchParams: { e?: string } }
           <p className="text-sm text-gray-400 mt-1 mb-5">Enter your access code to open the engine.</p>
           <form action="/api/auth/login" method="post" className="space-y-3">
             <input name="code" className="input" placeholder="access code" autoFocus />
-            {searchParams.e && <p className="text-bad text-xs">That code didn't work. Check it and try again.</p>}
+            {params.e && <p className="text-bad text-xs">That code didn't work. Check it and try again.</p>}
             <button className="btn-primary w-full" type="submit">Continue</button>
           </form>
           <p className="mt-5 border-t border-line pt-4 text-xs text-gray-500">

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { QuestionCard, type CardActions } from "@/components/QuestionCard";
 import { SubsectionPicker } from "@/components/SubsectionPicker";
 import { QuestionSkeleton } from "@/components/Skeleton";
@@ -7,6 +7,8 @@ import { toast } from "@/components/Toast";
 import type { Item, Tier, Format } from "@/lib/specpack";
 import { figureCapable } from "@/lib/figure-capable";
 import { hasHardConstraint, type GenConstraints } from "@/lib/constraints";
+import { generationPlan, type GenerationSlot } from "@/lib/generation-plan";
+import { invalidateVerification } from "@/lib/item-validation";
 import { MultiSelect } from "@/components/MultiSelect";
 import { supportsSourcePassages } from "@/lib/rw-source";
 
@@ -51,7 +53,8 @@ export default function GeneratePage() {
   const [starred, setStarred] = useState<Set<string>>(new Set());
   const [busyIds, setBusyIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
-  const [cancel, setCancel] = useState(false);
+  const controllerRef = useRef<AbortController | null>(null);
+  useEffect(() => () => controllerRef.current?.abort(), []);
   const [err, setErr] = useState("");
   const [progress, setProgress] = useState("");
   const [meta, setMeta] = useState<{ passed: number; total: number; subsection: string } | null>(null);
@@ -129,13 +132,16 @@ export default function GeneratePage() {
     want: number,
     avoidTopics: string[],
     diversitySeed: number,
+    slot: GenerationSlot,
+    requestId: string,
+    signal: AbortSignal,
   ): Promise<{ items: Item[]; subsection: string; error?: string; shortfall?: boolean; retryable?: boolean }> {
     const r = await fetch("/api/generate", {
-      method: "POST", headers: { "content-type": "application/json" },
+      method: "POST", headers: { "content-type": "application/json", "idempotency-key": requestId }, signal,
       body: JSON.stringify({
         subsection_id: sel, count: want, mc_pct: mc, difficulty_mix: { easy, medium, hard },
         avoid_topics: avoidTopics, diversity_seed: diversitySeed,
-        constraints, source,
+        constraints: { ...constraints, tiers: [slot.tier], formats: [slot.format] }, source,
       }),
     });
     const text = await r.text();
@@ -154,7 +160,10 @@ export default function GeneratePage() {
   }
 
   async function generate() {
-    setLoading(true); setErr(""); setItems([]); setMeta(null); setProgress(""); setCancel(false); setStarred(new Set());
+    setLoading(true); setErr(""); setItems([]); setMeta(null); setProgress("");
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    const plan = generationPlan(count, { easy, medium, hard }, mc, selMeta?.test === "Reading and Writing", constraints); setStarred(new Set());
     // One item per request keeps each serverless call well under the platform's ~26s
     // execution limit (2-item hard-math chunks were still ~24-28s and getting killed).
     const CHUNK = 1;
@@ -173,18 +182,20 @@ export default function GeneratePage() {
       let guard = 0;
       const maxRequests = count * 4 + 6;
       while (remaining > 0 && guard < maxRequests) {
-        if (cancel) break;
+        if (controller.signal.aborted) break;
         guard += 1;
         const want = Math.min(CHUNK, remaining);
         setProgress(`Generating ${all.length + 1}–${Math.min(count, all.length + want)} of ${count}…`);
         // Vary the seed per chunk so different chunks foreground different topic domains.
-        let res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101);
+        const requestId = crypto.randomUUID();
+        const slot = plan[all.length];
+        let res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101, slot, requestId, controller.signal);
         // One automatic retry if the chunk timed out mid-stream — these are transient.
-        if (res.retryable && !cancel) {
+        if (res.retryable && !controller.signal.aborted) {
           setProgress(`Retrying ${all.length + 1} of ${count}…`);
-          res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101 + 7);
+          res = await generateChunk(want, usedTopics, runSeed + chunkIdx * 101, slot, requestId, controller.signal);
         }
-        if (res.error) { if (!all.length) setErr(res.error); break; }
+        if (res.error) { setErr(`${all.length} of ${count} generated. ${res.error}`); break; }
         subsection = res.subsection || subsection;
         const base = all.length;
         res.items.forEach((it, i) => (it.item_id = `${(it.item_id.split("-")[0] || "ITEM")}-${String(base + i + 1).padStart(3, "0")}`));
@@ -196,13 +207,13 @@ export default function GeneratePage() {
         remaining -= res.items.length;
         chunkIdx += 1;
       }
-      if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verify_pass !== false).length, total: all.length, subsection });
+      if (all.length) setMeta({ passed: all.filter((it) => it.qa?.verification === "confirmed").length, total: all.length, subsection });
       if (filtersActive && (anyShortfall || all.length < count)) {
         toast(`Only ${all.length} of ${count} questions matched your filters for this subsection — loosen the filters or try another subsection.`, "err");
       } else if (source === "public-domain" && anyShortfall) {
         toast(`The public-domain corpus had fewer distinct passages than requested, so some may repeat.`, "err");
       }
-    } catch (e: any) { if (!all.length) setErr(e.message); }
+    } catch (e: any) { if (!controller.signal.aborted) setErr(e.message); }
     finally { setLoading(false); setProgress(""); }
   }
 
@@ -214,7 +225,7 @@ export default function GeneratePage() {
     setBusy(it.item_id, true);
     try {
       const r = await fetch("/api/generate/item", {
-        method: "POST", headers: { "content-type": "application/json" },
+        method: "POST", headers: { "content-type": "application/json", "idempotency-key": crypto.randomUUID() },
         body: JSON.stringify({ subsection_id: sel, tier: it.tier, type_tag: it.type_tag, nudge: opts.nudge, like: opts.nudge === "variant" ? it : undefined }),
       });
       const d = await r.json();
@@ -241,7 +252,7 @@ export default function GeneratePage() {
     onVariant: (x) => regenItem(x, { nudge: "variant" }),
     onNudge: (x, dir) => regenItem(x, { nudge: dir }),
     onDelete: (x) => setItems((p) => renumber(p.filter((y) => y.item_id !== x.item_id))),
-    onEdit: (x, patch) => setItems((p) => p.map((y) => (y.item_id === x.item_id ? { ...y, ...patch } : y))),
+    onEdit: (x, patch) => setItems((p) => p.map((y) => (y.item_id === x.item_id ? invalidateVerification({ ...y, ...patch }) : y))),
   });
 
   const shown = useMemo(() => (starred.size ? items.filter((i) => starred.has(i.item_id)) : items), [items, starred]);
@@ -409,7 +420,7 @@ export default function GeneratePage() {
         {!loading ? (
           <button className="btn-primary w-full" disabled={!sel} onClick={generate}>Generate</button>
         ) : (
-          <button className="btn-ghost w-full" onClick={() => setCancel(true)}>Stop</button>
+          <button className="btn-ghost w-full" onClick={() => controllerRef.current?.abort()}>Stop</button>
         )}
         {loading && progress && <p className="text-gray-400 text-xs">{progress}</p>}
         {err && <p className="text-bad text-xs">{err}</p>}
@@ -419,7 +430,7 @@ export default function GeneratePage() {
         {(meta || loading) && (
           <div className="flex flex-wrap items-center gap-3 mb-4 sticky top-0 z-10 bg-ink/80 backdrop-blur py-2">
             <h2 className="font-semibold">{meta?.subsection || selMeta?.subsection}</h2>
-            {meta && <span className="pill bg-ok/15 text-ok">{meta.passed}/{meta.total} verified</span>}
+            {meta && <span className="pill bg-ok/15 text-ok">{items.filter((it) => it.qa?.verification === "confirmed").length}/{items.length} answer-confirmed</span>}
             {items.some((it) => it.qa?.from_bank) && (
               <span className="pill bg-brass/15 text-brass">{items.filter((it) => it.qa?.from_bank).length} instant from bank</span>
             )}

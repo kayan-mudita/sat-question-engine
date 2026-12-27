@@ -4,23 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-info.mjs && next build",
     "start": "next start",
     "lint": "next lint",
     "validate-specs": "node scripts/validate-specs.mjs",
     "coverage": "node scripts/coverage-report.mjs",
     "smoke": "node scripts/smoke-test.mjs",
-    "test": "node scripts/validate-specs.mjs && node scripts/smoke-test.mjs"
+    "test": "npm run validate-specs && vitest run",
+    "test:watch": "vitest",
+    "typecheck": "node scripts/build-info.mjs && tsc --noEmit",
+    "test:http": "node scripts/http-smoke.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.65.0",
-    "@netlify/blobs": "^8.1.0",
+    "@netlify/blobs": "^10.7.12",
     "ajv": "^8.17.1",
     "exceljs": "^4.4.0",
     "jose": "^5.9.6",
-    "katex": "^0.16.47",
-    "mathjs": "^13.2.0",
-    "next": "14.2.15",
+    "katex": "^0.19.3",
+    "mathjs": "^15.3.0",
+    "next": "^15.5.31",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "stripe": "^22.3.2"
@@ -28,12 +30,25 @@
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.15.12",
     "@types/katex": "^0.16.8",
-    "@types/node": "^20.16.0",
+    "@types/node": "^22.20.8",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
+    "@types/react-test-renderer": "^18.3.2",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.47",
+    "postcss": "^8.5.35",
+    "react-test-renderer": "^18.3.1",
     "tailwindcss": "^3.4.14",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "unzipper": "^0.12.5",
+      "uuid": "^11.1.1"
+    },
+    "postcss": "$postcss"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

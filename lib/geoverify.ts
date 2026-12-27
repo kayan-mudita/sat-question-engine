@@ -142,7 +142,7 @@ function verifyPythagorean(item: Item, stem: string): string | null {
   const keyIdx = os.findIndex((o) => o.L === item.key);
   if (keyIdx < 0) return null;
   if (keyIdx === best && bestD <= tol) return "";
-  if (keyIdx === best) return "";
+  if (keyIdx === best && /closest|approximately|about/i.test(stem)) return "";
   return `keyed side ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000} (closest option is ${os[best].L})`;
 }
 
@@ -213,7 +213,7 @@ function piCoefficient(raw: string): number | null {
 function checkClosest(item: Item, target: number): string | null {
   if (item.format === "SPR") {
     const kv = evalScalar(String(item.key));
-    return kv != null ? (nearlyEqual(kv, target, Math.max(0.02, Math.abs(target) * 0.005)) ? "" : `keyed ${kv} ≠ ${target}`) : null;
+    return kv != null ? (nearlyEqual(kv, target) ? "" : `keyed ${kv} ≠ ${target}`) : null;
   }
   const os = opts(item);
   if (os.length !== 4) return null;
@@ -223,7 +223,7 @@ function checkClosest(item: Item, target: number): string | null {
   vals.forEach((v, i) => { const d = Math.abs((v as number) - target); if (d < bestD) { bestD = d; best = i; } });
   const keyIdx = os.findIndex((o) => o.L === item.key);
   if (keyIdx < 0) return null;
-  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000}; closest option is ${os[best].L}`;
+  return keyIdx === best && nearlyEqual(vals[best] as number, target) ? "" : `keyed ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000}; closest option is ${os[best].L}`;
 }
 
 function firstNum(re: RegExp, s: string): number | null {

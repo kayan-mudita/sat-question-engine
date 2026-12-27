@@ -30,3 +30,6 @@ scripts/ingest/.build-v/
 scripts/ingest/.build-vb/
 scripts/ingest/.build-m/
 scripts/ingest/.build-jm/
+
+# Generated from the build revision
+lib/build-info.json

@@ -1,109 +1,88 @@
-// Stripe billing + dynamic org provisioning. Env-driven: STRIPE_SECRET_KEY and
-// STRIPE_WEBHOOK_SECRET enable self-serve signup; absent them, /signup shows a
-// "billing not configured" notice and the seeded ACCESS_CODES flow keeps working.
-// Orgs provisioned here live in the "orgs" Blobs store; login checks env codes first,
-// then this store (lib/auth.ts stays the JWT layer).
 import Stripe from "stripe";
-import { getStore } from "@netlify/blobs";
-import type { Session } from "./auth";
+import { randomBytes, createHash } from "node:crypto";
+import { createJSON, store, updateJSON } from "./atomic-store";
+import type { Session } from "./session-config";
 
 export interface Plan {
   id: "starter" | "pro" | "studio";
   name: string;
-  priceUsd: number;        // monthly
-  monthlyItems: number;    // generation limit
+  priceUsd: number;
+  monthlyItems: number;
   blurb: string;
 }
-
 export const PLANS: Plan[] = [
-  { id: "starter", name: "Starter", priceUsd: 49, monthlyItems: 500, blurb: "Solo tutor. 500 verified questions a month." },
+  { id: "starter", name: "Starter", priceUsd: 49, monthlyItems: 500, blurb: "Solo tutor. 500 questions a month." },
   { id: "pro", name: "Pro", priceUsd: 149, monthlyItems: 2500, blurb: "Busy practice. 2,500 questions, quizzes, analytics." },
   { id: "studio", name: "Studio", priceUsd: 399, monthlyItems: 10000, blurb: "Tutoring company. 10,000 questions, full branding." },
 ];
-
-export function getPlan(id: string): Plan | null {
-  return PLANS.find((p) => p.id === id) ?? null;
-}
-
-export function billingConfigured(): boolean {
-  return !!process.env.STRIPE_SECRET_KEY;
-}
-
-let _stripe: Stripe | null = null;
+export function getPlan(id: string): Plan | null { return PLANS.find((p) => p.id === id) ?? null; }
+export function billingConfigured(): boolean { return !!process.env.STRIPE_SECRET_KEY && !!process.env.STRIPE_WEBHOOK_SECRET; }
+let client: Stripe | undefined;
 export function stripe(): Stripe {
-  if (!_stripe) _stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", { apiVersion: "2025-06-30.basil" as Stripe.LatestApiVersion });
-  return _stripe;
+  if (!process.env.STRIPE_SECRET_KEY) throw new Error("Billing is not configured");
+  return client ??= new Stripe(process.env.STRIPE_SECRET_KEY);
 }
-
-// ---- dynamic orgs ----
 
 export interface OrgRecord {
-  org: string;              // slug, also the tenant key in every other store
-  name: string;
-  email: string;
-  plan: Plan["id"];
-  access_code: string;
-  stripe_customer?: string;
-  stripe_subscription?: string;
-  active: boolean;
-  created_at: string;
+  org: string; name: string; email: string; plan: Plan["id"]; access_code: string;
+  stripe_customer?: string; stripe_subscription?: string;
+  active: boolean; created_at: string;
 }
+type ProvisionOptions = { checkoutId: string; name: string; email: string; plan: Plan["id"]; customer?: string; subscription?: string };
 
-function orgs() { return getStore({ name: "orgs", consistency: "strong" }); }
-
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "org";
-
-function randomCode(): string {
-  const abc = "abcdefghjkmnpqrstuvwxyz23456789"; // no lookalikes
-  let out = "";
-  for (let i = 0; i < 12; i++) out += abc[Math.floor(Math.random() * abc.length)];
-  return `sat-${out}`;
-}
-
-// Idempotent by checkout-session id: webhook and success page can both call this.
-export async function provisionOrg(opts: { checkoutId: string; name: string; email: string; plan: Plan["id"]; customer?: string; subscription?: string }): Promise<OrgRecord> {
-  const byCheckout = (await orgs().get(`by-checkout/${opts.checkoutId}`, { type: "json" })) as OrgRecord | null;
-  if (byCheckout) return byCheckout;
-
-  let base = slug(opts.name);
-  let org = base;
-  for (let i = 2; (await orgs().get(`org/${org}`, { type: "json" })) != null; i++) org = `${base}-${i}`;
-
-  const rec: OrgRecord = {
-    org, name: opts.name, email: opts.email, plan: opts.plan,
-    access_code: randomCode(),
+export async function provisionOrg(opts: ProvisionOptions): Promise<OrgRecord> {
+  if (!getPlan(opts.plan) || !opts.checkoutId || !opts.email) throw new Error("Invalid checkout details");
+  // Same checkout always claims the same org key. A create-only checkpoint selects one
+  // access code; retries repair missing indexes without replacing current entitlements.
+  const slug = opts.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "org";
+  const candidate: OrgRecord = {
+    org: `${slug}-${createHash("sha256").update(opts.checkoutId).digest("hex").slice(0, 24)}`,
+    name: opts.name, email: opts.email, plan: opts.plan,
+    access_code: `sat-${randomBytes(24).toString("base64url")}`,
     stripe_customer: opts.customer, stripe_subscription: opts.subscription,
     active: true, created_at: new Date().toISOString(),
   };
-  await orgs().setJSON(`org/${org}`, rec);
-  await orgs().setJSON(`code/${rec.access_code}`, { org });
-  await orgs().setJSON(`by-checkout/${opts.checkoutId}`, rec);
-  if (opts.customer) await orgs().setJSON(`by-customer/${opts.customer}`, { org });
-  return rec;
+  const checkpoint = await createJSON("orgs", `by-checkout/${opts.checkoutId}`, candidate);
+  const record = await createJSON("orgs", `org/${checkpoint.org}`, checkpoint);
+  await store("orgs").setJSON(`code/${record.access_code}`, { org: record.org });
+  if (record.stripe_customer) await store("orgs").setJSON(`by-customer/${record.stripe_customer}`, { org: record.org });
+  return record;
 }
-
 export async function getOrg(org: string): Promise<OrgRecord | null> {
-  return (await orgs().get(`org/${org}`, { type: "json" })) as OrgRecord | null;
+  return store("orgs").get(`org/${org}`, { type: "json" });
 }
-
+export async function getOrgByCheckout(id: string): Promise<OrgRecord | null> {
+  const checkpoint = await store("orgs").get(`by-checkout/${id}`, { type: "json" }) as OrgRecord | null;
+  return checkpoint ? getOrg(checkpoint.org) : null;
+}
 export async function getOrgByCustomer(customer: string): Promise<OrgRecord | null> {
-  const ptr = (await orgs().get(`by-customer/${customer}`, { type: "json" })) as { org: string } | null;
-  return ptr ? getOrg(ptr.org) : null;
+  const pointer = await store("orgs").get(`by-customer/${customer}`, { type: "json" }) as { org: string } | null;
+  return pointer ? getOrg(pointer.org) : null;
 }
-
 export async function setOrgActive(org: string, active: boolean): Promise<void> {
-  const rec = await getOrg(org);
-  if (!rec) return;
-  await orgs().setJSON(`org/${org}`, { ...rec, active });
+  await updateJSON<OrgRecord>("orgs", `org/${org}`, () => { throw new Error("Organization not found"); }, (r) => ({ ...r, active }));
 }
-
-// Login-time resolution for dynamically provisioned codes (env ACCESS_CODES win first —
-// see the login route). Owner session; limit comes from the live plan.
+export function subscriptionPlan(subscription: Stripe.Subscription): Plan | null {
+  if (subscription.items.data.length !== 1) return null;
+  const item = subscription.items.data[0];
+  const price = item.price;
+  if (item.quantity !== 1 || price.currency !== "usd" || price.recurring?.interval !== "month" || price.recurring.interval_count !== 1) return null;
+  return PLANS.find((p) => price.unit_amount === p.priceUsd * 100) ?? null;
+}
+export async function syncSubscription(subscription: Stripe.Subscription): Promise<void> {
+  const customer = typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
+  const org = await getOrgByCustomer(customer);
+  if (!org || org.stripe_subscription !== subscription.id) return;
+  const plan = subscriptionPlan(subscription);
+  await updateJSON<OrgRecord>("orgs", `org/${org.org}`, () => org, (current) => ({
+    ...current, plan: plan?.id ?? current.plan,
+    active: !!plan && ["active", "trialing"].includes(subscription.status),
+  }));
+}
 export async function resolveDynamicCode(code: string): Promise<Session | null> {
-  const ptr = (await orgs().get(`code/${code.trim()}`, { type: "json" }).catch(() => null)) as { org: string } | null;
-  if (!ptr) return null;
-  const rec = await getOrg(ptr.org);
-  if (!rec || !rec.active) return null;
-  const plan = getPlan(rec.plan);
-  return { org: rec.org, user: rec.email, role: "owner", limit: plan?.monthlyItems ?? 500 };
+  const pointer = await store("orgs").get(`code/${code.trim()}`, { type: "json" }) as { org: string } | null;
+  if (!pointer) return null;
+  const record = await getOrg(pointer.org);
+  const plan = record && getPlan(record.plan);
+  return record?.active && plan ? { org: record.org, user: record.email, role: "owner", limit: plan.monthlyItems, source: "billing" } : null;
 }

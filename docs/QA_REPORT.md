@@ -1,8 +1,10 @@
+# Historical context — see README.md for current behavior
+
 # SAT Question Engine — QA Report
 **Date:** 2026-06-21  
 **Tester:** Claude Code (Playwright MCP)  
 **Environment:** https://sat-question-engine.netlify.app  
-**Access code used:** kayan-admin
+**Access code used:** <configured-access-code>
 
 ---
 
@@ -25,7 +27,7 @@
 - ⚠️ Minor: `favicon.ico` returns 404 (console error). Non-blocking.
 
 ### Step 2 — Sign-in flow
-- ✅ Typing `kayan-admin` and clicking Continue redirects to `/generate` as expected.
+- ✅ Typing `<configured-access-code>` and clicking Continue redirects to `/generate` as expected.
 - Auth cookie/session set correctly.
 
 ### Step 3 — Generate page controls

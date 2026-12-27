@@ -28,6 +28,7 @@ function subsections(items: Item[]): string[] {
 
 export default function Library() {
   const [banks, setBanks] = useState<Bank[]>([]);
+  const [loadError, setLoadError] = useState("");
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [showAnswer, setShowAnswer] = useState<Record<string, boolean>>({});
@@ -79,10 +80,12 @@ export default function Library() {
     setLoading(true);
     try {
       const r = await fetch("/api/banks");
+      if (!r.ok) throw new Error("Library is temporarily unavailable. Your saved sets have not been deleted.");
       const d = await r.json().catch(() => ({} as { banks?: Bank[] }));
       setBanks(Array.isArray(d.banks) ? d.banks : []);
-    } catch {
-      setBanks([]);
+      setLoadError("");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not load library");
     } finally {
       setLoading(false);
     }
@@ -100,6 +103,15 @@ export default function Library() {
     if (!confirm("Delete this set?")) return;
     await fetch(`/api/banks?id=${encodeURIComponent(id)}`, { method: "DELETE" });
     load();
+  }
+
+  async function shareQuiz(id: string) {
+    try {
+      const response = await fetch("/api/assignments", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bank_id: id }) });
+      if (!response.ok) throw new Error("Could not create quiz link");
+      const { url } = await response.json();
+      prompt("Share this quiz-only link (expires in 7 days):", new URL(url, window.location.origin).href);
+    } catch { setLoadError("Could not create quiz link. Please retry."); }
   }
 
   function toggleExpand(id: string) {
@@ -187,7 +199,8 @@ export default function Library() {
       )}
 
       {loading && <div className="card p-8 text-center text-gray-400">Loading…</div>}
-      {!loading && !banks.length && (
+      {loadError && <p role="alert" className="card p-4 text-bad">{loadError}</p>}
+      {!loading && !loadError && !banks.length && (
         <div className="card p-10 text-center text-gray-500">No saved sets yet.</div>
       )}
       {!loading && banks.length > 0 && !filteredBanks.length && (
@@ -258,6 +271,7 @@ export default function Library() {
                 <a className="btn-ghost text-xs" href={`/worksheet?bank=${encodeURIComponent(b.id)}&edition=student`} target="_blank" rel="noreferrer">Worksheet</a>
                 <a className="btn-ghost text-xs" href={`/worksheet?bank=${encodeURIComponent(b.id)}&edition=teacher`} target="_blank" rel="noreferrer">Teacher PDF</a>
                 <a className="btn-ghost text-xs text-accent" href={`/quiz?bank=${encodeURIComponent(b.id)}`}>Practice</a>
+                <button className="btn-ghost text-xs" onClick={() => shareQuiz(b.id)}>Share quiz</button>
                 {isOpen && (
                   <button
                     className="btn-ghost text-xs"

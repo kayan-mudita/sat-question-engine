@@ -37,7 +37,7 @@ function mode(a: number[]): number | null {
 function checkNumeric(item: Item, target: number): string | null {
   if (item.format === "SPR") {
     const kv = toNum(String(item.key).trim());
-    return Number.isFinite(kv) ? (nearlyEqual(kv, target, Math.max(0.02, Math.abs(target) * 0.005)) ? "" : `keyed ${kv} ≠ ${target}`) : null;
+    return Number.isFinite(kv) ? (nearlyEqual(kv, target) ? "" : `keyed ${kv} ≠ ${target}`) : null;
   }
   const os = (["A", "B", "C", "D"] as const).filter((L) => item.options?.[L] != null);
   if (os.length !== 4) return null;
@@ -47,7 +47,7 @@ function checkNumeric(item: Item, target: number): string | null {
   vals.forEach((v, i) => { const d = Math.abs(v - target); if (d < bestD) { bestD = d; best = i; } });
   const keyIdx = os.indexOf(item.key as "A");
   if (keyIdx < 0) return null;
-  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000}; closest option is ${os[best]}`;
+  return keyIdx === best && nearlyEqual(vals[best], target) ? "" : `keyed ${vals[keyIdx]} is not ${Math.round(target * 1000) / 1000}; closest option is ${os[best]}`;
 }
 
 export function verifyStatsAnswer(item: Item): string | null {

@@ -1,13 +1,15 @@
+# Historical context — see README.md for current behavior
+
 # SAT Question Engine — Session Handoff
 
-_Working copy: `/Users/akashmishra/SAT/sat-question-engine` · Deployed: https://sat-question-engine1.netlify.app · Repo: https://github.com/akashmishra17/sat-question-engine (branch `main`)_
+_Working copy: `/Users/akashmishra/SAT/sat-question-engine` · Deployed: https://sat-question-engine1.netlify.app · Repo: https://github.com/kayan-mudita/sat-question-engine (branch `main`)_
 
 ## The product
 A SaaS that generates original, test-faithful SAT questions, **being sold to consumers**. Spec-driven: one `specs/*.json` SpecPack per SAT subsection encodes the difficulty rubric, item-type frequencies, distractor archetypes, key-first shells, phrasing library, and calibration — reverse-engineered from a real SAT corpus. Engine (`lib/prompt.ts` → LLM → `lib/verify.ts`) is spec-agnostic.
 
 ## Deploy / access
 - Live site: **sat-question-engine1.netlify.app** (auto-deploys from GitHub `main`). Old site `sat-question-engine.netlify.app` still exists.
-- App access code: **`akash-admin`** (env `ACCESS_CODES` on Netlify). Local `.env.local` uses `kayan-admin`.
+- App access code: **`<configured-access-code>`** (env `ACCESS_CODES` on Netlify). Local `.env.local` uses `<configured-access-code>`.
 - Pushing: personal-access-token over HTTPS to the `akash` remote; tokens are pasted per-push and rotated (never stored). Committer identity is unset (shows `Akash <…localdomain>`).
 - Local dev: `PORT=3001 npm run dev`. NOTE: Netlify Blobs (banks/library/presets/usage) do NOT work under plain `next dev` — use `netlify dev` for persistence, or the app degrades gracefully (Library shows empty).
 

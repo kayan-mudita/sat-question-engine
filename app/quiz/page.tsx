@@ -396,6 +396,7 @@ export default function QuizPageWrapper() {
 function QuizPage() {
   const params = useSearchParams();
   const bankId = params.get("bank");
+  const token = params.get("token");
 
   // Bank loading
   const [bank, setBank] = useState<Bank | null>(null);
@@ -420,7 +421,7 @@ function QuizPage() {
       return;
     }
     let cancelled = false;
-    fetch(`/api/banks/${encodeURIComponent(bankId)}`)
+    fetch(`/api/quiz?bank=${encodeURIComponent(bankId)}${token ? `&token=${encodeURIComponent(token)}` : ""}`)
       .then((r) => r.json())
       .then((data) => {
         if (cancelled) return;
@@ -434,7 +435,7 @@ function QuizPage() {
         if (!cancelled) setLoadError("Failed to load bank.");
       });
     return () => { cancelled = true; };
-  }, [bankId]);
+  }, [bankId, token]);
 
   // ---------------------------------------------------------------------------
   // Handlers
@@ -466,7 +467,7 @@ function QuizPage() {
             bank_id: bank.id,
             bank_name: bank.name,
             student: student.trim() || undefined,
-            answers,
+            answers, token,
           }),
         });
         const data = await res.json();
@@ -474,6 +475,8 @@ function QuizPage() {
           toast(data.error ?? "Submission failed", "err");
           return;
         }
+        const review = new Map<string, { key: string; rationale?: string }>((data.review ?? []).map((r: { item_id: string; key: string; rationale?: string }) => [r.item_id, r]));
+        setBank({ ...bank, items: bank.items.map((item) => ({ ...item, ...review.get(item.item_id) })) });
         setGradeResult(data as GradeResult);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch {
@@ -482,13 +485,14 @@ function QuizPage() {
         setSubmitting(false);
       }
     },
-    [bank, answers, student]
+    [bank, answers, student, token]
   );
 
   const handleRetake = useCallback(() => {
     setAnswers({});
     setCurrentIdx(0);
     setGradeResult(null);
+    setBank((b) => b ? { ...b, items: b.items.map(({ key: _key, rationale: _rationale, ...item }) => ({ ...item, key: "" })) } : b);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 

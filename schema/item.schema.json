@@ -4,37 +4,180 @@
   "title": "Item",
   "description": "One generated question. Student-facing fields + QA metadata (qa is stripped on student export).",
   "type": "object",
-  "required": ["item_id", "type_tag", "format", "tier", "stem", "key"],
+  "required": [
+    "item_id",
+    "type_tag",
+    "format",
+    "tier",
+    "stem",
+    "key"
+  ],
   "additionalProperties": false,
   "properties": {
-    "item_id": { "type": "string", "description": "e.g. LEOV-001" },
-    "type_tag": { "type": "string" },
-    "format": { "type": "string", "enum": ["MC", "SPR"] },
-    "tier": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
-    "stem": { "type": "string" },
+    "item_id": {
+      "type": "string",
+      "description": "e.g. LEOV-001"
+    },
+    "type_tag": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "MC",
+        "SPR"
+      ]
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "Easy",
+        "Medium",
+        "Hard"
+      ]
+    },
+    "stem": {
+      "type": "string"
+    },
     "options": {
       "type": "object",
       "description": "MC only; omit for SPR",
       "properties": {
-        "A": { "type": "string" }, "B": { "type": "string" },
-        "C": { "type": "string" }, "D": { "type": "string" }
+        "A": {
+          "type": "string"
+        },
+        "B": {
+          "type": "string"
+        },
+        "C": {
+          "type": "string"
+        },
+        "D": {
+          "type": "string"
+        }
       }
     },
-    "key": { "type": "string", "description": "MC: letter A-D; SPR: the value" },
-    "spr_accepted_forms": { "type": "string", "description": "SPR only, e.g. '1/5; 0.2'" },
-    "rationale": { "type": "string", "description": "worked solution — internal/teacher view only" },
+    "key": {
+      "type": "string",
+      "description": "MC: letter A-D; SPR: the value"
+    },
+    "spr_accepted_forms": {
+      "type": "string",
+      "description": "SPR only, e.g. '1/5; 0.2'"
+    },
+    "rationale": {
+      "type": "string",
+      "description": "worked solution \u2014 internal/teacher view only"
+    },
     "qa": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "key_value": { "type": "string" },
-        "distractor_archetypes": { "type": "object", "additionalProperties": { "type": "string" } },
-        "rubric_score": { "type": "integer" },
-        "lever_scores": { "type": "object", "additionalProperties": { "type": "integer" } },
-        "resist_backsub": { "type": "boolean" },
-        "resist_desmos": { "type": "boolean" },
-        "verify_pass": { "type": "boolean" },
-        "verify_notes": { "type": "array", "items": { "type": "string" } }
+        "key_value": {
+          "type": "string"
+        },
+        "distractor_archetypes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "rubric_score": {
+          "type": "integer"
+        },
+        "lever_scores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "resist_backsub": {
+          "type": "boolean"
+        },
+        "resist_desmos": {
+          "type": "boolean"
+        },
+        "verify_pass": {
+          "type": "boolean"
+        },
+        "verify_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification": {
+          "enum": [
+            "confirmed",
+            "failed",
+            "unchecked",
+            "unavailable"
+          ]
+        },
+        "structural_pass": {
+          "type": "boolean"
+        },
+        "verifier_version": {
+          "type": "integer"
+        },
+        "from_bank": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "subsection_id": {
+      "type": "string"
+    },
+    "passage": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "figure": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "function_graph",
+            "geometry",
+            "data_plot",
+            "table",
+            "number_line"
+          ]
+        }
+      }
+    },
+    "optionFigures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "function_graph",
+              "geometry",
+              "data_plot",
+              "table",
+              "number_line"
+            ]
+          }
+        }
       }
     }
   }

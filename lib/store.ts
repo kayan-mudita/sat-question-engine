@@ -1,5 +1,5 @@
 // Persistence via Netlify Blobs (zero-config). Multi-tenant by org prefix. SaaS-ready.
-import { getStore } from "@netlify/blobs";
+import { store, updateJSON } from "./atomic-store";
 import type { Item } from "./specpack";
 
 export interface Bank {
@@ -23,10 +23,10 @@ export interface RunRecord {
   created_by: string;
 }
 
-function banks() { return getStore({ name: "banks", consistency: "strong" }); }
-function runs() { return getStore({ name: "runs", consistency: "strong" }); }
-function usage() { return getStore({ name: "usage", consistency: "strong" }); }
-function topics() { return getStore({ name: "topics", consistency: "strong" }); }
+function banks() { return store("banks"); }
+function runs() { return store("runs"); }
+function usage() { return store("usage"); }
+function topics() { return store("topics"); }
 
 // Rolling memory of recently-generated passage subjects, per org + subsection. Fed back
 // into the prompt as an avoid-list so newly generated R&W passages don't echo old ones.
@@ -41,18 +41,14 @@ export async function addRecentTopics(org: string, subsection_id: string, fresh:
   const clean = fresh.map((t) => t.trim()).filter(Boolean);
   if (!clean.length) return;
   const key = `${org}/${subsection_id}`;
-  const prev = await getRecentTopics(org, subsection_id).catch(() => []);
-  // Newest first, de-duped case-insensitively, capped FIFO.
-  const seen = new Set<string>();
-  const merged: string[] = [];
-  for (const t of [...clean, ...prev]) {
-    const k = t.toLowerCase();
-    if (seen.has(k)) continue;
-    seen.add(k);
-    merged.push(t);
-    if (merged.length >= TOPIC_MEMORY_CAP) break;
-  }
-  await topics().setJSON(key, { topics: merged });
+  await updateJSON<{ topics: string[] }>("topics", key, () => ({ topics: [] }), (prev) => {
+    const seen = new Set<string>();
+    return { topics: [...clean, ...prev.topics].filter((topic) => {
+      const key = topic.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key); return true;
+    }).slice(0, TOPIC_MEMORY_CAP) };
+  });
 }
 
 export async function saveBank(b: Bank): Promise<void> {
@@ -92,16 +88,8 @@ export async function listRuns(org: string): Promise<RunRecord[]> {
 }
 
 // usage metering: monthly item count per org
-export async function addUsage(org: string, items: number): Promise<number> {
-  const month = new Date().toISOString().slice(0, 7);
-  const key = `${org}/${month}`;
-  const cur = ((await usage().get(key, { type: "json" })) as { items: number } | null)?.items ?? 0;
-  const next = cur + items;
-  await usage().setJSON(key, { items: next });
-  return next;
-}
-
 export async function getUsage(org: string): Promise<number> {
   const month = new Date().toISOString().slice(0, 7);
-  return ((await usage().get(`${org}/${month}`, { type: "json" })) as { items: number } | null)?.items ?? 0;
+  const current = await usage().get(`${org}/${month}`, { type: "json" }) as { items: number; pending?: Record<string, { count: number }> } | null;
+  return (current?.items ?? 0) + Object.values(current?.pending ?? {}).reduce((n, r) => n + r.count, 0);
 }

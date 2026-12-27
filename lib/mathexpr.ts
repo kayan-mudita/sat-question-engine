@@ -1,28 +1,53 @@
 // Server-safe expression compiling + intersection finding, shared by the figure renderer
 // and the verifier so a graphed "solution" is always a real intersection of the curves.
 
-export function compileExpr(expr: string): ((x: number) => number) | null {
-  try {
-    const js = expr
-      .replace(/\^/g, "**")
-      .replace(/\bsqrt\b/g, "Math.sqrt")
-      .replace(/\babs\b/g, "Math.abs")
-      .replace(/\bsin\b/g, "Math.sin")
-      .replace(/\bcos\b/g, "Math.cos")
-      .replace(/\btan\b/g, "Math.tan")
-      .replace(/\bexp\b/g, "Math.exp")
-      .replace(/\blog\b/g, "Math.log")
-      .replace(/\bln\b/g, "Math.log")
-      .replace(/\bpi\b/gi, "Math.PI")
-      .replace(/(?<![A-Za-z0-9_.])e(?![A-Za-z0-9_.])/g, "Math.E");
-    // eslint-disable-next-line no-new-func
-    const fn = new Function("x", `"use strict"; return (${js});`) as (x: number) => number;
-    const probe = fn(1);
-    if (typeof probe !== "number") return null;
-    return fn;
-  } catch {
-    return null;
+import { parse, type MathNode } from "mathjs";
+
+const functions: Record<string, (n: number) => number> = {
+  sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan,
+  exp: Math.exp, log: Math.log, ln: Math.log,
+};
+type Scope = Record<string, number>;
+type Evaluator = (scope: Scope) => number;
+
+// Only arithmetic AST nodes are accepted. Never compile/evaluate arbitrary JavaScript,
+// assignments, property access, arrays, or user-supplied function names.
+function arithmetic(expr: string, variables: string[]): Evaluator | null {
+  if (typeof expr !== "string" || expr.length > 2048 || variables.length > 3) return null;
+  let count = 0;
+  function visit(node: MathNode, depth = 0): Evaluator {
+    if (++count > 256 || depth > 32) throw new Error("Expression too complex");
+    const n = node as any;
+    const child = (v: MathNode) => visit(v, depth + 1);
+    if (n.isConstantNode && typeof n.value === "number" && Number.isFinite(n.value)) return () => n.value;
+    if (n.isParenthesisNode) return child(n.content);
+    if (n.isSymbolNode) {
+      if (n.name === "pi" || n.name === "e") return () => n.name === "pi" ? Math.PI : Math.E;
+      if (variables.includes(n.name)) return (scope) => scope[n.name];
+    }
+    if (n.isFunctionNode && Object.prototype.hasOwnProperty.call(functions, n.name) && n.args.length === 1) {
+      const arg = child(n.args[0]);
+      return (scope) => functions[n.name](arg(scope));
+    }
+    if (n.isOperatorNode && ["+", "-", "*", "/", "^"].includes(n.op)) {
+      const args: Evaluator[] = n.args.map(child);
+      if (args.length === 1 && ["+", "-"].includes(n.op)) return (scope) => (n.op === "-" ? -1 : 1) * args[0](scope);
+      if (args.length === 2) return (scope) => {
+        const a = args[0](scope), b = args[1](scope);
+        switch (n.op) {
+          case "+": return a + b; case "-": return a - b; case "*": return a * b;
+          case "/": return a / b; default: return a ** b;
+        }
+      };
+    }
+    throw new Error("Unsupported expression");
   }
+  try { return visit(parse(expr)); } catch { return null; }
+}
+
+export function compileExpr(expr: string): ((x: number) => number) | null {
+  const evaluate = arithmetic(expr, ["x"]);
+  return evaluate ? (x) => evaluate({ x }) : null;
 }
 
 // Find the x-values where fA(x) = fB(x) on [xMin, xMax] by scanning for sign changes of
@@ -67,25 +92,15 @@ export function findIntersections(
   return uniq;
 }
 
-// Round a value to a clean number if it's within tolerance of one (for display/compare).
-export function nearlyEqual(a: number, b: number, tol = 0.02): boolean {
-  return Math.abs(a - b) <= Math.max(tol, Math.abs(b) * tol);
+// Keep absolute and relative tolerances separate: an absolute tolerance must not
+// accidentally be multiplied by the magnitude of the answer a second time.
+export function nearlyEqual(a: number, b: number, absolute = 1e-7, relative = 1e-12): boolean {
+  return Number.isFinite(a) && Number.isFinite(b)
+    && Math.abs(a - b) <= Math.max(absolute, Math.abs(b) * relative);
 }
 
-// Compile an expression over several named variables (for equivalence testing), or null.
 export function compileMulti(expr: string, vars: string[]): ((vals: Record<string, number>) => number) | null {
-  try {
-    const js = expr
-      .replace(/\^/g, "**").replace(/\bsqrt\b/g, "Math.sqrt").replace(/\babs\b/g, "Math.abs")
-      .replace(/\bsin\b/g, "Math.sin").replace(/\bcos\b/g, "Math.cos").replace(/\btan\b/g, "Math.tan")
-      .replace(/\bexp\b/g, "Math.exp").replace(/\blog\b/g, "Math.log").replace(/\bln\b/g, "Math.log")
-      .replace(/\bpi\b/gi, "Math.PI").replace(/(?<![A-Za-z0-9_.])e(?![A-Za-z0-9_.])/g, "Math.E");
-    // eslint-disable-next-line no-new-func
-    const fn = new Function(...vars, `"use strict"; return (${js});`) as (...a: number[]) => number;
-    return (vals) => fn(...vars.map((v) => vals[v]));
-  } catch {
-    return null;
-  }
+  return arithmetic(expr, vars);
 }
 
 // Numerically decide whether two expressions are algebraically equivalent by sampling many

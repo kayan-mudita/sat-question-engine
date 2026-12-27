@@ -8,6 +8,7 @@ interface ExportBody {
   items: Item[];
   format: "xlsx" | "csv";
   subsection?: string;
+  edition?: "teacher" | "student";
 }
 
 function safeFilename(subsection?: string, ext = "xlsx"): string {
@@ -24,18 +25,19 @@ export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const id = url.searchParams.get("id");
   const format = (url.searchParams.get("format") as "xlsx" | "csv") || "xlsx";
+  const edition = url.searchParams.get("edition") === "student" ? "student" : "teacher";
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
   const bank = await getBank(session.org, id);
   if (!bank) return NextResponse.json({ error: "bank not found" }, { status: 404 });
 
   if (format === "csv") {
-    const csv = itemsToCsv(bank.items);
+    const csv = itemsToCsv(bank.items, edition);
     return new NextResponse(csv, {
       status: 200,
       headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${safeFilename(bank.name, "csv")}"` },
     });
   }
-  const buffer = await itemsToXlsx(bank.items, bank.name || bank.subsection_id);
+  const buffer = await itemsToXlsx(bank.items, bank.name || bank.subsection_id, edition);
   return new NextResponse(new Uint8Array(buffer), {
     status: 200,
     headers: {
@@ -59,6 +61,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { items, format, subsection } = body;
+  const edition = body.edition === "student" ? "student" : "teacher";
 
   if (!items || !Array.isArray(items) || items.length === 0) {
     return NextResponse.json({ error: "items array is required and must not be empty" }, { status: 400 });
@@ -70,7 +73,7 @@ export async function POST(req: NextRequest) {
   if (format === "xlsx") {
     let buffer: Buffer;
     try {
-      buffer = await itemsToXlsx(items, subsection ?? "SAT Items");
+      buffer = await itemsToXlsx(items, subsection ?? "SAT Items", edition);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "xlsx generation failed";
       return NextResponse.json({ error: msg }, { status: 500 });
@@ -90,7 +93,7 @@ export async function POST(req: NextRequest) {
   // csv
   let csv: string;
   try {
-    csv = itemsToCsv(items);
+    csv = itemsToCsv(items, edition);
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "csv generation failed";
     return NextResponse.json({ error: msg }, { status: 500 });

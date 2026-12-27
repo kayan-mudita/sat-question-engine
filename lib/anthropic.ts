@@ -8,10 +8,10 @@ export const JUDGE_MODEL = process.env.SAT_RW_JUDGE_MODEL || GEN_MODEL;
 const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 export function hasKey(): boolean {
-  return !!(process.env.OPENROUTER_API_KEY || process.env.ANTHROPIC_API_KEY);
+  return !!process.env.OPENROUTER_API_KEY;
 }
 
-export async function generateJSON(system: string, user: string, maxTokens = 16000, model = GEN_MODEL): Promise<string> {
+export async function generateJSON(system: string, user: string, maxTokens = 16000, model = GEN_MODEL, signal?: AbortSignal): Promise<string> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY is not set");
 
@@ -37,7 +37,7 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
       // defense against the platform's execution limit is the small per-request chunk size.
       // Tunable via SAT_GEN_TIMEOUT_MS.
       // @ts-ignore Node/edge fetch timeout
-      signal: AbortSignal.timeout(Number(process.env.SAT_GEN_TIMEOUT_MS) || 40000),
+      signal: AbortSignal.any([AbortSignal.timeout(Number(process.env.SAT_GEN_TIMEOUT_MS) || 40000), ...(signal ? [signal] : [])]),
     });
 
     if (!resp.ok) {

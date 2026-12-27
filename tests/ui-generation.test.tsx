@@ -1,0 +1,41 @@
+import React from "react";
+import TestRenderer, { act } from "react-test-renderer";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import Generate from "../app/generate/page";
+import Builder from "../app/builder/page";
+vi.mock("../components/QuestionCard", () => ({ QuestionCard: ({ item }: any) => <div data-question={item.item_id} /> }));
+vi.mock("../components/SubsectionPicker", () => ({ SubsectionPicker: () => null }));
+vi.mock("../components/MultiSelect", () => ({ MultiSelect: () => null }));
+vi.mock("../components/Skeleton", () => ({ QuestionSkeleton: () => null }));
+vi.mock("../components/Toast", () => ({ toast: vi.fn() }));
+const specs = [{ id: "alg-linear-eq-one-var", subsection: "Linear equations", domain: "Algebra", test: "Math", status: "ready" }];
+const item = { item_id: "q1", type_tag: "solve", tier: "Medium", format: "MC", stem: "Question", key: "B", options: { A: "1", B: "2", C: "3", D: "4" }, qa: { verification: "confirmed" } };
+const flush = async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); };
+let renderer: TestRenderer.ReactTestRenderer;
+beforeEach(() => { vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.startsWith("/api/specs") ? { specs, type_tags: [] } : { presets: [] }))); });
+afterEach(async () => { if (renderer) await act(async () => renderer.unmount()); vi.unstubAllGlobals(); });
+const button = (text: string) => renderer.root.findAllByType("button").find((node) => node.children.join("").startsWith(text))!;
+it("builder requests until the actual requested number has returned", async () => {
+  const fetcher = vi.mocked(fetch);
+  fetcher.mockImplementation(async (url: any) => url === "/api/generate" ? Response.json({ ok: true, items: [item], subsection: "Linear equations" }) : Response.json({ specs }));
+  await act(async () => { renderer = TestRenderer.create(React.createElement(Builder)); await flush(); });
+  await act(async () => { await button("Build test").props.onClick(); });
+  expect(fetcher.mock.calls.filter(([url]) => url === "/api/generate")).toHaveLength(3);
+  expect(renderer.root.findAll((node) => !!node.props["data-question"])).toHaveLength(3);
+});
+it("Stop aborts the running request and prevents the next chunk", async () => {
+  const fetcher = vi.mocked(fetch);
+  let active: AbortSignal | undefined;
+  fetcher.mockImplementation(async (url: any, init?: RequestInit) => {
+    if (url !== "/api/generate") return Response.json({ specs, presets: [], type_tags: [] });
+    active = init?.signal as AbortSignal;
+    return new Promise<Response>((_resolve, reject) => active!.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")), { once: true }));
+  });
+  await act(async () => { renderer = TestRenderer.create(React.createElement(Generate)); await flush(); });
+  let running: Promise<void>;
+  await act(async () => { running = button("Generate").props.onClick(); await flush(); });
+  expect(active).toBeDefined();
+  await act(async () => { button("Stop").props.onClick(); await running!; });
+  expect(active!.aborted).toBe(true);
+  expect(fetcher.mock.calls.filter(([url]) => url === "/api/generate")).toHaveLength(1);
+});

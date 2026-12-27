@@ -1,6 +1,6 @@
 // Verification layer. Structural checks run in JS here; faithful symbolic re-solve is
 // delegated to the Python service (VERIFY_SERVICE_URL) when configured. Mirrors §11 protocol.
-import type { Item, SpecPack } from "./specpack";
+import type { Item, SpecPack, VerificationCheck } from "./specpack";
 import type { FigureSpec } from "./figure-spec";
 import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
@@ -12,7 +12,8 @@ import { verifyRatioAnswer } from "./ratioverify";
 import { verifyStatsAnswer } from "./statsverify";
 import { verifyLinearAnswer } from "./linverify";
 import { verifyFigureAnswer } from "./figverify";
-import { judgeRWBatch } from "./rwjudge";
+import { judgeRWResults } from "./rwjudge";
+import { validateItem } from "./item-validation";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
 // rationale or alt text. Catches word variants ("suppressed", "reordering") but avoids
@@ -81,7 +82,7 @@ function checkGraphedSolution(item: Item): string | null {
   const isSolution = nums.length >= 2
     ? inters.some((p) => nearlyEqual(p.x, nums[0]) && nearlyEqual(p.y, nums[1]))
     : inters.some((p) => nearlyEqual(p.x, nums[0]) || nearlyEqual(p.y, nums[0]));
-  return isSolution ? null : "the marked correct answer is not an actual solution of the graphed system";
+  return isSolution ? "" : "the marked correct answer is not an actual solution of the graphed system";
 }
 
 // Collect every numeric value a data figure actually contains (bars, series, points,
@@ -112,7 +113,7 @@ function nearAny(n: number, vals: number[]): boolean {
 }
 
 export interface VerifyResult { item_id: string; pass: boolean; notes: string[]; }
-export interface VerifyOpts { constraints?: GenConstraints; }
+export interface VerifyOpts { constraints?: GenConstraints; skipExternal?: boolean; signal?: AbortSignal; }
 
 const SPR_POS_MAX = 5;
 const SPR_NEG_MAX = 6;
@@ -124,51 +125,18 @@ const HAS_U_MARK = /\[U\][\s\S]*?\[\/U\]/;
 const HAS_B_MARK = /\[B\][\s\S]*?\[\/B\]/;
 
 export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}): VerifyResult {
-  const notes: string[] = [];
+  const notes: string[] = validateItem(item);
+  if (notes.length) return { item_id: item?.item_id ?? "invalid", pass: false, notes };
 
   notes.push(...structuralViolations(item, opts.constraints));
-
-  // A graphed system's marked answer must actually be a solution — this is a hard failure
-  // (drop/regenerate). Leaked chain-of-thought in the rationale/alt is NOT a hard failure;
-  // it is stripped by sanitizeItem so a math-correct question isn't thrown away.
-  const solNote = checkGraphedSolution(item);
-  if (solNote) notes.push(solNote);
-
-  // Independently verify the answer for any solvable Math item by parsing the equation(s)
-  // from the stem and computing the true solution. Conservative: only fires when confident.
-  if (sp.meta.test === "Math") {
-    const mNote = verifyMathAnswer(item);
-    if (mNote) notes.push(mNote);
-    // PSDA statistical items (scale-up estimates, margin-of-error ranges) that mathverify
-    // can't parse — checked deterministically without needing $...$ equations.
-    const sNote = verifyStatAnswer(item);
-    if (sNote) notes.push(sNote);
-    // Geometry: circle equation/radius/center, Pythagorean, degree<->radian conversions
-    // that are fully determined by the stem text (figure-dependent cases abstain).
-    const gNote = verifyGeoAnswer(item);
-    if (gNote) notes.push(gNote);
-    // Ratios/rates/proportions/units: proportion-solve, ratio-simplify, unit-rate, and
-    // unit-conversion items determined by the stem text (density/indirect cases abstain).
-    const rNote = verifyRatioAnswer(item);
-    if (rNote) notes.push(rNote);
-    // One-variable data written as an inline list: mean/median/range/mode, mean-solve-for-
-    // missing, compare-means (table/box-plot cases abstain).
-    const dNote = verifyStatsAnswer(item);
-    if (dNote) notes.push(dNote);
-    // Linear functions/equations: perpendicular/parallel slope, linear-model evaluation.
-    const lNote = verifyLinearAnswer(item);
-    if (lNote) notes.push(lNote);
-    // Figure-based answers: ground truth read from the FigureSpec JSON itself — f(k) off a
-    // plotted function, marked points on curves, data-display statistics, two-way-table
-    // probabilities. Abstains outside those families.
-    const fNote = verifyFigureAnswer(item);
-    if (fNote) notes.push(fNote);
-  }
+  if (!sp.type_taxonomy.some((type) => type.tag === item.type_tag)) notes.push("Unknown item type for subsection");
 
   // R&W: if the stem refers to an underlined/bolded portion, the passage must actually
   // contain exactly one matching marker (so it renders emphasized). Conversely, a stray
   // marker with no stem reference is a leak.
   if (sp.meta.test === "Reading and Writing") {
+    if (item.format !== "MC") notes.push("Reading and Writing requires multiple choice");
+    if (!item.passage?.trim()) notes.push("Reading and Writing requires a passage");
     const passage = item.passage ?? "";
     const stem = item.stem ?? "";
     const uCount = (passage.match(/\[U\][\s\S]*?\[\/U\]/g) ?? []).length;
@@ -217,6 +185,7 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
       const arr = nums as number[];
       const asc = arr.every((n, i) => i === 0 || n >= arr[i - 1]);
       const desc = arr.every((n, i) => i === 0 || n <= arr[i - 1]);
+      if (new Set(arr).size !== arr.length) notes.push("Two options have the same numeric value");
       if (!asc && !desc) notes.push("numeric MC options not monotone");
     }
   } else if (item.format === "SPR") {
@@ -228,7 +197,7 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     if (len > max) notes.push(`SPR key '${key}' exceeds ${max}-char grid limit`);
     if (/[,$%]| /.test(key)) notes.push("SPR key has banned char (comma/$/%/space)");
     if (/\d+\s+\d+\/\d+/.test(key)) notes.push("SPR key looks like a mixed number (banned)");
-    if (parseNum(key) === null && !key.includes("/")) notes.push("SPR key not a clean number/fraction");
+    if (parseNum(key) === null) notes.push("SPR key not a clean number/fraction");
   }
 
   if (!item.stem || item.stem.trim().length < 5) notes.push("stem too short/empty");
@@ -246,11 +215,11 @@ function parseNum(s: string): number | null {
   const t = String(s).replace(/^\$/, "").replace(/,/g, "").trim();
   if (/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
   const frac = t.match(/^(-?\d+)\/(\d+)$/);
-  if (frac) return parseInt(frac[1]) / parseInt(frac[2]);
+  if (frac) return Number(frac[2]) === 0 ? null : parseInt(frac[1]) / parseInt(frac[2]);
   return null;
 }
 
-export async function symbolicVerify(items: Item[]): Promise<Record<string, VerifyResult>> {
+export async function symbolicVerify(items: Item[], signal?: AbortSignal): Promise<Record<string, VerifyResult>> {
   const url = process.env.VERIFY_SERVICE_URL;
   if (!url) return {};
   try {
@@ -259,7 +228,7 @@ export async function symbolicVerify(items: Item[]): Promise<Record<string, Veri
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ items }),
       // @ts-ignore
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.any([AbortSignal.timeout(20000), ...(signal ? [signal] : [])]),
     });
     if (!r.ok) return {};
     const data = (await r.json()) as { results: VerifyResult[] };
@@ -269,25 +238,57 @@ export async function symbolicVerify(items: Item[]): Promise<Record<string, Veri
   }
 }
 
+export const VERIFIER_VERSION = 2;
+
+export function answerChecks(item: Item): VerificationCheck[] {
+  const checks: [string, (item: Item) => string | null][] = [
+    ["graphed-system", checkGraphedSolution], ["math", verifyMathAnswer],
+    ["statistical", verifyStatAnswer], ["geometry", verifyGeoAnswer],
+    ["ratio", verifyRatioAnswer], ["data", verifyStatsAnswer],
+    ["linear", verifyLinearAnswer], ["figure", verifyFigureAnswer],
+  ];
+  return checks.map(([checker, check]) => {
+    try {
+      const note = check(item);
+      if (note === "" && item.format === "MC") {
+        const matches = ["A", "B", "C", "D"].filter((key) => check({ ...item, key }) === "");
+        if (matches.length > 1) return { checker, status: "failed", note: "Multiple answer choices satisfy the answer check" };
+      }
+      return { checker, status: note === null ? "abstained" : note === "" ? "confirmed" : "failed", note: note || undefined };
+    } catch { return { checker, status: "unavailable", note: `${checker} check could not complete` }; }
+  });
+}
+
 export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts = {}): Promise<Item[]> {
-  const sym = await symbolicVerify(items);
-  // R&W answer-correctness via an independent LLM judge (answers blind to the key, escalates
-  // to a vote before flagging). Gated by SAT_RW_JUDGE (default on); fail-open (errors -> {}).
-  // The same-family judge is validated reliable on MEANING-based R&W (Words in Context,
-  // Transitions, Inferences, …) but has a residual bias on fine PUNCTUATION (Standard English
-  // Conventions), where a false drop churns correct items and a shared bias could pass a wrong
-  // one. So it is only authoritative on that domain when a stronger/different judge model is
-  // configured (SAT_RW_JUDGE_MODEL); otherwise it is skipped there.
-  const isMechanics = sp.meta.domain === "Standard English Conventions";
-  const judgeOn = process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing"
-    && (!isMechanics || !!process.env.SAT_RW_JUDGE_MODEL);
-  const rwNotes = judgeOn ? await judgeRWBatch(items).catch(() => ({} as Record<string, string>)) : {};
-  return items.map((it) => {
-    const s = structuralVerify(it, sp, opts);
-    const symRes = sym[it.item_id];
-    const jNote = rwNotes[it.item_id];
-    const notes = [...s.notes, ...(symRes?.notes ?? []), ...(jNote ? [jNote] : [])];
-    const pass = s.pass && (symRes ? symRes.pass : true) && !jNote;
-    return { ...it, qa: { ...(it.qa ?? {}), verify_pass: pass, verify_notes: notes } };
+  // Validate shape before any checker/provider consumes model-controlled fields.
+  const structural = items.map((item) => structuralVerify(item, sp, opts));
+  const valid = items.filter((_, i) => structural[i].pass);
+  let sym: Record<string, VerifyResult> = {};
+  let symbolicUnavailable = false;
+  if (!opts.skipExternal && process.env.VERIFY_SERVICE_URL && valid.length) {
+    sym = await symbolicVerify(valid, opts.signal);
+    symbolicUnavailable = Object.keys(sym).length === 0;
+  }
+  const judgeOn = !opts.skipExternal && process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing"
+    && (sp.meta.domain !== "Standard English Conventions" || !!process.env.SAT_RW_JUDGE_MODEL);
+  const verdicts = judgeOn ? await judgeRWResults(valid, opts.signal) : {};
+  return items.map((item, index) => {
+    const structure = structural[index];
+    const checks: VerificationCheck[] = structure.pass && sp.meta.test === "Math" ? answerChecks(item) : [];
+    const symbolic = sym[item.item_id];
+    if (symbolic) checks.push({ checker: "symbolic", status: !symbolic.pass ? "failed"
+      : symbolic.notes.some((n) => n.startsWith("symbolic-ok:")) ? "confirmed" : "abstained", note: symbolic.notes.join("; ") });
+    else if (symbolicUnavailable) checks.push({ checker: "symbolic", status: "unavailable", note: "Symbolic service unavailable" });
+    const judge = verdicts[item.item_id];
+    if (judge) checks.push({ checker: "rw-judge", status: judge.status === "wrong" || judge.status === "ambiguous" ? "failed"
+      : judge.status === "confirmed" ? "confirmed" : judge.status === "unavailable" ? "unavailable" : "abstained", note: judge.note });
+    const verification = !structure.pass || checks.some((c) => c.status === "failed") ? "failed"
+      : checks.some((c) => c.status === "confirmed") ? "confirmed"
+      : checks.some((c) => c.status === "unavailable") ? "unavailable" : "unchecked";
+    return { ...item, qa: { ...(item.qa ?? {}), verification, verifier_version: VERIFIER_VERSION,
+      structural_pass: structure.pass, checks,
+      verify_pass: verification === "confirmed" ? true : verification === "failed" ? false : undefined,
+      verify_notes: [...structure.notes, ...checks.flatMap((c) => c.note ? [c.note] : [])],
+    } };
   });
 }

@@ -41,7 +41,16 @@ export interface SpecPack {
   };
 }
 
+export interface VerificationCheck {
+  checker: string;
+  status: "confirmed" | "failed" | "abstained" | "unavailable";
+  note?: string;
+}
 export interface QA {
+  verification?: "confirmed" | "failed" | "unchecked" | "unavailable";
+  verifier_version?: number;
+  structural_pass?: boolean;
+  checks?: VerificationCheck[];
   key_value?: string;
   distractor_archetypes?: Record<string, string>;
   rubric_score?: number;
@@ -55,6 +64,7 @@ export interface QA {
 
 export interface Item {
   item_id: string;
+  subsection_id?: string;
   type_tag: string;
   format: Format;
   tier: Tier;
@@ -90,6 +100,7 @@ export function listSpecPacks(): { id: string; subsection: string; domain: strin
 }
 
 export function loadSpecPack(id: string): SpecPack | null {
+  if (typeof id !== "string" || !/^[a-z0-9-]{1,100}$/.test(id)) return null;
   const file = path.join(SPECS_DIR, `${id}.json`);
   if (!fs.existsSync(file)) return null;
   return JSON.parse(fs.readFileSync(file, "utf8")) as SpecPack;

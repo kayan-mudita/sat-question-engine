@@ -2,6 +2,7 @@
 
 import React from "react";
 import katex from "katex";
+import { escapeHtml } from "@/lib/html";
 import "katex/dist/katex.min.css";
 
 // ---------------------------------------------------------------------------
@@ -167,7 +168,7 @@ function renderMath(tex: string, display: boolean): string {
       output: "html",
     });
   } catch {
-    return tex; // graceful fallback to raw text
+    return escapeHtml(tex); // Never insert unescaped input into the HTML fallback.
   }
 }
 

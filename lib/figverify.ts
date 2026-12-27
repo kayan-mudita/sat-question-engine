@@ -59,7 +59,7 @@ function checkPointsOnCurve(item: Item): string | null {
     });
     if (!onSome) return `figure check: marked point (${p.x}, ${p.y}) does not lie on any plotted function`;
   }
-  return "";
+  return null; // Points on a curve confirm the drawing, not the answer.
 }
 
 // --- 3. mean/median/range/mode read off a data figure -----------------------------------
@@ -140,7 +140,7 @@ function checkTableProbability(item: Item): string | null {
   for (const num of cells) for (const den of totals) {
     if (num <= den && den > 0 && Math.abs(num / den - keyed) < 1e-6) { anyMatch = true; break; }
   }
-  return anyMatch ? "" : `figure check: keyed probability ${keyed} does not equal any cell/total ratio in the table`;
+  return anyMatch ? null : `figure check: keyed probability ${keyed} does not equal any cell/total ratio in the table`;
 }
 
 // Entry point. Returns a note on a definite mismatch, "" when a check confirmed, null when

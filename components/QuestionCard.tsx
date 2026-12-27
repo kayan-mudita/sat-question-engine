@@ -24,7 +24,8 @@ export function QuestionCard({
 }: { item: Item; index: number; showAnswer: boolean; actions?: CardActions }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.stem);
-  const fail = item.qa?.verify_pass === false;
+  const fail = item.qa?.verification === "failed" || item.qa?.verify_pass === false;
+  const confirmed = item.qa?.verification === "confirmed";
   const a = actions;
 
   return (
@@ -34,7 +35,7 @@ export function QuestionCard({
         <span className="pill bg-white/5 text-gray-300">{item.format}</span>
         <span className={`pill ${tierColor[item.tier] ?? "bg-white/5"}`}>{item.tier}</span>
         <span className="pill bg-accent2/15 text-accent2">{item.type_tag}</span>
-        {fail ? <span className="pill bg-bad/20 text-bad">verify ✗</span> : <span className="pill bg-ok/15 text-ok">verify ✓</span>}
+        {fail ? <span className="pill bg-bad/20 text-bad">verify ✗</span> : confirmed ? <span className="pill bg-ok/15 text-ok">answer confirmed ✓</span> : <span className="pill bg-warn/15 text-warn">review required</span>}
         {item.qa?.from_bank && <span className="pill bg-brass/15 text-brass">instant</span>}
         <span className="ml-auto text-gray-600">{item.item_id}</span>
       </div>

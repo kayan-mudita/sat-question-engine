@@ -3,6 +3,7 @@ import type { SpecPack } from "./specpack";
 import { FIGURE_SPEC_PROMPT } from "./figure-spec";
 import type { GenConstraints } from "./constraints";
 import { exemplarBlock } from "./exemplars";
+import { allocateCounts } from "./generation-plan";
 
 export type { GenConstraints } from "./constraints";
 
@@ -225,14 +226,11 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
   const tierMix = c?.tiers?.length
     ? { easy: c.tiers.includes("Easy") ? 1 : 0, medium: c.tiers.includes("Medium") ? 1 : 0, hard: c.tiers.includes("Hard") ? 1 : 0 }
     : mix;
-  const tierTotal = (tierMix.easy + tierMix.medium + tierMix.hard) || 1;
-  const targetEasy = Math.round((tierMix.easy / tierTotal) * params.count);
-  const targetHard = Math.round((tierMix.hard / tierTotal) * params.count);
-  const targetMed = params.count - targetEasy - targetHard;
+  const [targetEasy, targetMed, targetHard] = allocateCounts(params.count, [tierMix.easy, tierMix.medium, tierMix.hard]);
   // Format filter: when restricted to a single format, force the whole batch to it.
   const mcOnly = c?.formats?.length === 1 && c.formats[0] === "MC";
   const sprOnly = c?.formats?.length === 1 && c.formats[0] === "SPR";
-  const targetMC = mcOnly ? params.count : sprOnly ? 0 : Math.round(((mcPct ?? 70) / 100) * params.count);
+  const targetMC = mcOnly ? params.count : sprOnly ? 0 : allocateCounts(params.count, [mcPct ?? 70, 100 - (mcPct ?? 70)])[0];
 
   const user = [
     `Generate exactly ${params.count} items for "${sp.meta.subsection}".`,
@@ -240,7 +238,7 @@ export function assemblePrompt(sp: SpecPack, params: GenParams): { system: strin
     `Target formats: about ${targetMC} MC, ${params.count - targetMC} SPR (cluster SPR in Medium per spec).`,
     `Spread item types per the weights above.`,
     ...constraintDirectives(sp, params),
-    `Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
+    `${params.include_rationale === false ? "Omit rationale. Otherwise, " : ""}Keep "rationale" SHORT: 1-2 sentences naming the key step and the main trap. Do not write essays — brevity is required for speed.`,
     `Do ALL working silently before you emit anything; every field must be a clean final value with NO scratch work. The "key" field is ONLY the answer (a letter A–D, or the numeric value for SPR). The "rationale" is a clean 1-2 sentence explanation — it must NOT contain step-by-step computation, alternative attempts, self-corrections, or words like "wait", "let me", "re-engineer", "reorder", "suppress". Never mention choosing/reordering answer positions. If you realize a value is wrong, fix it silently and emit only the corrected final item.`,
     `ANSWER-POSITION BALANCE (MC with numeric options): keep the four options in ascending order (SAT convention), but choose the distractors so the correct answer does NOT always sit at one end. Do not make all three distractors smaller than the key (which forces the answer to option D) or all larger (which forces option A) — pick error-path values that STRADDLE the correct answer, some below and some above it, so the key falls at a varied position. Distractors must still be genuine, plausible miscomputations, not arbitrary padding.`,
     ``,

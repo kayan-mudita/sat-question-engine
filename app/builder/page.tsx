@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { QuestionCard } from "@/components/QuestionCard";
+import { generationPlan, type GenerationSlot } from "@/lib/generation-plan";
 import type { Item } from "@/lib/specpack";
 
 // ── types ──────────────────────────────────────────────────────────────────
-interface SpecMeta { id: string; subsection: string; domain: string; status: string; }
+interface SpecMeta { id: string; subsection: string; domain: string; test: string; status: string; }
 
 interface Row {
   id: string;           // local uid
@@ -21,7 +22,7 @@ interface BuiltItem extends Item {
 type RowProgress = Record<string, { done: number; total: number; err?: string }>;
 
 // ── constants ──────────────────────────────────────────────────────────────
-const CHUNK = 3;
+const CHUNK = 1;
 
 const domainColor: Record<string, string> = {
   "Algebra": "text-accent",
@@ -90,7 +91,8 @@ export default function BuilderPage() {
 
   // build state
   const [building, setBuilding] = useState(false);
-  const [cancel, setCancel] = useState(false);
+  const controllerRef = useRef<AbortController | null>(null);
+  useEffect(() => () => controllerRef.current?.abort(), []);
   const [rowProgress, setRowProgress] = useState<RowProgress>({});
   const [builtItems, setBuiltItems] = useState<BuiltItem[]>([]);
   const [showAnswers, setShowAnswers] = useState(true);
@@ -156,18 +158,19 @@ export default function BuilderPage() {
   // ── stream parser (matches /api/generate keepalive convention) ────────────
   async function generateChunk(
     subsection_id: string,
-    want: number
+    want: number, slot: GenerationSlot, signal: AbortSignal
   ): Promise<{ items: Item[]; subsection: string; error?: string }> {
     let r: Response;
     try {
       r = await fetch("/api/generate", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "idempotency-key": crypto.randomUUID() }, signal,
         body: JSON.stringify({
           subsection_id,
           count: want,
           mc_pct: mc,
           difficulty_mix: { easy, medium, hard },
+          constraints: { tiers: [slot.tier], formats: [slot.format] },
         }),
       });
     } catch (e: unknown) {
@@ -201,7 +204,8 @@ export default function BuilderPage() {
   // ── build test ────────────────────────────────────────────────────────────
   async function buildTest() {
     setBuilding(true);
-    setCancel(false);
+    const controller = new AbortController();
+    controllerRef.current = controller;
     setBuiltItems([]);
     setBuildErrors([]);
     setRowProgress({});
@@ -210,20 +214,22 @@ export default function BuilderPage() {
     const errors: string[] = [];
 
     for (const row of rows) {
-      if (cancel) break;
+      if (controller.signal.aborted) break;
 
       const meta = specMap[row.subsection_id];
       const label = meta?.subsection ?? row.subsection_id;
       let rowDone = 0;
       let remaining = row.count;
       let failed = false;
+      let attempts = 0;
+      const plan = generationPlan(row.count, { easy, medium, hard }, mc, meta?.test === "Reading and Writing");
 
       setRowProgress((prev) => ({
         ...prev,
         [row.id]: { done: 0, total: row.count },
       }));
 
-      while (remaining > 0 && !cancel) {
+      while (remaining > 0 && !controller.signal.aborted && attempts++ < row.count * 4 + 6) {
         const want = Math.min(CHUNK, remaining);
 
         setRowProgress((prev) => ({
@@ -231,9 +237,10 @@ export default function BuilderPage() {
           [row.id]: { done: rowDone, total: row.count },
         }));
 
-        const res = await generateChunk(row.subsection_id, want);
+        const res = await generateChunk(row.subsection_id, want, plan[rowDone], controller.signal);
 
         if (res.error) {
+          if (controller.signal.aborted) break;
           errors.push(`${label}: ${res.error}`);
           failed = true;
           setRowProgress((prev) => ({
@@ -244,10 +251,10 @@ export default function BuilderPage() {
         }
 
         const subsection = res.subsection || label;
-        const tagged: BuiltItem[] = res.items.map((it) => ({ ...it, _subsection: subsection }));
+        const tagged: BuiltItem[] = res.items.map((it) => ({ ...it, subsection_id: row.subsection_id, _subsection: subsection }));
         allItems.push(...tagged);
         rowDone += res.items.length;
-        remaining -= want;
+        remaining -= res.items.length;
 
         // Renumber and surface live
         setBuiltItems(renumberAll([...allItems]));
@@ -257,6 +264,9 @@ export default function BuilderPage() {
         }));
       }
 
+      if (remaining > 0 && !controller.signal.aborted && !failed) {
+        errors.push(`${label}: only ${rowDone}/${row.count} acceptable items returned`);
+      }
       if (!failed) {
         setRowProgress((prev) => ({
           ...prev,
@@ -392,7 +402,7 @@ export default function BuilderPage() {
             Build test ({totalCount} items)
           </button>
         ) : (
-          <button className="btn-ghost w-full" onClick={() => setCancel(true)}>
+          <button className="btn-ghost w-full" onClick={() => controllerRef.current?.abort()}>
             Stop
           </button>
         )}

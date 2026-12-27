@@ -1,46 +1,32 @@
-// Vetted item bank admin. GET: stock levels per subsection. POST (owner): fill the pool
-// for a subsection — generate + verify server-side, deposit only passing items.
 import { NextRequest } from "next/server";
-import { getSession } from "@/lib/auth";
-import { listSpecPacks, loadSpecPack, type Item } from "@/lib/specpack";
-import { assemblePrompt } from "@/lib/prompt";
-import { generateJSON, extractJSONArray, hasKey } from "@/lib/anthropic";
-import { verifyBatch, sanitizeItem } from "@/lib/verify";
-import { randomizeAnswerKey } from "@/lib/answer-balance";
+import { getSession, canManagePool } from "@/lib/auth";
+import { listSpecPacks, loadSpecPack } from "@/lib/specpack";
+import { generateItems } from "@/lib/generation";
 import { bankLevels, deposit } from "@/lib/itembank";
-
+import { metered, requestHash, RequestError } from "@/lib/quota";
+import { randomUUID } from "node:crypto";
 export const maxDuration = 60;
-
 export async function GET() {
   const session = await getSession();
-  if (!session) return Response.json({ error: "unauthorized" }, { status: 401 });
-  const subs = listSpecPacks().map((s) => s.id);
-  const levels = await bankLevels(subs);
-  return Response.json({ ok: true, levels });
+  if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  try { return Response.json({ levels: await bankLevels(listSpecPacks().map((s) => s.id)), can_fill: canManagePool(session) }); }
+  catch { return Response.json({ error: "Item pool unavailable" }, { status: 503 }); }
 }
-
-// One fill call = one LLM call (stays under the serverless execution limit). The client
-// (or a cron) loops to reach a target stock level.
 export async function POST(req: NextRequest) {
   const session = await getSession();
-  if (!session) return Response.json({ error: "unauthorized" }, { status: 401 });
-  if (session.role !== "owner") return Response.json({ error: "owner only" }, { status: 403 });
-  if (!hasKey()) return Response.json({ error: "missing OPENROUTER_API_KEY" }, { status: 503 });
-
-  const body = (await req.json().catch(() => ({}))) as { subsection_id?: string; count?: number };
-  const sp = body.subsection_id ? loadSpecPack(body.subsection_id) : null;
-  if (!sp) return Response.json({ error: "unknown subsection" }, { status: 404 });
-
-  const n = Math.max(1, Math.min(3, body.count ?? 2));
-  const { system, user } = assemblePrompt(sp, {
-    count: n,
-    include_rationale: true,
-    diversity_seed: Math.floor(Math.random() * 1e9),
-  });
-  const raw = await generateJSON(system, user, Math.min(16000, 1400 * n));
-  let batch = (extractJSONArray(raw) as Item[]).map(randomizeAnswerKey).map(sanitizeItem);
-  batch = await verifyBatch(batch, sp);
-  const passing = batch.filter((it) => it.qa?.verify_pass !== false);
-  const deposited = await deposit(sp.meta.id, passing);
-  return Response.json({ ok: true, generated: batch.length, deposited });
+  if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!canManagePool(session)) return Response.json({ error: "Service administrator access required" }, { status: 403 });
+  const body = await req.json().catch(() => null);
+  const sp = body && loadSpecPack(body.subsection_id);
+  if (!sp) return Response.json({ error: "Unknown subsection" }, { status: 404 });
+  if (body.count != null && (!Number.isInteger(body.count) || body.count < 1 || body.count > 3)) return Response.json({ error: "Count must be 1–3" }, { status: 400 });
+  const n = body.count ?? 1;
+  try {
+    const result = await metered(session, req.headers.get("idempotency-key") ?? randomUUID(), requestHash({ kind: "pool", body }), n, async () => {
+      const items = await generateItems(sp, { count: n }, req.signal);
+      const deposited = await deposit(sp.meta.id, items);
+      return { items, deposited };
+    });
+    return Response.json({ ok: true, generated: result.items.length, deposited: result.deposited });
+  } catch (e) { return Response.json({ error: e instanceof RequestError ? e.message : "Pool fill failed" }, { status: e instanceof RequestError ? e.status : 503 }); }
 }

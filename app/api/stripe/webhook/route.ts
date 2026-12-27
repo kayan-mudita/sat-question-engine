@@ -1,42 +1,38 @@
-// Stripe webhook: provisions the org on completed checkout; deactivates on subscription
-// end. Provisioning is idempotent by checkout-session id (the success page also provisions,
-// whichever lands first wins).
 import { NextRequest } from "next/server";
-import Stripe from "stripe";
-import { provisionOrg, getOrgByCustomer, setOrgActive, stripe, billingConfigured } from "@/lib/billing";
+import type Stripe from "stripe";
+import { provisionOrg, syncSubscription, subscriptionPlan, stripe, billingConfigured } from "@/lib/billing";
 
 export async function POST(req: NextRequest) {
   if (!billingConfigured()) return new Response("billing not configured", { status: 503 });
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  const payload = await req.text();
   let event: Stripe.Event;
   try {
-    event = secret
-      ? stripe().webhooks.constructEvent(payload, req.headers.get("stripe-signature") ?? "", secret)
-      : (JSON.parse(payload) as Stripe.Event); // unsigned only when no secret is set (local testing)
+    event = stripe().webhooks.constructEvent(await req.text(), req.headers.get("stripe-signature") ?? "", process.env.STRIPE_WEBHOOK_SECRET!);
+  } catch { return new Response("bad signature", { status: 400 }); }
+  try {
+    if (["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type)) {
+      const checkout = event.data.object as Stripe.Checkout.Session;
+      if (checkout.mode === "subscription" && checkout.payment_status === "paid" && checkout.status === "complete" && checkout.subscription) {
+        const id = typeof checkout.subscription === "string" ? checkout.subscription : checkout.subscription.id;
+        const current = await stripe().subscriptions.retrieve(id);
+        const plan = subscriptionPlan(current);
+        if (!plan || !["active", "trialing"].includes(current.status)) return Response.json({ received: true });
+        const customer = typeof current.customer === "string" ? current.customer : current.customer.id;
+        await provisionOrg({ checkoutId: checkout.id, name: checkout.metadata?.org_name || "New Org",
+          email: checkout.customer_details?.email || checkout.metadata?.email || "", plan: plan.id, customer, subscription: id });
+        await syncSubscription(current);
+      }
+    } else if (event.type.startsWith("customer.subscription.")) {
+      const sub = event.data.object as Stripe.Subscription;
+      // Fetch current state so delayed/out-of-order webhooks cannot restore stale access.
+      await syncSubscription(await stripe().subscriptions.retrieve(sub.id));
+    } else if (["invoice.payment_failed", "invoice.paid"].includes(event.type)) {
+      const invoice = event.data.object as Stripe.Invoice;
+      const subscription = invoice.parent?.subscription_details?.subscription;
+      if (subscription) await syncSubscription(await stripe().subscriptions.retrieve(typeof subscription === "string" ? subscription : subscription.id));
+    }
+    return Response.json({ received: true });
   } catch {
-    return new Response("bad signature", { status: 400 });
+    console.error("Billing webhook processing failed", { event_id: event.id, type: event.type });
+    return new Response("billing update failed; retry required", { status: 500 });
   }
-
-  if (event.type === "checkout.session.completed") {
-    const s = event.data.object as Stripe.Checkout.Session;
-    if (s.payment_status === "paid" || s.status === "complete") {
-      await provisionOrg({
-        checkoutId: s.id,
-        name: s.metadata?.org_name || "New Org",
-        email: s.metadata?.email || s.customer_details?.email || "",
-        plan: (s.metadata?.plan as "starter" | "pro" | "studio") || "starter",
-        customer: typeof s.customer === "string" ? s.customer : s.customer?.id,
-        subscription: typeof s.subscription === "string" ? s.subscription : s.subscription?.id,
-      });
-    }
-  } else if (event.type === "customer.subscription.deleted") {
-    const sub = event.data.object as Stripe.Subscription;
-    const customer = typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
-    if (customer) {
-      const org = await getOrgByCustomer(customer);
-      if (org) await setOrgActive(org.org, false);
-    }
-  }
-  return Response.json({ received: true });
 }

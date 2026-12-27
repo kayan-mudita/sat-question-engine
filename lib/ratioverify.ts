@@ -13,7 +13,7 @@ function optList(item: Item): { L: string; s: string }[] {
 function checkNumericKey(item: Item, target: number, stem: string): string | null {
   if (item.format === "SPR") {
     const kv = n(String(item.key));
-    return Number.isFinite(kv) ? (nearlyEqual(kv, target, Math.max(0.02, Math.abs(target) * 0.005)) ? "" : `keyed ${kv} ≠ ${r3(target)}`) : null;
+    return Number.isFinite(kv) ? (nearlyEqual(kv, target) ? "" : `keyed ${kv} ≠ ${r3(target)}`) : null;
   }
   const os = optList(item);
   if (os.length !== 4) return null;
@@ -23,7 +23,7 @@ function checkNumericKey(item: Item, target: number, stem: string): string | nul
   vals.forEach((v, i) => { const d = Math.abs(v - target); if (d < bestD) { bestD = d; best = i; } });
   const keyIdx = os.findIndex((o) => o.L === item.key);
   if (keyIdx < 0) return null;
-  return keyIdx === best ? "" : `keyed ${vals[keyIdx]} is not ${r3(target)}; closest option is ${os[best].L}`;
+  return keyIdx === best && (nearlyEqual(vals[best], target) || /closest|approximately|estimate|about/i.test(stem)) ? "" : `keyed ${vals[keyIdx]} is not ${r3(target)}; closest option is ${os[best].L}`;
 }
 function r3(x: number): number { return Math.round(x * 1000) / 1000; }
 function sing(u: string): string { return u.toLowerCase().replace(/(es|s)$/, ""); }

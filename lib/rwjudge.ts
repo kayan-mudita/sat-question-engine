@@ -14,7 +14,7 @@ const LETTERS = ["A", "B", "C", "D"] as const;
 type Letter = (typeof LETTERS)[number];
 
 export interface JudgeVerdict {
-  status: "confirmed" | "wrong" | "ambiguous" | "abstain";
+  status: "confirmed" | "wrong" | "ambiguous" | "abstain" | "unavailable";
   judgeKey?: string;
   confidence?: number;
   note?: string;
@@ -75,7 +75,7 @@ function parseVote(raw: string): JudgeVote | null {
   return { best: best as Letter, alsoDefensible: [...new Set(also)] as Letter[], confidence, reason: String(obj.reason || "").slice(0, 160) };
 }
 
-async function judgeOnce(item: Item): Promise<JudgeVote | null> {
+async function judgeOnce(item: Item, signal?: AbortSignal): Promise<JudgeVote | null> {
   const { system, user } = buildPrompt(item);
   try {
     // 900 (not 400): verbose quantitative R&W items push the judge to emit variable-length
@@ -83,7 +83,7 @@ async function judgeOnce(item: Item): Promise<JudgeVote | null> {
     // the JSON ever appeared -> parseVote null -> a spurious abstain. 900 gives comfortable
     // headroom (short items still finish in ~150); it only lets the JSON complete and can
     // never change a verdict. Pairs with lastJsonObject(), which isolates the trailing verdict.
-    const raw = await generateJSON(system, user, 900, JUDGE_MODEL);
+    const raw = await generateJSON(system, user, 900, JUDGE_MODEL, signal);
     return parseVote(raw);
   } catch {
     return null;
@@ -92,13 +92,13 @@ async function judgeOnce(item: Item): Promise<JudgeVote | null> {
 
 // maxVotes: escalate only when the first vote would fail the item (disagree / ambiguous),
 // to confirm the defect before dropping. Agreement short-circuits at one call.
-export async function judgeRWAnswer(item: Item, maxVotes = 3): Promise<JudgeVerdict> {
+export async function judgeRWAnswer(item: Item, maxVotes = 3, signal?: AbortSignal): Promise<JudgeVerdict> {
   if (item.format !== "MC" || !item.options || !item.key || !hasKey()) return { status: "abstain" };
   const key = String(item.key).trim().toUpperCase();
   if (!LETTERS.includes(key as Letter)) return { status: "abstain" };
 
-  const first = await judgeOnce(item);
-  if (!first) return { status: "abstain" };
+  const first = await judgeOnce(item, signal);
+  if (!first) return { status: "unavailable" };
   const agrees = first.best === key && first.alsoDefensible.length === 0;
   if (agrees) return { status: "confirmed", judgeKey: first.best, confidence: first.confidence };
   if (first.confidence < CONF_MIN) return { status: "abstain", judgeKey: first.best, confidence: first.confidence };
@@ -106,7 +106,7 @@ export async function judgeRWAnswer(item: Item, maxVotes = 3): Promise<JudgeVerd
   // First vote flags a defect with confidence — gather more votes to confirm before dropping.
   const votes: JudgeVote[] = [first];
   for (let i = 1; i < maxVotes; i++) {
-    const v = await judgeOnce(item);
+    const v = await judgeOnce(item, signal);
     if (v) votes.push(v);
   }
   const confident = votes.filter((v) => v.confidence >= CONF_MIN);
@@ -144,4 +144,8 @@ export async function judgeRWBatch(items: Item[]): Promise<Record<string, string
     } catch { /* fail-open */ }
   }));
   return out;
+}
+
+export async function judgeRWResults(items: Item[], signal?: AbortSignal): Promise<Record<string, JudgeVerdict>> {
+  return Object.fromEntries(await Promise.all(items.map(async (item) => [item.item_id, await judgeRWAnswer(item, 3, signal)])));
 }
