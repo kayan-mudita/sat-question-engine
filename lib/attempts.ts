@@ -63,8 +63,9 @@ export function answerMatches(format: "MC" | "SPR", key: unknown, accepted: unkn
     const value=Math.abs(fv);
     const places=4-(value<1?0:Math.floor(Math.log10(value))+1);
     if(places<=0)return false;
-    const scale=10**places;
-    return [Math.trunc(value*scale),Math.round(value*scale)].some(v=>v/scale===Math.abs(gv));
+    // A typed leading zero uses one of the five spaces: 5/6 is .8333 or 0.833.
+    const lengths=/^-?0\./.test(g)?[places,places-1]:[places];
+    return lengths.some(n=>{const scale=10**n;return [Math.trunc(value*scale),Math.round(value*scale)].some(v=>v/scale===Math.abs(gv));});
   });
 }
 
