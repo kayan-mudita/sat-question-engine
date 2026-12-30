@@ -4,17 +4,17 @@
     "subsection": "Area and Volume",
     "domain": "Geometry and Trigonometry",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 59,
     "scope_guard": "Area and perimeter of 2-D figures (rectangle, square, triangle, circle, parallelogram, composite); volume and surface area of 3-D solids (rectangular prism, cube, cylinder, cone, sphere, hemisphere); scaling/similarity effects on area and volume. No coordinate-geometry proofs, no trig, no arc-length beyond C=2πr.",
     "item_code_prefix": "GAOV",
-    "corpus_note": "Verified against the released CB corpus (59 items). Square/rectangle area & perimeter, missing-dimension, triangle-perimeter, and similar-triangle-perimeter items with measurements in the TEXT are deterministically checked by lib/geoverify.ts (mensuration); volume/area items whose dimensions live only in a diagram abstain."
+    "corpus_note": "Counts come from 59 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.4 solving steps, question around 26 words (usually 19-37)",
+      "medium": "about 1.7 solving steps, question around 26 words (usually 19-50)",
+      "hard": "about 2.4 solving steps, question around 34 words (usually 20-51)"
     },
     "levers": [
       {
@@ -52,146 +52,499 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires scale-factor-squared insight for area (k² not k) or scale-factor-cubed for volume",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item requires two-stage unit conversion (e.g., circumference → radius → volume)",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "item uses a coordinate-plane figure and requires Shoelace or bounding-box subtraction to find area",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item supplies volume formula inline AND gives numeric volume AND asks for symbolic dimension expression",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "rect-area-direct",
-      "weight_pct": 18,
-      "per_batch_20": "3-4",
+      "weight_pct": 12,
       "definition": "Compute area of rectangle or square from given length and width; no back-solve, no figure required",
       "tier_range": "Easy",
-      "shell_ref": "rect-area-direct"
+      "shell_ref": "rect-area-direct",
+      "counts": {
+        "easy": {
+          "MC": 6,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "5252e606",
+        "3453aafc",
+        "4420e500",
+        "165c30c4",
+        "93f48423",
+        "d2047497",
+        "a490003a"
+      ]
     },
     {
       "tag": "cylinder-volume",
-      "weight_pct": 14,
-      "per_batch_20": "2-3",
-      "definition": "Compute or back-solve volume of right circular cylinder (V=πr²h); includes diameter→radius conversion, given-area-of-base variant, circumference→radius chain",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "cylinder-volume"
-    },
-    {
-      "tag": "similar-figures",
       "weight_pct": 12,
-      "per_batch_20": "2",
-      "definition": "Use perimeter ratio or scale factor to find a side length in a similar pair of triangles, rectangles, or parallelograms; table or figure may supply perimeters",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "similar-figures"
-    },
-    {
-      "tag": "triangle-area",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Compute area of triangle from base and height using A=(1/2)bh; most items are pure plug-in; one variant back-solves a leg",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "triangle-area"
+      "definition": "Compute or back-solve volume of right circular cylinder (V=πr²h); includes diameter→radius conversion, given-area-of-base variant, circumference→radius chain",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "cylinder-volume",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f67e4efc",
+        "151eda3c",
+        "3b931fb0",
+        "c0586eb5",
+        "a2659088",
+        "b0dc920d",
+        "deff8a2f"
+      ]
     },
     {
       "tag": "prism-volume",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
+      "weight_pct": 10,
       "definition": "Compute volume of right rectangular prism or cube from dimensions; variants include back-solving a missing dimension given total volume or given base area",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "prism-volume"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "prism-volume",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 17,
+      "evidence_ids": [
+        "d683a9cc",
+        "50774285",
+        "2b41a4c4",
+        "ec5d4823",
+        "e336a1d2",
+        "983412ea"
+      ]
+    },
+    {
+      "tag": "similar-figures",
+      "weight_pct": 9,
+      "definition": "Use perimeter ratio or scale factor to find a side length in a similar pair of triangles, rectangles, or parallelograms; table or figure may supply perimeters",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "similar-figures",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 80,
+      "evidence_ids": [
+        "0837c3b9",
+        "fc5ef8d3",
+        "babd7461",
+        "e0874bc2",
+        "e9c5bfb2"
+      ]
+    },
+    {
+      "tag": "circle-area-circumference",
+      "weight_pct": 7,
+      "definition": "Circumference or area of circle: find diameter from circumference, find side of equal-area square, find k where C=kπ from 3 plotted points",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "circle-area-circumference",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "5afbdc8e",
+        "38517165",
+        "096c7ef5",
+        "b2528e6b"
+      ]
     },
     {
       "tag": "area-scaling",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Area changes when linear dimensions scale by factor k: new area = k² × old area; includes percent-increase dress (20% longer and wider → ×1.44) and similar-figure area ratio",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "area-scaling"
-    },
-    {
-      "tag": "cone-volume",
       "weight_pct": 7,
-      "per_batch_20": "1",
-      "definition": "Compute or back-solve volume of right circular cone (V=(1/3)πr²h); variants: find n where V=nπ, find radius from V and h, express V symbolically with h=r+c",
-      "tier_range": "Medium",
-      "shell_ref": "cone-volume"
+      "definition": "Area changes when linear dimensions scale by factor k: new area = k² × old area; includes percent-increase dress (20% longer and wider → ×1.44) and similar-figure area ratio",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "area-scaling",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "03c6994f",
+        "5b2b8866",
+        "459dd6c5",
+        "6708546e"
+      ]
     },
     {
       "tag": "surface-area",
       "weight_pct": 5,
-      "per_batch_20": "1",
       "definition": "Compute total surface area of right rectangular prism (SA=2lw+2lh+2wh) or cube; one variant: given SA find volume",
-      "tier_range": "Medium",
-      "shell_ref": "surface-area"
-    },
-    {
-      "tag": "circle-area-circumference",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "Circumference or area of circle: find diameter from circumference, find side of equal-area square, find k where C=kπ from 3 plotted points",
-      "tier_range": "Medium",
-      "shell_ref": "circle-area-circumference"
-    },
-    {
-      "tag": "sphere-volume",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "Compute volume of sphere or hemisphere (V=(4/3)πr³ or half thereof); may involve fractional radius",
-      "tier_range": "Medium",
-      "shell_ref": "sphere-volume"
-    },
-    {
-      "tag": "cylinder-volume-scaling",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "Determine how cylinder volume changes when r and h are each scaled by factors: V_new = π(R)²(H); choose correct R,H pair that yields stated ratio",
       "tier_range": "Hard",
-      "shell_ref": "cylinder-volume-scaling"
-    },
-    {
-      "tag": "composite-area",
-      "weight_pct": 4,
-      "per_batch_20": "0-1",
-      "definition": "Total area of two or more non-overlapping figures: A_total = A1 + A2; both shapes' areas may involve separate formulas",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "composite-area"
+      "shell_ref": "surface-area",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "9f934297",
+        "f7e626b2",
+        "310c87fe"
+      ]
     },
     {
       "tag": "coordinate-area",
-      "weight_pct": 3,
-      "per_batch_20": "0-1",
+      "weight_pct": 5,
       "definition": "Find area of a polygon or triangle whose vertices are given in the coordinate plane; uses Shoelace formula or bounding-box subtraction; leg may be sqrt-expression",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "coordinate-area",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "cf53cb56",
+        "eb70d2d0",
+        "099526fc"
+      ]
+    },
+    {
+      "tag": "volume-other",
+      "definition": "Use a given volume formula for a less common solid, a difference of two volumes, or a missing dimension.",
+      "shell_ref": "volume-other",
+      "weight_pct": 5,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "08b7a3f5",
+        "a2e76b60",
+        "37dde49f"
+      ]
+    },
+    {
+      "tag": "triangle-area",
+      "weight_pct": 5,
+      "definition": "Compute area of triangle from base and height using A=(1/2)bh; most items are pure plug-in; one variant back-solves a leg",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "triangle-area",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f39f88b7",
+        "468613c0",
+        "9c0a0eca"
+      ]
+    },
+    {
+      "tag": "rect-area-back-solve",
+      "definition": "Given the area of a rectangle and one side, or a relation between sides, find a side.",
+      "shell_ref": "rect-area-back-solve",
+      "weight_pct": 4,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "59cb654c",
+        "f60bb551"
+      ]
+    },
+    {
+      "tag": "sphere-volume",
+      "weight_pct": 3,
+      "definition": "Compute volume of sphere or hemisphere (V=(4/3)πr³ or half thereof); may involve fractional radius",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "sphere-volume",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "d621cffb",
+        "c984f1a5"
+      ]
+    },
+    {
+      "tag": "perimeter",
+      "definition": "Find a perimeter, or a missing side from a perimeter.",
+      "shell_ref": "perimeter",
+      "weight_pct": 3,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "c88183f7",
+        "29e9b28c"
+      ]
+    },
+    {
+      "tag": "cone-volume",
+      "weight_pct": 3,
+      "definition": "Compute or back-solve volume of right circular cone (V=(1/3)πr²h); variants: find n where V=nπ, find radius from V and h, express V symbolically with h=r+c",
       "tier_range": "Hard",
-      "shell_ref": "coordinate-area"
+      "shell_ref": "cone-volume",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "899c6042",
+        "dc71597b"
+      ]
     },
     {
       "tag": "area-expression",
       "weight_pct": 3,
-      "per_batch_20": "0-1",
       "definition": "Choose or write the expression (not the value) for area or perimeter of a given figure; tests formula literacy vs perimeter confusion",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "area-expression",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "0e40dfb0",
+        "aef4fd8a"
+      ]
+    },
+    {
+      "tag": "cylinder-volume-scaling",
+      "weight_pct": 3,
+      "definition": "Determine how cylinder volume changes when r and h are each scaled by factors: V_new = π(R)²(H); choose correct R,H pair that yields stated ratio",
+      "tier_range": "Hard",
+      "shell_ref": "cylinder-volume-scaling",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "a07ed090",
+        "93de3f84"
+      ]
+    },
+    {
+      "tag": "composite-area",
+      "weight_pct": 2,
+      "definition": "Total area of two or more non-overlapping figures: A_total = A1 + A2; both shapes' areas may involve separate formulas",
       "tier_range": "Easy",
-      "shell_ref": "area-expression"
+      "shell_ref": "composite-area",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "bb560789"
+      ]
     },
     {
       "tag": "similar-area-ratio",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 2,
       "definition": "Two similar polygons; given areas and one side of the larger, find the corresponding side of the smaller (or vice versa); area ratio = k², linear ratio = sqrt(k²)",
       "tier_range": "Hard",
-      "shell_ref": "similar-area-ratio"
+      "shell_ref": "similar-area-ratio",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "502d9690"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -203,25 +556,26 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 10,
-        "AC": 30,
-        "OO": 35,
-        "OC": 25
+        "OO": 41,
+        "PU": 27,
+        "AC": 20,
+        "OC": 12
       },
       "medium": {
-        "AC": 35,
-        "OO": 25,
-        "PU": 20,
-        "OC": 20
+        "OO": 33,
+        "AC": 27,
+        "PU": 24,
+        "OC": 16
       },
       "hard": {
-        "AC": 40,
-        "PU": 30,
-        "OC": 20,
-        "OO": 10
+        "PU": 40,
+        "OO": 21,
+        "OC": 21,
+        "AC": 18
       }
     },
-    "design_implication": "Easy items trap with wrong operation (adds sides, multiplies when should divide). Medium items trap with plausible formula confusion (diameter-as-radius, forgets the 1/2 in triangle area). Hard items trap by offering the linear-scale answer instead of the squared-scale answer, or the wrong similar-figure ratio direction."
+    "per_type_proportions": {},
+    "uncoded_pct": 0
   },
   "shells": [
     {
@@ -445,12 +799,51 @@
         "OO": "area_P1 * k^2 — multiplies instead of divides",
         "OC": "area_P1 - (A1-A2) — subtracts area difference"
       }
+    },
+    {
+      "tag": "rect-area-back-solve",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "What is the {width/length}, in {units}?",
+      "key": "divide or solve the short quadratic",
+      "distractors": {
+        "OO": "opposite/wrong operation — wrong inverse or wrong formula variant (adds l+w instead of l×w; uses full sphere formula for hemisphere; uses πr²h for cone instead of (1/3)πr²h)",
+        "PU": "partial understanding — stops a step early or answers the adjacent quantity (e.g., computes perimeter instead of area; gives diameter when radius is asked; gives r² instead of πr²h)",
+        "AC": "attractive confusion — a plausible number from the stimulus used in the wrong formula role (e.g., uses diameter as radius; uses base×height without halving; scales by k instead of k²)"
+      }
+    },
+    {
+      "tag": "perimeter",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "What is the {perimeter/side length}, in {units}?",
+      "key": "add all sides, or subtract the known ones",
+      "distractors": {
+        "OO": "opposite/wrong operation — wrong inverse or wrong formula variant (adds l+w instead of l×w; uses full sphere formula for hemisphere; uses πr²h for cone instead of (1/3)πr²h)",
+        "PU": "partial understanding — stops a step early or answers the adjacent quantity (e.g., computes perimeter instead of area; gives diameter when radius is asked; gives r² instead of πr²h)",
+        "AC": "attractive confusion — a plausible number from the stimulus used in the wrong formula role (e.g., uses diameter as radius; uses base×height without halving; scales by k instead of k²)"
+      }
+    },
+    {
+      "tag": "volume-other",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the {volume/dimension}, in {units}?",
+      "key": "substitute into the formula and solve",
+      "distractors": {
+        "OO": "opposite/wrong operation — wrong inverse or wrong formula variant (adds l+w instead of l×w; uses full sphere formula for hemisphere; uses πr²h for cone instead of (1/3)πr²h)",
+        "PU": "partial understanding — stops a step early or answers the adjacent quantity (e.g., computes perimeter instead of area; gives diameter when radius is asked; gives r² instead of πr²h)",
+        "AC": "attractive confusion — a plausible number from the stimulus used in the wrong formula role (e.g., uses diameter as radius; uses base×height without halving; scales by k instead of k²)"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "75:25",
-    "difficulty_mix": "30:45:25",
-    "spr_placement": "SPR concentrated in Easy–Medium: direct area/volume plug-ins (rect area, prism volume, triangle area, cone n-solve, circle diameter); Hard SPR rare — coordinate-area leg and square-prism back-solve",
+    "mc_spr_ratio": "76:24",
+    "difficulty_mix": "34:36:30",
     "constraints": [
       "exactly 4 options A-D and exactly one key (MC); one accepted value plus equivalent forms (SPR)",
       "figure items must include a figure-description line: '[FIGURE: ...]' describing shape, labeled dimensions, and 'Note: Figure not drawn to scale.' where applicable",
@@ -459,8 +852,7 @@
       "no negative dimensions, no imaginary answers, no zero-area degenerate figures",
       "commas in large numbers in stems (2,016 cubic units); never in gridded SPR keys",
       "hemisphere items use 'A hemisphere is half of a sphere' definitional phrase before the question"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M9/H5; types per weights — rect-area-direct x3, cylinder-volume x3, similar-figures x2, triangle-area x2, prism-volume x2, area-scaling x2, cone-volume x1, surface-area x1, circle-area-circumference x1, sphere-volume x1, cylinder-volume-scaling x1, composite-area x1"
+    ]
   },
   "phrasing_library": [
     "What is the area, in square [units], of a rectangle with a length of [l] [units] and a width of [w] [units]?",
@@ -489,12 +881,8 @@
   ],
   "skill_boundary_policy": [
     "Include diameter-as-radius conversion inside cylinder/cone items — it is within scope and creates the canonical AC distractor.",
-    "Scaling items (area-scaling, cylinder-volume-scaling, similar-area-ratio) must use the k² or k³ principle explicitly; items that only scale one dimension linearly belong to the Easy tier and should be rare.",
     "Hemisphere items may appear; always include the definitional phrase 'A hemisphere is half of a sphere.'",
     "Coordinate-plane area items are in scope only when the figure's vertices are readable integers and the area can be computed by Shoelace or bounding-box subtraction — no trig or distance-formula area derivations.",
-    "Surface area of cylinders, cones, and spheres is OUT of scope for this subsection (only rectangular prism and cube surface area appear in corpus).",
-    "Circle-from-3-points items (find circumference given 3 coordinate points) are Hard; must require finding the center and radius from the perpendicular bisectors or inspection — do not use if center is trivially readable.",
-    "Perimeter of similar triangles is in scope; area of similar triangles via ratio is Hard.",
     "SPR keys must be griddable: integers, simple decimals, or simple fractions. Irrational answers (e.g., 2√π) must be converted to decimal or restructured as MC."
   ],
   "avoid_list": [
@@ -504,7 +892,6 @@
     "ungriddable SPR keys: irrational numbers (√13 etc.), mixed numbers with units, answers exceeding 6 characters",
     "trig functions (sin, cos, tan) — out of scope for this subsection",
     "arc length or sector area — out of scope",
-    "surface area of cylinder, cone, or sphere — out of scope per corpus",
     "3-D coordinate geometry or vector distances",
     "figures whose dimensions require Pythagorean theorem to find before computing area (keep triangles with explicit base and height only)",
     "options whose numeric values are not in increasing order (violates MC ordering rule)",
@@ -617,29 +1004,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 30,
-      "medium_pct": 45,
-      "hard_pct": 25
+      "easy_pct": 34,
+      "medium_pct": 36,
+      "hard_pct": 30
     },
-    "format_split": "~44 MC / ~15 SPR across corpus; SPR ~67% Easy–Medium, ~33% Medium, rare Hard",
-    "anchors": [
-      "1.1 — square area 55²=3025 → score 0+0+0+0+0=0 → Easy",
-      "1.8 — rect area 4×2=8 → score 0+0+0+0+0=0 → Easy",
-      "1.15 — prism height back-solve: V/(l*w)=2736/152=18 → score 0+1+0+0+1=2 → Easy",
-      "2.1 — cylinder radius from V=45π, h=5: r=3 → score 1+1+0+0+1=3 → Easy/Medium boundary",
-      "2.4 — cylinder percent scaling (radius 25% longer → r_B=20, V_B=π*400*50=20000π) → score 1+1+0+2+1=5 → Medium",
-      "2.7 — fruit volume = can volume minus syrup: 75×10−110=640 → score 1+1+1+0+1=4 → Medium",
-      "3.1 — cylinder volume scaling ratio 392 (choose R,H pair) → score 2+2+0+2+2=8 → Hard",
-      "3.10 — similar triangle area ratio: side ratio 4 → area ratio 16 → area_DEF=270/16=16.875 → score 2+1+0+2+2=7 → Hard",
-      "3.13 — coordinate leg from area 36√13: leg = 2*36√13/√13=72? No — known leg=√((−5−3)²+(5−10)²)=√89... Hard multi-step → score 2+2+2+0+2=8 → Hard",
-      "2.20 — square scaling: side ratio 246, area ratio 246²=60516 → score 0+0+0+2+1=3 → Easy (direct square; no back-solve)"
-    ],
-    "hard_engines": [
-      "cylinder-volume-scaling: ratio factored over R² and H — offer the pair that reverses R and H as the dominant AC trap",
-      "similar-area-ratio: students scale by k not k² — the linear-k option is the dominant AC distractor",
-      "area-scaling with percent increase: (1.2)² = 1.44 not 1.2 — offer the 1.2× option as AC",
-      "coordinate-area with irrational leg: extract leg length via distance formula, then apply A=(1/2)*b*h for the other leg — two-step with irrational arithmetic",
-      "circumference-to-volume chain: C=2πr → r → V=πr²h — two inversions; diameter-as-r trap at each step"
-    ]
+    "format_split": "45 multiple choice, 14 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 20,
+        "typed_answer_pct": 15,
+        "figure_pct": 20,
+        "words": {
+          "median": 26,
+          "low": 19,
+          "high": 37
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 1.4
+      },
+      "medium": {
+        "questions": 21,
+        "typed_answer_pct": 19,
+        "figure_pct": 24,
+        "words": {
+          "median": 26,
+          "low": 19,
+          "high": 50
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 1.7
+      },
+      "hard": {
+        "questions": 18,
+        "typed_answer_pct": 39,
+        "figure_pct": 22,
+        "words": {
+          "median": 34,
+          "low": 20,
+          "high": 51
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 7
+        },
+        "steps_judged": 2.4
+      }
+    }
   }
 }

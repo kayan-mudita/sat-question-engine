@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "model-ineq",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A freight elevator can carry at most 1,500 pounds. A worker weighing 180 pounds will ride in it with $c$ crates that weigh 60 pounds each. Which inequality represents this situation?",
+  "options": {
+   "A": "$60c+180\\ge 1{,}500$",
+   "B": "$180c+60\\le 1{,}500$",
+   "C": "$60c+180\\le 1{,}500$",
+   "D": "$60c\\le 1{,}500$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OO",
+   "B": "AC",
+   "D": "PU"
+  },
+  "rationale": "The worker and the crates together must weigh 1,500 pounds or less."
+ },
+ {
+  "type_tag": "value-in-range",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A recipe calls for baking bread at a temperature of at least 375 degrees Fahrenheit and no more than 425 degrees Fahrenheit. Which temperature, in degrees Fahrenheit, meets these conditions?",
+  "options": {
+   "A": "$350$",
+   "B": "$365$",
+   "C": "$410$",
+   "D": "$450$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OO",
+   "B": "OO",
+   "D": "OO"
+  },
+  "rationale": "Only 410 is between 375 and 425."
+ },
+ {
+  "type_tag": "satisfy-pair",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "Which ordered pair $(x,y)$ is a solution to the inequality $y>3x-4$?",
+  "options": {
+   "A": "$(3,5)$",
+   "B": "$(2,1)$",
+   "C": "$(1,2)$",
+   "D": "$(4,0)$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "PU",
+   "B": "AC",
+   "D": "OO"
+  },
+  "rationale": "Substituting $(1,2)$ gives $2>-1$, which is true. The other pairs make the inequality false."
+ },
+ {
+  "type_tag": "solve-max-min",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "Tickets to a science fair cost $7 each. Bilal has $60 and must also pay $4 for parking. What is the maximum number of tickets Bilal can buy?",
+  "key": "8",
+  "rationale": "Bilal has 56 dollars left after parking, which buys exactly 8 tickets."
+ },
+ {
+  "type_tag": "compound-range",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A kayak rental costs a flat fee of $15 plus $9 for each hour. A group plans to spend at least $60 and at most $96 on one rental. Which inequality represents all possible values of $h$, the number of hours the group could rent the kayak?",
+  "options": {
+   "A": "$5\\le h\\le 9$",
+   "B": "$5\\le h\\le 96$",
+   "C": "$45\\le h\\le 81$",
+   "D": "$h\\le 5$ or $h\\ge 9$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "PU",
+   "D": "OO"
+  },
+  "rationale": "Subtracting 15 from each limit gives $45\\le 9h\\le 81$, and dividing by 9 finishes the solution."
+ },
+ {
+  "type_tag": "solve-max-min",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "A print shop charges $0.12 per page for the first 200 pages of an order and $0.07 for each page after that. An order must cost less than $40. What is the greatest whole number of pages the order can have?",
+  "key": "428",
+  "rationale": "The first 200 pages cost 24 dollars. The remaining cost must be less than 16 dollars, and $16\\div 0.07$ is about 228.57."
+ }
+]

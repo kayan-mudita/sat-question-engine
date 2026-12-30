@@ -4,17 +4,17 @@
     "subsection": "Lines, Angles, and Triangles",
     "domain": "Geometry and Trigonometry",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 48,
     "scope_guard": "Angle relationships (parallel lines/transversals, vertical, supplementary, complementary), triangle angle sum, exterior angle theorem, isosceles/congruence properties, similarity (AA/SAS/SSS), proportional sides, and real-world similar-figure problems. No trigonometric ratios, no coordinate geometry, no circle theorems.",
     "item_code_prefix": "LAT",
-    "corpus_note": "Verified against the released CB corpus. Triangle-angle-sum items with angle measures in the text are checked by lib/geoverify.ts; diagram-based angle-relationship items rely on the model."
+    "corpus_note": "Counts come from 48 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.9 solving steps, question around 20 words (usually 12-30)",
+      "medium": "about 1.9 solving steps, question around 31 words (usually 25-54)",
+      "hard": "about 3 solving steps, question around 25 words (usually 12-58)"
     },
     "levers": [
       {
@@ -52,98 +52,391 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires proving/disproving parallel lines (sufficient-condition logic rather than computing an angle)",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "item involves three or more sequential angle inferences through a compound figure",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item combines similarity correspondence with an algebraic constraint or inequality",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "intended-Hard but figure gives away angle via direct read (labeled on figure); accept Medium or require figure to hide the intermediate angle",
-        "action": "flag for figure revision"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "angle-sum-basic",
-      "weight_pct": 16,
-      "per_batch_20": "3",
-      "definition": "Find a missing angle using triangle angle sum (180°) with all other angles given numerically. Includes right-triangle complementary-angle variant.",
-      "tier_range": "Easy",
-      "shell_ref": "angle-sum-basic"
-    },
-    {
-      "tag": "parallel-lines-angle",
-      "weight_pct": 20,
-      "per_batch_20": "4",
-      "definition": "Given two parallel lines cut by one transversal, find a missing angle using co-interior (same-side interior), alternate interior, or corresponding angle relationships. Angle on one parallel labeled; find angle on other.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "parallel-lines-angle"
-    },
-    {
-      "tag": "exterior-angle",
-      "weight_pct": 14,
-      "per_batch_20": "3",
-      "definition": "Apply the exterior angle theorem: exterior angle = sum of two non-adjacent interior angles. May involve a labeled variable on one interior or on the exterior angle.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "exterior-angle"
-    },
-    {
       "tag": "isosceles-angles",
-      "weight_pct": 12,
-      "per_batch_20": "2",
+      "weight_pct": 15,
       "definition": "Given AB = AC (or RT = TU, etc.), apply base-angle equality and then angle sum or exterior-angle theorem. Often combined with a second relationship.",
-      "tier_range": "Medium",
-      "shell_ref": "isosceles-angles"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "isosceles-angles",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 3
+        }
+      },
+      "figure_pct": 86,
+      "evidence_ids": [
+        "c8d60e48",
+        "5733ce30",
+        "901e3285",
+        "6d99b141",
+        "947a3cde",
+        "bd7f6e30",
+        "2d2cb85e"
+      ]
     },
     {
-      "tag": "similar-triangles-angles",
-      "weight_pct": 10,
-      "per_batch_20": "2",
-      "definition": "Given AA similarity (two angles stated equal or inferable), conclude angle equality or identify which angle corresponds. Does NOT require computing a side length.",
-      "tier_range": "Medium",
-      "shell_ref": "similar-triangles-angles"
+      "tag": "angle-sum-basic",
+      "weight_pct": 13,
+      "definition": "Find a missing angle using triangle angle sum (180°) with all other angles given numerically. Includes right-triangle complementary-angle variant.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "angle-sum-basic",
+      "counts": {
+        "easy": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "cbe8ca31",
+        "410bdbe6",
+        "42b4493b",
+        "69f4bbdc",
+        "f1747a6a",
+        "fd8745fc"
+      ]
     },
     {
       "tag": "similar-triangles-sides",
-      "weight_pct": 10,
-      "per_batch_20": "2",
+      "weight_pct": 8,
       "definition": "Given similar triangles (AA, SAS, or stated) with a scale factor k, find a missing side via proportional reasoning: XY/AB = k.",
-      "tier_range": "Medium",
-      "shell_ref": "similar-triangles-sides"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "similar-triangles-sides",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 3
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "d3fe472f",
+        "eeb4143c",
+        "5b4757df",
+        "345cc36a"
+      ]
     },
     {
-      "tag": "similar-triangles-word",
+      "tag": "vertical-or-straight-angles",
+      "definition": "Use vertical angles or angles on a line, sometimes with algebraic measures.",
+      "shell_ref": "vertical-or-straight-angles",
+      "weight_pct": 9,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 75,
+      "evidence_ids": [
+        "dfc420b2",
+        "087cdcfd",
+        "3b4b5b1e",
+        "fecc446d"
+      ]
+    },
+    {
+      "tag": "parallel-lines-angle",
+      "weight_pct": 9,
+      "definition": "Given two parallel lines cut by one transversal, find a missing angle using co-interior (same-side interior), alternate interior, or corresponding angle relationships. Angle on one parallel labeled; find angle on other.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "parallel-lines-angle",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "c24e1bda",
+        "992f4e93",
+        "5207e508",
+        "a4c05a1b"
+      ]
+    },
+    {
+      "tag": "corresponding-parts",
+      "definition": "Use matching angles or proportional sides of similar or congruent figures.",
+      "shell_ref": "corresponding-parts",
       "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Real-world similar-figure problem: shadow-height, flagpole-building, or surveying. Set up proportion height/shadow = height/shadow; solve for unknown.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "similar-triangles-word"
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "81b664bc",
+        "933fee1a",
+        "7a8ad237",
+        "322a6dfe"
+      ]
     },
     {
       "tag": "compound-angle-chain",
       "weight_pct": 6,
-      "per_batch_20": "1",
       "definition": "Multi-step angle inference through compound figures: multi-transversal parallel chains, intersecting cevians, or nested triangles requiring three or more rule applications.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "compound-angle-chain",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "3828f53d",
+        "e10d8313",
+        "17912810"
+      ]
+    },
+    {
+      "tag": "similar-triangles-angles",
+      "weight_pct": 6,
+      "definition": "Given AA similarity (two angles stated equal or inferable), conclude angle equality or identify which angle corresponds. Does NOT require computing a side length.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "similar-triangles-angles",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "e0d2e21a",
+        "1c3d613c",
+        "2f7c92ad"
+      ]
+    },
+    {
+      "tag": "right-triangle-altitude",
+      "definition": "An altitude splits a right triangle into similar triangles; find a length.",
+      "shell_ref": "right-triangle-altitude",
+      "weight_pct": 6,
       "tier_range": "Hard",
-      "shell_ref": "compound-angle-chain"
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "740bf79f",
+        "6a3fbec3"
+      ]
+    },
+    {
+      "tag": "exterior-angle",
+      "weight_pct": 6,
+      "definition": "Apply the exterior angle theorem: exterior angle = sum of two non-adjacent interior angles. May involve a labeled variable on one interior or on the exterior angle.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "exterior-angle",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "36200a38",
+        "014edcb7",
+        "f88f27e5"
+      ]
     },
     {
       "tag": "similarity-proof-condition",
       "weight_pct": 4,
-      "per_batch_20": "1",
       "definition": "Given partial angle data for two triangles, determine which additional piece of information is sufficient to prove similarity (AA, SAS, SSS). Reasoning rather than computation.",
-      "tier_range": "Hard",
-      "shell_ref": "similarity-proof-condition"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "similarity-proof-condition",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "2085e10e",
+        "f7dbde16"
+      ]
+    },
+    {
+      "tag": "similar-triangles-word",
+      "weight_pct": 4,
+      "definition": "Real-world similar-figure problem: shadow-height, flagpole-building, or surveying. Set up proportion height/shadow = height/shadow; solve for unknown.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "similar-triangles-word",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "3563d76d",
+        "94364a79"
+      ]
+    },
+    {
+      "tag": "parallel-plus-angle-sum",
+      "definition": "Move an angle across parallel lines, then use a triangle angle sum.",
+      "shell_ref": "parallel-plus-angle-sum",
+      "weight_pct": 4,
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "a6dbad6b",
+        "6dd463ca"
+      ]
+    },
+    {
+      "tag": "prove-lines-parallel",
+      "definition": "Decide which fact is enough to prove two lines parallel.",
+      "shell_ref": "prove-lines-parallel",
+      "weight_pct": 2,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "9d078710"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -155,25 +448,25 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 10,
-        "AC": 30,
-        "OO": 35,
-        "OC": 25
+        "OC": 32,
+        "PU": 24,
+        "AC": 24,
+        "OO": 20
       },
       "medium": {
-        "PU": 25,
-        "AC": 20,
-        "OO": 20,
-        "OC": 35
+        "PU": 39,
+        "OO": 25,
+        "AC": 22,
+        "OC": 14
       },
       "hard": {
-        "PU": 35,
-        "AC": 20,
-        "OO": 10,
-        "OC": 35
+        "OC": 43,
+        "PU": 36,
+        "AC": 21
       }
     },
-    "design_implication": "Easy items: the strongest trap is restating a given angle (AC) or applying supplement when the rule gives congruence (OO). Medium: PU rises — students apply the right rule to the wrong angle or stop before the final step. Hard: PU dominates (student identifies the right sub-triangle but solves for the wrong angle in the chain) and OC (correct chain, arithmetic slip on 180-sum). Desmos offers no shortcut: figures are non-coordinate. Back-substitution impossible for angle-chain items."
+    "per_type_proportions": {},
+    "uncoded_pct": 7
   },
   "shells": [
     {
@@ -315,12 +608,79 @@
         "OO": "requests a side length when angle information already suffices for AA",
         "OC": "requests both remaining angles when only one (or none) is needed"
       }
+    },
+    {
+      "tag": "right-triangle-altitude",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the length of {segment}?",
+      "key": "match corresponding sides of the similar triangles",
+      "distractors": {
+        "PU": "partial understanding - stops one step early or applies a rule to the wrong angle (e.g., uses supplement where exterior angle is needed; reads off the wrong pair)",
+        "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)",
+        "AC": "attractive confusion - a number present in the figure or stem used out of context (e.g., restates a given angle as the answer; uses scale factor instead of angle)"
+      }
+    },
+    {
+      "tag": "parallel-plus-angle-sum",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "What is the value of {x}?",
+      "key": "transfer the angle, then subtract from 180",
+      "distractors": {
+        "PU": "partial understanding - stops one step early or applies a rule to the wrong angle (e.g., uses supplement where exterior angle is needed; reads off the wrong pair)",
+        "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)",
+        "AC": "attractive confusion - a number present in the figure or stem used out of context (e.g., restates a given angle as the answer; uses scale factor instead of angle)"
+      }
+    },
+    {
+      "tag": "vertical-or-straight-angles",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the value of {x}?",
+      "key": "set equal, or sum to 180",
+      "distractors": {
+        "PU": "partial understanding - stops one step early or applies a rule to the wrong angle (e.g., uses supplement where exterior angle is needed; reads off the wrong pair)",
+        "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)",
+        "AC": "attractive confusion - a number present in the figure or stem used out of context (e.g., restates a given angle as the answer; uses scale factor instead of angle)"
+      }
+    },
+    {
+      "tag": "corresponding-parts",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the {measure}?",
+      "key": "pair the parts in the stated order",
+      "distractors": {
+        "PU": "partial understanding - stops one step early or applies a rule to the wrong angle (e.g., uses supplement where exterior angle is needed; reads off the wrong pair)",
+        "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)",
+        "AC": "attractive confusion - a number present in the figure or stem used out of context (e.g., restates a given angle as the answer; uses scale factor instead of angle)"
+      }
+    },
+    {
+      "tag": "prove-lines-parallel",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which additional piece of information is sufficient?",
+      "key": "a corresponding or alternate angle pair is equal",
+      "distractors": {
+        "PU": "partial understanding - stops one step early or applies a rule to the wrong angle (e.g., uses supplement where exterior angle is needed; reads off the wrong pair)",
+        "OC": "overcomplicated/miscalc - correct approach but arithmetic slip, or applies an extra unnecessary step (e.g., subtracts from 360 instead of 180)",
+        "AC": "attractive confusion - a number present in the figure or stem used out of context (e.g., restates a given angle as the answer; uses scale factor instead of angle)"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "75:25",
-    "difficulty_mix": "25:47:28",
-    "spr_placement": "SPR items cluster in Medium (angle-sum-basic, parallel-lines-angle, isosceles-angles) and Hard (compound-angle-chain, similar-triangles-sides with decimal answer); Easy SPR only for direct angle-sum with integer answer; avoid SPR for similarity-proof-condition (reasoning/MC only)",
+    "mc_spr_ratio": "69:31",
+    "difficulty_mix": "40:27:33",
     "constraints": [
       "every MC item has exactly 4 options A-D with exactly one correct key",
       "all items reference a figure description or a complete verbal description of the geometric configuration; bare symbolic items without a figure or full verbal setup are prohibited",
@@ -329,8 +689,7 @@
       "figure note 'Note: Figure not drawn to scale.' required on all figure-based MC items",
       "similarity and congruence correspondence must be stated explicitly (e.g., 'A corresponds to X') not left to figure alone",
       "shadow/real-world word problems ask for 'closest to' or 'approximately' to signal estimation is acceptable"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E5/M9/H6; type spread: parallel-lines-angle x4, angle-sum-basic x3, exterior-angle x3, isosceles-angles x2, similar-triangles-sides x2, similar-triangles-word x2, similar-triangles-angles x2, compound-angle-chain x1, similarity-proof-condition x1"
+    ]
   },
   "phrasing_library": [
     "In the figure, line [m] is parallel to line [n]. What is the value of [w]?",
@@ -349,22 +708,18 @@
     "In the figure above, [AC] extends to point [D]. If the measure of angle [BAC] is equal to the measure of angle [BCA], what is the value of [x]?",
     "In the figure, three lines intersect at point [P]. If [x = a] and [y = b], what is the value of [z]?",
     "Which additional piece of information is needed to determine whether triangle [LMN] is similar to triangle [RST]?",
-    "A line intersects two parallel lines, forming four acute and four obtuse angles. The measure of one angle is [(7x - 250)°]. Which of the following could NOT be equivalent to [k°], the sum of four of the eight angles?"
+    "Two parallel lines are cut by a third line that is not perpendicular to them. One of the angles formed measures [([linear expression])°]. Which value can NOT be the total measure of four of the angles?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: parallel-lines items are the single largest cluster (~20%) — do not flatten to fewer than 4 per 20.",
     "Isosceles items always require applying base-angle equality AND a second relationship (angle sum or exterior); pure 'find the base angle given apex' without a second step is below difficulty floor.",
     "Similar-triangles-word items use real-world context (shadow, flagpole, monument) and the stem must give enough data to set up a proportion; no abstract ratio-only items in this tag.",
     "compound-angle-chain items must have a figure; no purely verbal multi-step angle chains.",
-    "similarity-proof-condition items follow AA logic strictly; SSS/SAS similarity is rare in corpus and should appear at most once per 20.",
+    "similarity-proof-condition items follow AA logic strictly.",
     "Dilation preserves angles — items testing this are tagged similar-triangles-angles; the distractor set must include the scale factor (AC trap).",
-    "Exterior-angle theorem applies to triangles only in this subsection; polygon exterior angles belong to a different subsection.",
-    "The 'NOT possible' isosceles item (2.7) is a valid hard variant: offer four angle candidates where three are achievable as apex or base angles in an isosceles triangle with given angle A; one violates either angle-sum or isosceles constraint.",
-    "SPR items should have integer or one-decimal answers; angle-chain SPR items (3.2, 3.4, 3.12) are Hard; confirm key is unambiguous before assigning SPR format."
+    "Exterior-angle theorem applies to triangles only in this subsection; polygon exterior angles belong to a different subsection."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C options",
-    "negative-stem EXCEPT items (except for the 'NOT possible' isosceles type, which is a corpus-faithful exception)",
     "trigonometric ratios (sin/cos/tan) — those belong to Right Triangle Trig subsection",
     "coordinate geometry or distance formula — no xy-plane",
     "area or perimeter computation — no area formulas unless area is given and side is derived via similarity ratio (Hard only)",
@@ -499,30 +854,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 25,
-      "medium_pct": 47,
-      "hard_pct": 28
+      "easy_pct": 40,
+      "medium_pct": 27,
+      "hard_pct": 33
     },
-    "format_split": "37 MC / 12 SPR across 49 corpus items; SPR ~67% Medium, ~25% Hard, ~8% Easy",
-    "anchors": [
-      "angle B=52, C=17, find A => 1 lever score => Easy (1.15)",
-      "right triangle, one acute=51, find other acute => 1 lever score => Easy (1.12)",
-      "parallel lines, co-interior angle 134°, find w => 2 lever score => Easy-Medium (1.4)",
-      "isosceles AB=AC, angle ABC=67, find x (apex) => 3 lever score => Medium (1.1)",
-      "similar triangles scale=2, find side => 3 lever score => Medium (2.5)",
-      "shadow proportion monument => 3 lever score => Medium (1.5)",
-      "exterior angle from extended sides two known interior angles => 3-4 lever score => Medium (1.13)",
-      "parallel lines two transversals angle chain (3.9) => 5+ lever score => Hard",
-      "compound isosceles + exterior angle (3.1, 3.12) => 6 lever score => Hard",
-      "similarity-proof-condition AA logic (2.12, 3.13) => override => Hard",
-      "nested similar triangles figure (2.13) => 6 lever score => Hard"
-    ],
-    "hard_engines": [
-      "compound-angle-chain with two transversals crossing two parallel lines: must track four intersection points, chain alternate interior + triangle sum + linear pair",
-      "isosceles embedded in extended-side figure: exterior angle theorem applied after identifying base angles equal, then a linear pair at the extension",
-      "nested similar triangles (CAE ~ CBD): identify shared angle C, read corresponding correspondence from figure, then apply AA; trap is using scale ratio as an angle",
-      "similarity-proof-condition: enumerate what two angles are already known in each triangle, determine if AA is complete; trap is thinking one angle is sufficient",
-      "NOT-possible isosceles angle: check all four candidates against isosceles + angle-sum constraints systematically; trap is checking only the apex case"
-    ]
+    "format_split": "33 multiple choice, 15 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 19,
+        "typed_answer_pct": 5,
+        "figure_pct": 79,
+        "words": {
+          "median": 20,
+          "low": 12,
+          "high": 30
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 1.9
+      },
+      "medium": {
+        "questions": 13,
+        "typed_answer_pct": 23,
+        "figure_pct": 54,
+        "words": {
+          "median": 31,
+          "low": 25,
+          "high": 54
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 1.9
+      },
+      "hard": {
+        "questions": 16,
+        "typed_answer_pct": 69,
+        "figure_pct": 75,
+        "words": {
+          "median": 25,
+          "low": 12,
+          "high": 58
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 3
+        },
+        "steps_judged": 3
+      }
+    }
   }
 }

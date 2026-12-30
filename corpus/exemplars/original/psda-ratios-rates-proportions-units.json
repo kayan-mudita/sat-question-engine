@@ -1,0 +1,83 @@
+[
+ {
+  "type_tag": "unit-rate",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A machine fills 270 jars in 6 minutes at a constant rate. How many jars does the machine fill per minute?",
+  "options": {
+   "A": "$38$",
+   "B": "$45$",
+   "C": "$264$",
+   "D": "$1{,}620$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OC",
+   "C": "ADD",
+   "D": "INV"
+  },
+  "rationale": "Divide 270 jars by 6 minutes."
+ },
+ {
+  "type_tag": "unit-conversion-single",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "A ribbon is 17 feet long. What is the length of the ribbon, in inches? (1 foot = 12 inches)",
+  "key": "204",
+  "rationale": "Multiply 17 by 12."
+ },
+ {
+  "type_tag": "proportion-solve",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A map uses a scale of 3 centimeters to represent 40 kilometers. Two towns are 7.5 centimeters apart on the map. What is the actual distance, in kilometers, between the towns?",
+  "options": {
+   "A": "$44.5$",
+   "B": "$100$",
+   "C": "$120$",
+   "D": "$300$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "ADD",
+   "C": "AC",
+   "D": "PU"
+  },
+  "rationale": "Each centimeter represents $\\frac{40}{3}$ kilometers, and $7.5\\left(\\frac{40}{3}\\right)=100$."
+ },
+ {
+  "type_tag": "unit-conversion-multi",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A snail moves at a speed of 9 centimeters per minute. What is this speed, in meters per hour? (1 meter = 100 centimeters)",
+  "options": {
+   "A": "$0.15$",
+   "B": "$0.54$",
+   "C": "$5.4$",
+   "D": "$540$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "INV",
+   "B": "OC",
+   "D": "PU"
+  },
+  "rationale": "The snail moves $9(60)=540$ centimeters in an hour, which is 5.4 meters."
+ },
+ {
+  "type_tag": "density-context",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "A solid metal cube has edges that are 5 centimeters long and a mass of 975 grams. What is the density of the metal, in grams per cubic centimeter?",
+  "key": "7.8",
+  "rationale": "The volume is $5^3=125$ cubic centimeters, and $975\\div 125=7.8$."
+ },
+ {
+  "type_tag": "unit-conversion-multi",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "A rectangular field has an area of 2.5 square kilometers. A crew clears the field at a constant rate of 6,250 square meters per hour. How many hours does it take the crew to clear the field? (1 kilometer = 1,000 meters)",
+  "key": "400",
+  "rationale": "One square kilometer is $1{,}000^2$ square meters, so the area is 2,500,000 square meters."
+ }
+]

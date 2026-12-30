@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "main-idea",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "When a town in a dry valley replaced the grass in its parks with native shrubs, officials expected mainly to save water. They did save it: use fell by almost half in the first year. But the change had other effects as well. Butterflies that had not been seen in the town for years returned, and the parks department spent far less time mowing. Residents who had opposed the plan began asking for advice about replanting their own yards.",
+  "stem": "Which choice best states the main idea of the text?",
+  "options": {
+   "A": "A town's use of water fell by almost half in the first year after a change.",
+   "B": "Residents of a town continued to oppose the replanting of its parks.",
+   "C": "Native shrubs are the best choice for parks in every climate.",
+   "D": "Replacing park grass with native shrubs helped a town in several ways."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "TOO-NARROW",
+   "B": "NEGATES",
+   "C": "TOO-BROAD"
+  },
+  "rationale": "The text names the expected benefit and then describes several others."
+ },
+ {
+  "type_tag": "specific-detail",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "The following text is from a short story. Edwin is a clerk in a shipping office.\n\nEdwin kept a small brass compass in the drawer of his desk. He had never been to sea, and he did not expect to go. Yet each afternoon, when the office grew quiet, he took the compass out, set it on the ledger, and turned slowly in his chair until the needle pointed toward the harbor. Then he put it away and went back to his columns of figures.",
+  "stem": "According to the text, what does Edwin do each afternoon?",
+  "options": {
+   "A": "He walks from his office to the harbor.",
+   "B": "He looks at a compass that he keeps in his desk.",
+   "C": "He writes letters to people who work at sea.",
+   "D": "He polishes a set of brass instruments used by sailors."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "DISTORTED",
+   "C": "OUT-OF-SCOPE",
+   "D": "DISTORTED"
+  },
+  "rationale": "The text says that he takes the compass out when the office grows quiet."
+ },
+ {
+  "type_tag": "main-idea",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Scholars have long assumed that the wall paintings in a hillside monastery were the work of a single master. A new study of the pigments suggests otherwise. The blue in the eastern rooms was made from a costly imported stone, while the blue in the western rooms came from a cheaper local mineral. The brushwork differs as well: the eastern figures were outlined before they were colored, but the western ones were not. The researchers conclude that at least two workshops, perhaps with different budgets, decorated the building.",
+  "stem": "Which choice best states the main idea of the text?",
+  "options": {
+   "A": "A single master painted a monastery's rooms with both costly and cheap pigments.",
+   "B": "Evidence suggests that more than one workshop painted a monastery's rooms.",
+   "C": "The eastern rooms of a monastery contain a blue made from imported stone.",
+   "D": "The paintings in a monastery were damaged by the use of cheap pigments."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "NEGATES",
+   "C": "TOO-NARROW",
+   "D": "OUT-OF-SCOPE"
+  },
+  "rationale": "The pigments and brushwork are evidence for the conclusion about at least two workshops."
+ },
+ {
+  "type_tag": "specific-detail",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Violin makers have long preferred spruce for the front plate of the instrument, but not all spruce will do. Makers look for wood from trees that grew slowly, usually at high elevations where summers are short. Such trees add only a thin ring each year, so the grain of the wood is narrow and even. A plate cut from this wood can be carved very thin without losing its stiffness. Wood from faster-growing trees, whose rings are wide, must be left thicker, and the finished instrument tends to be heavier and quieter.",
+  "stem": "According to the text, why do violin makers prefer spruce from trees that grew slowly?",
+  "options": {
+   "A": "It has wider rings than other spruce does.",
+   "B": "It is easier to find than wood from faster-growing trees.",
+   "C": "It makes the finished instrument heavier.",
+   "D": "It stays stiff even when it is carved very thin."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "NEGATES",
+   "B": "OUT-OF-SCOPE",
+   "C": "DISTORTED"
+  },
+  "rationale": "The text says that a plate cut from slow-grown wood can be carved thin without losing its stiffness."
+ },
+ {
+  "type_tag": "main-idea",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "It is tempting to treat a folk song as a fossil, a remnant of the moment when it was first sung. Collectors who worked in mountain villages a century ago often did so, discarding verses that seemed too recent in order to recover an original. Yet singers in those villages described their art differently. A song, one explained, was \"kept\" only if each singer left something in it. By that standard, the newer verses were not damage to be repaired but signs that the song was still in use, and the collectors' cleaned versions preserved something that no village had ever sung.",
+  "stem": "Which choice best states the main idea of the text?",
+  "options": {
+   "A": "Collectors who removed newer verses misunderstood what kept folk songs alive.",
+   "B": "Collectors preserved original songs that village singers had allowed to decay.",
+   "C": "Folk songs change more quickly in mountain villages than in other places.",
+   "D": "One singer said that a song was kept only if singers added to it."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "NEGATES",
+   "C": "OUT-OF-SCOPE",
+   "D": "TOO-NARROW"
+  },
+  "rationale": "The text contrasts the collectors' search for an original with the singers' view that change shows a song is alive."
+ },
+ {
+  "type_tag": "strong-suggestion",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "The following text is from a novel. Lenore has received a letter from her brother.\n\nLenore read the letter standing, then sat and read it again. Her brother wrote of the weather, of the price of wool, of a neighbor's new roof. He did not mention the house, though she had asked about it twice, nor the lawyer whose name she had underlined in her last note. She folded the pages along their creases and set them with the others. \"He says everything is fine,\" she told her husband, and she began at once to look up the times of the trains.",
+  "stem": "What does the text most strongly suggest about Lenore?",
+  "options": {
+   "A": "She is relieved to learn that her brother is doing well.",
+   "B": "She has decided to stop writing to her brother.",
+   "C": "She suspects that her brother is avoiding a troubling subject.",
+   "D": "She regrets having asked her brother for money to repair the house."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "NEGATES",
+   "B": "OUT-OF-SCOPE",
+   "D": "OUT-OF-SCOPE"
+  },
+  "rationale": "She notices what he leaves out and prepares to travel, which conflicts with her statement that everything is fine."
+ }
+]

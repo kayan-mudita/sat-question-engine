@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "completion",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "The desert beetle has a clever way of finding water. On foggy mornings it tilts its body into the wind, and tiny droplets ______ on the bumps of its back until they are heavy enough to roll down to its mouth.",
+  "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+  "options": {
+   "A": "vanish",
+   "B": "collect",
+   "C": "argue",
+   "D": "travel"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OPP",
+   "C": "UNRELATED",
+   "D": "ASSOC"
+  },
+  "rationale": "The droplets build up until they are heavy enough to roll, so they collect."
+ },
+ {
+  "type_tag": "meaning-in-context",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "The following text is from a short story. Mara has just arrived at her aunt's farmhouse.\n\nThe kitchen was [U]plain[/U], with a scrubbed table, two chairs and a single shelf of white cups. No picture hung on the walls, and no cloth covered the window. Mara thought it the most restful room she had ever entered.",
+  "stem": "As used in the text, what does the word \"plain\" most nearly mean?",
+  "options": {
+   "A": "Obvious",
+   "B": "Honest",
+   "C": "Crowded",
+   "D": "Undecorated"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "SENSE",
+   "B": "SENSE",
+   "C": "OPP"
+  },
+  "rationale": "The bare walls and window show that the room has no decoration."
+ },
+ {
+  "type_tag": "completion",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Historians once treated the merchant's diary as a reliable record of daily prices in the port. Recent comparisons with customs ledgers, however, have ______ that view: the figures in the diary are often rounded, seldom match the sums that officials collected, and sometimes appear to be guesses.",
+  "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+  "options": {
+   "A": "undermined",
+   "B": "confirmed",
+   "C": "financed",
+   "D": "postponed"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OPP",
+   "C": "ASSOC",
+   "D": "UNRELATED"
+  },
+  "rationale": "\"However\" and the inaccurate figures show that the earlier view has been weakened."
+ },
+ {
+  "type_tag": "meaning-in-context",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "The following text is from a novel. Captain Orrin is speaking with the harbor master.\n\nOrrin did not like to ask for favors, and he liked still less to be refused one. He studied the harbor master's face for some sign of yielding, but the man was [U]firm[/U]. No ship would leave the harbor before the storm had passed, whatever its cargo and whoever its captain.",
+  "stem": "As used in the text, what does the word \"firm\" most nearly mean?",
+  "options": {
+   "A": "Solid to the touch",
+   "B": "Securely fastened",
+   "C": "Unwavering",
+   "D": "Uncertain"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "SENSE",
+   "B": "SENSE",
+   "D": "OPP"
+  },
+  "rationale": "The harbor master shows no sign of yielding, so he will not change his decision."
+ },
+ {
+  "type_tag": "completion",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Although the architect's admirers describe her final building as a sudden break with her earlier style, her sketchbooks suggest a more ______ development. The curved walls and hidden stairways of the final design appear in rough form in drawings that she made over the preceding fifteen years.",
+  "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+  "options": {
+   "A": "abrupt",
+   "B": "ornamental",
+   "C": "gradual",
+   "D": "accidental"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OPP",
+   "B": "ASSOC",
+   "D": "UNRELATED"
+  },
+  "rationale": "The features took shape over fifteen years, which contradicts the idea of a sudden break."
+ },
+ {
+  "type_tag": "completion",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "The committee's report on the bridge was notable for what it declined to claim. Its authors listed three possible causes of the cracking and described the evidence for each, but they were ______ about naming any one of them as responsible until further tests could be completed.",
+  "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+  "options": {
+   "A": "circumspect",
+   "B": "emphatic",
+   "C": "indifferent",
+   "D": "structural"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OPP",
+   "C": "NEAR",
+   "D": "ASSOC"
+  },
+  "rationale": "The authors avoid naming a cause before more tests are done, which shows caution."
+ }
+]

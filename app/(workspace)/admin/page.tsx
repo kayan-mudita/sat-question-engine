@@ -117,8 +117,8 @@ function Inspect({entry,id,evidence:sp,revision,reload}:{entry:Entry;id:string;e
       {!revealed?<p>Try the question first. Reveal the solution to inspect the design, difficulty and answer checks.</p>:<>
         <h3>{q.tier} · {q.type_tag.replaceAll("-"," ")}</h3>
         <p>{sp?.types[q.type_tag]||"No type definition recorded."}</p>
-        {sp?.reference&&<div className="note"><b>{words} passage words</b><p>Reference median {sp.reference.median} · range {sp.reference.min}–{sp.reference.max} across {sp.reference.n} examples.</p>
-          {(words<sp.reference.min||words>sp.reference.max)&&<b>Outside the reference sample. Check length and relevance.</b>}</div>}
+        {sp?.reference&&<div className="note"><b>{words} passage words</b><p>Reference median {sp.reference.median} · usually {sp.reference.min}–{sp.reference.max} across {sp.reference.n} examples.</p>
+          {(words<sp.reference.min||words>sp.reference.max)&&<b>Outside the usual length. Check length and relevance.</b>}</div>}
         <b>{rated?"Rubric · "+rated.total+" points → "+rated.tier:"No complete rubric scores. Rate manually."}</b>
         {sp&&<details><summary>Difficulty criteria</summary><small>Easy up to {sp.limits.easy_max} · Medium up to {sp.limits.medium_max} · Hard above</small>
           {sp.levers.map(l=><div className="inset" key={l.name}><b>{l.name} · {q.qa?.lever_scores?.[l.name]??"Unrated"}</b>

@@ -5,13 +5,15 @@
 // table/box plot/dot plot/histogram (a figure the parser can't read).
 import type { Item } from "./specpack";
 import { nearlyEqual } from "./mathexpr";
+import { questionSentence } from "./mathverify";
 
 function toNum(s: string): number { return Number(s.replace(/,/g, "")); }
 
 // Extract inline numeric lists (runs of >=3 comma-separated numbers; one entry may be "x").
 function parseLists(stem: string): { nums: number[]; hasX: boolean }[] {
   const out: { nums: number[]; hasX: boolean }[] = [];
-  const clean = stem.replace(/\$/g, "");
+  // "4, 7 and 10" and "4, 7, and 10" both end the list with their last value.
+  const clean = stem.replace(/\$/g, "").replace(/(\d|\bx\b)(?:\s*,)?\s+and\s+(?=-?\d|x\b)/gi, "$1, ");
   // Data-list values are plain (comma is the list separator, not a thousands separator).
   for (const m of clean.matchAll(/(?:-?\d+(?:\.\d+)?|x)(?:\s*,\s*(?:-?\d+(?:\.\d+)?|x)){2,}/gi)) {
     const toks = m[0].split(/\s*,\s*/).map((t) => t.trim());
@@ -41,7 +43,7 @@ function checkNumeric(item: Item, target: number): string | null {
   }
   const os = (["A", "B", "C", "D"] as const).filter((L) => item.options?.[L] != null);
   if (os.length !== 4) return null;
-  const vals = os.map((L) => toNum(String(item.options![L]).replace(/[^\d.,-]/g, "")));
+  const vals = os.map((L) => { const t = String(item.options![L]).replace(/[$\s]/g, ""); return /^-?[\d,]*\.?\d+$/.test(t) ? toNum(t) : NaN; });
   if (vals.some((v) => !Number.isFinite(v))) return null;
   let best = 0, bestD = Infinity;
   vals.forEach((v, i) => { const d = Math.abs(v - target); if (d < bestD) { bestD = d; best = i; } });
@@ -86,10 +88,11 @@ export function verifyStatsAnswer(item: Item): string | null {
   // single-list statistic.
   const single = lists.find((l) => !l.hasX);
   if (!single || single.nums.length < 3) return null;
-  const asksMean = /\b(mean|average)\b/i.test(stem);
-  const asksMedian = /\bmedian\b/i.test(stem);
-  const asksRange = /\brange\b/i.test(stem);
-  const asksMode = /\bmode\b/i.test(stem);
+  // The statistic must be what is asked for, not a step ("based on the mean, which range ...").
+  const question = questionSentence(stem);
+  const asks = (name: string) => new RegExp(`\\b(?:what|which)\\b[^?]*?\\b(?:is|was|are)\\s+(?:closest to\\s+)?(?:the\\s+)?(?:\\w+\\s+)?(?:${name})\\b`, "i").test(question);
+  if (lists.length !== 1 || /\b(?:added|removed|replaced|changed|new|estimate|based on|greater|less|difference|largest|smallest)\b/i.test(question)) return null;
+  const asksMean = asks("mean|average"), asksMedian = asks("median"), asksRange = asks("range"), asksMode = asks("mode");
   const asked = [asksMean, asksMedian, asksRange, asksMode].filter(Boolean).length;
   if (asked !== 1) return null; // ambiguous or none -> abstain
   let target: number | null = null;

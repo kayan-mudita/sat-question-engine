@@ -26,7 +26,7 @@ function checkNumericKey(item: Item, target: number, stem: string): string | nul
   return keyIdx === best && (nearlyEqual(vals[best], target) || /closest|approximately|estimate|about/i.test(stem)) ? "" : `keyed ${vals[keyIdx]} is not ${r3(target)}; closest option is ${os[best].L}`;
 }
 function r3(x: number): number { return Math.round(x * 1000) / 1000; }
-function sing(u: string): string { return u.toLowerCase().replace(/(es|s)$/, ""); }
+function sing(u: string): string { if (/^feet$/i.test(u)) return "foot"; return u.toLowerCase().replace(/(es|s)$/, ""); }
 
 // "X <A-word> and Y <B-word> ... ratio of <A> to <B>?"  options are "a to b".
 function verifyRatioSimplify(item: Item, stem: string): string | null {
@@ -80,13 +80,14 @@ function verifyUnitRate(item: Item, stem: string): string | null {
 // "<val> <unitA/B> ... in <askedUnit>? (1 <unitA> = k <unitB>)"
 function verifyUnitConversion(item: Item, stem: string): string | null {
   const fm = stem.match(/\(?\s*1\s+([a-z]+)\s*=\s*([\d,]+(?:\.\d+)?)\s+([a-z]+)\s*\)?/i);
-  if (!fm) return null;
+  // Only a bare conversion: a rate ("2.5 ounces for each muffin") needs another step first.
+  if (!fm || /\b(?:per|each|every|rate|total)\b/i.test(stem)) return null;
   const uA = sing(fm[1]), k = n(fm[2]), uB = sing(fm[3]);
   const askM = stem.match(/how many\s+([a-z]+)|in\s+([a-z]+)\s*\?/i);
   if (!askM) return null;
   const asked = sing(askM[1] || askM[2]);
   // The given quantity: a "<val> <unit>" whose unit is the OTHER one.
-  const giv = [...stem.matchAll(/([\d,]+(?:\.\d+)?)\s+([a-z]+)\b/gi)]
+  const giv = [...stem.replace(fm[0], " ").matchAll(/([\d,]+(?:\.\d+)?)\s+([a-z]+)\b/gi)]
     .map((m) => ({ v: n(m[1]), u: sing(m[2]) }))
     .find((g) => (g.u === uA || g.u === uB));
   if (!giv || !(k > 0)) return null;

@@ -31,7 +31,8 @@ export async function deposit(sub: string, items: Item[]): Promise<number> {
   if (ids.length) await updateJSON<PoolIndex>("itembank", key(sub), () => ({ ids: [] }), (index) => ({ ids: [...index.ids, ...ids] }));
   return ids.length;
 }
-export async function withdraw(sub: string, n: number, constraints?: GenConstraints): Promise<Item[]> {
+// `accept` leaves unwanted items in the shared pool for other organizations.
+export async function withdraw(sub: string, n: number, constraints?: GenConstraints, accept: (item: Item) => boolean = () => true): Promise<Item[]> {
   safeSub(sub);
   const db = store("itembank");
   for (let attempt = 0; attempt < 12; attempt++) {
@@ -44,7 +45,7 @@ export async function withdraw(sub: string, n: number, constraints?: GenConstrai
     for (const id of index.ids.slice(0, 200)) {
       const record = await db.get(`${sub}/${id}`, { type: "json" }) as BankedItem | null;
       if (!record || !vetted(record.item)) { stale.add(id); continue; }
-      if (picked.length < n && matchesStructural(record.item, constraints)) picked.push({ id, item: record.item });
+      if (picked.length < n && matchesStructural(record.item, constraints) && accept(record.item)) picked.push({ id, item: record.item });
     }
     const removed = new Set([...stale, ...picked.map((p) => p.id)]);
     if (!removed.size) return [];

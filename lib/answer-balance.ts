@@ -3,6 +3,8 @@
 // and QA archetypes to match). Purely numeric answer sets are left in their sorted
 // order — the SAT presents numeric choices in order and the verifier enforces it — but
 // their key position already varies naturally, so the bias lives in the text options.
+import { latexToExpr } from "./mathverify";
+import { evaluate } from "./solve";
 import type { Item } from "./specpack";
 import type { FigureSpec } from "./figure-spec";
 
@@ -13,6 +15,13 @@ function looksNumeric(v: string): boolean {
   const t = v.replace(/^\$/, "").replace(/,/g, "").replace(/%$/, "").trim();
   return /^-?\d+(\.\d+)?$/.test(t) || /^-?\d+\/\d+$/.test(t);
 }
+
+// The value of a choice such as $\frac{3}{4}$, $5\sqrt{2}$ or $6\pi$, or null if it isn't a number.
+function numberValue(v: string): number | null {
+  const expr = latexToExpr(v.replace(/\\?[$%]|°|\^\s*\\circ/g, "").trim());
+  return expr ? evaluate(expr) : null;
+}
+const LABEL = /^(Table|Graph|Figure|Scatterplot) [A-D]$/;
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -35,7 +44,10 @@ export function randomizeAnswerKey(item: Item): Item {
   if (!hasFigs && present.every((l) => looksNumeric(String(opts[l])))) return item;
 
   const contents = present.map((l) => ({ from: l, text: opts[l], fig: figs?.[l], isKey: l === item.key }));
-  const shuffled = shuffle(contents);
+  // Real numeric choices run in order, also with fractions, roots or pi (26 of 27 sets measured).
+  const values = hasFigs ? [] : contents.map((c) => numberValue(String(c.text)));
+  const sortable = values.length === 4 && values.every((v) => v !== null) && new Set(values).size === 4;
+  const shuffled = sortable ? contents.map((c, i) => ({ c, v: values[i]! })).sort((a, b) => a.v - b.v).map((x) => x.c) : shuffle(contents);
 
   const newOptions: Record<string, string | undefined> = { ...opts };
   const newFigs: Record<string, FigureSpec> = {};
@@ -44,7 +56,7 @@ export function randomizeAnswerKey(item: Item): Item {
 
   shuffled.forEach((c, i) => {
     const to = present[i];
-    newOptions[to] = c.text;
+    newOptions[to] = hasFigs && LABEL.test(String(c.text)) ? String(c.text).replace(/[A-D]$/, to) : c.text;
     if (c.fig) newFigs[to] = c.fig;
     remap.set(c.from, to);
     if (c.isKey) newKey = to;
@@ -60,6 +72,10 @@ export function randomizeAnswerKey(item: Item): Item {
       if (to && da[l] != null) remapped[to] = da[l];
     }
     newQa = { ...item.qa, distractor_archetypes: remapped };
+  }
+  const wrong = newQa?.compute?.wrong;
+  if (wrong && typeof wrong === "object") {
+    newQa = { ...newQa, compute: { ...newQa!.compute, wrong: Object.fromEntries(Object.entries(wrong).map(([l, w]) => [remap.get(l as Letter) ?? l, w])) } };
   }
 
   return {

@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "text2-responds-to-text1",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Text 1\nMany cities have built separate bicycle lanes in recent years. Shop owners often object, fearing that the loss of parking spaces will drive customers away. Their concern is reasonable: a shopper who cannot park nearby may simply go elsewhere, perhaps to a mall with ample parking on the edge of town. City planners should therefore expect sales to fall on any street where parking is replaced by a bicycle lane.\n\nText 2\nEconomist Dana Whitlock studied sales records from shops on twelve streets before and after bicycle lanes replaced parking. On ten of the streets, total sales held steady or rose. Shoppers who arrived by bicycle spent less on each visit than drivers did, but they visited more often. Whitlock found that shop owners had also greatly overestimated how many of their customers came by car.",
+  "stem": "Based on the texts, how would Whitlock (Text 2) most likely respond to the prediction in Text 1?",
+  "options": {
+   "A": "By pointing out that sales did not fall on most of the streets she studied",
+   "B": "By agreeing that a loss of parking usually leads to a loss of sales",
+   "C": "By arguing that cities should remove parking spaces from every one of their shopping streets",
+   "D": "By claiming that shop owners support most new bicycle lanes"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "CONTRADICTS",
+   "C": "OVERREACH",
+   "D": "ABSENT"
+  },
+  "rationale": "Sales held steady or rose on ten of the twelve streets, which conflicts with the prediction."
+ },
+ {
+  "type_tag": "both-agree",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Text 1\nHandwritten recipe books from past centuries are a rich source for historians. Beyond instructions for cooking, they contain remedies, household accounts and notes in several hands, passed from one generation to the next. They let us see daily life in homes that left few other records, including the homes of people who never appear in official histories.\n\nText 2\nOld recipe books must be read with care. A recipe copied into a book was not always cooked; some were collected from friends and never tried, and others called for ingredients that the household could not afford. Even so, the books are valuable. The stains, corrections and added notes on certain pages show which recipes a family really used, and those pages can tell us much about ordinary households.",
+  "stem": "Based on the texts, both authors would most likely agree with which statement?",
+  "options": {
+   "A": "Most recipes in old recipe books were never cooked.",
+   "B": "Old recipe books are more accurate than other household records.",
+   "C": "Old recipe books can teach historians about everyday home life.",
+   "D": "Old recipe books were usually written by a single person."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "PARTIAL-AGREE",
+   "B": "ABSENT",
+   "D": "CONTRADICTS"
+  },
+  "rationale": "Text 1 says that the books show daily life in homes, and Text 2 says that they tell us much about ordinary households."
+ },
+ {
+  "type_tag": "authors-differ",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Text 1\nWhen a language has only a few elderly speakers left, recording it is the most urgent task. Dictionaries, grammars and audio archives preserve knowledge that would otherwise vanish. With thorough records, later generations can study the language, and perhaps even learn it, long after its last fluent speaker has died. Every year of delay means words, stories and songs that no one will ever hear again.\n\nText 2\nArchives are useful, but a language lives in conversation. Communities that have paired elderly speakers with young children in daily activities have produced new fluent speakers within a decade. Every hour that a fluent elder spends in a recording booth is an hour not spent talking with a child. Where time is short, the conversation should come first.",
+  "stem": "Which choice best describes a difference in how the authors view the effort to save endangered languages?",
+  "options": {
+   "A": "The author of Text 1 gives priority to creating new speakers, whereas the author of Text 2 gives priority to making records.",
+   "B": "The author of Text 1 thinks that languages can be saved, whereas the author of Text 2 thinks that they cannot.",
+   "C": "The author of Text 1 gives priority to making records, whereas the author of Text 2 gives priority to creating new speakers.",
+   "D": "The author of Text 1 is concerned with cost, whereas the author of Text 2 is concerned with accuracy."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "SWAP",
+   "B": "CONTRADICTS",
+   "D": "ABSENT"
+  },
+  "rationale": "Text 1 calls recording the most urgent task, and Text 2 says that conversation should come first."
+ },
+ {
+  "type_tag": "text2-responds-to-text1",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Text 1\nWhy do some songbirds include sounds copied from other species in their songs? One long-standing idea is that copying helps a male attract a mate. A male that has mastered many sounds must have survived long enough to learn them, so a large repertoire signals age and good health, both of which a female might value.\n\nText 2\nBiologist Ren Okafor and colleagues recorded one species of songbird over six years. Older males did not copy more sounds than younger males did, and females showed no preference for males with larger repertoires. The birds did, however, use copied alarm calls when a predator came near their nests. In most of these cases, the predator left without attacking, perhaps because it expected other birds to join in the defense.",
+  "stem": "Based on the texts, how would Okafor and colleagues (Text 2) most likely respond to the idea described in Text 1?",
+  "options": {
+   "A": "They would say that copying seems to serve as a defense in the species they studied.",
+   "B": "They would say that the idea is correct for older males but not for younger ones of the same species.",
+   "C": "They would say that no species of songbird copies sounds to attract mates.",
+   "D": "They would say that females prefer males that copy alarm calls."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "CONTRADICTS",
+   "C": "OVERREACH",
+   "D": "ABSENT"
+  },
+  "rationale": "The team found no link to age or mate choice, but did see copied calls used against predators. The findings cover only one species."
+ },
+ {
+  "type_tag": "text1-responds-to-text2",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Text 1\nThe novelist's late works are often called difficult, as though difficulty were a flaw that crept in with age. But their broken chronology is deliberate. The narrators of these novels are trying to recall events that they would rather forget, and the reader's confusion mirrors their own. To smooth the order of events would be to remove the subject of the books, which is not what happened but how hard it is to say so.\n\nText 2\nReaders new to the novelist should begin with a recent edition of the late works that rearranges the chapters in chronological order. The editor has changed no sentences, only their sequence. Freed from the puzzle of what happened when, readers can at last attend to what the novels are really about.",
+  "stem": "Based on the texts, how would the author of Text 1 most likely respond to the recommendation in Text 2?",
+  "options": {
+   "A": "By objecting that the editor has altered the wording of the novels without telling readers about the changes",
+   "B": "By conceding that the original order reflects a decline in the novelist's skill",
+   "C": "By suggesting that new readers should start with the novelist's early works instead",
+   "D": "By arguing that rearranging the chapters takes away something essential to what the novels are about"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "ABSENT",
+   "B": "CONTRADICTS",
+   "C": "ABSENT"
+  },
+  "rationale": "Text 1 holds that the broken order is itself the subject of the books, so an edition that removes it would lose that subject."
+ },
+ {
+  "type_tag": "text2-responds-to-text1",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Text 1\nEconomic historians have explained the sudden growth of the region's weaving trade in the 1780s by pointing to a new type of loom, which doubled the amount of cloth a weaver could make in a day. The first of the new looms is recorded in the region in 1781, and exports of cloth rose steeply within the decade. On this view, a single invention transformed the local economy.\n\nText 2\nTax rolls list the equipment owned by each household in the region. They show that as late as 1790, fewer than one weaver in twenty owned one of the new looms. What had changed was the number of weavers: after a series of poor harvests, many farming families took up weaving on old looms to replace lost income.",
+  "stem": "Based on the texts, how would the author of Text 2 most likely regard the explanation presented in Text 1?",
+  "options": {
+   "A": "As persuasive, because the new loom appeared in the region before exports of cloth rose",
+   "B": "As doubtful, because too few weavers had the new loom to account for the growth in the trade",
+   "C": "As incomplete, because it does not explain why a series of poor harvests led weavers to buy the new looms",
+   "D": "As mistaken, because exports of cloth from the region did not rise during the 1780s"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "REAL-BUT-WRONG",
+   "C": "REVERSED",
+   "D": "CONTRADICTS"
+  },
+  "rationale": "Text 2 accepts that the trade grew but shows that few weavers owned the new loom, and it credits a rise in the number of weavers."
+ }
+]

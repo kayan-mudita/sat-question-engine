@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "ISO",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "What is the negative solution to the equation $x^2=196$?",
+  "options": {
+   "A": "$-98$",
+   "B": "$-14$",
+   "C": "$-13$",
+   "D": "$14$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "A4",
+   "C": "A4",
+   "D": "A2"
+  },
+  "rationale": "The solutions are the square roots of 196, which are $14$ and $-14$."
+ },
+ {
+  "type_tag": "LIT",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The equation $r=7gh$ relates the positive quantities $r$, $g$ and $h$. Which equation correctly expresses $h$ in terms of $r$ and $g$?",
+  "options": {
+   "A": "$h=\\frac{7g}{r}$",
+   "B": "$h=\\frac{r}{7g}$",
+   "C": "$h=r-7g$",
+   "D": "$h=\\frac{r}{7}$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "A2",
+   "C": "A2",
+   "D": "A1"
+  },
+  "rationale": "Divide both sides by $7g$."
+ },
+ {
+  "type_tag": "SUB",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "$y=x^2-3x$\n$y=2x+6$\nA solution to the given system is $(x,y)$, where $x>0$. What is the value of $x$?",
+  "options": {
+   "A": "$1$",
+   "B": "$3$",
+   "C": "$6$",
+   "D": "$18$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "A4",
+   "B": "A3",
+   "D": "A3"
+  },
+  "rationale": "Setting the expressions equal gives $x^2-5x-6=0$, so $x=6$ or $x=-1$. The value $18$ is $y$."
+ },
+ {
+  "type_tag": "FACT",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "What is the positive solution to the equation $2x^2-5x-12=0$?",
+  "key": "4",
+  "rationale": "The equation factors as $(2x+3)(x-4)=0$, so the positive solution is 4."
+ },
+ {
+  "type_tag": "DISC",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "In the equation $3x^2+kx+27=0$, $k$ is a positive constant. The equation has exactly one real solution. What is the value of $k$?",
+  "key": "18",
+  "rationale": "Exactly one solution means $k^2-4(3)(27)=0$, so $k^2=324$."
+ },
+ {
+  "type_tag": "SUB",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "$y=x^2+4x+c$\n$y=-2x-1$\nIn the system, $c$ is a constant. The graphs of the equations meet at exactly one point in the $xy$-plane. What is the value of $c$?",
+  "options": {
+   "A": "$3$",
+   "B": "$8$",
+   "C": "$9$",
+   "D": "$10$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "A3",
+   "C": "A1",
+   "D": "A2"
+  },
+  "rationale": "Combining gives $x^2+6x+(c+1)=0$. One solution requires $36=4(c+1)$. Stopping at $c+1$ gives 9."
+ }
+]

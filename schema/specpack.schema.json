@@ -88,6 +88,12 @@
           "per_batch_20": { "type": "string", "description": "e.g. '4-5'" },
           "definition": { "type": "string" },
           "tier_range": { "type": "string" },
+          "counts": { "type": "object", "description": "how many real questions of this type were seen, by difficulty and format", "additionalProperties": false, "required": ["easy", "medium", "hard"], "properties": {
+            "easy": { "type": "object", "additionalProperties": false, "required": ["MC", "SPR"], "properties": { "MC": { "type": "integer", "minimum": 0 }, "SPR": { "type": "integer", "minimum": 0 } } },
+            "medium": { "type": "object", "additionalProperties": false, "required": ["MC", "SPR"], "properties": { "MC": { "type": "integer", "minimum": 0 }, "SPR": { "type": "integer", "minimum": 0 } } },
+            "hard": { "type": "object", "additionalProperties": false, "required": ["MC", "SPR"], "properties": { "MC": { "type": "integer", "minimum": 0 }, "SPR": { "type": "integer", "minimum": 0 } } } } },
+          "figure_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "evidence_ids": { "type": "array", "description": "IDs only; never question text", "items": { "type": "string", "pattern": "^[0-9a-f]{8}$" } },
           "shell_ref": { "type": "string", "description": "tag of a shell in shells[]" }
         }
       }
@@ -112,6 +118,8 @@
             "hard": { "type": "object", "additionalProperties": { "type": "number" } }
           }
         },
+        "per_type_proportions": { "type": "object", "description": "type tag -> {archetype: percent}, where there was enough data", "additionalProperties": { "type": "object", "additionalProperties": { "type": "number" } } },
+        "uncoded_pct": { "type": "number", "description": "share of wrong choices whose mistake readers could not name" },
         "design_implication": { "type": "string" }
       }
     },
@@ -185,6 +193,11 @@
             "hard_pct": { "type": "number" }
           }
         },
+        "by_tier": { "type": "object", "propertyNames": { "enum": ["easy", "medium", "hard"] }, "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["questions", "typed_answer_pct", "figure_pct", "words"], "properties": {
+          "questions": { "type": "integer" }, "typed_answer_pct": { "type": "number" }, "figure_pct": { "type": "number" },
+          "words": { "type": "object", "additionalProperties": false, "required": ["median", "low", "high"], "properties": { "median": { "type": "number" }, "low": { "type": "number" }, "high": { "type": "number" } } },
+          "choice_words": { "type": "object", "additionalProperties": false, "required": ["median", "low", "high"], "properties": { "median": { "type": "number" }, "low": { "type": "number" }, "high": { "type": "number" } } },
+          "steps_judged": { "type": "number", "description": "a reader's judgment, not a measurement" } } } },
         "format_split": { "type": "string" },
         "anchors": { "type": "array", "items": { "type": "string" } },
         "hard_engines": { "type": "array", "items": { "type": "string" } }

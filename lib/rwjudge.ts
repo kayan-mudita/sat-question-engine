@@ -4,11 +4,10 @@
 // the key, to avoid rubber-stamping), then we compare its independent choice to the key.
 //
 // Conservative like the deterministic verifiers: "confirmed" / "wrong" / "ambiguous" /
-// "abstain". Fails an item only on a CONFIDENT disagreement, and escalates to a short vote
-// before dropping, so a single noisy judgement can't churn a good item. Fail-open: any error
-// or missing key -> abstain (never blocks generation).
+// "abstain". Only "confirmed" lets an item reach students, so an error, a missing key, an unsure
+// answer or a checker that is the same model as the writer all keep the item back.
 import type { Item } from "./specpack";
-import { generateJSON, hasKey, JUDGE_MODEL } from "./anthropic";
+import { generateJSON, hasKey, independentChecker, GEN_MODEL, JUDGE_MODEL } from "./anthropic";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 type Letter = (typeof LETTERS)[number];
@@ -20,7 +19,7 @@ export interface JudgeVerdict {
   note?: string;
 }
 
-interface JudgeVote { best: Letter; alsoDefensible: Letter[]; confidence: number; reason: string; }
+interface JudgeVote { best: Letter; alsoDefensible: Letter[]; confidence: number; reason: string; factError: string; }
 
 const CONF_MIN = Number(process.env.SAT_RW_JUDGE_CONF || 0.7);
 
@@ -32,11 +31,12 @@ function buildPrompt(item: Item): { system: string; user: string } {
     `Answer only from the passage — no outside knowledge. Choose the MOST precise answer, not merely an acceptable one.`,
     `If the options differ only in PUNCTUATION or joining words (a Boundaries / Standard-English item), test each by reading the whole sentence: the correct choice must NOT create a sentence fragment, comma splice, or run-on. An introductory or subordinate clause — one beginning with a word like While, Although, Because, When, If, Since, After — MUST attach to its main clause with a comma; it may never be cut off by a period or semicolon (that leaves a fragment). Use a semicolon or period only BETWEEN TWO INDEPENDENT clauses that could each stand alone; use a colon only after an independent clause; do not put punctuation between a verb/preposition and its object or list.`,
     `Return ONLY a JSON object, no prose:`,
-    `{"best":"A"|"B"|"C"|"D", "alsoDefensible":[array of any OTHER letters that are ALSO genuinely defensible as the intended answer — normally empty], "confidence":0.0-1.0, "reason":"<=25 words"}`,
+    `{"best":"A"|"B"|"C"|"D", "alsoDefensible":[array of any OTHER letters that are ALSO genuinely defensible as the intended answer — normally empty], "confidence":0.0-1.0, "reason":"<=25 words", "factError":"empty unless the passage states something about a real person, place, work, species, date or study that you are sure is false; then say what, in <=20 words"}`,
   ].join("\n");
   const opts = LETTERS.filter((L) => item.options?.[L] != null).map((L) => `${L}. ${item.options![L]}`).join("\n");
   const user = [
-    item.passage ? `PASSAGE:\n${item.passage}\n` : "",
+    item.passage ? `PASSAGE${/\[U\]/.test(item.passage) ? " ([U]...[/U] marks underlined text)" : ""}:\n${item.passage}\n` : "",
+    item.figure ? `FIGURE DATA: ${JSON.stringify(item.figure)}\n` : "",
     `QUESTION: ${item.stem}`,
     ``,
     `OPTIONS:\n${opts}`,
@@ -49,7 +49,7 @@ function buildPrompt(item: Item): { system: string; user: string } {
 // JSON verdict last — sometimes with stray braces in the prose. A naive first-{ / last-} slice
 // then spans the reasoning and fails to parse. Scanning from the end for a brace-balanced object
 // robustly isolates the trailing verdict regardless of any prose (or braces) before it.
-function lastJsonObject(raw: string): string | null {
+export function lastJsonObject(raw: string): string | null {
   const end = raw.lastIndexOf("}");
   if (end === -1) return null;
   let depth = 0;
@@ -72,18 +72,15 @@ function parseVote(raw: string): JudgeVote | null {
     ? obj.alsoDefensible.map((x: any) => String(x).trim().toUpperCase()).filter((x: string): x is Letter => LETTERS.includes(x as Letter) && x !== best)
     : [];
   const confidence = typeof obj.confidence === "number" ? Math.max(0, Math.min(1, obj.confidence)) : 0.5;
-  return { best: best as Letter, alsoDefensible: [...new Set(also)] as Letter[], confidence, reason: String(obj.reason || "").slice(0, 160) };
+  return { best: best as Letter, alsoDefensible: [...new Set(also)] as Letter[], confidence, reason: String(obj.reason || "").slice(0, 160), factError: String(obj.factError || "").slice(0, 160) };
 }
 
 async function judgeOnce(item: Item, signal?: AbortSignal): Promise<JudgeVote | null> {
   const { system, user } = buildPrompt(item);
   try {
-    // 900 (not 400): verbose quantitative R&W items push the judge to emit variable-length
-    // chain-of-thought before the final JSON verdict. At 400 that reasoning truncated before
-    // the JSON ever appeared -> parseVote null -> a spurious abstain. 900 gives comfortable
-    // headroom (short items still finish in ~150); it only lets the JSON complete and can
-    // never change a verdict. Pairs with lastJsonObject(), which isolates the trailing verdict.
-    const raw = await generateJSON(system, user, 900, JUDGE_MODEL, signal);
+    // Reasoning models spend part of this allowance thinking before the short JSON verdict;
+    // too small a limit cuts the verdict off. Pairs with lastJsonObject().
+    const raw = await generateJSON(system, user, 6000, JUDGE_MODEL, signal);
     return parseVote(raw);
   } catch {
     return null;
@@ -97,10 +94,12 @@ export async function judgeRWAnswer(item: Item, maxVotes = 3, signal?: AbortSign
   const key = String(item.key).trim().toUpperCase();
   if (!LETTERS.includes(key as Letter)) return { status: "abstain" };
 
+  if (!independentChecker(GEN_MODEL, JUDGE_MODEL)) return { status: "unavailable", note: "No independent checking model is set" };
   const first = await judgeOnce(item, signal);
   if (!first) return { status: "unavailable" };
+  if (first.factError) return { status: "wrong", judgeKey: first.best, confidence: first.confidence, note: `The checker found a factual error: ${first.factError}` };
   const agrees = first.best === key && first.alsoDefensible.length === 0;
-  if (agrees) return { status: "confirmed", judgeKey: first.best, confidence: first.confidence };
+  if (agrees && first.confidence >= CONF_MIN) return { status: "confirmed", judgeKey: first.best, confidence: first.confidence };
   if (first.confidence < CONF_MIN) return { status: "abstain", judgeKey: first.best, confidence: first.confidence };
 
   // First vote flags a defect with confidence — gather more votes to confirm before dropping.
@@ -146,6 +145,7 @@ export async function judgeRWBatch(items: Item[]): Promise<Record<string, string
   return out;
 }
 
+// One vote is enough here: a question that isn't confirmed is replaced, whatever the reason.
 export async function judgeRWResults(items: Item[], signal?: AbortSignal): Promise<Record<string, JudgeVerdict>> {
-  return Object.fromEntries(await Promise.all(items.map(async (item) => [item.item_id, await judgeRWAnswer(item, 3, signal)])));
+  return Object.fromEntries(await Promise.all(items.map(async (item) => [item.item_id, await judgeRWAnswer(item, 1, signal)])));
 }

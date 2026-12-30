@@ -4,17 +4,17 @@
     "subsection": "Right Triangles and Trigonometry",
     "domain": "Geometry and Trigonometry",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 33,
     "scope_guard": "Right triangles only: Pythagorean theorem, SOH-CAH-TOA trig ratios, special triangles (30-60-90, 45-45-90), similar right triangles, cofunction identities. No oblique triangles, no unit circle, no radian measure.",
     "item_code_prefix": "RTT",
-    "corpus_note": "Verified against the released CB corpus (33 items vision-transcribed 2026-07; count corrected from 26). Spec type weights match the corpus. Pythagorean items with sides in the TEXT are deterministically checked by lib/geoverify.ts; trig-ratio-from-figure and special-triangle-from-figure items remain figure-dependent (numbers live in the diagram)."
+    "corpus_note": "Counts come from 33 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.6 solving steps, question around 16 words (usually 10-32)",
+      "medium": "about 2.2 solving steps, question around 13 words (usually 10-28)",
+      "hard": "about 2.9 solving steps, question around 22 words (usually 12-43)"
     },
     "levers": [
       {
@@ -52,106 +52,305 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires cofunction identity algebraic solve (e.g. cos(Q)=sin(R) => Q+R=90)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item requires deriving sin from tan via Pythagorean identity without numeric values",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "composite figure with two embedded similar triangles and a parallel-line ratio chain",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item is fully Desmos/calculator cheatable (decimal hypotenuse read) but intended Hard; convert to SPR or exact-form answer",
-        "action": "flag for repair"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "pythagorean-find-hyp",
-      "weight_pct": 18,
-      "per_batch_20": "3-4",
-      "definition": "Given two legs a, b of a right triangle (numeric or one symbolic), find hypotenuse c = sqrt(a^2+b^2); answer is numeric (decimal closest) or exact radical",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "pythagorean-find-hyp"
-    },
-    {
-      "tag": "pythagorean-find-leg",
-      "weight_pct": 10,
-      "per_batch_20": "2",
-      "definition": "Given hypotenuse c and one leg a, find missing leg b = sqrt(c^2 - a^2); often a 'which expression' format in early items",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "pythagorean-find-leg"
-    },
-    {
-      "tag": "trig-ratio-from-figure",
+      "tag": "special-triangle-45-45-90",
       "weight_pct": 16,
-      "per_batch_20": "3",
-      "definition": "Right triangle with two or three sides labeled; find sin/cos/tan of a named angle using SOH-CAH-TOA",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "trig-ratio-from-figure"
-    },
-    {
-      "tag": "trig-ratio-apply",
-      "weight_pct": 12,
-      "per_batch_20": "2",
-      "definition": "Given a trig ratio (e.g. cos A = 3/5) and one side length, find a different side using ratio definition and scaling",
-      "tier_range": "Medium",
-      "shell_ref": "trig-ratio-apply"
+      "definition": "45-45-90 triangle: legs equal, hypotenuse = leg * sqrt(2); given perimeter or hypotenuse find leg; or read angle x from marked 45 angles",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "special-triangle-45-45-90",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 40,
+      "evidence_ids": [
+        "145337bc",
+        "a71617d3",
+        "568d66a7",
+        "ffe862a3",
+        "58c26db8"
+      ]
     },
     {
       "tag": "similar-triangles-trig",
-      "weight_pct": 14,
-      "per_batch_20": "2-3",
+      "weight_pct": 12,
       "definition": "Two explicitly similar right triangles with named correspondence; given trig ratio of angle in one triangle, find trig ratio of corresponding angle in the other",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "similar-triangles-trig"
-    },
-    {
-      "tag": "cofunction-identity",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Use sin(theta)=cos(90-theta) or cos=sin of complement; may require solving for x given angle measures as expressions",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "cofunction-identity"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "similar-triangles-trig",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "bbaac300",
+        "c6dff223",
+        "2be01bd9",
+        "0e709a29"
+      ]
     },
     {
       "tag": "special-triangle-30-60-90",
-      "weight_pct": 10,
-      "per_batch_20": "2",
+      "weight_pct": 12,
       "definition": "30-60-90 triangle: sides in ratio 1:sqrt(3):2; find a side given one other side; or compute a segment in a composite figure",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "special-triangle-30-60-90"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "special-triangle-30-60-90",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "bf8d843e",
+        "13d9a1c3",
+        "6ab30ce3",
+        "25da87f8"
+      ]
     },
     {
-      "tag": "special-triangle-45-45-90",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "45-45-90 triangle: legs equal, hypotenuse = leg * sqrt(2); given perimeter or hypotenuse find leg; or read angle x from marked 45 angles",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "special-triangle-45-45-90"
+      "tag": "trig-ratio-from-figure",
+      "weight_pct": 12,
+      "definition": "Right triangle with two or three sides labeled; find sin/cos/tan of a named angle using SOH-CAH-TOA",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "trig-ratio-from-figure",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "a6097ec2",
+        "902dc959",
+        "1429dcdf",
+        "a67b9f88"
+      ]
     },
     {
-      "tag": "trig-cross-ratio",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Which trig expression for a different angle equals the given ratio; tests sin(X)=cos(Y) for complementary angles or sin=adjacent-over-hyp from the other vertex",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "trig-cross-ratio"
+      "tag": "pythagorean-find-leg",
+      "weight_pct": 9,
+      "definition": "Given hypotenuse c and one leg a, find missing leg b = sqrt(c^2 - a^2); often a 'which expression' format in early items",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "pythagorean-find-leg",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "de550be0",
+        "a5aee181",
+        "7c25b0dc"
+      ]
+    },
+    {
+      "tag": "pythagorean-find-hyp",
+      "weight_pct": 9,
+      "definition": "Given two legs a, b of a right triangle (numeric or one symbolic), find hypotenuse c = sqrt(a^2+b^2); answer is numeric (decimal closest) or exact radical",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "pythagorean-find-hyp",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 67,
+      "evidence_ids": [
+        "e6f2ace7",
+        "36661021",
+        "9ec76b54"
+      ]
+    },
+    {
+      "tag": "cofunction-identity",
+      "weight_pct": 9,
+      "definition": "Use sin(theta)=cos(90-theta) or cos=sin of complement; may require solving for x given angle measures as expressions",
+      "tier_range": "Hard",
+      "shell_ref": "cofunction-identity",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "6933b3d9",
+        "8027db3f",
+        "14e7c1f4"
+      ]
     },
     {
       "tag": "similarity-side-find",
       "weight_pct": 6,
-      "per_batch_20": "1",
       "definition": "Nested or parallel similar triangles; find a segment length using scale factor (AA similarity, parallel-line proportion)",
       "tier_range": "Hard",
-      "shell_ref": "similarity-side-find"
+      "shell_ref": "similarity-side-find",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "55bb437a",
+        "dba6a25a"
+      ]
+    },
+    {
+      "tag": "special-relation",
+      "definition": "Use an equilateral or special right triangle, or the link between the tangents of complementary angles.",
+      "shell_ref": "special-relation",
+      "weight_pct": 6,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "4c95c7d4",
+        "92eb236a"
+      ]
+    },
+    {
+      "tag": "trig-ratio-apply",
+      "weight_pct": 6,
+      "definition": "Given a trig ratio (e.g. cos A = 3/5) and one side length, find a different side using ratio definition and scaling",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "trig-ratio-apply",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "5a7e3b46",
+        "bd87bc09"
+      ]
+    },
+    {
+      "tag": "trig-cross-ratio",
+      "weight_pct": 3,
+      "definition": "Which trig expression for a different angle equals the given ratio; tests sin(X)=cos(Y) for complementary angles or sin=adjacent-over-hyp from the other vertex",
+      "tier_range": "Medium",
+      "shell_ref": "trig-cross-ratio",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "659cb706"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -163,25 +362,26 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 15,
-        "AC": 20,
-        "OO": 35,
-        "OC": 30
+        "OC": 54,
+        "PU": 23,
+        "OO": 15,
+        "AC": 8
       },
       "medium": {
-        "PU": 20,
-        "AC": 35,
-        "OO": 15,
-        "OC": 30
+        "AC": 38,
+        "PU": 33,
+        "OO": 19,
+        "OC": 10
       },
       "hard": {
-        "PU": 28,
-        "AC": 38,
-        "OO": 10,
-        "OC": 24
+        "AC": 46,
+        "PU": 25,
+        "OO": 21,
+        "OC": 8
       }
     },
-    "design_implication": "Hard items lean on AC (angle-role swap, similar-triangle correspondence confusion) and PU (stops at intermediate ratio or unsimplified radical). OO dominates Easy (additive instead of Pythagorean, inverse ratio). For cofunction/cross-ratio items, all distractors are AC variants — the wrong angle or wrong function from the same triangle."
+    "per_type_proportions": {},
+    "uncoded_pct": 3
   },
   "shells": [
     {
@@ -329,22 +529,32 @@
         "OO": "CE = CA - CB (subtraction instead of ratio proportion)",
         "OC": "CE = BD * scale (uses wrong segment in proportion)"
       }
+    },
+    {
+      "tag": "special-relation",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "What is the {area/value}?",
+      "key": "apply the special ratio",
+      "distractors": {
+        "AC": "attractive confusion — picks the wrong side for the ratio role (opp/adj instead of opp/hyp); or angle-swap in similar triangles",
+        "PU": "partial understanding — stops before final step (e.g. reports a^2+b^2 instead of sqrt; reports opp instead of opp/hyp)",
+        "OC": "over-complicated / arithmetic slip — scales by wrong factor; simplifies radical incorrectly; uses wrong special-triangle multiplier"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "75:25",
-    "difficulty_mix": "28:43:29",
-    "spr_placement": "SPR items cluster in Medium (trig-ratio-from-figure, pythagorean-find-hyp exact) and Hard (similarity-side-find, cofunction-solve); Easy SPR only for plain 45-45-90 angle read",
+    "mc_spr_ratio": "61:39",
+    "difficulty_mix": "15:27:58",
     "constraints": [
-      "all MC items have exactly 4 options A-D, exactly one correct; numeric options in ascending order",
       "figure items must include a text figure-description in the stem (sides, angles, right-angle mark, labeled unknowns) for the engine to render",
       "SPR keys must be griddable: exact integers, simplified radicals only when stated (e.g. 18sqrt(2)), or decimals rounded to 4 sig figs; no mixed numbers, no units inside grid",
       "exact-radical answers (e.g. 6sqrt(3)) may appear as MC options but when SPR, accept both radical and decimal within rounding",
       "figures marked 'Note: Figure not drawn to scale.' — engine must include this caption",
       "trig items must state which angle's ratio is asked; never ask for tan of 90° angle",
       "similar-triangle items must state the full correspondence explicitly in prose, not just via figure"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M8/H6; types by weight: pythagorean-find-hyp x3, trig-ratio-from-figure x3, similar-triangles-trig x2, pythagorean-find-leg x2, trig-ratio-apply x2, special-triangle-30-60-90 x2, cofunction-identity x1, special-triangle-45-45-90 x1, trig-cross-ratio x1, similarity-side-find x1; SPR drawn from medium pythagorean + hard cofunction + hard similarity"
+    ]
   },
   "phrasing_library": [
     "In the right triangle shown, what is the value of sin x°?",
@@ -372,8 +582,6 @@
     "Rectangle-diagonal items are in scope when they require Pythagorean theorem to find the longer side.",
     "Equilateral triangle area items are in scope when they are solved by splitting into 30-60-90 halves.",
     "Similar triangle items must involve trig (angle correspondence) or explicit AA similarity; pure scale-factor ratio items with no trig are on the boundary — include if at least one trig step is needed.",
-    "Preserve corpus drift: corpus leans Medium/Hard (few pure Easy Pythagorean items); do not artificially inflate Easy tier.",
-    "SPR items use exact radical form in options/answer only when the corpus does (e.g. 'which expression'); numeric-closest items are MC.",
     "Figure-based items must include a fully described figure in the stem template so generation engine can render it without external assets.",
     "Trig-cross-ratio and cofunction items are the primary Hard engines; do not flatten them to Medium."
   ],
@@ -514,28 +722,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 28,
-      "medium_pct": 43,
-      "hard_pct": 29
+      "easy_pct": 15,
+      "medium_pct": 27,
+      "hard_pct": 58
     },
-    "format_split": "~20 MC / 6 SPR in corpus; SPR items are ~67% Medium, ~33% Hard; no Easy SPR observed",
-    "anchors": [
-      "legs 3,7 -> hyp closest to 7.6 (sqrt(58)~7.6) -> Easy (score ~2: figure read + one sqrt)",
-      "45-45-90 with both angles marked 45 and leg 24, find x=24 -> Easy (direct read)",
-      "sin x from figure: hyp=73, adj=63 -> sin x = opp/hyp = 10/73 -> Easy (SOH with all sides given)",
-      "similar triangles ABC~DEF, cos B = 1/22, find cos E = 1/22 -> Medium (correspondence insight)",
-      "cos A = 3/5, BC=136mm, find AB -> Medium (two-step ratio application)",
-      "sin(X) in right triangle XYZ, which equals it -> cos(Y) -> Medium (cofunction recognition)",
-      "cos(Q)=sin(R), angles (x+61) and (4x+4), find x=5 -> Hard (algebraic cofunction solve)",
-      "triangle ABC~DEF, tan A = 21/20, find sin D -> Hard (cross-function + similar + Pythagorean chain)",
-      "30-60-90 perimeter 18+6sqrt(3), find longest side -> Hard (reverse-engineer ratio from perimeter expression)"
-    ],
-    "hard_engines": [
-      "cofunction algebraic solve: cos(expr1) = sin(expr2) => complementary equation => solve for x",
-      "cross-function ratio: given tan A in similar triangles, derive sin or cos of corresponding angle using Pythagorean identity",
-      "composite 30-60-90 altitude figure: two sub-triangles share altitude; requires identifying which sub-triangle uses which ratio",
-      "perimeter-to-side reverse: given perimeter expression with surds, factor out to find side (e.g. 18+6sqrt(3) = 6(3+sqrt(3)) => short leg = 6)",
-      "parallel-line similarity chain: BD||AE, two nested similar triangles, find inner segment via ratio cascade"
-    ]
+    "format_split": "20 multiple choice, 13 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 5,
+        "typed_answer_pct": 0,
+        "figure_pct": 80,
+        "words": {
+          "median": 16,
+          "low": 10,
+          "high": 32
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 1.6
+      },
+      "medium": {
+        "questions": 9,
+        "typed_answer_pct": 22,
+        "figure_pct": 67,
+        "words": {
+          "median": 13,
+          "low": 10,
+          "high": 28
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 2.2
+      },
+      "hard": {
+        "questions": 19,
+        "typed_answer_pct": 58,
+        "figure_pct": 37,
+        "words": {
+          "median": 22,
+          "low": 12,
+          "high": 43
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 2.9
+      }
+    }
   }
 }

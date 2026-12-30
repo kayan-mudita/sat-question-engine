@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "find-expression",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "If $6n=54$, what is the value of $n+20$?",
+  "options": {
+   "A": "$9$",
+   "B": "$29$",
+   "C": "$68$",
+   "D": "$74$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "PU",
+   "C": "OO",
+   "D": "AC"
+  },
+  "rationale": "Dividing gives $n=9$, and the question asks for $n+20$."
+ },
+ {
+  "type_tag": "solve-basic",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "What value of $x$ is the solution to $7x-15=34$?",
+  "key": "7",
+  "rationale": "Add 15 to both sides, then divide by 7."
+ },
+ {
+  "type_tag": "word-setup",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A pottery studio charges a one-time membership fee of $35 plus $12 for each hour of wheel time. Noor paid the studio a total of $131. For how many hours of wheel time did Noor pay?",
+  "options": {
+   "A": "$8$",
+   "B": "$11$",
+   "C": "$14$",
+   "D": "$96$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "OO",
+   "D": "AC"
+  },
+  "rationale": "Subtract the fee from the total to get 96 dollars, then divide by 12."
+ },
+ {
+  "type_tag": "solve-distribute",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "What value of $x$ is the solution to $4(x-3)+2x=30$?",
+  "key": "7",
+  "rationale": "Distributing gives $6x-12=30$, so $6x=42$."
+ },
+ {
+  "type_tag": "literal-nosol",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "In the equation $3(2x+5)=kx-9$, $k$ is a constant. The equation has no solution. What is the value of $k$?",
+  "options": {
+   "A": "$2$",
+   "B": "$5$",
+   "C": "$6$",
+   "D": "$15$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "PU",
+   "B": "AC",
+   "D": "AC"
+  },
+  "rationale": "There is no solution when the $x$ terms match and the constants differ. The left side has $6x$."
+ },
+ {
+  "type_tag": "model-equation",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A caterer fills 90 boxes. Some boxes hold 4 sandwiches, and the rest hold 6 sandwiches. The boxes hold 436 sandwiches in all. If $b$ is the number of boxes that hold 6 sandwiches, which equation represents this situation?",
+  "options": {
+   "A": "$4(90-b)+6b=436$",
+   "B": "$4b+6(90-b)=436$",
+   "C": "$4(90+b)+6b=436$",
+   "D": "$4(90)+6b=436$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "AC",
+   "C": "OO",
+   "D": "PU"
+  },
+  "rationale": "The boxes that hold 4 number $90-b$, since there are 90 boxes in all."
+ }
+]

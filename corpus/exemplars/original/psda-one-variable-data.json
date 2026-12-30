@@ -1,0 +1,107 @@
+[
+ {
+  "type_tag": "mean-list",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "A runner recorded these distances, in miles, for five runs: 4, 7, 6, 3 and 10. What was the mean distance, in miles, of the runs?",
+  "key": "6",
+  "rationale": "The distances add up to 30, and $30\\div 5=6$."
+ },
+ {
+  "type_tag": "graph-read",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The bar graph shows the number of books that four students read over the summer. How many more books did Ines read than Omar?",
+  "options": {
+   "A": "$4$",
+   "B": "$5$",
+   "C": "$9$",
+   "D": "$13$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "AC",
+   "D": "OC"
+  },
+  "figure": {
+   "kind": "data_plot",
+   "type": "bar",
+   "xLabel": "Student",
+   "yLabel": "Books read",
+   "bars": [
+    {
+     "label": "Ines",
+     "value": 9
+    },
+    {
+     "label": "Omar",
+     "value": 4
+    },
+    {
+     "label": "Pia",
+     "value": 6
+    },
+    {
+     "label": "Theo",
+     "value": 8
+    }
+   ]
+  },
+  "rationale": "Ines read 9 books and Omar read 4 books."
+ },
+ {
+  "type_tag": "median-list",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "A data set consists of the values 18, 5, 11, 9, 24, 11, 7 and 16. What is the median of the data set?",
+  "key": "11",
+  "rationale": "In order, the values are 5, 7, 9, 11, 11, 16, 18 and 24. The middle two are both 11."
+ },
+ {
+  "type_tag": "outlier-effect",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The prices of seven used bicycles are $80, $85, $90, $95, $100, $105 and $110. An eighth bicycle priced at $900 is added to the data set. Which statement best describes the effect of adding this price?",
+  "options": {
+   "A": "The mean increases more than the median does.",
+   "B": "The median increases more than the mean does.",
+   "C": "The mean and the median increase by the same amount.",
+   "D": "The mean increases, and the median decreases."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "REVERSED",
+   "C": "WRONG-EFFECT",
+   "D": "WRONG-EFFECT"
+  },
+  "rationale": "The mean rises by about 100 dollars, but the median rises only from 95 to 97.50 dollars."
+ },
+ {
+  "type_tag": "mean-reasoning",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The mean score of 9 players on a team is 74. When a tenth player's score is included, the mean score is 76. What is the tenth player's score?",
+  "key": "94",
+  "rationale": "The totals are $9(74)=666$ and $10(76)=760$."
+ },
+ {
+  "type_tag": "compare-distributions",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "Data set A consists of the values 20, 21, 22, 23 and 24. Data set B consists of the values 10, 16, 22, 28 and 34. Which statement correctly compares the two data sets?",
+  "options": {
+   "A": "The means are equal, and the standard deviations are equal.",
+   "B": "The mean of data set B is greater, and the standard deviations are equal.",
+   "C": "The means are equal, and the standard deviation of data set A is greater.",
+   "D": "The means are equal, and the standard deviation of data set B is greater."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "PU",
+   "B": "RV",
+   "C": "REVERSED"
+  },
+  "rationale": "Both means are 22. The values in data set B lie farther from 22."
+ }
+]

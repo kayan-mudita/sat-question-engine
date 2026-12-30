@@ -23,7 +23,7 @@ it("uses the same failed-answer rejection for regeneration", async () => {
 });
 it("reports shortfalls, confirms answers, and replays without another provider request", async () => {
   vi.mocked(generateJSON).mockResolvedValue(JSON.stringify([item]));
-  const request = () => new NextRequest("http://localhost/api/generate", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": "request-test-1" }, body: JSON.stringify({ subsection_id: "alg-linear-eq-one-var", count: 3 }) });
+  const request = () => new NextRequest("http://localhost/api/generate", { method: "POST", headers: { "content-type": "application/json", "idempotency-key": "request-test-1" }, body: JSON.stringify({ subsection_id: "alg-linear-eq-one-var", count: 3, constraints: { tiers: ["Medium"], formats: ["MC"], type_tags: ["solve-basic"] } }) });
   const one = JSON.parse((await (await POST(request())).text()).trim());
   const two = JSON.parse((await (await POST(request())).text()).trim());
   expect(one.items).toHaveLength(1); expect(one.requested).toBe(1); expect(two).toEqual(one);

@@ -4,17 +4,17 @@
     "subsection": "One-Variable Data: Distributions and Measures of Center and Spread",
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 49,
     "scope_guard": "Single-variable descriptive statistics: mean, median, mode, range, standard deviation (conceptual only), and effects of adding/removing/shifting values. No regression, no two-variable correlation, no probability calculation.",
     "item_code_prefix": "OVDA",
-    "corpus_note": "Verified against the released CB corpus (49 items). Items with the data written as an inline list (mean/median/range/mode, mean-solve-for-missing, compare-means) are deterministically checked by lib/statsverify.ts; table/box-plot/dot-plot items abstain."
+    "corpus_note": "Counts come from 49 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.8 solving steps, question around 31 words (usually 17-46)",
+      "medium": "about 2.2 solving steps, question around 34 words (usually 20-71)",
+      "hard": "about 2.9 solving steps, question around 61 words (usually 26-79)"
     },
     "levers": [
       {
@@ -52,142 +52,489 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires reasoning about what MUST be true given only group means (no individual data)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item requires comparing SD from visual histogram shape without computing",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item involves symmetric transformation (add k to values > median, subtract k from values < median) and asks about SD",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "median position reasoning with partitioned groups (tank A < 5 oz, B 5-13, C > 13 — which values possible for median of all)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "intended-hard but data values are small enough to fully enumerate on Desmos",
-        "action": "convert to SPR or add symbolic frequency parameter"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
+      "tag": "median-list",
+      "weight_pct": 13,
+      "definition": "Find the median of an explicitly listed (or implicitly sortable) dataset. Even-n datasets require averaging two middle values.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "median-list",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 67,
+      "evidence_ids": [
+        "f890dc20",
+        "66f03086",
+        "07f2829b",
+        "7b65bb28",
+        "9d935bd8",
+        "94237701"
+      ]
+    },
+    {
       "tag": "graph-read",
-      "weight_pct": 19,
-      "per_batch_20": "3-4",
+      "weight_pct": 13,
       "definition": "Read a single value or compute a simple difference directly from a bar graph, dot plot, or box plot. No statistics formula needed — pure data lookup or bar-height subtraction.",
       "tier_range": "Easy",
-      "shell_ref": "graph-read"
-    },
-    {
-      "tag": "mean-list",
-      "weight_pct": 13,
-      "per_batch_20": "2-3",
-      "definition": "Compute the mean of a small explicit list or simple table. Sum all values, divide by count. Sometimes SPR.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "mean-list"
-    },
-    {
-      "tag": "median-list",
-      "weight_pct": 11,
-      "per_batch_20": "2",
-      "definition": "Find the median of an explicitly listed (or implicitly sortable) dataset. Even-n datasets require averaging two middle values.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "median-list"
-    },
-    {
-      "tag": "back-solve-removed",
-      "weight_pct": 9,
-      "per_batch_20": "1-2",
-      "definition": "Given mean of n values and mean of n-1 values after one is removed (or changed), back-solve for the removed/changed value. Key formula: removed = n*old_mean - (n-1)*new_mean.",
-      "tier_range": "Medium",
-      "shell_ref": "back-solve-removed"
-    },
-    {
-      "tag": "outlier-effect",
-      "weight_pct": 9,
-      "per_batch_20": "1-2",
-      "definition": "Determine which statistical measures (mean, median, range, SD) change or stay the same when one extreme value is corrected, added, or removed. Conceptual reasoning — no heavy computation.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "outlier-effect"
+      "shell_ref": "graph-read",
+      "counts": {
+        "easy": {
+          "MC": 5,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "374b18f9",
+        "79340403",
+        "57481175",
+        "6e3ab4bf",
+        "93779b53",
+        "a067c926"
+      ]
     },
     {
       "tag": "compare-distributions",
-      "weight_pct": 9,
-      "per_batch_20": "1-2",
+      "weight_pct": 10,
       "definition": "Compare two distributions (tables, histograms, box plots) and evaluate true/false statements about their means, medians, or ranges. Often two-statement Roman-numeral format.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "compare-distributions"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "compare-distributions",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 80,
+      "evidence_ids": [
+        "708590d7",
+        "6670e407",
+        "bf47ad54",
+        "c178d4da",
+        "d3b9c8d8"
+      ]
     },
     {
-      "tag": "shift-constant-effect",
-      "weight_pct": 6,
-      "per_batch_20": "1",
-      "definition": "Add or subtract a constant k to all values in a dataset; determine effect on mean, median, range, and SD. Range and SD are unchanged; mean and median shift by k.",
-      "tier_range": "Hard",
-      "shell_ref": "shift-constant-effect"
+      "tag": "mean-list",
+      "weight_pct": 10,
+      "definition": "Compute the mean of a small explicit list or simple table. Sum all values, divide by count.",
+      "tier_range": "Easy",
+      "shell_ref": "mean-list",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 60,
+      "evidence_ids": [
+        "12dae628",
+        "fa7a0164",
+        "4bb25495",
+        "a9647302",
+        "4b09f783"
+      ]
     },
     {
-      "tag": "sd-reasoning",
+      "tag": "mean-reasoning",
+      "definition": "Reason backward or generally from a mean, without a full data list.",
+      "shell_ref": "mean-reasoning",
+      "weight_pct": 8,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "d0efc1dd",
+        "8193e8cd",
+        "651d83bb",
+        "190be2fc"
+      ]
+    },
+    {
+      "tag": "outlier-effect",
+      "weight_pct": 8,
+      "definition": "Determine which statistical measures (mean, median, range, SD) change or stay the same when one extreme value is corrected, added, or removed. Conceptual reasoning — no heavy computation.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "outlier-effect",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 25,
+      "evidence_ids": [
+        "5c3c2e3c",
+        "9110c120",
+        "391ae4b2",
+        "e7d48c8a"
+      ]
+    },
+    {
+      "tag": "mean-vs-median-compare",
+      "definition": "Compare the mean with the median of one data set, or say why they differ.",
+      "shell_ref": "mean-vs-median-compare",
       "weight_pct": 6,
-      "per_batch_20": "1",
-      "definition": "Compare standard deviations of two distributions shown as histograms or summary tables. No computation — reason from spread/concentration of the distribution visually.",
-      "tier_range": "Hard",
-      "shell_ref": "sd-reasoning"
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "be00d896",
+        "881ef5f5",
+        "1142af44"
+      ]
+    },
+    {
+      "tag": "frequency-table-read",
+      "definition": "Read a value, or match a data list, using a frequency table.",
+      "shell_ref": "frequency-table-read",
+      "weight_pct": 4,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "d1db8def",
+        "52f9a246"
+      ]
     },
     {
       "tag": "mean-equality-solve",
-      "weight_pct": 6,
-      "per_batch_20": "1",
+      "weight_pct": 4,
       "definition": "Given two datasets where the means are stated to be equal, solve for a missing value x in one dataset.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "mean-equality-solve",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "8736334b",
+        "54d93874"
+      ]
+    },
+    {
+      "tag": "back-solve-removed",
+      "weight_pct": 4,
+      "definition": "Given mean of n values and mean of n-1 values after one is removed (or changed), back-solve for the removed/changed value. Key formula: removed = n*old_mean - (n-1)*new_mean.",
+      "tier_range": "Hard",
+      "shell_ref": "back-solve-removed",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1e8ccffd",
+        "4ff597db"
+      ]
+    },
+    {
+      "tag": "spread",
+      "definition": "Find a range, or decide how a change affects spread.",
+      "shell_ref": "spread",
+      "weight_pct": 4,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "c54b92a2",
+        "457d2f2c"
+      ]
+    },
+    {
+      "tag": "sd-reasoning",
+      "weight_pct": 4,
+      "definition": "Compare standard deviations of two distributions shown as histograms or summary tables. No computation — reason from spread/concentration of the distribution visually.",
       "tier_range": "Medium",
-      "shell_ref": "mean-equality-solve"
-    },
-    {
-      "tag": "weighted-mean-combine",
-      "weight_pct": 6,
-      "per_batch_20": "1",
-      "definition": "Combine two datasets of sizes n1, n2 and means mu1, mu2 into one combined mean: (n1*mu1 + n2*mu2)/(n1+n2). Never the simple average of the two means.",
-      "tier_range": "Hard",
-      "shell_ref": "weighted-mean-combine"
-    },
-    {
-      "tag": "mean-median-mode-order",
-      "weight_pct": 4,
-      "per_batch_20": "0-1",
-      "definition": "From a skewed or outlier-laden dataset (often frequency table), determine the correct ordering of mean, median, and mode (e.g., mode < median < mean for right-skewed).",
-      "tier_range": "Hard",
-      "shell_ref": "mean-median-mode-order"
-    },
-    {
-      "tag": "what-can-be-calculated",
-      "weight_pct": 4,
-      "per_batch_20": "0-1",
-      "definition": "Given only aggregate summary info (e.g., n students sold T total items), determine which statistic CAN be computed. Mean = T/n; median/mode/max/min cannot.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "what-can-be-calculated"
-    },
-    {
-      "tag": "median-position-reasoning",
-      "weight_pct": 4,
-      "per_batch_20": "0-1",
-      "definition": "Use positional logic (n values, median is position (n+1)/2) with grouped or partitioned data to determine which interval the median falls in or what values are possible for the median.",
-      "tier_range": "Hard",
-      "shell_ref": "median-position-reasoning"
+      "shell_ref": "sd-reasoning",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "3f2ee20a",
+        "25fc031a"
+      ]
     },
     {
       "tag": "not-equal-stat",
-      "weight_pct": 4,
-      "per_batch_20": "0-1",
+      "weight_pct": 2,
       "definition": "Given a data set where three of {mean, median, mode, range} share the same value, identify the one that differs. Requires computing all four.",
+      "tier_range": "Easy",
+      "shell_ref": "not-equal-stat",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "869a32f1"
+      ]
+    },
+    {
+      "tag": "what-can-be-calculated",
+      "weight_pct": 2,
+      "definition": "Given only aggregate summary info (e.g., n students sold T total items), determine which statistic CAN be computed. Mean = T/n; median/mode/max/min cannot.",
+      "tier_range": "Easy",
+      "shell_ref": "what-can-be-calculated",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c88e0663"
+      ]
+    },
+    {
+      "tag": "mean-median-mode-order",
+      "weight_pct": 2,
+      "definition": "From a skewed or outlier-laden dataset (often frequency table), determine the correct ordering of mean, median, and mode (e.g., mode < median < mean for right-skewed).",
       "tier_range": "Medium",
-      "shell_ref": "not-equal-stat"
+      "shell_ref": "mean-median-mode-order",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "4c774b00"
+      ]
+    },
+    {
+      "tag": "median-position-reasoning",
+      "weight_pct": 2,
+      "definition": "Use positional logic (n values, median is position (n+1)/2) with grouped or partitioned data to determine which interval the median falls in or what values are possible for the median.",
+      "tier_range": "Medium",
+      "shell_ref": "median-position-reasoning",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "9e2bf782"
+      ]
+    },
+    {
+      "tag": "shift-constant-effect",
+      "weight_pct": 2,
+      "definition": "Add or subtract a constant k to all values in a dataset; determine effect on mean, median, range, and SD. Range and SD are unchanged; mean and median shift by k.",
+      "tier_range": "Medium",
+      "shell_ref": "shift-constant-effect",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "578e26ae"
+      ]
+    },
+    {
+      "tag": "weighted-mean-combine",
+      "weight_pct": 2,
+      "definition": "Combine two datasets of sizes n1, n2 and means mu1, mu2 into one combined mean: (n1*mu1 + n2*mu2)/(n1+n2). Never the simple average of the two means.",
+      "tier_range": "Hard",
+      "shell_ref": "weighted-mean-combine",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "98958ae8"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -195,29 +542,44 @@
       "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)",
       "AC": "attractive confusion — uses a number visible in the stimulus that is not the answer (e.g., picks the mode when asked for median, picks an individual group mean when asked for combined)",
       "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
-      "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row"
+      "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row",
+      "WRONG-EFFECT": "gives the wrong effect of a change on the mean, median or spread",
+      "TRUE-NOT-ASKED": "true statement, but the question asks for the exception",
+      "REVERSED": "reverses the comparison",
+      "UNSUPPORTED": "claims more than the summary statistics show"
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 15,
-        "AC": 45,
-        "RV": 30,
-        "OC": 10
+        "OC": 28,
+        "AC": 24,
+        "PU": 21,
+        "RV": 19,
+        "TRUE-NOT-ASKED": 6,
+        "REVERSED": 2
       },
       "medium": {
-        "PU": 25,
-        "AC": 25,
-        "RV": 20,
-        "OC": 30
+        "RV": 30,
+        "WRONG-EFFECT": 26,
+        "TRUE-NOT-ASKED": 11,
+        "OC": 11,
+        "PU": 7,
+        "REVERSED": 7,
+        "UNSUPPORTED": 4,
+        "AC": 4
       },
       "hard": {
-        "PU": 35,
-        "AC": 20,
-        "RV": 15,
-        "OC": 30
+        "OC": 23,
+        "PU": 16,
+        "RV": 16,
+        "REVERSED": 13,
+        "TRUE-NOT-ASKED": 10,
+        "WRONG-EFFECT": 10,
+        "UNSUPPORTED": 6,
+        "AC": 6
       }
     },
-    "design_implication": "Easy items live on AC (plausible nearby numbers from the display) and RV (median-for-mean swap). Hard items load on PU: stopping before the conceptual insight (e.g., assuming shifted data changes range, or that group means alone determine individual ordering). OC errors (arithmetic slips) carry minimal difficulty — use sparingly as the obvious wrong answer."
+    "per_type_proportions": {},
+    "uncoded_pct": 8
   },
   "shells": [
     {
@@ -420,12 +782,65 @@
         "PU": "Mode — misidentified most-frequent value",
         "RV": "Range — confused with max or IQR"
       }
+    },
+    {
+      "tag": "mean-vs-median-compare",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "Which statement about the mean and median is true?",
+      "key": "the mean is pulled toward the longer tail",
+      "distractors": {
+        "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row",
+        "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
+        "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)"
+      }
+    },
+    {
+      "tag": "frequency-table-read",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "{How many / Which frequency table}...?",
+      "key": "use counts, not values",
+      "distractors": {
+        "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row",
+        "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
+        "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)"
+      }
+    },
+    {
+      "tag": "mean-reasoning",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What {must be true / is the value of k}?",
+      "key": "total = mean x count",
+      "distractors": {
+        "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row",
+        "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
+        "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)"
+      }
+    },
+    {
+      "tag": "spread",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "{What is the range / Which statement is true}?",
+      "key": "largest minus smallest",
+      "distractors": {
+        "OC": "overcalculation / arithmetic slip — correct method but arithmetic error, or applies correct formula to wrong column/row",
+        "RV": "role-reversal — swaps the statistic being asked (median for mean, mean for median, range for SD)",
+        "PU": "partial understanding — stops one step early (e.g., reports max instead of range, reports middle index instead of middle value, reports mean of means instead of weighted mean)"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "79:21",
-    "difficulty_mix": "40:38:22",
-    "spr_placement": "SPR concentrates in Medium (mean-list, median-list, back-solve-removed, mean-equality-solve, weighted-mean-combine); Hard SPR for back-solve-with-constraint and weighted-mean-combine; Easy SPR for simple mean-list",
+    "mc_spr_ratio": "82:18",
+    "difficulty_mix": "43:26:31",
     "constraints": [
       "exactly 4 options A-D and exactly one key per MC item",
       "bar graph and dot plot items must describe the axis label, scale, and category labels in stem; box plot items must note whisker/box boundaries",
@@ -435,8 +850,7 @@
       "mean/median/SD are computed conceptually — no calculator-dependent formula required for SD",
       "SPR keys must be integers or clean decimals fitting 5-character grid; no fractions with repeating decimals as SPR keys",
       "commas in large numbers in stems (e.g., 2,500); never in SPR answer keys"
-    ],
-    "default_blueprint": "20 items: 16 MC / 4 SPR; E8/M8/H4; types per weights: graph-read x3-4, mean-list x2-3, median-list x2, back-solve-removed x1-2, outlier-effect x1-2, compare-distributions x1-2, shift-constant x1, sd-reasoning x1, mean-equality-solve x1, weighted-mean x1, mean-median-mode-order x0-1, what-can-be-calc x0-1"
+    ]
   },
   "phrasing_library": [
     "What is the mean of the data shown?",
@@ -461,21 +875,16 @@
     "What value remains unchanged if the four values are reported using the corrected [measurement]?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: Easy items (40%) are heavy, reflecting many direct-read and simple-compute items in real SAT pools.",
-    "Bar graph / dot plot items are direct-read (Easy) unless the question asks for a derived stat (mean, median) from the graph — then Medium.",
+    "Bar graph / dot plot items are direct-read unless the question asks for a derived stat (mean, median) from the graph — then Medium.",
     "Box plot items are Medium: student must identify median as the line inside the box, not visually estimate the mean.",
-    "Frequency table items with symbolic parameters (e.g., frequencies a, 2a, 3a) are Hard: student must simplify algebraically.",
-    "SD items are always conceptual (spread comparison) — never require computing variance formula. Lock at Hard.",
-    "What-must-be-true items with only group means given (no individual values) are Hard: cannot infer individual ordering or group median from mean alone.",
+    "SD items are always conceptual (spread comparison) — never require computing variance formula.",
     "Shift-constant items: adding k to ALL values shifts mean and median by k, leaves range and SD unchanged — this is the canonical insight tested.",
     "Weighted-mean-combine items: the common wrong answer is (mu1+mu2)/2; always include it as the AC distractor.",
-    "Back-solve-removed is Medium regardless of computation size — the algebra is the barrier, not difficulty of arithmetic.",
-    "Not-equal-stat items (which statistic differs from the rest) require computing all four measures; Medium tier.",
+    "Not-equal-stat items (which statistic differs from the rest) require computing all four measures.",
     "Avoid dot plots where individual value placement cannot be described unambiguously in text; use 'dot plot with values listed on x-axis and stacked dots representing frequency'."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C",
-    "negative-stem EXCEPT items (use 'NOT equal to' framing already in corpus, which is acceptable)",
     "items requiring two-variable statistics (regression slope, correlation coefficient, r-squared)",
     "items requiring computing standard deviation by formula (variance = sum of squared deviations)",
     "probability or sampling distribution questions",
@@ -593,29 +1002,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 40,
-      "medium_pct": 38,
-      "hard_pct": 22
+      "easy_pct": 43,
+      "medium_pct": 26,
+      "hard_pct": 31
     },
-    "format_split": "37 MC / 10 SPR; SPR ~60% Medium, 10% Easy, 30% Hard",
-    "anchors": [
-      "2,2,3,4,4,11 -> median=3 -> score 0 -> Easy (1.1 p=0.89)",
-      "bar-graph read of one bar height -> score 0-1 -> Easy (1.15,1.16,1.20,1.21)",
-      "10 students, 90 total -> mean=9 can be calculated, median cannot -> score 1 -> Easy-Medium (1.3)",
-      "mean of two 5-element datasets equal, solve x -> score 3 -> Medium (1.2)",
-      "which of {mean,median,range,SD} unchanged after outlier corrected lower -> score 4 -> Medium (2.7)",
-      "frequency table right-skewed, order mode<median<mean -> score 6 -> Hard (2.1)",
-      "histogram visual spread comparison -> SD reasoning -> score 6 -> Hard (2.12)",
-      "add k to all values in dot plot, compare median and range of new vs old -> score 6 -> Hard (2.13)",
-      "combined mean of two unequal groups (75 objects, 50 objects) -> weighted mean -> score 7 -> Hard (3.12)",
-      "symmetric asymmetric transformation preserves median but changes SD -> score 8 + override -> Hard (3.1)"
-    ],
-    "hard_engines": [
-      "shift-all-but-median: add k to values above median and subtract k from values below — SD changes but median stays; trap is assuming SD is invariant to non-uniform shift",
-      "what-must-be-true from means only: given team A mean < team B mean, CANNOT conclude individual ordering or median ordering — only that overlap exists",
-      "weighted-mean-combine: (n1*mu1+n2*mu2)/(n1+n2) vs (mu1+mu2)/2 — the mean-of-means fallacy is the dominant wrong answer",
-      "median-position-with-partitions: locate median position (17th of 33) inside the middle group; values from outer groups are impossible medians",
-      "SD-from-histogram-shape: concentrated (peaked) histogram has smaller SD than spread/bimodal one — pure visual reasoning, no numbers needed"
-    ]
+    "format_split": "40 multiple choice, 9 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 21,
+        "typed_answer_pct": 10,
+        "figure_pct": 67,
+        "words": {
+          "median": 31,
+          "low": 17,
+          "high": 46
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 9
+        },
+        "steps_judged": 1.8
+      },
+      "medium": {
+        "questions": 13,
+        "typed_answer_pct": 23,
+        "figure_pct": 46,
+        "words": {
+          "median": 34,
+          "low": 20,
+          "high": 71
+        },
+        "choice_words": {
+          "median": 5,
+          "low": 1,
+          "high": 25
+        },
+        "steps_judged": 2.2
+      },
+      "hard": {
+        "questions": 15,
+        "typed_answer_pct": 27,
+        "figure_pct": 53,
+        "words": {
+          "median": 61,
+          "low": 26,
+          "high": 79
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 15
+        },
+        "steps_judged": 2.9
+      }
+    }
   }
 }

@@ -50,6 +50,7 @@ function checkPointsOnCurve(item: Item): string | null {
   if (!fig || fig.kind !== "function_graph") return null;
   const exprs = (fig.functions ?? []).map((f) => f.expr).filter(Boolean);
   if (!exprs.length || !fig.points?.length) return null;
+  if (/\bcircle\b/i.test(item.stem ?? "")) return null; // The marked point may be the center.
   const fns = exprs.map(compileExpr);
   if (fns.some((f) => !f)) return null;
   for (const p of fig.points) {
@@ -132,6 +133,12 @@ function checkTableProbability(item: Item): string | null {
     if (Number.isFinite(n) && n >= 0) cells.push(n);
   }
   if (cells.length < 4) return null;
+  // Many real tables leave out the totals, so the sums count as well.
+  const grid = (fig.rows ?? []).map((row) => row.slice(1).map((c) => typeof c === "number" ? c : parseFloat(String(c).replace(/[,\s]/g, "")))).filter((r) => r.length && r.every((n) => Number.isFinite(n)));
+  if (grid.length) {
+    const rows = grid.map((r) => r.reduce((a, b) => a + b, 0)), cols = grid[0].map((_, i) => grid.reduce((sum, r) => sum + (r[i] ?? 0), 0));
+    cells.push(...rows, ...cols, rows.reduce((a, b) => a + b, 0));
+  }
   const totals = cells.filter((v) => v > 0);
   // All faithful ratios cell/total with numerator <= denominator.
   // Exact comparison: the key parses to an exact rational and cell/total ratios are exact
@@ -156,4 +163,23 @@ export function verifyFigureAnswer(item: Item): string | null {
     confirmed = true;
   }
   return confirmed ? "" : null;
+}
+
+// Real figures may be out of scale, but a marked right angle still looks square and a labeled
+// angle looks roughly its size.
+export function geometryErrors(item: Item): string[] {
+  const fig = item.figure;
+  if (!fig || fig.kind !== "geometry") return [];
+  const at = new Map((fig.points ?? []).filter((p) => p.x != null && p.y != null).map((p) => [p.id, p]));
+  const out: string[] = [];
+  for (const a of fig.angles ?? []) {
+    const [v, p, q] = [a.at, a.from, a.to].map((r) => at.get(String(r)));
+    if (!v || !p || !q) continue;
+    const u = [p.x! - v.x!, p.y! - v.y!], w = [q.x! - v.x!, q.y! - v.y!], size = Math.hypot(...u) * Math.hypot(...w);
+    if (!size) continue;
+    const drawn = Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / size))) * 180 / Math.PI;
+    const said = a.right ? 90 : Number(a.label?.match(/^\$?(\d+(?:\.\d+)?)\s*(?:°|\^)/)?.[1] ?? NaN);
+    if (said < 180 && Math.abs(drawn - said) > (said === 90 ? 8 : 30)) out.push(`the figure draws a ${said}° angle at about ${Math.round(drawn)}°`);
+  }
+  return out;
 }

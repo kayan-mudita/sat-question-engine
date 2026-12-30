@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "specify-detail",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "While researching a topic, a student has taken the following notes:\n- The Tern Point Bridge crosses the mouth of a tidal river.\n- It was completed in 1931.\n- It was designed by engineer Lucille Abara.\n- It is made of steel and is 640 meters long.\n- It carries both a road and a railway line.",
+  "stem": "The student wants to specify the length of the Tern Point Bridge. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "Completed in 1931, the Tern Point Bridge is made of steel.",
+   "B": "Lucille Abara designed the Tern Point Bridge, which crosses a tidal river.",
+   "C": "The Tern Point Bridge is long enough to carry a road and a railway line.",
+   "D": "The Tern Point Bridge is 640 meters long."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "OG",
+   "B": "OG",
+   "C": "PE"
+  },
+  "rationale": "Only this choice gives the measurement that the goal asks for."
+ },
+ {
+  "type_tag": "emphasize-similarity",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "While researching a topic, a student has taken the following notes:\n- Felt is a fabric made by pressing and matting wool fibers.\n- Making felt does not require a loom.\n- Bark cloth is a fabric made by beating strips of inner tree bark.\n- Making bark cloth does not require a loom.\n- Both fabrics have been made for many centuries.",
+  "stem": "The student wants to emphasize a similarity between felt and bark cloth. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "Felt is made from wool, whereas bark cloth is made from tree bark.",
+   "B": "Neither felt nor bark cloth requires a loom to make.",
+   "C": "Felt is made by pressing and matting wool fibers.",
+   "D": "Strips of inner tree bark are beaten to make bark cloth."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OG",
+   "C": "PE",
+   "D": "PE"
+  },
+  "rationale": "The goal calls for a shared feature, and this choice names one for both fabrics."
+ },
+ {
+  "type_tag": "emphasize-difference",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "While researching a topic, a student has taken the following notes:\n- Tidal pools are areas of seawater left behind on rocky shores at low tide.\n- High tidal pools are covered by the sea only during the highest tides.\n- Water temperature in high pools can change by 15°C in a day.\n- Low tidal pools are covered by the sea twice each day.\n- Water temperature in low pools rarely changes by more than 5°C in a day.",
+  "stem": "The student wants to emphasize a difference between high and low tidal pools. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "Tidal pools, both high and low, are areas of seawater left behind on rocky shores at low tide.",
+   "B": "Water temperature can change by 15°C in a day in high tidal pools but rarely changes by more than 5°C in low ones.",
+   "C": "High tidal pools, which are covered by the sea only during the highest tides, can change in temperature by 15°C in a day.",
+   "D": "Water temperature in low tidal pools, which are covered twice each day, rarely changes by more than 5°C."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OG",
+   "C": "PE",
+   "D": "PE"
+  },
+  "rationale": "This choice gives the contrasting figures for both kinds of pool."
+ },
+ {
+  "type_tag": "introduce-subject",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "While researching a topic, a student has taken the following notes:\n- Ibrahim Castellan (1902-1978) was a mapmaker.\n- He is best known for The Night Atlas, a book of maps published in 1954.\n- The book shows towns as they appear after dark.\n- Streets are drawn in shades of yellow that match the brightness of their lamps.\n- Castellan walked each street himself to record the light.",
+  "stem": "The student wants to introduce The Night Atlas to an audience unfamiliar with Ibrahim Castellan. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "In The Night Atlas, Castellan drew streets in shades of yellow.",
+   "B": "Ibrahim Castellan, who was born in 1902 and died in 1978, was a mapmaker.",
+   "C": "Castellan walked each street himself before he made his best-known book.",
+   "D": "The Night Atlas is a book of maps by mapmaker Ibrahim Castellan."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "AUDIENCE",
+   "B": "OG",
+   "C": "AUDIENCE"
+  },
+  "rationale": "Readers who do not know Castellan need to be told who he was as well as what the book is."
+ },
+ {
+  "type_tag": "present-findings",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "While researching a topic, a student has taken the following notes:\n- Biologist Mei Tran studied how street lighting affects moths.\n- Tran wanted to know whether the color of a light matters.\n- She placed white lamps and amber lamps along a rural road.\n- She counted the moths at each lamp every night for eight weeks.\n- White lamps drew a mean of 46 moths each night.\n- Amber lamps drew a mean of 11 moths each night.",
+  "stem": "The student wants to present the results of Tran's study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "Tran found that white lamps drew far more moths each night than amber lamps did, with means of 46 and 11.",
+   "B": "Tran placed white and amber lamps along a rural road and counted the moths at each one every night for eight weeks.",
+   "C": "Tran wanted to know whether the color of a street light affects the number of moths that it draws.",
+   "D": "Tran found that amber lamps drew a mean of 11 moths each night over the eight weeks of her study."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OG",
+   "C": "OG",
+   "D": "PE"
+  },
+  "rationale": "Results are what the study found. The method and the aim are different goals, and one lamp alone gives half of the result."
+ },
+ {
+  "type_tag": "overview-explain",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "While researching a topic, a student has taken the following notes:\n- Dry stone walls are built without mortar.\n- Builders fit irregular stones together so that their weight holds them in place.\n- Small stones, called hearting, fill the gaps in the middle.\n- Long stones, called throughs, are laid across the full width of the wall to tie its two faces together.\n- Dry stone walls can stand for more than 200 years.\n- They are found in many hilly regions where stone is plentiful.",
+  "stem": "The student wants to explain how a dry stone wall holds together. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+  "options": {
+   "A": "Dry stone walls, which are built without mortar, can stand for more than 200 years in hilly regions where stone is plentiful.",
+   "B": "Builders of dry stone walls use small stones called hearting and long stones called throughs.",
+   "C": "The weight of fitted stones holds a dry stone wall together, as do long stones that tie its two faces.",
+   "D": "A dry stone wall has two faces, and long stones known as throughs are laid across its full width."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OG",
+   "B": "PE",
+   "D": "PE"
+  },
+  "rationale": "Explaining how the wall holds together requires what each part does, not just the names of the parts."
+ }
+]

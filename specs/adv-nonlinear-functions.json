@@ -4,17 +4,17 @@
     "subsection": "Nonlinear Functions",
     "domain": "Advanced Math",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 110,
     "scope_guard": "Function behavior: vertex/standard/factored/exponential form, intercepts/zeros, end behavior, transformations, graph/table matching. NOT nonlinear equation-solving for its own sake, no trig, no probability.",
     "item_code_prefix": "NF",
-    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
+    "corpus_note": "Counts come from 110 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.7 solving steps, question around 20 words (usually 8-45)",
+      "medium": "about 2 solving steps, question around 36 words (usually 15-59)",
+      "hard": "about 2.9 solving steps, question around 36 words (usually 22-80)"
     },
     "levers": [
       {
@@ -52,210 +52,885 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item is fully Desmos-solvable (graph→read vertex/zero/intercept on a numeric function) regardless of lever score",
-        "action": "cap at Easy; re-engineer for Medium/Hard by adding literal parameters, interpret framing, or equivalent-form selection"
-      },
-      {
-        "condition": "unit conversion is buried in the exponent (annual→monthly, daily→2-day, per-100-units) with no surface cue",
-        "action": "floor at Hard regardless of lever sum"
-      },
-      {
-        "condition": "item requires solving a parameter first using a⁰=1 or an embedded-constant equation, then evaluating",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "Roman-numeral I/II/Neither item where the answer is 'Neither' and both statements require independent evaluation of a symbolic claim",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "reconstruct a quadratic from a symmetric table or two data points, then evaluate far from the data",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "intended-Hard item is fully Desmos/back-sub cheatable (numeric parameters, direct-value ask)",
-        "action": "convert to SPR or add literal parameter layer; do not label Hard"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "interpret-coefficient",
-      "weight_pct": 12,
-      "per_batch_20": "2-3",
-      "definition": "identify the real-world meaning of a coefficient, initial value (N₀), or growth/decay base in a function model; no computation required beyond recognizing what x=0 gives or what the multiplier does per period",
-      "tier_range": "Medium",
-      "shell_ref": "interpret-coefficient"
-    },
-    {
-      "tag": "interpret-value",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "given f(k) ≈ V, identify the best contextual reading: k units after start, value ≈ V — distinguishing from 'increased by V' or 'V times prior'",
-      "tier_range": "Medium",
-      "shell_ref": "interpret-value"
-    },
-    {
-      "tag": "growth-decay-factor",
-      "weight_pct": 9,
-      "per_batch_20": "2",
-      "definition": "given a percent change per period, identify the correct base/factor (1+r or 1−r); or given a model, identify the percent change — one hidden recovery from percent to multiplier",
-      "tier_range": "Medium",
-      "shell_ref": "growth-decay-factor"
-    },
-    {
       "tag": "exp-model-build",
       "weight_pct": 8,
-      "per_batch_20": "1-2",
       "definition": "choose or write the correct exponential function modeling a scenario (initial value N₀, rate r, variable exponent); distractors confuse bare rate with factor, swap growth/decay, or misplace initial value",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "exp-model-build"
-    },
-    {
-      "tag": "yint-compute",
-      "weight_pct": 7,
-      "per_batch_20": "1-2",
-      "definition": "given a polynomial or exponential equation, find the y-intercept by substituting x=0; key is the constant term or initial coefficient",
-      "tier_range": "Easy",
-      "shell_ref": "yint-compute"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "exp-model-build",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "cfff8f8e",
+        "a31417d1",
+        "281a4f3b",
+        "5c00c2c1",
+        "99c5e794",
+        "68607eca",
+        "6f5540a5",
+        "b73ee6cf",
+        "ce579859"
+      ]
     },
     {
       "tag": "yint-read",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 6,
       "definition": "read the y-intercept off a supplied graph; distractors offer the asymptote value, a coordinate swap, or a neighboring gridline value",
       "tier_range": "Easy",
-      "shell_ref": "yint-read"
+      "shell_ref": "yint-read",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 3
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "6abec9a8",
+        "7160cbb3",
+        "50418728",
+        "02c67921",
+        "2d394c28",
+        "d45572cc",
+        "b5c43226"
+      ]
     },
     {
-      "tag": "eval-poly",
-      "weight_pct": 7,
-      "per_batch_20": "1-2",
-      "definition": "evaluate a polynomial (quadratic or cubic) at a given numeric input; single substitution and simplification",
-      "tier_range": "Easy",
-      "shell_ref": "eval-poly"
-    },
-    {
-      "tag": "eval-exp",
+      "tag": "interpret-coefficient",
       "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "evaluate an exponential function c·bˣ at a given x; distractors drop the coefficient or treat the exponent as a factor",
-      "tier_range": "Easy",
-      "shell_ref": "eval-exp"
-    },
-    {
-      "tag": "vertex-roots",
-      "weight_pct": 6,
-      "per_batch_20": "1",
-      "definition": "find the x-coordinate of the vertex (axis of symmetry) from the factored form (x+p)(x−q) by taking the midpoint of the two roots",
+      "definition": "identify the real-world meaning of a coefficient, initial value (N₀), or growth/decay base in a function model; no computation required beyond recognizing what x=0 gives or what the multiplier does per period",
       "tier_range": "Medium",
-      "shell_ref": "vertex-roots"
+      "shell_ref": "interpret-coefficient",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "926c246b",
+        "5bf0f84a",
+        "70ebd3d0",
+        "b7cd6ca6",
+        "3918e8bc",
+        "1d3c5c95"
+      ]
     },
     {
-      "tag": "vertex-form-read",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "read the vertex location or minimum/maximum value directly from a(x−h)²+k vertex form; key is h (location) or k (value); distractors confuse h with k or sign",
-      "tier_range": "Medium",
-      "shell_ref": "vertex-form-read"
-    },
-    {
-      "tag": "xint-factored",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "find an x-intercept from a factored polynomial — set a factor to zero; distractors offer wrong sign or the product of roots",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "xint-factored"
-    },
-    {
-      "tag": "interpret-yint",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "interpret what the y-intercept of a contextual model represents (level at start, x=0 condition); distractors confuse with minimum, endpoint, or rate",
-      "tier_range": "Medium",
-      "shell_ref": "interpret-yint"
-    },
-    {
-      "tag": "table-to-form",
+      "tag": "evaluate-other-function",
+      "definition": "Evaluate a radical, rational or absolute-value function at a stated input.",
+      "shell_ref": "evaluate-other-function",
       "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "from a table of (x, y) values (e.g., geometric ratio or integer zeros), identify the matching function form; requires recovering the ratio or factoring from data",
-      "tier_range": "Medium",
-      "shell_ref": "table-to-form"
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "788bfd56",
+        "5377d9cf",
+        "09f58996",
+        "39652e93",
+        "128c75e2"
+      ]
     },
     {
-      "tag": "form-to-graph",
+      "tag": "interpret-value",
       "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "given a function equation, identify the correct graph; key discriminators are opening direction, vertex location, zeros, y-intercept, and asymptote",
-      "tier_range": "Medium",
-      "shell_ref": "form-to-graph"
+      "definition": "given f(k) ≈ V, identify the best contextual reading: k units after start, value ≈ V — distinguishing from 'increased by V' or 'V times prior'",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "interpret-value",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "72ae8a87",
+        "d84a514a",
+        "be0c419e",
+        "d71f6dbf",
+        "15c364bf"
+      ]
     },
     {
-      "tag": "unit-scaling-exp",
+      "tag": "area-quadratic",
       "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "rewrite an exponential model given in one time unit into a different unit (annual→monthly, yearly→quarterly, per-2-days); the exponent must be scaled by dividing, not multiplying",
-      "tier_range": "Hard",
-      "shell_ref": "unit-scaling-exp"
+      "definition": "rectangle/triangle area given as a product of linear dimensions; solve the resulting quadratic, pick the positive dimension",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "area-quadratic",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f89af023",
+        "d4950429",
+        "f880f910",
+        "58dcc59f",
+        "f25a34aa"
+      ]
     },
     {
-      "tag": "param-solve-eval",
+      "tag": "interpret-quadratic",
+      "definition": "Say what a zero, vertex, factor or term of a quadratic model means in its situation.",
+      "shell_ref": "interpret-quadratic",
       "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "use a given condition (f(0)=p, f(k)=q, or a⁰=1) to solve for an unknown parameter, then evaluate the function at a new input; two-step with no surface cue on which step to do first",
-      "tier_range": "Hard",
-      "shell_ref": "param-solve-eval"
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 4,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "97158b3a",
+        "9654add7",
+        "635f54ee",
+        "7eed640d",
+        "f2d60b99"
+      ]
     },
     {
       "tag": "equivalent-form",
       "weight_pct": 3,
-      "per_batch_20": "0-1",
       "definition": "choose which equivalent algebraic rewrite displays a named feature (minimum value, y-intercept, a specific coefficient or base) as a literal constant; all options graph identically — Desmos-proof",
       "tier_range": "Hard",
-      "shell_ref": "equivalent-form"
+      "shell_ref": "equivalent-form",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 4,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "01668cd6",
+        "70fb357b",
+        "a58232b7"
+      ]
     },
     {
-      "tag": "three-point-solve",
+      "tag": "find-parameter",
+      "definition": "Find an unknown constant in a nonlinear function from its zeros, vertex or a point.",
+      "shell_ref": "find-parameter",
       "weight_pct": 3,
-      "per_batch_20": "0-1",
-      "definition": "reconstruct a quadratic from a table with axis-of-symmetry structure (or three explicit points with d(0)=0); solve for coefficients, then evaluate at a far-out input — SPR preferred",
       "tier_range": "Hard",
-      "shell_ref": "three-point-solve"
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 3
+        }
+      },
+      "figure_pct": 25,
+      "evidence_ids": [
+        "84e8cc72",
+        "9f2ecade",
+        "43926bd9",
+        "ce508fb0"
+      ]
     },
     {
-      "tag": "decay-condition",
-      "weight_pct": 2,
-      "per_batch_20": "0-1",
-      "definition": "given P=P₀(1+r)^y decreasing each period, identify the constraint on r; answer is an interval (−1<r<0), so MC only",
-      "tier_range": "Medium",
-      "shell_ref": "decay-condition"
+      "tag": "param-solve-eval",
+      "weight_pct": 3,
+      "definition": "use a given condition (f(0)=p, f(k)=q, or a⁰=1) to solve for an unknown parameter, then evaluate the function at a new input; two-step with no surface cue on which step to do first",
+      "tier_range": "Hard",
+      "shell_ref": "param-solve-eval",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b8f13a3a",
+        "4a0d0399",
+        "de39858a",
+        "1a722d7d"
+      ]
     },
     {
-      "tag": "area-quadratic",
-      "weight_pct": 2,
-      "per_batch_20": "0-1",
-      "definition": "DRIFT: rectangle/triangle area given as a product of linear dimensions; solve the resulting quadratic, pick the positive dimension — retained corpus drift, tagged drift",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "area-quadratic"
+      "tag": "solve-from-model",
+      "definition": "Use a stated nonlinear formula or model to find the input that produces a given output, or build a short exponential pattern and evaluate it.",
+      "shell_ref": "solve-from-model",
+      "weight_pct": 4,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f44a29a8",
+        "203774bc",
+        "0aaef7aa",
+        "84dd43f8"
+      ]
+    },
+    {
+      "tag": "eval-poly",
+      "weight_pct": 4,
+      "definition": "evaluate a polynomial (quadratic or cubic) at a given numeric input; single substitution and simplification",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "eval-poly",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "79ba511a",
+        "ee05c84e",
+        "20722644",
+        "78d5f91a"
+      ]
+    },
+    {
+      "tag": "match-representations",
+      "definition": "Match an equation, a table and a graph of the same nonlinear function.",
+      "shell_ref": "match-representations",
+      "weight_pct": 4,
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 75,
+      "evidence_ids": [
+        "1ee962ec",
+        "b39d74a0",
+        "044c1cb7",
+        "252a3b3a"
+      ]
+    },
+    {
+      "tag": "interpret-yint",
+      "weight_pct": 3,
+      "definition": "interpret what the y-intercept of a contextual model represents (level at start, x=0 condition); distractors confuse with minimum, endpoint, or rate",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "interpret-yint",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "0ad5012e",
+        "5e63b9cf",
+        "a9084ca4"
+      ]
+    },
+    {
+      "tag": "vertex-form-read",
+      "weight_pct": 3,
+      "definition": "read the vertex location or minimum/maximum value directly from a(x−h)²+k vertex form; key is h (location) or k (value); distractors confuse h with k or sign",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "vertex-form-read",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "6676f055",
+        "341ba5db",
+        "a7711fe8"
+      ]
+    },
+    {
+      "tag": "find-x-intercept",
+      "definition": "Find an x-intercept by factoring, from vertex form, or by symmetry about the axis.",
+      "shell_ref": "find-x-intercept",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c7a187a7",
+        "91e7ea5e",
+        "bba18ecb"
+      ]
+    },
+    {
+      "tag": "yint-compute",
+      "weight_pct": 3,
+      "definition": "given a polynomial or exponential equation, find the y-intercept by substituting x=0; key is the constant term or initial coefficient",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "yint-compute",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1863e3be",
+        "45df91ee",
+        "dd3b1e1a"
+      ]
+    },
+    {
+      "tag": "quadratic-model-build",
+      "definition": "Choose or build the quadratic function that models a described situation, usually from a vertex plus one other point, or from two linear factors.",
+      "shell_ref": "quadratic-model-build",
+      "weight_pct": 3,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "7902bed0",
+        "8462b105",
+        "35e05e19"
+      ]
+    },
+    {
+      "tag": "vertex-standard-form",
+      "definition": "Find a maximum or minimum, or the input where it occurs, from ax^2+bx+c, where the vertex is not visible in the form given.",
+      "shell_ref": "vertex-standard-form",
+      "weight_pct": 3,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "6d9e01a2",
+        "d139cf4b",
+        "ebed7dc6"
+      ]
+    },
+    {
+      "tag": "table-to-form",
+      "weight_pct": 3,
+      "definition": "from a table of (x, y) values (e.g., geometric ratio or integer zeros), identify the matching function form; requires recovering the ratio or factoring from data",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "table-to-form",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "dd8ac009",
+        "dba7432e",
+        "0121a235"
+      ]
     },
     {
       "tag": "geom-sequence",
-      "weight_pct": 2,
-      "per_batch_20": "0-1",
+      "weight_pct": 3,
       "definition": "exponential/geometric process (bouncing ball, doubling bacteria); identify a value at a specific step or the step that reaches a target; off-by-one indexing is the core trap",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "geom-sequence",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "100030d9",
+        "e1391dd6",
+        "263f9937"
+      ]
+    },
+    {
+      "tag": "vertex-roots",
+      "weight_pct": 3,
+      "definition": "find the x-coordinate of the vertex (axis of symmetry) from the factored form (x+p)(x−q) by taking the midpoint of the two roots",
       "tier_range": "Hard",
-      "shell_ref": "geom-sequence"
+      "shell_ref": "vertex-roots",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "18e35375",
+        "70753f99",
+        "668f1863"
+      ]
+    },
+    {
+      "tag": "three-point-solve",
+      "weight_pct": 2,
+      "definition": "reconstruct a quadratic from a table with axis-of-symmetry structure (or three explicit points with d(0)=0); solve for coefficients, then evaluate at a far-out input",
+      "tier_range": "Hard",
+      "shell_ref": "three-point-solve",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "1178f2df",
+        "4b642eef"
+      ]
+    },
+    {
+      "tag": "form-to-graph",
+      "weight_pct": 2,
+      "definition": "given a function equation, identify the correct graph; key discriminators are opening direction, vertex location, zeros, y-intercept, and asymptote",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "form-to-graph",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "d46da42c",
+        "d675744f"
+      ]
+    },
+    {
+      "tag": "unit-scaling-exp",
+      "weight_pct": 2,
+      "definition": "rewrite an exponential model given in one time unit into a different unit (annual→monthly, yearly→quarterly, per-2-days); the exponent must be scaled by dividing, not multiplying",
+      "tier_range": "Hard",
+      "shell_ref": "unit-scaling-exp",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "59d1f4b5",
+        "1fe10d97"
+      ]
+    },
+    {
+      "tag": "read-graph-feature",
+      "definition": "Read a vertex or count the zeros of a function from its graph.",
+      "shell_ref": "read-graph-feature",
+      "weight_pct": 2,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "ebe4bde0",
+        "df71424b"
+      ]
+    },
+    {
+      "tag": "xint-factored",
+      "weight_pct": 2,
+      "definition": "find an x-intercept from a factored polynomial — set a factor to zero; distractors offer wrong sign or the product of roots",
+      "tier_range": "Medium",
+      "shell_ref": "xint-factored",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "50e40f08",
+        "f5e8ccf1"
+      ]
+    },
+    {
+      "tag": "eval-exp",
+      "weight_pct": 2,
+      "definition": "evaluate an exponential function c·bˣ at a given x; distractors drop the coefficient or treat the exponent as a factor",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "eval-exp",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "75915e3c",
+        "3c600337"
+      ]
+    },
+    {
+      "tag": "growth-decay-factor",
+      "weight_pct": 2,
+      "definition": "given a percent change per period, identify the correct base/factor (1+r or 1−r); or given a model, identify the percent change — one hidden recovery from percent to multiplier",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "growth-decay-factor",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "e53add44",
+        "b7c74b73"
+      ]
     },
     {
       "tag": "param-condition",
       "weight_pct": 1,
-      "per_batch_20": "0-1",
       "definition": "given structural constraints on a quadratic (opens up, vertex<0, symmetry axis fixed), test two statements (I: c<0; II: a≥1) and return I only / II only / I and II / Neither — Desmos-proof closed-set reasoning",
       "tier_range": "Hard",
-      "shell_ref": "param-condition"
+      "shell_ref": "param-condition",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "4dd4efcf"
+      ]
+    },
+    {
+      "tag": "decay-condition",
+      "weight_pct": 1,
+      "definition": "given P=P₀(1+r)^y decreasing each period, identify the constraint on r; answer is an interval (−1<r<0), so MC only",
+      "tier_range": "Hard",
+      "shell_ref": "decay-condition",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "9afe2370"
+      ]
+    },
+    {
+      "tag": "y-intercept-point",
+      "definition": "Give the y-intercept of a nonlinear graph as a point.",
+      "shell_ref": "y-intercept-point",
+      "weight_pct": 1,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c4cd5bcc"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -267,25 +942,33 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "M": 45,
-        "O": 21,
-        "P": 18,
-        "A": 15
+        "M": 39,
+        "A": 26,
+        "O": 25,
+        "P": 10
       },
       "medium": {
-        "M": 27,
-        "O": 25,
-        "P": 24,
-        "A": 25
+        "M": 36,
+        "A": 27,
+        "O": 20,
+        "P": 17
       },
       "hard": {
-        "M": 41,
-        "O": 30,
-        "P": 19,
-        "A": 10
+        "M": 29,
+        "P": 28,
+        "A": 23,
+        "O": 20
       }
     },
-    "design_implication": "Opposite-Operation is the primary difficulty scaler: its share rises monotonically (21→25→30%). Hard items lean on path-complete Opposite-Op distractors (decay-for-growth, divide-for-multiply in exponent, Neither-for-I-only). Attractive-Confusion caps at Medium and collapses at Hard because derived answers leave no visible number to grab. Easy items are dominated by Miscalculation (the only failure mode is a slip). To push an item from Medium to Hard, add a structural inversion distractor; never rely on Attractive-Confusion alone above Medium."
+    "per_type_proportions": {
+      "exp-model-build": {
+        "O": 44,
+        "P": 26,
+        "M": 26,
+        "A": 4
+      }
+    },
+    "uncoded_pct": 3
   },
   "shells": [
     {
@@ -566,7 +1249,6 @@
         "MC",
         "SPR"
       ],
-      "params": "DRIFT: rectangle area A = L*W where L = W + k or L = 2W; solve quadratic, pick positive dimension; integer roots; one positive physical answer",
       "stem_template": "A [rectangle/triangle] has [dimension relation]. If the [area] is [A] square [units], what is the [width/height], in [units]?",
       "key": "positive root of the quadratic (negative root is physically invalid)",
       "distractors": {
@@ -595,7 +1277,7 @@
       "formats": [
         "MC"
       ],
-      "params": "f(x)=ax^2+4x+c, opens upward (a>0), vertex at (h,k) with k<0, f(-9)=f(3) pins symmetry axis at x=-3 so h=-3 and a=determinate but not necessarily >=1; test I: c<0 and II: a>=1",
+      "params": "[equation], opens upward (a>0), vertex at (h,k) with k<0, [equation] pins symmetry axis at x=-3 so h=-3 and a=determinate but not necessarily >=1; test I: c<0 and II: a>=1",
       "stem_template": "In the given quadratic function, a and c are constants. The graph of y=f(x) is a parabola that opens upward and has a vertex at (h,k), where h and k are constants. If k<0 and [symmetry condition], which of the following must be true? I. c<0 II. a>=1 A. I only B. II only C. I and II D. Neither I nor II",
       "key": "Neither I nor II (a is determinate but can be <1; c is h^2*a-... sign is undetermined)",
       "distractors": {
@@ -603,12 +1285,145 @@
         "O2": "II only (wrong — a is determinate but the constraint a>=1 is not guaranteed)",
         "O3": "I and II (wrong — neither statement is necessarily true)"
       }
+    },
+    {
+      "tag": "quadratic-model-build",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which equation defines {f} in terms of {x}?",
+      "key": "a(x-h)^2+k with a fixed by the second point",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "vertex-standard-form",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "For what value of {x} does {f}(x) reach its {minimum/maximum}?",
+      "key": "x = -b/(2a), or the function value there",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "evaluate-other-function",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the value of {f}({k})?",
+      "key": "substitute, respecting the order of operations",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "interpret-quadratic",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which is the best interpretation of {feature} in this context?",
+      "key": "name the quantity, its unit and when it happens",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "match-representations",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which {table/graph/equation} represents the given function?",
+      "key": "the one agreeing at every checked point",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "read-graph-feature",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "{How many times / At what point} does the graph {feature}?",
+      "key": "read directly from the graph",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "find-x-intercept",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The graph crosses the x-axis at ({t}, 0). What is the value of {t}?",
+      "key": "solve f(x)=0 or reflect the known root",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "solve-from-model",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the value of {quantity}?",
+      "key": "set the model equal to the output and keep the root that fits",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "find-parameter",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the value of {constant}?",
+      "key": "turn each fact into an equation in the constant",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
+    },
+    {
+      "tag": "y-intercept-point",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "What is the y-intercept of the graph?",
+      "key": "(0, f(0))",
+      "distractors": {
+        "M": "Miscalculation / Overcomplicated — arithmetic slip, sign error in substitution, extra step, power-as-product confusion",
+        "A": "Attractive Confusion — grab a number visible in the stem (a given value, a coordinate, a sub-result) that looks plausible but is not the answer",
+        "O": "Opposite Operation — structural inversion: growth↔decay, +↔−, x↔y coordinate swap, multiply-vs-divide the exponent, I/II closure on the wrong branch"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "81:19",
-    "difficulty_mix": "15:57:27",
-    "spr_placement": "SPR concentrated in the harder tail: ~43% of SPR items are Hard vs ~24% of MC; cluster SPR in Hard (param-solve-eval, three-point-solve, factored-constant, geom-sequence); allow 1-2 SPR in Medium (yint-compute, vertex-formula, xint-factored); minimize SPR in Easy (1 only, e.g. eval-radical)",
+    "difficulty_mix": "24:34:42",
     "constraints": [
       "exactly 4 options A–D with exactly one key for MC; one accepted numeric value (plus equivalent gridded forms) for SPR",
       "no trig, no probability, no systems-solving as the primary task, no purely linear content",
@@ -618,10 +1433,8 @@
       "SPR keys must be single clean values: integer, short terminating decimal, or clean fraction; not a point, interval, irrational, or oversized (>5 char positive, >6 char with minus)",
       "interpretation items use 'is approximately equal to' language per CB convention",
       "Roman-numeral items: options must be 'I only / II only / I and II / Neither I nor II'",
-      "NOT/EXCEPT items: set in caps; exactly one option is the non-member",
-      "DRIFT items (area-quadratic, formula-quadratic, word-quadratic) must be tagged drift in strand field; do not purify them out"
-    ],
-    "default_blueprint": "22 items: 17 MC / 5 SPR; E5 / M11 / H6; strands: interpretation 4–5 items (spread across exp and vertex families), exponential modeling 4–5, intercepts/zeros 4, vertex/form 4, graph/table matching 2–3, unit-scaling or equivalent-form 1–2, drift 1. SPR placed at: 1 Easy (yint-compute or xint-factored), 2 Medium (vertex-formula or three-point boundary), 2 Hard (param-solve-eval + three-point-solve or geom-sequence). Per-tier distractor targets: Easy 15 slots ~ M7/O3/P3/A2; Medium 33 slots ~ M9/A8/O8/P8; Hard 18 slots ~ M7/O5/P4/A2."
+      "NOT/EXCEPT items: set in caps; exactly one option is the non-member"
+    ]
   },
   "phrasing_library": [
     "The function f is defined by f(x) = [equation].",
@@ -646,12 +1459,10 @@
     "What is the minimum value of the given function?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: area-quadratic, formula-quadratic (KE=½mv²), and word-quadratic (product of two ints) items appear in the source corpus at ~Med weight — include 1 per large batch and tag them 'drift'; do not purify.",
     "Interpretation items are intrinsically Desmos-immune: Desmos returns the number but never its meaning; all four options must be plausible English readings of the same math statement — do not introduce a computation option.",
     "Equivalent-form items: all four options must graph identically in Desmos so graphing gives no information; the discriminator is which form isolates the named feature as a literal constant.",
     "Unit-scaling-exp: the only correct move is dividing the exponent (b^(t/k)); multiplying (b^(kt)) and scaling the base or coefficient are the standard wrong paths — all four must be structurally distinct.",
     "Decay-condition answer is an interval, so it must stay MC; do not attempt SPR for interval answers.",
-    "Vertex-from-roots uses midpoint of roots, not sum; the 'sum without halving' distractor must be present (dominant P trap in corpus).",
     "For geom-sequence items, define start-index precisely in the stem (dropped from height of H, bounces on hit); off-by-one is the primary engine.",
     "Graph-description convention for figure-bearing items: label axes with units, mark O at origin, arrows on axes; asymptotes implied by curve behavior, not labeled.",
     "Do not introduce new off-strand topics: no trigonometry, no statistics, no systems of equations as the main ask, no probability."
@@ -665,9 +1476,6 @@
     "SPR with units, $, % or commas in the gridded value",
     "SPR with a mixed-number answer (convert to improper fraction or decimal)",
     "SPR for decay-condition (interval answer) or vertex-location (ordered-pair ask) items",
-    "Desmos-trivial items labeled Medium or Hard: any item where graphing and reading the feature takes <30 s on a numeric function must be re-engineered or labeled Easy",
-    "Attractive-Confusion-only Hard items: A-dominant distractors cap at Medium; Hard must have Opposite-Op or path-complete traps",
-    "Purifying the retained drift shells: area-quadratic/formula-quadratic/word-quadratic are authentic corpus content",
     "New off-strand topics not in source: trig functions, probability, multi-variable linear systems, statistics",
     "Student-facing worked solutions in any export",
     "Unverified items: every item must pass blind-solve, key-match, distractor-trace, uniqueness, distinctness, SPR-grid, Desmos-resistance, tier, and surface-convention checks before shipping"
@@ -702,12 +1510,6 @@
       "applies_to": "SPR",
       "check": "key is a single clean value; positive answer ≤5 chars, negative ≤6 chars including minus sign; not a pair/interval/irrational/complex; no unit/symbol/comma; accepted-answer set defined including equivalent fraction and rounded decimal forms",
       "on_fail": "regenerate"
-    },
-    {
-      "id": "desmos-resistance",
-      "applies_to": "all",
-      "check": "can a student reach the key by graphing or typing the equation into Desmos in under 30 seconds? If yes and target tier >= Medium, re-engineer (add literal parameter, reframe as interpretation, convert to equivalent-form, or convert to SPR) or relabel Easy",
-      "on_fail": "flag"
     },
     {
       "id": "tier-check",
@@ -813,34 +1615,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 15,
-      "medium_pct": 57,
-      "hard_pct": 27
+      "easy_pct": 24,
+      "medium_pct": 34,
+      "hard_pct": 42
     },
-    "format_split": "89 MC / 21 SPR across the 110-item corpus; SPR skews hard (43% of SPR are Hard vs 24% of MC); for a single operational form rebalance to ~23% Easy / ~50% Medium / ~27% Hard",
-    "anchors": [
-      "f(x)=2(3^x), find f(2) → 18: levers 0/0/0/1/0 = 1 → Easy",
-      "f(x)=4+sqrt(x), find f(144) → 16: levers 0/0/0/1/0 = 1 → Easy",
-      "y-intercept of y=x^2+31 → 31: levers 0/0/0/0/0 = 0 → Easy",
-      "f(x)=270(0.1)^x, find f(0) → 270: levers 0/0/0/1/0 = 1 → Easy",
-      "4% annual increase → growth factor 1.04: levers 0/1/1/1/1 = 4 → Medium",
-      "f(x)=(x+9)(x-1), vertex x-coord → -4 (midpoint): levers 1/1/0/1/1 = 4 → Medium",
-      "interpret y-intercept of height-vs-time parabola → 'height when started': levers 0/0/1/1/1 = 3-4 → Medium",
-      "annual model p(t)=90000(1.06)^t per month: levers 1/2/1/2/1 = 7 → Hard",
-      "reconstruct quadratic from symmetric table, evaluate at 0: levers 2/1/1/1/2 = 7 → Hard",
-      "param-condition f(x)=ax^2+4x+c, Neither: levers 2/2/1/2/2 = 9 → Hard",
-      "unit-scaling '70% every 2 days': levers 1/1/1/2/1 = 6 → Medium/Hard boundary → Hard (override)",
-      "equivalent-form I/II Neither (3.15, 3.38): levers 2/2/1/2/2 = 9 → Hard"
-    ],
-    "hard_engines": [
-      "Unit-scaling exponent (annual→monthly/quarterly, per-2-days): student must divide exponent by k; dominant O-trap is multiply by k; corpus items 3.14, 3.30, 2.36, 3.37",
-      "Param-solve-eval with a^0=1 hook: pin b=p-1 first, then constrain a; stop-at-b is the P-trap; corpus items 3.3, 3.5, 3.17, 3.27",
-      "Reconstruct quadratic from symmetric table + far-out evaluation: use symmetry for vertex, solve a from one point; ignoring symmetry is the M-trap; corpus items 3.18, 3.19, 3.20, 3.4",
-      "Equivalent-form / Roman-numeral Neither closed set: all forms graph identically, Desmos-proof; Neither is the answer when both statements fail; corpus items 3.15, 3.28, 3.34, 3.38, 3.36, 3.41",
-      "Hidden model conversion (150% MORE → x2.5 not x1.5; Newton-cooling asymptote; base 1.03 not 0.03): corpus items 3.31, 3.22, 3.23",
-      "Composition / nested abs-value: f(p) then g(result); sign care inside |·|; SPR preferred; corpus items 3.29, 3.21",
-      "Counting/indexing off-by-one in geometric process: which bounce, which day; corpus items 2.15, 3.7",
-      "Algebraic collapse (x^2 cancels in triangle area leaving linear solve; complete-the-square to target form for max): corpus items 3.39, 3.42"
-    ]
+    "format_split": "89 multiple choice, 21 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 26,
+        "typed_answer_pct": 19,
+        "figure_pct": 46,
+        "words": {
+          "median": 20,
+          "low": 8,
+          "high": 45
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 22
+        },
+        "steps_judged": 1.7
+      },
+      "medium": {
+        "questions": 38,
+        "typed_answer_pct": 8,
+        "figure_pct": 11,
+        "words": {
+          "median": 36,
+          "low": 15,
+          "high": 59
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 17
+        },
+        "steps_judged": 2
+      },
+      "hard": {
+        "questions": 46,
+        "typed_answer_pct": 28,
+        "figure_pct": 11,
+        "words": {
+          "median": 36,
+          "low": 22,
+          "high": 80
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 9
+        },
+        "steps_judged": 2.9
+      }
+    }
   }
 }

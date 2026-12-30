@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "subject-verb-agreement",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "The collection of glass bottles in the pharmacy museum ______ visitors how medicines were stored before plastic packaging became common. Many of the bottles still carry their original paper labels.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "show",
+   "B": "are showing",
+   "C": "shows",
+   "D": "have shown"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "SVA",
+   "B": "SVA",
+   "D": "SVA"
+  },
+  "rationale": "The subject is the singular noun \"collection,\" not \"bottles.\""
+ },
+ {
+  "type_tag": "verb-tense",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "In 1889, a small theater opened on the town's main street. For the next thirty years, traveling companies ______ plays there every weekend, and farmers from the surrounding valley filled its wooden benches.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "performed",
+   "B": "perform",
+   "C": "will perform",
+   "D": "are performing"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "VERB-TENSE",
+   "C": "VERB-TENSE",
+   "D": "VERB-TENSE"
+  },
+  "rationale": "The passage describes completed events in the past."
+ },
+ {
+  "type_tag": "pronoun-antecedent",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "A mature saguaro cactus can hold hundreds of gallons of water after a heavy rain. The plant's pleated skin lets ______ expand as the inner tissue swells and then shrink again during a long dry season.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "them",
+   "B": "they",
+   "C": "those",
+   "D": "it"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "PRONOUN",
+   "B": "PRONOUN",
+   "C": "PRONOUN"
+  },
+  "rationale": "The pronoun refers to the singular noun \"plant.\""
+ },
+ {
+  "type_tag": "possessive-apostrophe",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Before satellite images were available, forecasters compared reports sent in by hundreds of volunteer observers. The ______ made it possible to follow a storm as it crossed several states.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "observer's notes",
+   "B": "observers' notes",
+   "C": "observers notes",
+   "D": "observers' note's"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "APOSTROPHE",
+   "C": "APOSTROPHE",
+   "D": "APOSTROPHE"
+  },
+  "rationale": "The notes belong to many observers, so the apostrophe follows the plural \"observers,\" and \"notes\" is a simple plural."
+ },
+ {
+  "type_tag": "logical-subject",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Trained first as a clockmaker and only later as a sculptor, ______ The gears hidden inside each figure turn its head or lift its arm a few times an hour, often startling museum visitors.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "small bronze figures that move are built by the artist.",
+   "B": "the artist builds small bronze figures that move.",
+   "C": "the artist's small bronze figures are built to move.",
+   "D": "it is small bronze figures that move that the artist builds."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "DANGLE",
+   "C": "DANGLE",
+   "D": "DANGLE"
+  },
+  "rationale": "The opening phrase describes a person, so \"the artist\" must be the subject that follows it."
+ },
+ {
+  "type_tag": "verb-form",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "The canal, which engineers widened twice in the nineteenth century to admit larger barges, ______ cargo between the two rivers until a railway line made the slower water route unprofitable.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "carrying",
+   "B": "to carry",
+   "C": "having carried",
+   "D": "carried"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "NONFINITE",
+   "B": "NONFINITE",
+   "C": "NONFINITE"
+  },
+  "rationale": "The main clause needs a finite verb for its subject, \"the canal.\""
+ }
+]

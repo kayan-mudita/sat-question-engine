@@ -5,6 +5,7 @@ import { loadSpecPack, type Tier } from "@/lib/specpack";
 import { hasKey } from "@/lib/anthropic";
 import { generateItems, parseParams } from "@/lib/generation";
 import { validateItem } from "@/lib/item-validation";
+import { claimUnseen } from "@/lib/seen-items";
 import { metered, requestHash, RequestError } from "@/lib/quota";
 export const maxDuration = 60;
 export async function POST(req: NextRequest) {
@@ -27,7 +28,8 @@ export async function POST(req: NextRequest) {
         tiers: [tier], formats: format ? [format] : undefined, type_tags: type ? [type] : undefined,
       } }, req.signal, body.nudge === "variant" && body.like
         ? `Create a fresh variant with different specifics. Reference item: ${JSON.stringify({ ...body.like, qa: undefined })}` : undefined);
-      return { items };
+      try { return { items: await claimUnseen(session.org, sp.meta.id, items) }; }
+      catch { console.error("Question history write failed"); return { items }; }
     });
     if (!result.items.length) return Response.json({ error: "No acceptable item returned; try again" }, { status: 422 });
     return Response.json({ item: result.items[0] });

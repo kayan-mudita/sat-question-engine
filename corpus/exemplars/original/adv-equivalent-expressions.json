@@ -1,0 +1,105 @@
+[
+ {
+  "type_tag": "combine-like-terms",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "Which expression is equivalent to $9k^2-4k+3k^2$?",
+  "options": {
+   "A": "$8k^2$",
+   "B": "$6k^2-4k$",
+   "C": "$12k^2-4k$",
+   "D": "$12k^4-4k$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "AC",
+   "B": "OO",
+   "D": "OC"
+  },
+  "rationale": "Add only the like terms $9k^2$ and $3k^2$. The $-4k$ term stays as it is."
+ },
+ {
+  "type_tag": "factor-gcf",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "Which expression is equivalent to $14mn+21n$?",
+  "options": {
+   "A": "$7n(2m+3)$",
+   "B": "$7n(2m+21)$",
+   "C": "$7n(2m+3n)$",
+   "D": "$7mn(2+3)$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "OC",
+   "D": "AC"
+  },
+  "rationale": "The greatest common factor is $7n$, and it must be divided out of both terms."
+ },
+ {
+  "type_tag": "rational-exponents-radicals",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "Which expression is equivalent to $\\sqrt[4]{w^{12}z^{2}}$, where $w$ and $z$ are positive?",
+  "options": {
+   "A": "$w^{8}z^{-2}$",
+   "B": "$w^{3}z^{2}$",
+   "C": "$w^{48}z^{8}$",
+   "D": "$w^{3}z^{\\frac{1}{2}}$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "OO",
+   "B": "PU",
+   "C": "AC"
+  },
+  "rationale": "A fourth root divides every exponent by 4, including the exponent on $z$."
+ },
+ {
+  "type_tag": "expand-and-combine",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "Which expression is equivalent to $(3x-2)^2-5x$?",
+  "options": {
+   "A": "$9x^2-5x+4$",
+   "B": "$9x^2-17x+4$",
+   "C": "$9x^2+7x+4$",
+   "D": "$9x^2-17x-4$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "PU",
+   "C": "OO",
+   "D": "OC"
+  },
+  "rationale": "The square has a middle term of $-12x$, which combines with $-5x$."
+ },
+ {
+  "type_tag": "coefficient-matching",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The equation $(px+4)(2x-5)=6x^2+rx-20$ is true for all values of $x$, where $p$ and $r$ are constants. What is the value of $r$?",
+  "key": "-7",
+  "rationale": "The $x^2$ terms give $2p=6$, so $p=3$. Then $r=-5p+8$."
+ },
+ {
+  "type_tag": "difference-of-squares",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "The expression $49x^2-c$, where $c$ is a constant, can be written as $(ax+b)(ax-b)$, where $a$ and $b$ are integers greater than 1. Which could be the value of $c$?",
+  "options": {
+   "A": "$7$",
+   "B": "$22$",
+   "C": "$44$",
+   "D": "$121$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "AC",
+   "B": "OO",
+   "C": "OC"
+  },
+  "rationale": "$c$ must be the square of an integer greater than 1, and $121=11^2$."
+ }
+]

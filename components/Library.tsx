@@ -5,6 +5,7 @@ import { message, prettyDate, request } from "@/lib/browser";
 import type { Bank } from "@/lib/store";
 import type { Item } from "@/lib/specpack";
 import { matchesQuery } from "@/lib/constraints";
+import { studentReady } from "@/lib/item-validation";
 import { useResource, useWorkspace, Waiting } from "./Workspace";
 import { Approve, useApproval } from "./Vetting";
 import { Review } from "./Question";
@@ -50,6 +51,7 @@ function SetView({bank,saved}:{bank:Bank;saved:boolean}){
   const audit=useApproval(bank);
   const print=profile?.delivery==="print";
   const failed=bank.items.some(q=>q.qa?.verification==="failed");
+  const waiting=bank.items.filter(q=>!studentReady(q)).length;
   const unconfirmed=bank.items.filter(q=>q.qa?.verification!=="confirmed").length;
   async function action(fn:()=>Promise<void>){
     lock(true);fail("");
@@ -59,6 +61,10 @@ function SetView({bank,saved}:{bank:Bank;saved:boolean}){
     if(!confirm("Save these changes? Existing quiz links will expire."))return;
     await request("/api/banks",{...bank,items:draft,name:name.trim()});
     location.assign("/library?id="+bank.id+"&saved=1");
+  }
+  async function recheck(){
+    await request("/api/banks",{...bank,recheck:true},"POST",undefined,crypto.randomUUID());
+    location.assign("/library?id="+bank.id);
   }
   async function remove(){
     if(!confirm("Delete this set and disable its quiz links? This can’t be undone."))return;
@@ -76,10 +82,11 @@ function SetView({bank,saved}:{bank:Bank;saved:boolean}){
       <button disabled={locked} onClick={()=>{edit(false);set(bank.items);rename(bank.name);}}>Cancel</button></div></> :
     <><h1>{bank.name}</h1><div className="between"><small>{bank.items.length} question{bank.items.length!==1?"s":""} · {prettyDate(bank.created_at)}</small>
       <div className="row"><button onClick={()=>edit(true)}>Edit set</button><button className="plain" disabled={locked} onClick={()=>action(remove)}><Trash2/>Delete</button></div></div>
-      {unconfirmed>0 && <div className={failed?"error":"note"}>{failed?"One or more answers failed checks. Correct them before sharing.":unconfirmed===1?"One answer needs your review.":unconfirmed+" answers need your review."}</div>}
+      {unconfirmed>0 && <div className={failed?"error":"note"}>{failed?"One or more answers failed checks. Correct them before sharing.":unconfirmed===1?"One answer hasn't been confirmed. Recheck or remove it before sharing.":unconfirmed+" answers haven't been confirmed. Recheck or remove them before sharing."}
+        {!failed&&waiting>0&&<> <button disabled={locked} onClick={()=>action(recheck)}>Recheck answers</button></>}</div>}
       {audit.summary}<section className="paper stack">
-        <div className="row"><button disabled={failed||locked} className={print?"btn outline":"btn"} onClick={()=>action(share)}><Link2/>Create quiz link</button>
-          <a className={print?"btn":"btn outline"} href={"/worksheet?bank="+bank.id}><Printer/>Print worksheet</a></div>
+        <div className="row"><button disabled={waiting>0||locked} className={print?"btn outline":"btn"} onClick={()=>action(share)}><Link2/>Create quiz link</button>
+          {waiting===0&&<a className={print?"btn":"btn outline"} href={"/worksheet?bank="+bank.id}><Printer/>Print worksheet</a>}</div>
         {url && <><label>Anyone with this link can practice for seven days<input readOnly value={url} onFocus={e=>e.target.select()}/></label>
           <button className="text-link" onClick={()=>action(async()=>{await navigator.clipboard.writeText(url);copy(true);})}>{copied?<Check/>:<Copy/>}{copied?"Link copied":"Copy quiz link"}</button></>}
         <details><summary>Download spreadsheet</summary><div className="row inset">

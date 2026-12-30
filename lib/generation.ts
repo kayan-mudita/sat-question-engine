@@ -3,23 +3,50 @@ import { randomUUID } from "node:crypto";
 import { assemblePrompt, type GenParams } from "./prompt";
 import { generateJSON, extractJSONArray } from "./anthropic";
 import { randomizeAnswerKey } from "./answer-balance";
-import { sanitizeItem, verifyBatch } from "./verify";
+import { sanitizeItem, verifyBatch, VERIFIER_VERSION } from "./verify";
 import { validateItem } from "./item-validation";
 import { matchesStructural } from "./constraints";
+import { followsPlan, planItems } from "./item-plan";
+import { withProof } from "./confirmation";
+import { copyIndex } from "./near-copy";
 import type { Item, SpecPack } from "./specpack";
 
-// All generation entry points use the same validation and acceptance policy.
+const text = (v: unknown) => typeof v === "number" ? String(v) : v;
+// The AI often writes 6 instead of "6", or a list of accepted answers instead of one string.
+export function normalizeReply(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+  const item = { ...raw } as Record<string, unknown>;
+  item.key = text(item.key);
+  const forms = item.spr_accepted_forms;
+  if (Array.isArray(forms)) item.spr_accepted_forms = forms.map(String).join("; ");
+  else if (forms != null) item.spr_accepted_forms = text(forms);
+  if (item.options && typeof item.options === "object" && !Array.isArray(item.options)) item.options = Object.fromEntries(Object.entries(item.options).map(([k, v]) => [k, text(v)]));
+  return item;
+}
+
+// All generation entry points use the same validation and acceptance policy: only questions that
+// follow their assignment and whose answer was confirmed are ever returned.
 export async function generateItems(sp: SpecPack, params: GenParams, signal?: AbortSignal, instruction?: string): Promise<Item[]> {
-  const { system, user } = assemblePrompt(sp, params);
+  if (process.env.NODE_ENV === "production" && !copyIndex()) throw new Error("The near-copy index is missing, so new questions can't be checked against real ones");
+  const plan = params.plan ?? planItems(sp, params.count, { mix: params.difficulty_mix, mc_pct: params.mc_pct, constraints: params.constraints, type_weights: params.type_weights });
+  const { system, user } = assemblePrompt(sp, { ...params, plan });
   const raw = await generateJSON(system, instruction ? `${user}\n${instruction}` : user, Math.min(16000, Math.max(6000, 1400 * params.count)), undefined, signal);
-  const parsed = extractJSONArray(raw).slice(0, params.count);
+  const parsed = extractJSONArray(raw).slice(0, plan.length).map(normalizeReply);
   const valid = (parsed.filter((item) => validateItem(item).length === 0) as Item[]).map((item) => ({ ...item, item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${randomUUID()}` }));
-  const checked = await verifyBatch(valid.map(item=>{
-    const rated=difficulty(sp,item.qa?.lever_scores);
-    return rated ? {...item,tier:rated.tier,qa:{...item.qa,rubric_score:rated.total}} : item;
-  }).map(randomizeAnswerKey).map(sanitizeItem), sp, { constraints: params.constraints, signal });
-  return checked.filter((item) => item.qa?.verification !== "failed" && matchesStructural(item, params.constraints))
-    .map((item) => ({ ...item, item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${randomUUID()}`, subsection_id: sp.meta.id }));
+  const rated = valid.map(item=>{
+    const score=difficulty(sp,item.qa?.lever_scores);
+    return score ? {...item,tier:score.tier,qa:{...item.qa,rubric_score:score.total}} : item;
+  });
+  const open = [...plan];
+  const assigned = rated.filter((item) => {
+    const i = open.findIndex((a) => followsPlan(item, a));
+    if (i >= 0) open.splice(i, 1);
+    return i >= 0 && matchesStructural(item, params.constraints);
+  });
+  // Off-plan questions are dropped before the paid check.
+  const checked = await verifyBatch(assigned.map(randomizeAnswerKey).map(sanitizeItem), sp, { constraints: params.constraints, signal });
+  return checked.filter((item) => item.qa?.verification === "confirmed")
+    .map((item) => withProof({ ...item, item_id: `${sp.meta.item_code_prefix ?? "ITEM"}-${randomUUID()}`, subsection_id: sp.meta.id }, VERIFIER_VERSION));
 }
 
 export function parseParams(body: any): string | null {

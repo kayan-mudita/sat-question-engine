@@ -1,0 +1,83 @@
+[
+ {
+  "type_tag": "circle-eq-read",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "In the $xy$-plane, the graph of $(x-4)^2+(y+9)^2=36$ is a circle. What are the coordinates of the center of the circle?",
+  "options": {
+   "A": "$(-4,9)$",
+   "B": "$(4,-9)$",
+   "C": "$(4,9)$",
+   "D": "$(6,36)$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "SR",
+   "C": "SR",
+   "D": "AC"
+  },
+  "rationale": "In $(x-h)^2+(y-k)^2=r^2$, the center is $(h,k)$."
+ },
+ {
+  "type_tag": "arc-length-central-angle",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A circle has a circumference of 48 inches. What is the length, in inches, of an arc with a central angle of $90^\\circ$?",
+  "options": {
+   "A": "$12$",
+   "B": "$24$",
+   "C": "$36$",
+   "D": "$42$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "OC",
+   "D": "AC"
+  },
+  "rationale": "A $90^\\circ$ angle is one fourth of a full turn."
+ },
+ {
+  "type_tag": "radian-degree-conversion",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "In circle $O$, central angle $AOB$ measures $\\frac{7\\pi}{12}$ radians. What is the degree measure of angle $AOB$?",
+  "key": "105",
+  "rationale": "Multiply by $\\frac{180}{\\pi}$."
+ },
+ {
+  "type_tag": "circle-eq-write",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A circle in the $xy$-plane has its center at $(-3,5)$ and passes through the point $(-3,9)$. Which equation represents this circle?",
+  "options": {
+   "A": "$(x-3)^2+(y+5)^2=16$",
+   "B": "$(x+3)^2+(y-5)^2=4$",
+   "C": "$(x+3)^2+(y-9)^2=16$",
+   "D": "$(x+3)^2+(y-5)^2=16$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "SR",
+   "B": "RR",
+   "C": "AC"
+  },
+  "rationale": "The radius is 4, and the signs in the equation are opposite those of the center."
+ },
+ {
+  "type_tag": "general-to-standard",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The graph of $x^2+y^2-10x+6y=15$ in the $xy$-plane is a circle. What is the length of the radius of the circle?",
+  "key": "7",
+  "rationale": "Completing both squares adds 25 and 9, which gives $(x-5)^2+(y+3)^2=49$."
+ },
+ {
+  "type_tag": "arc-length-central-angle",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "Points $R$ and $S$ lie on a circle with a radius of 18 centimeters. The length of minor arc $RS$ is $5\\pi$ centimeters. What is the measure, in degrees, of the central angle for arc $RS$?",
+  "key": "50",
+  "rationale": "The circumference is $36\\pi$, so the arc is $\\frac{5}{36}$ of the circle."
+ }
+]

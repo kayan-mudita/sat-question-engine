@@ -7,7 +7,7 @@
 // Same conservative contract as verifyMathAnswer ("" ok / note wrong / null abstain).
 import type { Item } from "./specpack";
 import { compileExpr, nearlyEqual } from "./mathexpr";
-import { latexToExpr } from "./mathverify";
+import { latexToExpr, questionSentence } from "./mathverify";
 
 // Numerically evaluate a scalar option like "4\sqrt{74}" or "\frac{\sqrt3}{2}" or "20".
 function evalScalar(s: string): number | null {
@@ -33,7 +33,7 @@ function keyStr(item: Item): string | null {
 // Parse a circle standard form "(x±h)^2+(y±k)^2=C" -> center (cx,cy) and c=r^2.
 function parseStandard(raw: string): { cx: number; cy: number; c: number } | null {
   const s = raw.replace(/\$/g, "").replace(/\s+/g, "");
-  const m = s.match(/\(x([+-])(\d+(?:\.\d+)?)\)\^?\{?2\}?\+\(y([+-])(\d+(?:\.\d+)?)\)\^?\{?2\}?=(\d+(?:\.\d+)?)/);
+  const m = s.match(/\(x([+-])(\d+(?:\.\d+)?)\)\^?\{?2\}?\+\(y([+-])(\d+(?:\.\d+)?)\)\^?\{?2\}?=(\d+(?:\.\d+)?)(?![\w^\\(])/);
   if (!m) return null;
   const cx = m[1] === "-" ? Number(m[2]) : -Number(m[2]); // (x-h) => center h
   const cy = m[3] === "-" ? Number(m[4]) : -Number(m[4]);
@@ -91,7 +91,8 @@ function verifyCircle(item: Item, stem: string): string | null {
     if (!cm) return null;
     const cx = Number(cm[1]), cy = Number(cm[2]);
     let c: number | null = null;
-    const rm = flat.match(/radius(?:of)?(\d+(?:\.\d+)?)/i);
+    const rm = flat.match(/radius(?:of)?(\d+(?:\.\d+)?)(.?)/i);
+    if (rm && /[a-zA-Z\\^/]/.test(rm[2]) && !/^(?:and|unit|\.)/i.test(flat.slice(rm.index! + rm[0].length - 1))) return null; // e.g. radius 7k
     if (rm) c = Number(rm[1]) ** 2;
     else {
       const pm = flat.match(/point\(?(-?\d+),(-?\d+)\)?/i);
@@ -108,10 +109,11 @@ function verifyCircle(item: Item, stem: string): string | null {
 // ---- Pythagorean ---------------------------------------------------------
 function verifyPythagorean(item: Item, stem: string): string | null {
   const isTriangle = /right triangle|rectangle'?s? (?:diagonal|longer side|shorter side)/i.test(stem);
-  if (!isTriangle) return null;
-  const asksHyp = /\bhypotenuse\b/i.test(stem);
+  if (!isTriangle || /perimeter|isosceles|equilateral|similar|\barea\b|\bangle|degree|°/i.test(stem)) return null;
+  // Go by what the question asks for; "the hypotenuse is 41, how long is the other leg?" gives the hypotenuse.
+  const asksHyp = /\bhypotenuse\b/i.test(questionSentence(stem)) && !/\bleg\b/i.test(questionSentence(stem));
   const asksLeg = /longer side|shorter side|other leg|missing leg|length of the.*leg/i.test(stem);
-  if (!asksHyp && !asksLeg) return null;
+  if (!asksHyp && !asksLeg || asksHyp && /hypotenuse[^.?]*?\b(?:is|has|of)\b[^.?]*?\d[^?]*\./i.test(stem)) return null;
 
   // Collect the numeric side lengths mentioned in the stem (support "5\sqrt{17}").
   const sides: number[] = [];
@@ -148,6 +150,8 @@ function verifyPythagorean(item: Item, stem: string): string | null {
 
 // ---- Degree <-> radian ---------------------------------------------------
 function verifyAngleConversion(item: Item, stem: string): string | null {
+  // Two angles, or one described relative to another, need a step before the conversion.
+  if ((stem.match(/\\pi|π/g) ?? []).length > 1 || /\b(?:greater|less|more|sum|difference|times|twice|half|complement\w*|supplement\w*)\b/i.test(stem)) return null;
   // Only a DIRECT conversion of a single stated angle — not an angle read off a diagram.
   // (e.g. "points P,Q,R lie on the circle ... angles POQ and ROT are each 30° ... radian
   // measure of angle QOR?" is diagram geometry, not a conversion — abstain.)
@@ -246,7 +250,7 @@ function verifyMensuration(item: Item, stemRaw: string): string | null {
   }
 
   // Rectangle.
-  if (/\brectangle\b/i.test(stem)) {
+  if (/\brectangle\b/i.test(stem) && !/\b(?:longer|shorter|more|less|greater|times|twice|half|than|percent)\b|%/i.test(stem)) {
     const L = firstNum(/length (?:of (?:the|this|a) rectangle )?(?:is |of )?(\d[\d,]*(?:\.\d+)?)/i, stem);
     const W = firstNum(/width (?:of (?:the|this|a) rectangle )?(?:is |of )?(\d[\d,]*(?:\.\d+)?)/i, stem);
     const A = firstNum(/area (?:of (?:the|this|a) rectangle )?is\s+(\d[\d,]*(?:\.\d+)?)/i, stem);
@@ -298,6 +302,8 @@ function verifyTriangleAngleSum(item: Item, stemRaw: string): string | null {
   // Need exactly two given interior angles and a question asking for a (third) angle measure.
   if (given.length !== 2) return null;
   if (!/what is the measure of/i.test(stem)) return null;
+  // Two triangles need their angles matched up first.
+  if (/\bsimilar\b|\bcongruent\b|\btriangles\b/i.test(stem) || new Set(stem.match(/triangle\s+[A-Z]{3}/g) ?? []).size > 1) return null;
   const target = 180 - given[0] - given[1];
   if (target <= 0 || target >= 180) return null;
   const os = opts(item);

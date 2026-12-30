@@ -4,17 +4,17 @@
     "subsection": "Percentages",
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 52,
     "scope_guard": "Percent-of, percent-change, percent-greater/less, reverse-percent, successive/chained percent, and percent-expression items. No exponential growth/decay, no probability, no unit-conversion-only items.",
     "item_code_prefix": "PCTG",
-    "corpus_note": "Verified against the released CB corpus (52 items). Spec type weights match the corpus. percent-of, percent-greater/less, and percent-expression items are deterministically answer-checked by lib/statverify.ts; percent-change/reverse/successive and table-context items abstain (need reverse-ratio handling or figure data)."
+    "corpus_note": "Counts come from 52 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.4 solving steps, question around 24 words (usually 5-42)",
+      "medium": "about 1.8 solving steps, question around 25 words (usually 7-61)",
+      "hard": "about 2.9 solving steps, question around 42 words (usually 24-89)"
     },
     "levers": [
       {
@@ -52,82 +52,276 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "successive-percent item where net percent is NOT the sum of the two rates",
-        "action": "floor at Medium (students reliably confuse multiplicative with additive)"
-      },
-      {
-        "condition": "nested percent-of-percent across a table requiring two cell reads before computing",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "chained-percent with three or more multiplicative stages",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "fully calculator-transparent item (key = trivial one-tap on any calculator)",
-        "action": "cap at Easy regardless of lever sum"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "percent-of",
+      "tag": "successive-percent",
       "weight_pct": 23,
-      "per_batch_20": "4-5",
+      "definition": "two or more sequential percent changes or a percent-of-a-percent applied multiplicatively; net result is NOT the sum of rates; includes depreciation over n years, chained-session attendance, discount-then-markup",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "successive-percent",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 6
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "8cbf1415",
+        "566759ef",
+        "022e9894",
+        "67c0200a",
+        "20845d36",
+        "8c5dbd3e",
+        "34f8cd89",
+        "25faa756",
+        "ad911622",
+        "1fbd3b67",
+        "2e92cc21",
+        "623dbebb"
+      ]
+    },
+    {
+      "tag": "percent-of",
+      "weight_pct": 21,
       "definition": "given base B and rate r%, compute r% × B or identify it in context; includes 'of those surveyed' table reads where percent is stated and total is given",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "percent-of"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "percent-of",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "191d167b",
+        "bb7c8186",
+        "7ed0d098",
+        "77cf4fa6",
+        "a8fabad0",
+        "048811bd",
+        "6e4a60dd",
+        "29c177e6",
+        "34e18ce4",
+        "63573fea",
+        "8213b1b3"
+      ]
     },
     {
       "tag": "percent-greater-less",
-      "weight_pct": 20,
-      "per_batch_20": "4",
+      "weight_pct": 13,
       "definition": "translate 'p% greater/less than B' into (1 ± p/100)×B; or given that result, recover a multiplier r; includes 'what number is p% greater than B?' and 'which expression represents increasing x by p%?'",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "percent-greater-less"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "percent-greater-less",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "8705ecba",
+        "194ae3b1",
+        "1c2f50a6",
+        "41b71b4e",
+        "8e2e424e",
+        "709e04de",
+        "7b731fc3"
+      ]
     },
     {
       "tag": "percent-change",
-      "weight_pct": 15,
-      "per_batch_20": "3",
+      "weight_pct": 11,
       "definition": "compute percent increase or decrease between two values: (new − old)/old × 100; often sourced from a table or line graph; may ask for p as a numeric answer",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "percent-change"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "percent-change",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "bd90f87e",
+        "b2f6f17d",
+        "ad1d6adb",
+        "0ea56bb2",
+        "0231050d",
+        "ba0e23b0"
+      ]
     },
     {
       "tag": "reverse-percent",
-      "weight_pct": 13,
-      "per_batch_20": "2-3",
+      "weight_pct": 10,
       "definition": "given a result that is p% of some unknown base, or a result after a p% change, find the original base; includes 'X is p% of what number?' and 'after p% removed, Y remain — how many were removed?'",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "reverse-percent"
-    },
-    {
-      "tag": "successive-percent",
-      "weight_pct": 14,
-      "per_batch_20": "2-3",
-      "definition": "two or more sequential percent changes or a percent-of-a-percent applied multiplicatively; net result is NOT the sum of rates; includes depreciation over n years, chained-session attendance, discount-then-markup",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "successive-percent"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "reverse-percent",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "93724cc6",
+        "96a45430",
+        "94c65646",
+        "65c49824",
+        "2afd3cec"
+      ]
     },
     {
       "tag": "table-context-percent",
-      "weight_pct": 10,
-      "per_batch_20": "2",
+      "weight_pct": 8,
       "definition": "stem references a multi-column table or line graph; student must read the correct cell(s) then apply percent-of or percent-change; the read step is non-trivial (requires combining rows, choosing subgroup, or computing a sub-total first)",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "table-context-percent"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "table-context-percent",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "28c6bd8c",
+        "2d31caae",
+        "7f84b136",
+        "55818046"
+      ]
+    },
+    {
+      "tag": "find-the-percent",
+      "definition": "Find what percent one quantity is of another, or one stage of a chain.",
+      "shell_ref": "find-the-percent",
+      "weight_pct": 6,
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "3a6ed720",
+        "e9fb7774",
+        "e9f4521a"
+      ]
     },
     {
       "tag": "percent-expression",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 6,
       "definition": "choose or build an algebraic expression representing a percent relationship (e.g. 'which expression represents the result of increasing x by 9%?', or 'which equation expresses p in terms of x servings?'); no numeric solve",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "percent-expression"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "percent-expression",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "949cd96b",
+        "8a714fa1",
+        "954943a4"
+      ]
+    },
+    {
+      "tag": "conclusion-from-percents",
+      "definition": "Decide which conclusion a set of percentages supports.",
+      "shell_ref": "conclusion-from-percents",
+      "weight_pct": 2,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "707db2d3"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -139,25 +333,33 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 10,
-        "AC": 30,
-        "OO": 20,
-        "OC": 40
+        "OC": 48,
+        "AC": 33,
+        "PU": 12,
+        "OO": 7
       },
       "medium": {
-        "PU": 25,
-        "AC": 20,
-        "OO": 15,
-        "OC": 40
+        "AC": 30,
+        "PU": 26,
+        "OC": 22,
+        "OO": 22
       },
       "hard": {
-        "PU": 35,
-        "AC": 25,
-        "OO": 10,
-        "OC": 30
+        "AC": 42,
+        "PU": 37,
+        "OO": 13,
+        "OC": 8
       }
     },
-    "design_implication": "Easy items: OC (decimal slip) and AC (takes percent rate as the answer) dominate. Medium items: PU rises — student finds the change-amount instead of the final value, or uses wrong base in percent-change. Hard items: PU is the primary trap — wrong sub-group, wrong stage in a successive chain, or stops one multiplicative step early."
+    "per_type_proportions": {
+      "percent-of": {
+        "OC": 44,
+        "AC": 26,
+        "PU": 26,
+        "OO": 4
+      }
+    },
+    "uncoded_pct": 3
   },
   "shells": [
     {
@@ -312,15 +514,41 @@
       "key": "key = r * x  [linear: p = r*x where each serving contributes r%]",
       "distractors": {
         "OC": "(r/100) * x  [off by factor of 100: converts to decimal unnecessarily]",
-        "AC": "(0.05)^x  [exponential confusion when percent is small]",
-        "OO": "(1.05)^x  [exponential growth framing, wrong model type]"
+        "AC": "the rate used as the whole base  [exponential confusion when percent is small]",
+        "OO": "growth used in place of decay  [exponential growth framing, wrong model type]"
+      }
+    },
+    {
+      "tag": "find-the-percent",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "{A} is {p}% of {B}. What is the value of {p}?",
+      "key": "part / whole x 100",
+      "distractors": {
+        "AC": "attractive-confusion — a number that appears in the stimulus or is the result of a common conceptual swap (e.g. reporting the percent itself as a count, or using additive instead of multiplicative for a percent-greater item)",
+        "OC": "overcalculation / arithmetic slip — correct method with a decimal-placement error, rounding mistake, or extraneous step (e.g. multiplying by 10 instead of 0.10)",
+        "PU": "partial-understanding — student applies a correct operation but to the wrong quantity (e.g. percent of sub-group instead of whole, or finds the amount removed instead of the amount remaining)"
+      }
+    },
+    {
+      "tag": "conclusion-from-percents",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which conclusion is supported?",
+      "key": "compare only percentages with the same base",
+      "distractors": {
+        "AC": "attractive-confusion — a number that appears in the stimulus or is the result of a common conceptual swap (e.g. reporting the percent itself as a count, or using additive instead of multiplicative for a percent-greater item)",
+        "OC": "overcalculation / arithmetic slip — correct method with a decimal-placement error, rounding mistake, or extraneous step (e.g. multiplying by 10 instead of 0.10)",
+        "PU": "partial-understanding — student applies a correct operation but to the wrong quantity (e.g. percent of sub-group instead of whole, or finds the amount removed instead of the amount remaining)"
       }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "75:25",
-    "difficulty_mix": "30:46:24",
-    "spr_placement": "SPR items cluster in Easy (simple percent-of with clean integer answers) and Medium (reverse-percent, find-p); rare in Hard (successive-percent with non-round intermediate)",
+    "mc_spr_ratio": "71:29",
+    "difficulty_mix": "38:29:33",
     "constraints": [
       "exactly 4 options A-D for MC; one key value for SPR",
       "table-context items must include the table in the stem — never assume student has table from elsewhere",
@@ -329,8 +557,7 @@
       "do not write successive-percent items where the net percentage happens to equal the additive sum — this removes the teaching distinction",
       "context scenarios must state units and time frame; never leave the 'of what base?' ambiguous",
       "percent-change items must specify the direction (increase vs decrease) unless asking the student to determine it from data"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M9/H5; types per weights: percent-of x4-5, percent-greater-less x4, percent-change x3, reverse-percent x2-3, successive-percent x2-3, table-context-percent x1-2, percent-expression x1"
+    ]
   },
   "phrasing_library": [
     "What was the percent increase of [quantity] from [year1] to [year2]?",
@@ -352,13 +579,8 @@
     "Which of the following is closest to the difference between the percentage of [group 1] who [condition] and the percentage of [group 2] who [condition]?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus distribution: percent-of and percent-greater/less are the two dominant types (~43% combined); do not suppress them in favor of harder types.",
     "percent-change always uses (new − old)/old × 100; never allow 'old − new' framing without asking for decrease explicitly.",
     "successive-percent items must use multiplicative chaining; additive-net is always a distractor, never the key.",
-    "table-context items require reading raw counts from the table; percent may appear as a column OR must be computed from raw counts — both forms appear in corpus.",
-    "reverse-percent and find-p items are the primary Medium–Hard drivers; weight them appropriately in harder batches.",
-    "percent-expression items are algebraic translation only — no numeric solve; keep them as MC to avoid SPR mis-parse of expressions.",
-    "context scenarios may include: wages, retail prices, tips, survey data, call ratings, subscriptions, population statistics, depreciation — vary across batches.",
     "'Closest to' phrasing is used when key is not a round number; all four MC options must be same-order-of-magnitude to avoid trivial elimination.",
     "SPR items must have unique clean numeric keys; if the key is a non-terminating decimal, convert to MC."
   ],
@@ -477,28 +699,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 30,
-      "medium_pct": 46,
-      "hard_pct": 24
+      "easy_pct": 38,
+      "medium_pct": 29,
+      "hard_pct": 33
     },
-    "format_split": "~39 MC / 13 SPR; SPR ~55% Easy (simple percent-of), ~38% Medium (find-p, reverse-percent), ~7% Hard (chained-successive with clean integer key)",
-    "anchors": [
-      "1.4 (What is 23% of 100?) → levers [0,0,0,0,0]=0 → Easy",
-      "1.8 (170 blocks, 10% green, how many?) → levers [0,0,0,0,0]=0 → Easy",
-      "1.1 (percent increase $1→$1.60 via table) → levers [1,1,1,1,0]=4 → Medium",
-      "2.7 (n increased 6%, result is 318, find n) → levers [1,0,1,1,1]=4 → Medium",
-      "2.6 (40% red; of those 30% striped; % of total that are red with stripes) → levers [1,0,1,1,1]=4 → Medium",
-      "3.5 (a is 70% less than b; c is 80% greater than a; c is how many times b?) → levers [2,0,2,2,2]=8 → Hard",
-      "3.10 (37% green; of those 37% rectangular; of those 42% metal; % NOT rectangular green metal) → levers [2,1,2,2,2]=9 → Hard",
-      "2.15 (1250 people; 72% attend session 2; 36% of those attend session 3) → levers [2,1,2,2,1]=8 → Hard",
-      "3.12 (167% increase then 16% decrease; net percent change) → levers [2,0,2,2,2]=8 → Hard"
-    ],
-    "hard_engines": [
-      "chained-successive-percent: three multiplicative stages with a trap additive-net answer; especially potent when percentages are non-round (e.g. 72% × 36%)",
-      "percent-of-a-sub-percent across a multi-row table: student must first read the correct sub-group total, then compute two nested percents — two read errors plus one compute error possible",
-      "successive-percent with opposite-direction changes (up then down): net is almost but not equal to 0; students confuse with symmetric cancellation",
-      "find-p where base must be inferred from a percent composition (e.g. '15% are parents; 45% teachers; 25% admins; remaining 6 are students — how many more teachers than admins?') requiring algebra to recover the base first",
-      "percent-chain with an intermediate that must be halved or doubled before applying (e.g. 3.3: 2012→2013 increase is double the 2013→2014 increase, requiring the student to derive the second rate from the first)"
-    ]
+    "format_split": "37 multiple choice, 15 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 20,
+        "typed_answer_pct": 5,
+        "figure_pct": 15,
+        "words": {
+          "median": 24,
+          "low": 5,
+          "high": 42
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 1.4
+      },
+      "medium": {
+        "questions": 15,
+        "typed_answer_pct": 33,
+        "figure_pct": 7,
+        "words": {
+          "median": 25,
+          "low": 7,
+          "high": 61
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 3
+        },
+        "steps_judged": 1.8
+      },
+      "hard": {
+        "questions": 17,
+        "typed_answer_pct": 53,
+        "figure_pct": 18,
+        "words": {
+          "median": 42,
+          "low": 24,
+          "high": 89
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 3
+        },
+        "steps_judged": 2.9
+      }
+    }
   }
 }

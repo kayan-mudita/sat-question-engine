@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "yint-read",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "What is the $y$-intercept of the graph of $y=5(2)^x+3$ in the $xy$-plane?",
+  "options": {
+   "A": "$(0,3)$",
+   "B": "$(0,5)$",
+   "C": "$(0,13)$",
+   "D": "$(0,8)$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "A",
+   "B": "P",
+   "C": "M"
+  },
+  "rationale": "At $x=0$, $2^0=1$, so $y=5+3$."
+ },
+ {
+  "type_tag": "evaluate-other-function",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "The function $h$ is defined by $h(x)=\\sqrt{3x+10}$. What is the value of $h(18)$?",
+  "key": "8",
+  "rationale": "Substituting 18 gives $\\sqrt{64}$."
+ },
+ {
+  "type_tag": "exp-model-build",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A lab culture starts with 240 cells, and the number of cells triples every 5 hours. Which function gives the number of cells, $c(t)$, after $t$ hours?",
+  "options": {
+   "A": "$c(t)=240(3)^{\\frac{t}{5}}$",
+   "B": "$c(t)=240(3)^{5t}$",
+   "C": "$c(t)=240(5)^{\\frac{t}{3}}$",
+   "D": "$c(t)=240(3)^{t}$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "O",
+   "C": "A",
+   "D": "P"
+  },
+  "rationale": "The exponent must grow by 1 every 5 hours, so it is $\\frac{t}{5}$."
+ },
+ {
+  "type_tag": "interpret-coefficient",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The function $v(t)=18{,}500(0.86)^t$ estimates the value, in dollars, of a delivery van $t$ years after it was bought. What is the best interpretation of $0.86$ in this context?",
+  "options": {
+   "A": "Each year, the estimated value falls by 86%.",
+   "B": "Each year, the estimated value falls by $0.86.",
+   "C": "Each year, the estimated value is 86% of its value the year before.",
+   "D": "The van is estimated to keep its value for 0.86 years."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "A",
+   "B": "P",
+   "D": "M"
+  },
+  "rationale": "Multiplying by 0.86 leaves 86% of the previous value, which is a drop of 14%."
+ },
+ {
+  "type_tag": "vertex-standard-form",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The function $f$ is defined by $f(x)=2x^2-28x+c$, where $c$ is a constant. For what value of $x$ does $f(x)$ reach its minimum?",
+  "key": "7",
+  "rationale": "The minimum is at $x=-\\frac{b}{2a}=\\frac{28}{4}$. The value of $c$ does not matter."
+ },
+ {
+  "type_tag": "quadratic-model-build",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A stone tossed upward reaches its greatest height, 21 feet, after 1 second. It was released from a height of 5 feet. Which equation gives the height $h$, in feet, of the stone $t$ seconds after its release, if $h$ is a quadratic function of $t$?",
+  "options": {
+   "A": "$h=-16(t+1)^2+21$",
+   "B": "$h=-16(t-1)^2+5$",
+   "C": "$h=-16(t-1)^2+21$",
+   "D": "$h=-21(t-1)^2+5$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "O",
+   "B": "A",
+   "D": "M"
+  },
+  "rationale": "The vertex is $(1,21)$. Using $(0,5)$ gives $5=a+21$, so $a=-16$."
+ }
+]

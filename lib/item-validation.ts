@@ -70,6 +70,12 @@ export function validateItem(value: unknown): string[] {
   return errors;
 }
 
+// Written questions always carry a check result; anything short of "confirmed" stays away from students.
+export function studentReady(item: Item): boolean {
+  const status = item.qa?.verification;
+  return status === undefined || status === "confirmed";
+}
+
 export function invalidateVerification(item: Item): Item {
   const { qa: _qa, ...content } = item;
   return { ...content, qa: { verification: "unchecked", verify_notes: ["Edited or imported item; recheck required"] } };

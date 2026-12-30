@@ -4,17 +4,17 @@
     "subsection": "Circles",
     "domain": "Geometry and Trigonometry",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 32,
     "scope_guard": "Circles in the xy-plane (standard/general form, center, radius, arc length, arc fraction, central angle, radian/degree conversion, tangent line, inscribed angle, diameter endpoints, interior/exterior points, translations). No ellipses, no parabolas, no 3-D geometry.",
     "item_code_prefix": "CIRC",
-    "corpus_note": "Verified against the released CB corpus (32 items vision-transcribed 2026-07; count corrected from 25). Spec type weights match the corpus. Circle equation/radius/center + degree<->radian items are now deterministically answer-checked by lib/geoverify.ts; arc/sector and trig-from-figure items remain figure-dependent."
+    "corpus_note": "Counts come from 32 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.7 solving steps, question around 19 words (usually 6-31)",
+      "medium": "about 1.6 solving steps, question around 25 words (usually 17-39)",
+      "hard": "about 2.3 solving steps, question around 32 words (usually 24-60)"
     },
     "levers": [
       {
@@ -52,118 +52,327 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires completing the square with non-unit leading coefficient (divide first, then CTS)",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "item requires parametric completing-the-square (coefficients contain a constant p or k)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item requires arc/angle arithmetic across multiple labeled arcs in a figure (e.g. 360 - given arcs → unknown arc fraction × 2πr)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "radian evaluation requires period-reduction of a large multiple of π (e.g. 565π/6)",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "item involves unit-circle angle identification in radians with multiple full-rotation ambiguity",
-        "action": "floor at Hard"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "circle-eq-read",
-      "weight_pct": 16,
-      "per_batch_20": "3",
-      "definition": "Given the standard-form equation (x-h)²+(y-k)²=r², read off the radius or center directly",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "circle-eq-read"
-    },
-    {
-      "tag": "general-to-standard",
-      "weight_pct": 16,
-      "per_batch_20": "3",
-      "definition": "Complete the square on a general-form equation x²+bx+y²+cy=d (possibly with a leading coefficient) to identify center or radius",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "general-to-standard"
-    },
-    {
-      "tag": "circle-eq-write",
-      "weight_pct": 12,
-      "per_batch_20": "2",
-      "definition": "Write the standard-form equation of a circle given center and radius (or center and a point on the circle, requiring r² computation via distance formula)",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "circle-eq-write"
-    },
-    {
       "tag": "arc-length-central-angle",
-      "weight_pct": 12,
-      "per_batch_20": "2",
+      "weight_pct": 19,
       "definition": "Use arc-length proportionality (arc = (θ/360)·2πr or arc = θ_rad·r) to find arc length, circumference, or central angle. Often paired with a figure.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "arc-length-central-angle"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "arc-length-central-angle",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 67,
+      "evidence_ids": [
+        "23c5fcce",
+        "800e71b8",
+        "c8345903",
+        "69b0d79d",
+        "ca2235f6",
+        "fb58c0db"
+      ]
     },
     {
       "tag": "radian-degree-conversion",
-      "weight_pct": 12,
-      "per_batch_20": "2",
-      "definition": "Convert a given angle measure between radians and degrees (multiply by π/180 or 180/π). SPR-heavy.",
-      "tier_range": "Easy",
-      "shell_ref": "radian-degree-conversion"
+      "weight_pct": 16,
+      "definition": "Convert a given angle measure between radians and degrees (multiply by π/180 or 180/π).",
+      "tier_range": "Medium",
+      "shell_ref": "radian-degree-conversion",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 3
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 20,
+      "evidence_ids": [
+        "8e7689e0",
+        "74d8b897",
+        "95ba2d09",
+        "a0cacec1",
+        "2d521ca9"
+      ]
     },
     {
-      "tag": "circle-translation",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Apply a horizontal or vertical translation to a circle: shift h by Δx and k by Δy; identify new equation or new parameter value",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "circle-translation"
+      "tag": "general-to-standard",
+      "weight_pct": 13,
+      "definition": "Complete the square on a general-form equation x²+bx+y²+cy=d (possibly with a leading coefficient) to identify center or radius",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "general-to-standard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "ee540927",
+        "2266984b",
+        "9e44284b"
+      ]
+    },
+    {
+      "tag": "circle-eq-write",
+      "weight_pct": 9,
+      "definition": "Write the standard-form equation of a circle given center and radius (or center and a point on the circle, requiring r² computation via distance formula)",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "circle-eq-write",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "856372ca",
+        "82c8325f",
+        "2855cb58"
+      ]
+    },
+    {
+      "tag": "radius-or-angle-relation",
+      "definition": "Relate radius, circumference, arc and central angle, including angles past a full turn.",
+      "shell_ref": "radius-or-angle-relation",
+      "weight_pct": 9,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b8a225ff",
+        "249d3f80",
+        "35d37640"
+      ]
+    },
+    {
+      "tag": "circle-eq-read",
+      "weight_pct": 10,
+      "definition": "Given the standard-form equation (x-h)²+(y-k)²=r², read off the radius or center directly",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "circle-eq-read",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "d03e29f1",
+        "fc8aa563",
+        "ab176ad6"
+      ]
     },
     {
       "tag": "point-on-circle",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
+      "weight_pct": 6,
       "definition": "Substitute a point into the circle equation to find an unknown coordinate or verify membership; or determine which point does NOT lie in the interior (distance-to-center vs r)",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "point-on-circle"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "point-on-circle",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b96ff36e",
+        "acd30391"
+      ]
     },
     {
-      "tag": "tangent-line",
-      "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "Find the slope of a tangent line to a circle at a given point using the perpendicularity of radius and tangent (slope of tangent = -1/slope of radius)",
-      "tier_range": "Medium",
-      "shell_ref": "tangent-line"
-    },
-    {
-      "tag": "diameter-endpoint",
-      "weight_pct": 4,
-      "per_batch_20": "1",
-      "definition": "Given one endpoint of a diameter and the circle equation, find the other endpoint using the center as the midpoint",
-      "tier_range": "Medium",
-      "shell_ref": "diameter-endpoint"
+      "tag": "circle-translation",
+      "weight_pct": 6,
+      "definition": "Apply a horizontal or vertical translation to a circle: shift h by Δx and k by Δy; identify new equation or new parameter value",
+      "tier_range": "Hard",
+      "shell_ref": "circle-translation",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "1b2b20b9",
+        "fa2771d5"
+      ]
     },
     {
       "tag": "radian-trig-evaluate",
-      "weight_pct": 4,
-      "per_batch_20": "1",
+      "weight_pct": 3,
       "definition": "Evaluate a trigonometric function (sin/cos/tan) at a large radian argument by reducing modulo 2π (or modulo π for tan) to a reference angle",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "radian-trig-evaluate"
+      "tier_range": "Easy",
+      "shell_ref": "radian-trig-evaluate",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f2495de4"
+      ]
+    },
+    {
+      "tag": "diameter-endpoint",
+      "weight_pct": 3,
+      "definition": "Given one endpoint of a diameter and the circle equation, find the other endpoint using the center as the midpoint",
+      "tier_range": "Hard",
+      "shell_ref": "diameter-endpoint",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "981275d2"
+      ]
+    },
+    {
+      "tag": "tangent-line",
+      "weight_pct": 3,
+      "definition": "Find the slope of a tangent line to a circle at a given point using the perpendicularity of radius and tangent (slope of tangent = -1/slope of radius)",
+      "tier_range": "Hard",
+      "shell_ref": "tangent-line",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "3e577e4a"
+      ]
     },
     {
       "tag": "general-form-coefficient",
-      "weight_pct": 4,
-      "per_batch_20": "1",
+      "weight_pct": 3,
       "definition": "Write the general form x²+y²+ax+by+c=0 from given center and radius; identify a specific constant (a, b, or c) after expanding the standard form",
       "tier_range": "Hard",
-      "shell_ref": "general-form-coefficient"
+      "shell_ref": "general-form-coefficient",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "89661424"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -172,32 +381,35 @@
       "RR": "radius confusion — confuses r with r² (takes square root prematurely) or uses the RHS directly as the radius instead of √RHS",
       "AC": "attractive constant — lifts a number directly from the equation (e.g. the constant term before CTS, the diameter instead of radius)",
       "PU": "partial understanding — executes only part of the procedure (completes the square on one variable only; applies arc ratio to wrong total; forgets to divide by leading coefficient before CTS)",
-      "OC": "overcalculation / mis-step — correct setup but arithmetic error (wrong CTS constant, sign error in subtraction, factor-of-2 off)"
+      "OC": "overcalculation / mis-step — correct setup but arithmetic error (wrong CTS constant, sign error in subtraction, factor-of-2 off)",
+      "NOT-ASKED": "satisfies the given condition although the question asks for the exception, or shifts or swaps the wrong coordinate"
     },
     "per_tier_proportions": {
       "easy": {
-        "SR": 35,
-        "RR": 30,
-        "AC": 25,
-        "PU": 5,
-        "OC": 5
+        "AC": 43,
+        "PU": 29,
+        "OC": 14,
+        "RR": 14
       },
       "medium": {
-        "SR": 20,
-        "RR": 20,
-        "AC": 15,
-        "PU": 25,
-        "OC": 20
+        "SR": 40,
+        "OC": 20,
+        "RR": 10,
+        "PU": 10,
+        "NOT-ASKED": 10,
+        "AC": 10
       },
       "hard": {
-        "SR": 10,
-        "RR": 10,
-        "AC": 15,
-        "PU": 30,
-        "OC": 35
+        "OC": 43,
+        "PU": 27,
+        "NOT-ASKED": 15,
+        "SR": 6,
+        "AC": 6,
+        "RR": 3
       }
     },
-    "design_implication": "Easy items are dominated by sign-flip and r-vs-r² traps (SR+RR ~65%). Hard items shift to PU and OC: the student sets up the method but makes a downstream error (wrong CTS constant after dividing, miscounted arc complement, wrong endpoint reflection). Always include the r² value and √(r²) as two distinct distractors for radius items so both RR paths are present."
+    "per_type_proportions": {},
+    "uncoded_pct": 5
   },
   "shells": [
     {
@@ -266,7 +478,7 @@
         "MC",
         "SPR"
       ],
-      "params": "angle given in radians as (m/n)π where result in degrees is a clean integer; OR angle given in degrees (multiple of 30 or 45) → clean fraction of π; SPR preferred for degree→radian direction",
+      "params": "angle given in radians as (m/n)π where result in degrees is a clean integer; OR angle given in degrees (multiple of 30 or 45) → clean fraction of π.",
       "stem_template": "An angle has a measure of [m/n]π radians. What is the measure of the angle, in degrees? [OR: The measure of angle Z is [d]°. What is the measure, in radians, of angle Z?]",
       "key": "radians→degrees: (m/n)π × (180/π) = 180m/n; degrees→radians: d × (π/180)",
       "distractors": {
@@ -360,12 +572,25 @@
         "AC": "c = −r² (omits h²+k² terms)",
         "OC": "c = h²+k²+r² (adds instead of subtracts r²)"
       }
+    },
+    {
+      "tag": "radius-or-angle-relation",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "What is the {measure}?",
+      "key": "apply one proportional relation",
+      "distractors": {
+        "OC": "overcalculation / mis-step — correct setup but arithmetic error (wrong CTS constant, sign error in subtraction, factor-of-2 off)",
+        "PU": "partial understanding — executes only part of the procedure (completes the square on one variable only; applies arc ratio to wrong total; forgets to divide by leading coefficient before CTS)",
+        "SR": "sign reversal — negates center coordinate(s); offers (-h,-k) as center, or (h,-k)/(−h,k) for mixed sign items"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "76:24",
-    "difficulty_mix": "28:40:32",
-    "spr_placement": "SPR concentrated in Easy-Medium for conversion items (degree↔radian); Hard SPR for general-form-coefficient and point-on-circle with irrational c; avoid SPR when key is a non-simplifiable surd or a coordinate pair",
+    "mc_spr_ratio": "66:34",
+    "difficulty_mix": "10:34:56",
     "constraints": [
       "figure-dependent items (arc-length-central-angle with multi-arc figure, inscribed angle) must carry a prose figure description in the stem: 'In the circle shown, center O, with points A, B, C on the circle and arc ADC labeled [s]; angle x = [x_deg]...'",
       "standard-form equation options must all share the same structural form; differ only in sign of (x±h), (y±k), and RHS value",
@@ -373,8 +598,7 @@
       "radian-degree-conversion SPR keys must be clean integers (degrees) or simple fractions of π expressed as decimals only if terminating",
       "do not mix arc-length and area of sector in the same item",
       "central angle = intercepted arc measure (in degrees) — do not introduce inscribed angle theorem unless item explicitly labels an inscribed angle and provides the intercepted arc"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E6/M8/H6; type allocation: circle-eq-read ×3 (1E,1M,1H-SPR), general-to-standard ×3 (2M,1H), circle-eq-write ×2 (1E,1M), arc-length-central-angle ×3 (1E,1M,1H), radian-degree-conversion ×2 (2E-SPR), circle-translation ×2 (1E,1H), point-on-circle ×2 (1M,1H-SPR), tangent-line ×1 (M), diameter-endpoint ×1 (M), radian-trig-evaluate ×1 (M)"
+    ]
   },
   "phrasing_library": [
     "The graph of the given equation in the xy-plane is a circle. What is the length of the radius of this circle?",
@@ -399,13 +623,10 @@
   "skill_boundary_policy": [
     "Figure description convention: whenever a source item references a diagram, encode the figure geometry in the stem as a bracketed prose description, e.g. '[Figure: circle with center O labeled; chords AC and BD intersecting at O; arc AC labeled with the given measure]'. The generation engine renders this as a text description alongside or in lieu of an image.",
     "Radian items in this subsection are angle-conversion or trig-evaluation only — they are NOT unit-circle coordinate items requiring sin/cos identification from coordinates (that is covered under Trigonometry). Exception: unit-circle items where the question asks for a radian angle measure (not a coordinate value) are in-scope.",
-    "Inscribed angle theorem (inscribed angle = half intercepted arc) appears in corpus item 3.3 only implicitly (angle OAB where OA=OC=radius, making triangle OAC isosceles). Do not generate pure inscribed-angle-theorem items; instead frame as 'central angle = arc measure' with the figure showing the chord and center.",
+    "Do not generate pure inscribed-angle-theorem items; instead frame as 'central angle = arc measure' with the figure showing the chord and center.",
     "Tangent-line items use slope only (no tangent-length or power-of-a-point); those belong to Advanced Math / Systems.",
     "General-form items with a leading coefficient A>1 must divide through by A before completing the square; include a distractor that skips the division step.",
-    "Parametric radius items (coefficient contains a constant like p) are Hard and rare (~4% weight); generate at most one per 20-item batch.",
     "Arc fraction items (what fraction of the circumference is arc AB) are SPR with key = θ/360; griddable as a reduced fraction or terminating decimal.",
-    "Translation items: only horizontal or vertical translations appear in corpus; do not generate diagonal (simultaneous Δx and Δy) translations for Easy items.",
-    "Circle B 'same radius, translated' items may ask for a derived quantity like 4a (where a=r²) to prevent trivial Desmos read-off — this is corpus-faithful (item 3.15).",
     "Radian-trig-evaluate items must reduce the argument mod 2π before evaluating; the period reduction IS the skill tested, not table look-up. Ensure the unreduced argument does not simplify trivially (choose N such that N mod (2D) ≠ N)."
   ],
   "avoid_list": [
@@ -413,7 +634,6 @@
     "negative-stem EXCEPT items",
     "equation options where two distractors are numerically equal to each other or to the key",
     "SPR keys that are coordinate pairs, include π, are irrational non-perfect-square surds, or exceed 5 characters",
-    "area-of-sector questions (πr²·θ/360) — not present in corpus",
     "power-of-a-point or intersecting-chords-length theorem",
     "inscribed angle = half arc (as a standalone skill) — encode as central-angle item instead",
     "negative radius or r²<0 in parametric items (ensure discriminant check)",
@@ -552,27 +772,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 28,
-      "medium_pct": 40,
-      "hard_pct": 32
+      "easy_pct": 10,
+      "medium_pct": 34,
+      "hard_pct": 56
     },
-    "format_split": "19 MC / 6 SPR across 25 corpus items; SPR appears in radian-to-degree conversions (items 2.1, 2.2, 2.6), point-on-circle (2.7), radius SPR (3.4), arc fraction (3.10), general-form-coefficient (3.9), central angle (3.13)",
-    "anchors": [
-      "item 1.2 (x-6)²+(y-3)²=81, radius=9 → score 0+0+0+0+1=1 → Easy (p=0.77)",
-      "item 2.3 center(-8,6) r=5, write equation → score 0+0+0+1+1=2 → Easy (p=0.81)",
-      "item 2.9 x²+58x+y²=0, center → CTS one variable, one sign trap → score 1+0+1+1+1=4 → Medium (p=0.59)",
-      "item 3.2 x²+20x+y²+16y=-20, center → CTS both variables → score 1+0+1+1+2=5 → Medium (p=0.54)",
-      "item 3.6 2x²-6x+2y²+2y=45, radius → divide+CTS → score 2+0+1+1+2=6 → Medium/Hard boundary (p=0.49)",
-      "item 3.9 center(-5,2) r=9, find c in general form → score 1+0+2+2+2=7 → Hard (p=0.30)",
-      "item 3.14 parametric 8x²+112px+8y²-64py=-448p², radius=np find n → score 2+0+2+2+2=8 → Hard (p=0.24)",
-      "item 3.15 circle A x²+(y-6)²=7 translated 96 right, find 4a → score 2+0+0+2+2=6+override=Hard (p=0.06 outlier)"
-    ],
-    "hard_engines": [
-      "parametric completing-the-square (coefficients contain a constant p): divide by A, complete square in terms of p, extract radius formula, identify n — always Hard",
-      "multi-arc figure arithmetic: 360 − (sum of labeled arcs) = missing arc → then arc-length formula; figure reading + arithmetic + formula application",
-      "general-form-coefficient: expand standard form, collect constant term c = h²+k²−r²; the h²+k²−r² trap (omitting r²) and the −r² trap (omitting h²+k²) both plausible",
-      "large-radian trig evaluation: reduce (N/D)π mod 2π, identify quadrant, apply sign — periodicity reduction is the hard step; Desmos-resistant if N is large prime-adjacent",
-      "unit-circle angle with full-rotation ambiguity: angle FGH in radians where multiple answers differ by 2π; identify which option is consistent with H on the circle"
-    ]
+    "format_split": "21 multiple choice, 11 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 3,
+        "typed_answer_pct": 0,
+        "figure_pct": 33,
+        "words": {
+          "median": 19,
+          "low": 6,
+          "high": 31
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 1.7
+      },
+      "medium": {
+        "questions": 11,
+        "typed_answer_pct": 36,
+        "figure_pct": 18,
+        "words": {
+          "median": 25,
+          "low": 17,
+          "high": 39
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 9
+        },
+        "steps_judged": 1.6
+      },
+      "hard": {
+        "questions": 18,
+        "typed_answer_pct": 39,
+        "figure_pct": 17,
+        "words": {
+          "median": 32,
+          "low": 24,
+          "high": 60
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 9
+        },
+        "steps_judged": 2.3
+      }
+    }
   }
 }

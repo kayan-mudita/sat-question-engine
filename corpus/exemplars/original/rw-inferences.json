@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "causal-mechanism-completion",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Sourdough bread rises because wild yeast in the dough gives off gas. Yeast works faster in warm conditions than in cool ones. The baker cannot see this work directly but can judge it by how far the dough has risen. A baker who usually lets dough rise for six hours in a warm kitchen moved to a house with a much cooler kitchen. If the baker wants the dough to rise as much as before without heating the kitchen, the baker will probably need to ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "use dough that contains no yeast.",
+   "B": "give the dough more than six hours to rise.",
+   "C": "let the dough rise for less than six hours.",
+   "D": "bake the bread at a lower temperature."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "CONTRADICTS-EVIDENCE",
+   "C": "CONTRADICTS-EVIDENCE",
+   "D": "WRONG-ASPECT"
+  },
+  "rationale": "Yeast works more slowly in a cool kitchen, so the same rise takes longer."
+ },
+ {
+  "type_tag": "research-finding-completion",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Crows are known to be quick learners, but how closely do they watch the people around them? Researchers wanted to know whether crows can remember individual people. While wearing a particular mask, one researcher briefly trapped and then released several crows on a campus. For months afterward, crows on the campus scolded anyone who wore that mask but ignored people who wore a different mask, even when the same researcher wore it. The researchers concluded that the crows ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "were frightened by masks of every kind.",
+   "B": "recognized the researcher by the way that the person walked, not by the mask.",
+   "C": "taught crows in other cities to avoid the mask.",
+   "D": "recognized the face shown on the mask and connected it with danger."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "CONTRADICTS-EVIDENCE",
+   "B": "CONTRADICTS-EVIDENCE",
+   "C": "UNSUPPORTED"
+  },
+  "rationale": "The crows reacted to one mask and not to another worn by the same person, so the face on the mask was the cue."
+ },
+ {
+  "type_tag": "contrast-resolution-completion",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "The coastal town of the 1840s is usually described as having depended entirely on whaling. Records of the town's largest shipyard, however, show that fewer than a third of the vessels it repaired in that decade were whaling ships. Most were small boats that carried timber and stone between nearby ports, and many of them belonged to families who lived in the town. These records suggest that the usual description of the town ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "overlooks the importance of local trade to its economy.",
+   "B": "is correct about the town's largest shipyard.",
+   "C": "explains why whaling declined in the decades after the 1840s.",
+   "D": "is based on records of timber and stone."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "CONTRADICTS-EVIDENCE",
+   "C": "UNSUPPORTED",
+   "D": "WRONG-ASPECT"
+  },
+  "rationale": "Most of the repaired vessels carried local goods, so the town did not depend on whaling alone."
+ },
+ {
+  "type_tag": "definitional-outcome-completion",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "A species is called a \"keystone\" if its removal changes an ecosystem far more than its numbers alone would lead one to expect. On one stretch of rocky shore, a certain sea star made up less than 1 percent of the animals present. When researchers removed the sea stars from a test area, mussels spread over the rocks, and most of the other species there disappeared within a few years. On this stretch of shore, then, the sea star ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "is less important to other species than mussels are.",
+   "B": "would be a keystone species only if it were more common.",
+   "C": "fits the definition of a keystone species.",
+   "D": "is likely to be a keystone species on every rocky shore."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "CONTRADICTS-EVIDENCE",
+   "B": "CONTRADICTS-EVIDENCE",
+   "D": "OVER-INFERENCE"
+  },
+  "rationale": "The sea star was rare, yet removing it changed the community greatly, which is what the definition requires."
+ },
+ {
+  "type_tag": "contrast-resolution-completion",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Some critics have proposed that the anonymous author of a sixteenth-century travel account never left home and simply borrowed descriptions from earlier books. It is true that several passages closely follow earlier works. But the account also describes the flooding of a market square in a distant foreign city in detail that matches city records, and no earlier book mentions the flood. The borrowed passages, moreover, concern only other places. Taken together, these facts suggest that the author ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "probably invented the descriptions that do not appear in any earlier book.",
+   "B": "must have traveled to every one of the places described before reading any of the earlier books.",
+   "C": "probably visited at least one of the places described but relied on books for others.",
+   "D": "probably borrowed from city records in order to describe distant places."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "CONTRADICTS-EVIDENCE",
+   "B": "OVER-INFERENCE",
+   "D": "WRONG-ASPECT"
+  },
+  "rationale": "The accurate and original flood description points to a real visit, while the borrowing is limited to distant places."
+ },
+ {
+  "type_tag": "causal-mechanism-completion",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Trees in a certain mountain forest release their seeds only after the heat of a fire opens their cones. For decades, managers put out every fire in one part of the forest, while fires in a neighboring part were allowed to burn. Surveys now show that both parts contain about the same number of mature trees, but young trees are common only in the part where fires burned. If managers continue to put out every fire in the first part, it is therefore likely that ______",
+  "stem": "Which choice most logically completes the text?",
+  "options": {
+   "A": "its mature trees will not be replaced as they die.",
+   "B": "its mature trees will die sooner than those in the neighboring part.",
+   "C": "its cones will begin to open without the heat of a fire.",
+   "D": "it will soon contain more young trees than the neighboring part does."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "UNSUPPORTED",
+   "C": "CONTRADICTS-EVIDENCE",
+   "D": "CONTRADICTS-EVIDENCE"
+  },
+  "rationale": "Without fire the cones stay closed, so few young trees grow. The effect will appear as the mature trees are lost."
+ }
+]

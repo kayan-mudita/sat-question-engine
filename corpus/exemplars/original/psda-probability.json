@@ -1,0 +1,176 @@
+[
+ {
+  "type_tag": "simple-1way",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A drawer holds 6 black pens, 9 blue pens and 5 red pens. If one pen is taken from the drawer at random, what is the probability that it is blue?",
+  "options": {
+   "A": "$\\frac{1}{20}$",
+   "B": "$\\frac{9}{20}$",
+   "C": "$\\frac{9}{11}$",
+   "D": "$\\frac{11}{20}$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WN",
+   "C": "WD",
+   "D": "WN"
+  },
+  "rationale": "There are 9 blue pens out of 20 pens in all."
+ },
+ {
+  "type_tag": "simple-2way",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "The table shows the number of trees of two kinds in two parks. If one of these trees is selected at random, what is the probability that it is an oak in Mill Park?",
+  "key": "0.3",
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "",
+    "Oak",
+    "Maple",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Mill Park",
+     24,
+     16,
+     40
+    ],
+    [
+     "Fern Park",
+     10,
+     30,
+     40
+    ],
+    [
+     "Total",
+     34,
+     46,
+     80
+    ]
+   ]
+  },
+  "rationale": "There are 24 such trees out of 80 in all."
+ },
+ {
+  "type_tag": "conditional",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The table shows how 200 commuters travel and whether they live in the city or a suburb. If a commuter who travels by train is selected at random, what is the probability that the commuter lives in a suburb?",
+  "options": {
+   "A": "$\\frac{36}{90}$",
+   "B": "$\\frac{54}{90}$",
+   "C": "$\\frac{54}{80}$",
+   "D": "$\\frac{54}{200}$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WN",
+   "C": "RC",
+   "D": "WD"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "",
+    "City",
+    "Suburb",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Train",
+     36,
+     54,
+     90
+    ],
+    [
+     "Bus",
+     84,
+     26,
+     110
+    ],
+    [
+     "Total",
+     120,
+     80,
+     200
+    ]
+   ]
+  },
+  "rationale": "Only the 90 train commuters count, and 54 of them live in a suburb."
+ },
+ {
+  "type_tag": "missing-count",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "A bag contains only green, white and yellow marbles. There are 75 marbles in the bag, and 21 of them are green. The probability of selecting a white marble at random is $\\frac{2}{5}$. How many yellow marbles are in the bag?",
+  "key": "24",
+  "rationale": "There are $\\frac{2}{5}(75)=30$ white marbles, which leaves $75-21-30$."
+ },
+ {
+  "type_tag": "conditional",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "The table shows the results of a taste test of two juices by age group. If a participant who is at least 30 years old is selected at random, what is the probability that the participant preferred juice B?",
+  "options": {
+   "A": "$\\frac{35}{80}$",
+   "B": "$\\frac{45}{60}$",
+   "C": "$\\frac{45}{120}$",
+   "D": "$\\frac{45}{80}$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "WN",
+   "B": "RC",
+   "C": "WD"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Age group",
+    "Preferred A",
+    "Preferred B",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Under 30",
+     25,
+     15,
+     40
+    ],
+    [
+     "30 to 49",
+     20,
+     20,
+     40
+    ],
+    [
+     "50 or older",
+     15,
+     25,
+     40
+    ],
+    [
+     "Total",
+     60,
+     60,
+     120
+    ]
+   ]
+  },
+  "rationale": "The last two rows give 80 participants who are at least 30, and $20+25=45$ of them preferred juice B."
+ },
+ {
+  "type_tag": "back-solve",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "Of the 150 books on a shelf, 90 are novels, and the rest are biographies. Some of the books are hardcover. If a novel is selected at random, the probability that it is hardcover is 0.3. If a biography is selected at random, the probability that it is hardcover is 0.55. How many of the 150 books are hardcover?",
+  "key": "60",
+  "rationale": "There are $0.3(90)=27$ hardcover novels and $0.55(60)=33$ hardcover biographies."
+ }
+]

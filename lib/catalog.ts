@@ -1,7 +1,7 @@
 import { parseString } from "@fast-csv/parse";
 import { createHmac } from "node:crypto";
 import { store, updateJSON } from "./atomic-store";
-import { validateItem } from "./item-validation";
+import { studentReady, validateItem } from "./item-validation";
 import { loadSpecPack, type Item, type Tier } from "./specpack";
 import { authSecret } from "./session-config";
 import { itemsToCsv } from "./export";
@@ -15,7 +15,7 @@ export async function decisions(bank:Bank):Promise<Decisions>{
   return await store("reviews").get(reviewKey(bank),{type:"json"})??{};
 }
 export function eligible(q:Item) {
-  if(q.qa?.verification==="failed"||validateItem(q).length||!q.subsection_id)return false;
+  if(!studentReady(q)||validateItem(q).length||!q.subsection_id)return false;
   const skill=loadSpecPack(q.subsection_id);
   if(!skill)return false;
   if(skill.meta.test==="Reading and Writing"){

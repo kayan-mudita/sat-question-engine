@@ -1,0 +1,142 @@
+[
+ {
+  "type_tag": "pythagorean-find-hyp",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A right triangle has legs with lengths of 5 inches and 12 inches. What is the length, in inches, of the hypotenuse?",
+  "options": {
+   "A": "$7$",
+   "B": "$13$",
+   "C": "$17$",
+   "D": "$169$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OO",
+   "C": "AC",
+   "D": "PU"
+  },
+  "rationale": "The hypotenuse is $\\sqrt{25+144}$. The value 169 is its square."
+ },
+ {
+  "type_tag": "trig-ratio-from-figure",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "In the right triangle shown, what is the value of $\\tan A$?",
+  "options": {
+   "A": "$\\frac{8}{17}$",
+   "B": "$\\frac{15}{17}$",
+   "C": "$\\frac{8}{15}$",
+   "D": "$\\frac{15}{8}$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "AC",
+   "B": "AC",
+   "D": "OO"
+  },
+  "figure": {
+   "kind": "geometry",
+   "points": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "id": "C",
+     "x": 15,
+     "y": 0,
+     "label": "C"
+    },
+    {
+     "id": "B",
+     "x": 15,
+     "y": 8,
+     "label": "B"
+    }
+   ],
+   "segments": [
+    {
+     "from": "A",
+     "to": "C",
+     "label": "15"
+    },
+    {
+     "from": "C",
+     "to": "B",
+     "label": "8"
+    },
+    {
+     "from": "A",
+     "to": "B",
+     "label": "17"
+    }
+   ],
+   "angles": [
+    {
+     "at": "C",
+     "from": "A",
+     "to": "B",
+     "right": true
+    }
+   ]
+  },
+  "rationale": "Tangent is the opposite side divided by the adjacent side."
+ },
+ {
+  "type_tag": "pythagorean-find-leg",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "The hypotenuse of a right triangle is 26 units long, and one leg is 10 units long. What is the length, in units, of the other leg?",
+  "key": "24",
+  "rationale": "The other leg is $\\sqrt{26^2-10^2}=\\sqrt{576}$."
+ },
+ {
+  "type_tag": "special-triangle-30-60-90",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "In a right triangle, one angle measures $30^\\circ$ and the side opposite that angle has a length of 11. What is the length of the other leg?",
+  "options": {
+   "A": "$11\\sqrt{3}$",
+   "B": "$22$",
+   "C": "$11\\sqrt{2}$",
+   "D": "$\\frac{11\\sqrt{3}}{3}$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "AC",
+   "D": "OO"
+  },
+  "rationale": "In a 30-60-90 triangle, the longer leg is $\\sqrt{3}$ times the shorter leg."
+ },
+ {
+  "type_tag": "cofunction-identity",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "Angles $M$ and $N$ are the two acute angles of a right triangle, and $\\sin M=\\frac{9}{41}$. What is the value of $\\cos N$?",
+  "key": "9/41",
+  "rationale": "The acute angles add up to $90^\\circ$, so $\\cos N=\\sin M$."
+ },
+ {
+  "type_tag": "special-triangle-45-45-90",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "An isosceles right triangle has a hypotenuse of length $16$. What is the perimeter of the triangle?",
+  "options": {
+   "A": "$8\\sqrt{2}$",
+   "B": "$16+8\\sqrt{2}$",
+   "C": "$32+16\\sqrt{2}$",
+   "D": "$16+16\\sqrt{2}$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "PU",
+   "B": "PU",
+   "C": "OC"
+  },
+  "rationale": "Each leg is $\\frac{16}{\\sqrt{2}}=8\\sqrt{2}$, and the perimeter needs both legs."
+ }
+]

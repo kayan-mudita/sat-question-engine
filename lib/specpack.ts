@@ -6,8 +6,14 @@ import type { FigureSpec } from "./figure-spec";
 export type Tier = "Easy" | "Medium" | "Hard";
 export type Format = "MC" | "SPR";
 
+export type TierKey = "easy" | "medium" | "hard";
+export interface Range { median: number; low: number; high: number; }
+// Measured from the real questions, except steps_judged.
+export interface TierStats { questions: number; typed_answer_pct: number; figure_pct: number; words: Range; choice_words?: Range; steps_judged?: number; }
+
 export interface Lever { name: string; score_0: string; score_1: string; score_2: string; }
-export interface TypeEntry { tag: string; weight_pct: number; per_batch_20?: string; definition: string; tier_range?: string; shell_ref?: string; }
+export interface TypeEntry { tag: string; weight_pct: number; per_batch_20?: string; definition: string; tier_range?: string; shell_ref?: string;
+  counts?: Record<TierKey, Record<Format, number>>; figure_pct?: number; evidence_ids?: string[]; }
 export interface Shell { tag: string; formats: Format[]; params?: string; stem_template: string; key: string; distractors: Record<string, string>; }
 export interface VerificationRule { id: string; applies_to: string; check: string; on_fail?: "regenerate" | "repair" | "flag"; }
 
@@ -27,6 +33,8 @@ export interface SpecPack {
     definitions: Record<string, string>;
     per_tier_proportions: { easy: Record<string, number>; medium: Record<string, number>; hard: Record<string, number> };
     design_implication?: string;
+    per_type_proportions?: Record<string, Record<string, number>>;
+    uncoded_pct?: number;
   };
   shells: Shell[];
   fidelity: { mc_spr_ratio: string; difficulty_mix: string; spr_placement?: string; constraints?: string[]; passage_source_policy?: string[]; default_blueprint?: string; };
@@ -37,6 +45,7 @@ export interface SpecPack {
   output_schema?: { field: string; notes?: string }[];
   calibration: {
     tier_distribution: { easy_pct: number; medium_pct: number; hard_pct: number };
+    by_tier?: Partial<Record<TierKey, TierStats>>;
     format_split?: string; anchors?: string[]; hard_engines?: string[];
   };
 }
@@ -59,6 +68,8 @@ export interface QA {
   resist_desmos?: boolean;
   verify_pass?: boolean;
   verify_notes?: string[];
+  proof?: string;       // signature showing the answer was confirmed as written
+  compute?: { answer?: string; wrong?: Record<string, string> }; // arithmetic the writer claims; checked, then removed
   from_bank?: boolean; // served instantly from the vetted item bank (pre-verified)
 }
 

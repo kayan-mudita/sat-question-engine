@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "solve-for-var",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "The equation $3x+4y=60$ gives the relationship between $x$ and $y$. What is the value of $y$ when $x=8$?",
+  "key": "9",
+  "rationale": "Substituting gives $24+4y=60$, so $4y=36$."
+ },
+ {
+  "type_tag": "write-model",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A florist sells roses for $3 each and lilies for $5 each. On Monday the florist sold $r$ roses and $w$ lilies for a total of $210. Which equation represents this situation?",
+  "options": {
+   "A": "$5r+3w=210$",
+   "B": "$8(r+w)=210$",
+   "C": "$r+w=210$",
+   "D": "$3r+5w=210$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "AC",
+   "B": "OC",
+   "C": "PU"
+  },
+  "rationale": "Multiply each flower count by its own price, then add."
+ },
+ {
+  "type_tag": "interpret-constant",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The equation $y=45-2.5x$ gives the length $y$, in centimeters, of a candle that has been burning for $x$ hours. What is the best interpretation of $45$ in this context?",
+  "options": {
+   "A": "The number of centimeters the candle shortens each hour",
+   "B": "The length of the candle, in centimeters, before it was lit",
+   "C": "The number of hours the candle can burn",
+   "D": "The length of the candle, in centimeters, after 1 hour"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "AC",
+   "D": "PU"
+  },
+  "rationale": "When $x=0$, $y=45$, so 45 is the starting length."
+ },
+ {
+  "type_tag": "eq-from-conditions",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "Line $n$ in the $xy$-plane has a slope of $-3$ and passes through the point $(2,1)$. Which equation defines line $n$?",
+  "options": {
+   "A": "$y=-3x+1$",
+   "B": "$y=-3x+7$",
+   "C": "$y=-3x-5$",
+   "D": "$y=3x-5$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "OO",
+   "D": "OO"
+  },
+  "rationale": "Substituting the point gives $1=-6+b$, so $b=7$."
+ },
+ {
+  "type_tag": "slope-perp",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "Line $p$ is defined by $4x+10y=15$. Line $q$ is perpendicular to line $p$ in the $xy$-plane. What is the slope of line $q$?",
+  "key": "2.5",
+  "rationale": "Line $p$ has a slope of $-\\frac{2}{5}$. The perpendicular slope is $\\frac{5}{2}$."
+ },
+ {
+  "type_tag": "missing-coordinate",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "In the $xy$-plane, the points $(-2,k)$, $(1,11)$ and $(5,k+14)$ lie on the same line, where $k$ is a constant. What is the value of $k$?",
+  "options": {
+   "A": "$2$",
+   "B": "$5$",
+   "C": "$9$",
+   "D": "$17$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "PU",
+   "C": "AC",
+   "D": "OO"
+  },
+  "rationale": "The slope is $\\frac{14}{7}=2$. Going from $x=-2$ to $x=1$ raises $y$ by 6, so $k=11-6$."
+ }
+]

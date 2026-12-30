@@ -1,10 +1,11 @@
 // LLM client. Generation runs through OpenRouter (OpenAI-compatible) on a Claude Sonnet model.
 // Kept this filename/exports so callers are unchanged.
 
-export const GEN_MODEL = process.env.SAT_GEN_MODEL || "anthropic/claude-sonnet-4.6";
-// The R&W answer judge can run on a stronger/different model than the generator to avoid
-// shared blind spots (judging its own output). Defaults to the generation model.
-export const JUDGE_MODEL = process.env.SAT_RW_JUDGE_MODEL || GEN_MODEL;
+export const GEN_MODEL = process.env.SAT_GEN_MODEL || "anthropic/claude-sonnet-5.6";
+// Answers are checked by a model from a different company than the writer's, so the two don't
+// share blind spots. A checker that is the same model as the writer is never used.
+export const JUDGE_MODEL = process.env.SAT_CHECK_MODEL || process.env.SAT_RW_JUDGE_MODEL || "openai/gpt-6.2-sol";
+export const independentChecker = (writer: string, checker: string) => !!checker && writer !== checker;
 const OR_URL = "https://openrouter.ai/api/v1/chat/completions";
 
 export function hasKey(): boolean {
@@ -57,7 +58,8 @@ export async function generateJSON(system: string, user: string, maxTokens = 160
 }
 
 export function extractJSONArray(text: string): unknown[] {
-  let t = text.trim();
+  // The writer plans inside <plan> first; only what follows it is the question.
+  let t = text.split("</plan>").at(-1)!.trim();
   const fence = t.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) t = fence[1].trim();
   const start = t.indexOf("[");

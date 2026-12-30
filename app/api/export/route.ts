@@ -3,6 +3,9 @@ import { editorSession } from "@/lib/auth";
 import type { Item } from "@/lib/specpack";
 import { itemsToXlsx, itemsToCsv } from "@/lib/export";
 import { getBank } from "@/lib/store";
+import { studentReady } from "@/lib/item-validation";
+
+const UNCONFIRMED = { error: "Some questions haven't been confirmed. Recheck or remove them before making a student copy." };
 
 interface ExportBody {
   items: Item[];
@@ -29,6 +32,8 @@ export async function GET(req: NextRequest) {
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
   const bank = await getBank(session.org, id);
   if (!bank) return NextResponse.json({ error: "bank not found" }, { status: 404 });
+
+  if (edition === "student" && !bank.items.every(studentReady)) return NextResponse.json(UNCONFIRMED, { status: 409 });
 
   if (format === "csv") {
     const csv = itemsToCsv(bank.items, edition);
@@ -66,6 +71,7 @@ export async function POST(req: NextRequest) {
   if (!items || !Array.isArray(items) || items.length === 0) {
     return NextResponse.json({ error: "items array is required and must not be empty" }, { status: 400 });
   }
+  if (edition === "student" && !items.every(studentReady)) return NextResponse.json(UNCONFIRMED, { status: 409 });
   if (format !== "xlsx" && format !== "csv") {
     return NextResponse.json({ error: 'format must be "xlsx" or "csv"' }, { status: 400 });
   }

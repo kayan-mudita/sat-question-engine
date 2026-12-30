@@ -3,12 +3,15 @@
 // is actually correct. Deliberately CONSERVATIVE — if anything can't be parsed cleanly it
 // returns null (no opinion), so a valid item is never wrongly dropped.
 import type { Item } from "./specpack";
-import { compileExpr, findIntersections, nearlyEqual, expressionsEquivalent } from "./mathexpr";
+import { expressionsEquivalent } from "./mathexpr";
+import { evaluate, expandCalls, identityHolds, plainMath, satisfies, solveFor, variables, type Equation, type FunctionDef } from "./solve";
+
+const NAMED = new Set(["sqrt", "abs", "sin", "cos", "tan", "log", "ln", "exp", "pi"]);
 
 // Convert a LaTeX/SAT math fragment to a compileExpr-compatible expression, or null if it
 // contains anything we don't confidently understand.
 export function latexToExpr(input: string): string | null {
-  let t = input.trim();
+  let t = plainMath(input.trim());
   if (!t) return null;
   t = t.replace(/\$/g, "").replace(/\\left|\\right/g, "").replace(/\\[!,;:> ]/g, " ").trim();
   // Convert exponent/sqrt braces to parens FIRST so \frac's args are brace-free.
@@ -20,7 +23,7 @@ export function latexToExpr(input: string): string | null {
     const n = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "(($1)/($2))");
     if (n === t) break; t = n;
   }
-  t = t.replace(/[{}]/g, "");
+  t = t.replace(/[{}]/g, "").replace(/\\pi(?![a-zA-Z])/g, "(pi)");
   if (/\\[a-zA-Z]+/.test(t)) return null; // unknown command remains → give up
   // implicit multiplication
   t = t.replace(/(\d)\s*([a-zA-Z(])/g, "$1*$2");  // 3x, 3(
@@ -28,170 +31,153 @@ export function latexToExpr(input: string): string | null {
   t = t.replace(/\)\s*([a-zA-Z0-9])/g, ")*$1");   // )x, )3
   t = t.replace(/\b(sqrt|abs|sin|cos|tan|log|ln|exp)\*\(/g, "$1("); // undo mult inside fn calls
   t = t.replace(/\s+/g, "");
+  // Adjacent letters are a product: "ax" means a times x.
+  t = t.replace(/[a-zA-Z]{2,}/g, (w) => NAMED.has(w) ? w : w.split("").join("*"));
   if (t === "" || /[^0-9a-zA-Z+\-*/^().]/.test(t)) return null;
   return t;
 }
 
-// Pull "lhs = rhs" equations out of the $...$ math spans of a string.
-export function extractEquations(text: string): { L: string; R: string }[] {
-  const spans = text.match(/\$[^$]*\$/g) ?? [];
-  const out: { L: string; R: string }[] = [];
-  for (const sp of spans) {
-    const inner = sp.replace(/\$/g, "");
-    if (!inner.includes("=") || /[<>≤≥≠]/.test(inner)) continue; // equalities only, no inequalities
-    const parts = inner.split("=");
-    if (parts.length !== 2) continue;
-    const L = latexToExpr(parts[0]);
-    const R = latexToExpr(parts[1]);
-    if (L && R) out.push({ L, R });
+
+const same = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+const spansOf = (text: string) => [...text.matchAll(/\$([^$]*)\$/g)].map((m) => m[1].trim()).filter(Boolean);
+
+// Everything the stem states in math: equations, function definitions, and the rest.
+export function readStatements(stem: string): { equations: Equation[]; functions: Record<string, FunctionDef>; unread: boolean } {
+  const functions: Record<string, FunctionDef> = {};
+  const raw: [string, string][] = [];
+  let unread = false;
+  for (const span of spansOf(stem)) {
+    if (/[<>≤≥≠]|\\(?:le|ge|lt|gt|ne)(?:q|qslant)?(?![a-zA-Z])/.test(span)) continue;
+    const sides = span.split("=");
+    if (sides.length === 1) continue;
+    if (sides.length !== 2) { unread = true; continue; }
+    const def = sides[0].replace(/\s+/g, "").match(/^([a-zA-Z])\(([a-zA-Z])\)$/);
+    if (def) {
+      const body = latexToExpr(sides[1]);
+      if (!body || functions[def[1]]) unread = true;
+      else functions[def[1]] = { variable: def[2], body };
+    } else raw.push([sides[0], sides[1]]);
   }
-  return out;
-}
-
-function varsIn(expr: string): Set<string> {
-  const s = new Set<string>();
-  for (const m of expr.matchAll(/[a-zA-Z]+/g)) {
-    const w = m[0];
-    if (["sqrt", "abs", "sin", "cos", "tan", "log", "ln", "exp", "pi", "e"].includes(w)) continue;
-    for (const ch of w) if (/[a-z]/i.test(ch)) s.add(ch);
+  const equations: Equation[] = [];
+  for (const [l, r] of raw) {
+    const L = latexToExpr(l), R = latexToExpr(r);
+    const eL = L && expandCalls(L, functions), eR = R && expandCalls(R, functions);
+    if (eL && eR) equations.push({ L: eL, R: eR }); else unread = true;
   }
-  return s;
+  return { equations, functions, unread };
 }
 
-// Evaluate f(x) = L - R as a single-variable function of `v`, or null if not single-var-in-v.
-function asFnOf(L: string, R: string, v: string): ((x: number) => number) | null {
-  const vars = new Set([...varsIn(L), ...varsIn(R)]);
-  vars.delete(v);
-  if (vars.size > 0) return null; // other variables present
-  return compileExpr(`(${L})-(${R})`.replace(new RegExp(`\\b${v}\\b`, "g"), "x"));
+export function extractEquations(text: string): Equation[] { return readStatements(text).equations; }
+
+function optionText(item: Item, letter: string): string {
+  return item.format === "MC" ? item.options?.[letter as "A"] ?? "" : String(item.key ?? "");
 }
 
-function keyNums(item: Item): number[] {
-  const keyText = item.format === "MC" ? item.options?.[item.key as "A" | "B" | "C" | "D"] : item.key;
-  return String(keyText ?? "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+// The single number an answer states, e.g. "$-\frac{3}{2}$", "–5" or "0.75".
+export function answerNumber(text: string): number | null {
+  const expr = latexToExpr(text.replace(/^\s*[a-zA-Z]\s*=\s*/, "").replace(/^\$\s*[a-zA-Z]\s*=\s*/, "$"));
+  return expr && !variables(expr).length ? evaluate(expr) : null;
+}
+function answerPair(text: string): [number, number] | null {
+  const m = plainMath(text).replace(/\\left|\\right|[$\s]/g, "").match(/^\((.+),(.+)\)$/);
+  const pair = m?.slice(1).map(answerNumber);
+  return pair && pair[0] != null && pair[1] != null ? [pair[0], pair[1]] : null;
 }
 
-// Case 0: function evaluation — "f is defined by f(x) = EXPR … what is f(k)?" Evaluate EXPR
-// at x=k and confirm the keyed value. Returns null if this isn't a function-evaluation item.
-function verifyFunctionEval(item: Item, stem: string): string | null {
-  const spans = (stem.match(/\$[^$]*\$/g) ?? []).map((s) => s.replace(/\$/g, "").replace(/\s+/g, ""));
-  let fname = "", vName = "", exprLatex = "";
-  for (const s of spans) {
-    const m = s.match(/^([a-zA-Z])\(([a-zA-Z])\)=(.+)$/);
-    if (m && !m[3].includes("=")) { fname = m[1]; vName = m[2]; exprLatex = m[3]; break; }
-  }
-  if (!fname) return null;
-  // The asked evaluation f(number) somewhere in the stem (take the last, i.e. the question).
-  const evals = [...stem.replace(/\$/g, "").matchAll(new RegExp(`${fname}\\(\\s*(-?\\d+(?:\\.\\d+)?)\\s*\\)`, "g"))].map((m) => Number(m[1]));
-  if (!evals.length) return null;
-  const input = evals[evals.length - 1];
-  const js = latexToExpr(exprLatex);
-  if (!js) return null;
-  const g = compileExpr(js.replace(new RegExp(`\\b${vName}\\b`, "g"), "x"));
-  if (!g) return null;
-  const nums = keyNums(item);
-  if (nums.length !== 1) return null;
-  let val: number;
-  try { val = g(input); } catch { return null; }
-  if (!Number.isFinite(val)) return null;
-  return nearlyEqual(val, nums[0]) ? "" : `the keyed value does not equal ${fname}(${input}) from the given definition`;
+// The sentence that asks the question; earlier sentences only set it up.
+export function questionSentence(stem: string): string {
+  const parts = stem.split(/(?<=[.?!])\s+(?=[A-Z$])|\n+/).filter((s) => s.trim());
+  return [...parts].reverse().find((s) => s.includes("?")) ?? parts[parts.length - 1] ?? "";
 }
 
-// Case E: "which is equivalent to <EXPR>?" — the keyed OPTION must be algebraically
-// equivalent to the source expression (checked by numeric identity sampling).
+// "Which expression is equivalent to E?"
 function verifyEquivalence(item: Item, stem: string): string | null {
-  if (!/\bequivalent\b/i.test(stem) || item.format !== "MC") return null;
-  const spanExprs = (stem.match(/\$[^$]*\$/g) ?? [])
-    .map((s) => s.replace(/\$/g, ""))
-    .filter((s) => !s.includes("=") && !/[<>≤≥]/.test(s));
-  // Prefer the expression right after "equivalent to"; else the sole variable-bearing span.
-  let srcLatex: string | null = null;
-  const after = stem.match(/equivalent to\s*\$([^$]*)\$/i);
-  if (after) srcLatex = after[1];
-  else {
-    const withVar = spanExprs.filter((s) => /[a-zA-Z]/.test(s.replace(/\\(frac|cdot|times|sqrt|div|left|right|pi)/g, "")));
-    if (withVar.length === 1) srcLatex = withVar[0];
-  }
-  if (!srcLatex) return null;
-  const src = latexToExpr(srcLatex);
-  const keyText = item.options?.[item.key as "A" | "B" | "C" | "D"] ?? "";
-  const keyLatex = (keyText.match(/\$([^$]*)\$/)?.[1] ?? keyText).replace(/[<>≤≥]/g, "");
-  const cand = latexToExpr(keyLatex);
-  if (!src || !cand) return null;
-  const uniqVars = [...new Set([...varsIn(src), ...varsIn(cand)])];
-  if (uniqVars.length === 0) return null;
-  const eq = expressionsEquivalent(src, cand, uniqVars);
-  if (eq === null) return null;
-  return eq ? "" : "the keyed option is not equivalent to the expression in the stem";
+  if (item.format !== "MC") return null;
+  const { equations, functions, unread } = readStatements(stem);
+  if (equations.length || unread) return null; // A side condition changes what counts as equivalent.
+  const asked = questionSentence(stem);
+  const spans = spansOf(stem).filter((s) => !/[=<>≤≥≠]|\\(?:ne|le|ge|lt|gt)(?![a-z])/.test(s));
+  const given = asked.match(/equivalent to\s*\$([^$]*)\$/i)?.[1]
+    ?? (() => { const e = spans.filter((s) => { const x = latexToExpr(s); return x && variables(x).length && !/^[a-zA-Z]$/.test(x); }); return e.length === 1 ? e[0] : null; })();
+  const parsed = given && latexToExpr(given);
+  const source = parsed && expandCalls(parsed, functions);
+  const chosen = latexToExpr(optionText(item, item.key));
+  if (!source || !chosen) return null;
+  const names = [...new Set([...variables(source), ...variables(chosen)])];
+  if (variables(chosen).some((v) => !variables(source).includes(v)) || !names.length) return null;
+  const positive = />|\\g[et]|positive|nonnegative/i.test(stem);
+  const equal = expressionsEquivalent(source, chosen, names, positive);
+  return equal === null ? null : equal ? "" : "the keyed option is not equivalent to the expression in the stem";
+}
+
+// "A is equivalent to B, where c is a constant. What is the value of c?"
+function verifyConstant(item: Item, stem: string, ask: string): string | null {
+  const m = stem.match(/\$([^$=]*)\$\s+is equivalent to\s+(?:the expression\s+)?\$([^$=]*)\$/i);
+  const [a, b] = m ? [latexToExpr(m[1]), latexToExpr(m[2])] : [null, null];
+  if (!a || !b || !/^[a-zA-Z]$/.test(ask)) return null;
+  // Another unknown constant would make this only half the condition.
+  if (new Set([...variables(a), ...variables(b)]).size !== 2 || !variables(a + "+" + b).includes(ask)) return null;
+  const value = answerNumber(optionText(item, item.key));
+  const holds = value == null ? null : identityHolds(a, b, ask, value);
+  return holds === null ? null : holds ? "" : `the two expressions are not equivalent when ${ask} is the keyed value`;
+}
+
+// What the question asks for, as an expression; null when it isn't a plain "value of ...".
+function askedExpression(asked: string, equations: Equation[]): string | null {
+  const value = [...asked.matchAll(/\bvalues? (?:of|for)\s+\$([^$]*)\$/gi)].pop()?.[1]
+    ?? asked.match(/\bwhat is\s+\$([^$]*)\$\s*\?/i)?.[1];
+  if (value) return /[=<>]/.test(value) ? null : latexToExpr(value);
+  const names = [...new Set(equations.flatMap((e) => [...variables(e.L), ...variables(e.R)]))];
+  return /\b(?:solutions?|roots?|zeros?)\b/i.test(asked) && names.length === 1 ? names[0] : null;
 }
 
 // Returns a note if the keyed answer is DEFINITELY wrong, "" if it checks out, or null if
-// the item couldn't be verified (unparseable, multi-variable, non-numeric key, etc.).
+// the stated equations don't settle the question.
 export function verifyMathAnswer(item: Item): string | null {
   const stem = item.stem ?? "";
+  const asked = questionSentence(stem);
+  if (/\bequivalent\b/i.test(asked) && !/\bvalue of\b/i.test(asked)) return verifyEquivalence(item, stem);
 
-  const equiv = verifyEquivalence(item, stem);
-  if (equiv !== null) return equiv;
+  const { equations, functions, unread } = readStatements(stem);
+  const text = optionText(item, item.key);
 
-  const feval = verifyFunctionEval(item, stem);
-  if (feval !== null) return feval;
-
-  const asksSolution = /\b(solution|satisfies|solve|possible value|root of)\b|value of \$/i.test(stem);
-  if (!asksSolution) return null;
-  const eqs = extractEquations(stem);
-  if (!eqs.length) return null;
-
-  const nums = keyNums(item);
-  if (!nums.length) return null;
-
-  // Case 1: a system of two "y = f(x)" equations → the answer is an intersection.
-  const yEqs = eqs.filter((e) => e.L.trim() === "y" || e.R.trim() === "y");
-  if (yEqs.length >= 2) {
-    const toFx = (e: { L: string; R: string }) => (e.L.trim() === "y" ? e.R : e.L);
-    // Both sides are y = f(x); the non-y side is already a function of x.
-    if (varsIn(toFx(yEqs[0])).size !== 1 || varsIn(toFx(yEqs[1])).size !== 1) return null;
-    const fA = compileExpr(toFx(yEqs[0]));
-    const fB = compileExpr(toFx(yEqs[1]));
-    if (!fA || !fB) return null;
-    const inters = findIntersections(fA, fB, -30, 30);
-    if (!inters.length) return null;
-    const ok = nums.length >= 2
-      ? inters.some((p) => nearlyEqual(p.x, nums[0]) && nearlyEqual(p.y, nums[1]))
-      : inters.some((p) => nearlyEqual(p.x, nums[0]) || nearlyEqual(p.y, nums[0]));
-    return ok ? "" : "the keyed answer is not a solution of the system in the stem";
+  // An ordered pair must satisfy every stated equation.
+  const pair = answerPair(text);
+  if (pair) {
+    const names = new Set(equations.flatMap((e) => [...variables(e.L), ...variables(e.R)]));
+    if (unread || names.size !== 2 || !names.has("x") || !names.has("y") || !/\bsolution|satisf|intersect/i.test(asked)) return null;
+    const ok = satisfies({ x: pair[0], y: pair[1] }, equations);
+    return ok === null ? null : ok ? "" : "the keyed answer is not a solution of the system in the stem";
   }
 
-  // Single-variable equation cases.
-  if (nums.length === 1) {
-    const eq = eqs.find((e) => new Set([...varsIn(e.L), ...varsIn(e.R)]).size === 1);
-    if (!eq) return null;
-    const v = [...new Set([...varsIn(eq.L), ...varsIn(eq.R)])][0];
-    const f = asFnOf(eq.L, eq.R, v);
-    if (!f) return null;
-    const zero = () => 0;
-    const roots = findIntersections(f, zero, -200, 200).map((p) => p.x);
-    if (!roots.length) return null;
+  // Counting or comparing solutions, and percent/interpretation wording, need other methods.
+  if (/\bhow many\b|\bnumber of\b|\bpercent|%|\bno solution|\binfinitely|\bbest (?:interpretation|estimate)|\bdistinct\b/i.test(asked)) return null;
+  const rawAsk = askedExpression(asked, equations);
+  if (!rawAsk) return null;
+  const constant = verifyConstant(item, stem, rawAsk);
+  if (constant !== null) return constant;
+  if (/\bequivalent\b|\bno (?:real )?solution|\binfinitely many|\bexactly one\b|\bfactor\b|\bmaximum|\bminimum/i.test(stem)) return null;
+  const ask = expandCalls(rawAsk, functions);
+  const keyed = answerNumber(text);
+  if (!ask || keyed == null) return null;
 
-    // Case 3: "value of <EXPR>" where EXPR is a derived expression in v (not the bare var).
-    const askM = stem.match(/value of\s*\$([^$]*)\$/i);
-    const askExpr = askM ? askM[1] : null;
-    if (askExpr && askExpr.includes(v) && !askExpr.includes("=") && askExpr.trim() !== v) {
-      const js = latexToExpr(askExpr);
-      if (js && varsIn(js).size === 1 && varsIn(js).has(v)) {
-        const g = compileExpr(js.replace(new RegExp(`\\b${v}\\b`, "g"), "x"));
-        if (!g) return null;
-        const hit = roots.some((r) => { try { return nearlyEqual(g(r), nums[0]); } catch { return false; } });
-        return hit ? "" : "the keyed value does not match the asked expression at the equation's solution";
-      }
-      return null; // couldn't parse the asked expression → abstain
-    }
-
-    // Case 2: the answer is the variable itself → must be a root.
-    if (eqs.length === 1) {
-      const hit = roots.some((r) => nearlyEqual(r, nums[0]));
-      return hit ? "" : "the keyed value does not satisfy the equation in the stem";
-    }
+  const fixed = variables(ask).length ? null : evaluate(ask);
+  const values = fixed != null ? [fixed] : equations.length ? solveFor(ask, equations) : null;
+  if (!values?.length) return null;
+  const setup = `${asked} ${stem}`;
+  let accepted = values;
+  if (/\bsum of\b/i.test(asked)) accepted = [values.reduce((a, b) => a + b, 0)];
+  else if (/\bproduct of\b/i.test(asked)) accepted = [values.reduce((a, b) => a * b, 1)];
+  else if (/\b(?:least|smallest|smaller|lesser)\b/i.test(asked)) accepted = [Math.min(...values)];
+  else if (/\b(?:greatest|largest|larger|greater)\b/i.test(asked)) accepted = [Math.max(...values)];
+  else if (values.length > 1) {
+    const bare = /^[a-zA-Z]$/.test(rawAsk) ? rawAsk : null;
+    const limit = bare && stem.replace(/\s+/g, "").match(new RegExp(`(?<![a-zA-Z])${bare}(>|<|\\\\gt|\\\\lt)(-?\\d+(?:\\.\\d+)?)`));
+    if (limit) accepted = values.filter((v) => /</.test(limit[1]) || limit[1] === "\\lt" ? v < Number(limit[2]) : v > Number(limit[2]));
+    else if (/\bpositive\b/i.test(setup)) accepted = values.filter((v) => v > 0);
+    else if (/\bnegative\b/i.test(setup)) accepted = values.filter((v) => v < 0);
+    else if (!/\b(?:could be|possible|one|a|an)\b/i.test(asked)) return null;
   }
-
-  return null;
+  if (!accepted.length) return null;
+  return accepted.some((v) => same(v, keyed)) ? "" : `the stated equations give ${accepted.map((v) => Number(v.toFixed(4))).join(" or ")}, not the keyed ${keyed}`;
 }

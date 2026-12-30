@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "example",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Animals are not the only living things that use disguise. Some plants protect themselves by looking like something else. ______ living stones, which are native to southern Africa, have thick leaves that resemble pebbles, so grazing animals often pass them by.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "For instance,",
+   "B": "However,",
+   "C": "As a result,",
+   "D": "Previously,"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "WC",
+   "C": "WC",
+   "D": "SP"
+  },
+  "rationale": "Living stones are one example of the plants described in the first sentence."
+ },
+ {
+  "type_tag": "cause-effect",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Sitting for a portrait in the 1840s took patience. Early photographic plates needed several seconds, and sometimes minutes, of light to record an image. Anyone who moved during that time appeared as a blur. ______ photographers often steadied a sitter's head with a hidden metal stand.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "By contrast,",
+   "B": "For example,",
+   "C": "For this reason,",
+   "D": "Even so,"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "WC",
+   "B": "WC",
+   "D": "WD"
+  },
+  "rationale": "The stands were a response to the problem of blurring."
+ },
+ {
+  "type_tag": "contrast",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "The composer's early songs are brief and spare, with a single melody over a few quiet chords, and most last only two or three minutes. ______ the works from the last decade of the composer's life run for nearly an hour and call for a full orchestra and two choirs.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "Similarly,",
+   "B": "In other words,",
+   "C": "By contrast,",
+   "D": "Therefore,"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "WD",
+   "B": "WC",
+   "D": "WC"
+  },
+  "rationale": "The late works are long and large, unlike the brief early songs."
+ },
+ {
+  "type_tag": "sequence-temporal",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "To make a traditional reed basket, a weaver first gathers reeds in late summer and lays them in the sun until they turn pale. ______ the weaver soaks the dried reeds in water, which makes them flexible enough to bend around the frame of the basket without splitting.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "Next,",
+   "B": "Instead,",
+   "C": "Likewise,",
+   "D": "In conclusion,"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "WC",
+   "C": "WC",
+   "D": "SP"
+  },
+  "rationale": "Soaking is the step that follows drying."
+ },
+ {
+  "type_tag": "concession-restatement",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Critics of the city's plan to remove a downtown highway warned that traffic would simply jam the surrounding streets. In the first months after the road closed, delays did increase on several of those streets. ______ within two years, average travel times across the area had fallen below their earlier level.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "Accordingly,",
+   "B": "Specifically,",
+   "C": "In the same way,",
+   "D": "Still,"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "WC",
+   "B": "WC",
+   "C": "WD"
+  },
+  "rationale": "The passage grants that delays rose at first, then says that travel times fell in the end."
+ },
+ {
+  "type_tag": "elaboration-addition",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "A study of old account books shows that village millers in the region did more than grind grain. Many of them stored neighbors' harvests through the winter and settled small debts among customers. ______ several millers kept the only reliable set of public weights for miles around, which made the mill a place where disputes over measures were decided.",
+  "stem": "Which choice completes the text with the most logical transition?",
+  "options": {
+   "A": "Nevertheless,",
+   "B": "Moreover,",
+   "C": "Consequently,",
+   "D": "That is,"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WC",
+   "C": "WC",
+   "D": "NS"
+  },
+  "rationale": "The final sentence adds another role to the list. It does not restate or result from the earlier roles."
+ }
+]

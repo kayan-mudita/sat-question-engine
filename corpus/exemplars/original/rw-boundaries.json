@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "comma-coordinator",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Most lighthouses once relied on keepers who lived on site and tended the lamp through the night. Automatic lamps later took over that ______ the keepers' cottages were often left standing, and many have since become small museums or inns.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "work but",
+   "B": "work,",
+   "C": "work",
+   "D": "work, but"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "MISSING-COMMA",
+   "B": "COMMA-SPLICE",
+   "C": "RUN-ON"
+  },
+  "rationale": "Two independent clauses are joined here, so the coordinator needs a comma before it."
+ },
+ {
+  "type_tag": "no-punctuation",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "A potter's kiln must cool slowly after firing. If the door is opened too soon, the sudden change in temperature can crack the glaze on ______ that took weeks to shape, dry and decorate.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "pieces;",
+   "B": "pieces",
+   "C": "pieces:",
+   "D": "pieces."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "SPLITS-BOUND",
+   "C": "SPLITS-BOUND",
+   "D": "FRAGMENT"
+  },
+  "rationale": "The clause beginning with \"that\" is essential to \"pieces,\" so no punctuation separates them."
+ },
+ {
+  "type_tag": "intro-element-comma",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Paper wasps build nests from wood fiber that they scrape from fences and dead branches. After a worker mixes the fiber with ______ spreads the damp pulp into a thin sheet, which hardens as it dries and becomes part of a cell wall.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "saliva it",
+   "B": "saliva, it",
+   "C": "saliva; it",
+   "D": "saliva. It"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "MISSING-COMMA",
+   "C": "OVERMARK",
+   "D": "FRAGMENT"
+  },
+  "rationale": "The opening clause depends on the main clause, so a comma must follow it."
+ },
+ {
+  "type_tag": "semicolon-join",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Bookbinders in the workshop still sew each section of pages by hand with linen thread. The method takes far longer than gluing ______ a sewn book, however, will open flat and can be repaired many times over its life.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "does,",
+   "B": "does",
+   "C": "does and",
+   "D": "does;"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "COMMA-SPLICE",
+   "B": "RUN-ON",
+   "C": "MISSING-COMMA"
+  },
+  "rationale": "Both sides are independent clauses, so a semicolon can join them."
+ },
+ {
+  "type_tag": "period-new-sentence",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "The marine chronometer let sailors carry an accurate record of the time at a known port. By comparing that time with local noon, a navigator could work out how far east or west a ship had ______ the instrument was costly at first, many captains went on using older methods for decades.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "sailed. Because",
+   "B": "sailed, because",
+   "C": "sailed because",
+   "D": "sailed; because,"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "COMMA-SPLICE",
+   "C": "RUN-ON",
+   "D": "SPLITS-BOUND"
+  },
+  "rationale": "\"Because the instrument was costly\" belongs to the second main clause, so the first sentence must end before it."
+ },
+ {
+  "type_tag": "colon-introduce",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "When engineers restored the century-old carousel, they found that its uneven motion had a simple ______ decades of grease had hardened around the central bearing, forcing the platform to tilt slightly as it turned. Once the bearing was cleaned, the ride ran smoothly again.",
+  "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+  "options": {
+   "A": "cause,",
+   "B": "cause",
+   "C": "cause:",
+   "D": "cause and"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "COMMA-SPLICE",
+   "B": "RUN-ON",
+   "D": "MISSING-COMMA"
+  },
+  "rationale": "The second clause states the cause, so a colon after the complete first clause is correct."
+ }
+]

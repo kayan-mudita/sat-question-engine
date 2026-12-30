@@ -1,0 +1,122 @@
+[
+ {
+  "type_tag": "main-purpose",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Most people who visit the old salt mine come to see its underground lake, but the mine's walls deserve attention too. Over two centuries, miners carved hundreds of small scenes into the salt: ships, harvest festivals, family portraits. The carvings were made during rest breaks, with the same tools that the miners used for their work. Because the air in the mine is dry and still, even the oldest scenes remain sharp. Together they form a record of the miners' lives that exists nowhere else.",
+  "stem": "Which choice best states the main purpose of the text?",
+  "options": {
+   "A": "To argue that a mine's carvings should be moved to a museum to protect them",
+   "B": "To compare the working conditions of two salt mines",
+   "C": "To describe a set of carvings and explain why they are worth noticing",
+   "D": "To explain how an underground lake formed in a mine"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "INTRUDE",
+   "B": "INTRUDE",
+   "D": "SCOPE"
+  },
+  "rationale": "The text turns from the lake to the carvings, describes them, and says that they are a unique record."
+ },
+ {
+  "type_tag": "local-function",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Ferns grow in forests around the world, yet unlike most familiar plants, they do not make seeds. Instead, they spread by means of spores, which are small enough to drift on the wind. [U]A single fern leaf can release millions of them.[/U] Most spores land in places that are too dry or too dark for a new plant to grow. With so many in the air, however, a few are almost certain to reach suitable ground.",
+  "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+  "options": {
+   "A": "It gives a fact that helps explain how ferns manage to spread.",
+   "B": "It corrects a common mistake about how the seeds of ferns travel.",
+   "C": "It describes the places where new ferns are able to grow.",
+   "D": "It introduces a plant that spreads faster than ferns do."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "INTRUDE",
+   "C": "SCOPE",
+   "D": "INTRUDE"
+  },
+  "rationale": "The large number of spores is the reason that a few reach suitable ground."
+ },
+ {
+  "type_tag": "overall-structure",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "For years, visitors to the island were told that its stone towers had been built as lookouts. The towers stand on high ground, after all, and the sea can be seen from the top of each one. But archaeologists who mapped the towers noticed that many of them face inland, toward the island's few springs. When the team dug at the base of several towers, it uncovered channels that had once carried water. The towers, the team now believes, marked and guarded the island's water supply.",
+  "stem": "Which choice best describes the overall structure of the text?",
+  "options": {
+   "A": "It describes a discovery, explains how it was made, and then lists questions that remain unanswered.",
+   "B": "It offers a new explanation, defends it against critics, and then returns to the common explanation.",
+   "C": "It compares two groups of towers, explains why one was built before the other, and then describes how each was used.",
+   "D": "It presents a common explanation, describes evidence that casts doubt on it, and then offers a different explanation."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "INTRUDE",
+   "B": "SEQUENCE",
+   "C": "INTRUDE"
+  },
+  "rationale": "The text moves from the lookout story to the mapped towers and channels, and then to the idea about water."
+ },
+ {
+  "type_tag": "main-purpose",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "The following text is from a novel. Tobias has recently begun work as a night porter at a hotel.\n\nTobias had supposed that the hotel would be silent after midnight. He learned otherwise in his first week. Pipes muttered in the walls; the lift sighed between floors with no one in it; somewhere above him a guest paced, eleven steps and a turn, eleven steps and a turn. By the second week he could tell the hour by these sounds, and by the third he would have been uneasy without them.",
+  "stem": "Which choice best states the main purpose of the text?",
+  "options": {
+   "A": "To suggest that Tobias regrets having taken a job at the hotel",
+   "B": "To show how Tobias grows used to the sounds of the hotel at night",
+   "C": "To explain why a guest of the hotel is unable to sleep",
+   "D": "To contrast the hotel with the quieter place where Tobias worked before"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "DIR",
+   "C": "SCOPE",
+   "D": "INTRUDE"
+  },
+  "rationale": "The text follows Tobias from surprise in the first week to dependence on the sounds by the third."
+ },
+ {
+  "type_tag": "main-purpose",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "The word \"amateur\" comes from the Latin for \"one who loves,\" yet today it is more often a polite insult. The history of astronomy suggests that the older sense deserves another hearing. Amateurs with home-built telescopes have found comets, tracked the changing brightness of stars for decades, and supplied observations that no professional observatory had the time to make. What they lacked was not skill or seriousness but a salary. To dismiss such work as merely amateur is to confuse how a person is paid with how well a person sees.",
+  "stem": "Which choice best states the main purpose of the text?",
+  "options": {
+   "A": "To trace the changing meanings of a word from its Latin origin to the present",
+   "B": "To challenge a dismissive view of amateurs by pointing to their contributions to one field",
+   "C": "To argue that amateur astronomers should be paid for the observations they supply",
+   "D": "To claim that amateurs have contributed more to the field of astronomy than professionals have"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "PARTIAL",
+   "C": "INTRUDE",
+   "D": "DIR"
+  },
+  "rationale": "The origin of the word and the astronomy examples both serve the argument that the dismissive sense is unfair."
+ },
+ {
+  "type_tag": "local-function",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Economists often assume that people given more choices will be better off, since no one is forced to take an option they dislike. In one field experiment, a grocer offered shoppers samples from a display of either 6 or 24 jams. The larger display drew more visitors, but shoppers who saw the smaller one were far more likely to buy a jar. [U]Later studies have not always found the same pattern, and some have found none at all.[/U] What seems clear is that the effect of added choice depends on circumstances, such as how well shoppers already know what they like.",
+  "stem": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+  "options": {
+   "A": "It rejects the experiment as flawed and so restores the assumption described at the start of the text.",
+   "B": "It offers further evidence that shoppers prefer larger displays and so strengthens the claim that follows.",
+   "C": "It describes the method of the experiment in more detail and so explains why its result was surprising.",
+   "D": "It limits how broadly the result of the experiment should be applied and so prepares for the more careful claim that follows."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "DIR",
+   "B": "INTRUDE",
+   "C": "INTRUDE"
+  },
+  "rationale": "The mixed later results lead to the conclusion that the effect depends on circumstances."
+ }
+]

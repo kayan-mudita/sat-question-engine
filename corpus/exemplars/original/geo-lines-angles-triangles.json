@@ -1,0 +1,83 @@
+[
+ {
+  "type_tag": "angle-sum-basic",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "In triangle $JKL$, the measure of angle $J$ is $48^\\circ$ and the measure of angle $K$ is $75^\\circ$. What is the measure of angle $L$?",
+  "options": {
+   "A": "$57^\\circ$",
+   "B": "$27^\\circ$",
+   "C": "$48^\\circ$",
+   "D": "$123^\\circ$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OO",
+   "C": "AC",
+   "D": "PU"
+  },
+  "rationale": "The three angles of a triangle add up to $180^\\circ$."
+ },
+ {
+  "type_tag": "vertical-or-straight-angles",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "Two angles, with measures of $x^\\circ$ and $(2x+30)^\\circ$, together form a straight line. What is the value of $x$?",
+  "key": "50",
+  "rationale": "The measures add up to 180, so $3x+30=180$."
+ },
+ {
+  "type_tag": "similar-triangles-angles",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "Triangle $ABC$ is similar to triangle $DEF$, where $A$, $B$ and $C$ correspond to $D$, $E$ and $F$, respectively. Each side of triangle $DEF$ is 4 times as long as the corresponding side of triangle $ABC$. The measure of angle $B$ is $31^\\circ$. What is the measure of angle $E$?",
+  "options": {
+   "A": "$35^\\circ$",
+   "B": "$59^\\circ$",
+   "C": "$31^\\circ$",
+   "D": "$124^\\circ$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OO",
+   "B": "AC",
+   "D": "PU"
+  },
+  "rationale": "Matching angles of similar triangles are equal, whatever the scale."
+ },
+ {
+  "type_tag": "corresponding-parts",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A 6-foot fence post casts a shadow 9 feet long. At the same time, a nearby tree casts a shadow 42 feet long. How tall, in feet, is the tree?",
+  "options": {
+   "A": "$28$",
+   "B": "$33$",
+   "C": "$39$",
+   "D": "$63$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OO",
+   "C": "OO",
+   "D": "PU"
+  },
+  "rationale": "The triangles are similar, so $\\frac{6}{9}=\\frac{h}{42}$."
+ },
+ {
+  "type_tag": "isosceles-angles",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "In triangle $PQR$, sides $PQ$ and $PR$ have the same length. The measure of angle $P$ is $(4x+8)^\\circ$, and the measure of angle $Q$ is $(3x+16)^\\circ$. What is the value of $x$?",
+  "key": "14",
+  "rationale": "Angles $Q$ and $R$ are equal, so $(4x+8)+2(3x+16)=180$ and $10x=140$."
+ },
+ {
+  "type_tag": "right-triangle-altitude",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "In right triangle $ABC$, angle $C$ is the right angle. Point $D$ lies on side $AB$, and segment $CD$ is perpendicular to side $AB$. If $AD=4$ and $DB=25$, what is the length of segment $CD$?",
+  "key": "10",
+  "rationale": "The two smaller triangles are similar, so $\\frac{AD}{CD}=\\frac{CD}{DB}$ and $CD^2=100$."
+ }
+]

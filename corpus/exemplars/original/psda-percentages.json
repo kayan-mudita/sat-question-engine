@@ -1,0 +1,83 @@
+[
+ {
+  "type_tag": "percent-of",
+  "format": "SPR",
+  "tier": "Easy",
+  "stem": "What is 35% of 260?",
+  "key": "91",
+  "rationale": "Multiply 260 by 0.35."
+ },
+ {
+  "type_tag": "percent-greater-less",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "This year, a school club has 40% more members than it had last year. Last year, it had 45 members. How many members does the club have this year?",
+  "options": {
+   "A": "$18$",
+   "B": "$27$",
+   "C": "$63$",
+   "D": "$85$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "PU",
+   "B": "OO",
+   "D": "AC"
+  },
+  "rationale": "Multiply 45 by 1.4. The value 18 is only the increase."
+ },
+ {
+  "type_tag": "percent-change",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The number of visitors to a museum rose from 1,250 in March to 1,450 in April. What was the percent increase in the number of visitors?",
+  "options": {
+   "A": "$14\\%$",
+   "B": "$16\\%$",
+   "C": "$20\\%$",
+   "D": "$86\\%$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "OC",
+   "D": "OO"
+  },
+  "rationale": "The increase of 200 is compared with the March number, 1,250."
+ },
+ {
+  "type_tag": "reverse-percent",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "After a 15% discount, a jacket costs $68. What was the price, in dollars, of the jacket before the discount?",
+  "key": "80",
+  "rationale": "The sale price is 85% of the original price, so divide 68 by 0.85."
+ },
+ {
+  "type_tag": "successive-percent",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "The value of a painting increased by 20% in 2021 and then decreased by 10% in 2022. The value at the end of 2022 was what percent greater than the value at the start of 2021?",
+  "options": {
+   "A": "$8\\%$",
+   "B": "$10\\%$",
+   "C": "$12\\%$",
+   "D": "$30\\%$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "AC",
+   "C": "OC",
+   "D": "OO"
+  },
+  "rationale": "Multiplying by 1.2 and then by 0.9 gives 1.08. The two percentages have different bases, so they cannot simply be combined."
+ },
+ {
+  "type_tag": "successive-percent",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The quantity $a$ is 60% greater than the quantity $b$, and $b$ is 25% less than the quantity $c$. If $a$ is $p\\%$ of $c$, what is the value of $p$?",
+  "key": "120",
+  "rationale": "$a=1.6b$ and $b=0.75c$, so $a=1.2c$."
+ }
+]

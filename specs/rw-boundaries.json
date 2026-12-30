@@ -4,17 +4,17 @@
     "subsection": "Boundaries",
     "domain": "Standard English Conventions",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 95,
     "scope_guard": "Sentence-boundary punctuation only: choosing the mark (comma, semicolon, colon, em-dash, period, or no mark) that correctly joins or separates clauses and phrases. Also includes: relative-clause punctuation (restrictive vs nonrestrictive), parenthetical/appositive punctuation, and word order in embedded/indirect questions after a colon. No grammar rules (verb tense, SVA, pronoun) — those belong to Form/Structure/Sense.",
     "item_code_prefix": "BND",
-    "corpus_note": "Verified against the released CB corpus (95 items). Uniform punctuation/boundary structure. NOTE: the same-family R&W judge is only ~87% reliable on fine punctuation, so it is ADVISORY here (not a hard drop) unless SAT_RW_JUDGE_MODEL is set to a stronger model; see lib/verify.ts."
+    "corpus_note": "Counts come from 95 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70 (approx SAT score ≤ 310)",
-      "medium": "p 0.45-0.69 (approx SAT score 311–345)",
-      "hard": "p 0.20-0.44 (approx SAT score 346+)"
+      "easy": "about 1.7 solving steps, passage around 41 words (usually 24-51)",
+      "medium": "about 2.0 solving steps, passage around 48 words (usually 36-58)",
+      "hard": "about 2.4 solving steps, passage around 47 words (usually 37-56)"
     },
     "levers": [
       {
@@ -52,98 +52,475 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires correctly resolving paired em-dashes (open dash in passage, choose correct close) — student must parse double-dash structure",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item turns on indirect-question word order after a colon (e.g. 'how will X be affected' vs 'will X be affected') — involves both punctuation AND syntax",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item hinges on restrictive vs. nonrestrictive distinction where both readings are semantically plausible",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "all four options differ only in punctuation mark, not in any word, and two marks both legally separate two sentences (e.g. period vs semicolon with capitalization difference is the only tell)",
-        "action": "floor at Hard"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "comma-coordinator",
-      "weight_pct": 22,
-      "per_batch_20": "4-5",
-      "definition": "Two independent clauses joined by a FANBOYS coordinator (and, but, so, yet, or, nor, for). The blank falls between the last word of the first clause and the coordinator. Key = 'word, CONJ'. Distractors omit the comma (comma splice risk reversed — missing comma before conjunction), use a semicolon before the coordinator (wrong), or use no punctuation at all. Most common pattern in the corpus.",
-      "tier_range": "Easy to Medium",
-      "shell_ref": "comma-coordinator"
-    },
-    {
-      "tag": "semicolon-join",
-      "weight_pct": 14,
-      "per_batch_20": "2-3",
-      "definition": "Two independent clauses with no coordinator; the correct join is a semicolon. Distractors include comma splice (comma only — wrong), period + capitalized fragment (creates fragment), and comma + conjunctive adverb without semicolon. Moderately difficult because students conflate semicolons with colons.",
-      "tier_range": "Easy to Medium",
-      "shell_ref": "semicolon-join"
-    },
-    {
-      "tag": "colon-introduce",
-      "weight_pct": 12,
-      "per_batch_20": "2",
-      "definition": "An independent clause is followed by a list, example, or explanation. Key = colon after the complete introductory clause. Distractors: semicolon (wrong — doesn't introduce), comma (too weak), no punctuation (run-on). Hard variant: after the colon the options differ in word order (declarative vs inverted-question syntax).",
-      "tier_range": "Easy to Hard",
-      "shell_ref": "colon-introduce"
-    },
-    {
       "tag": "no-punctuation",
-      "weight_pct": 11,
-      "per_batch_20": "2",
+      "weight_pct": 22,
       "definition": "The blank requires NO punctuation mark — inserting any mark would interrupt a necessary syntactic connection (e.g. verb-object bond, restrictive relative clause with 'that', preposition-NP unit, or item in a compound that shares a verb). Distractors offer comma, semicolon, or colon. The trap is that the sentence looks long/complex and students feel compelled to add a mark.",
-      "tier_range": "Easy to Medium",
-      "shell_ref": "no-punctuation"
-    },
-    {
-      "tag": "em-dash-parenthetical",
-      "weight_pct": 10,
-      "per_batch_20": "2",
-      "definition": "A parenthetical interruption or amplifying aside is set off by em-dash(es). Either: (A) single dash — completing a set already opened in the passage, where the student must recognize the open dash and close it; or (B) a single dash introducing an elaboration at the end of the sentence. Distractors: comma (too weak for the strong interruption), semicolon (wrong here), no punctuation (misses the separation). Double-dash balance is Hard.",
-      "tier_range": "Medium to Hard",
-      "shell_ref": "em-dash-parenthetical"
-    },
-    {
-      "tag": "nonrestrictive-clause",
-      "weight_pct": 10,
-      "per_batch_20": "2",
-      "definition": "A nonrestrictive (non-essential) relative clause or appositive that describes but does not identify the noun must be set off by commas. Key = comma before/after the clause. Distractors: no comma (treating the clause as restrictive), semicolon (wrong), comma + different coordinator (changes meaning). The restrictive-vs-nonrestrictive decision is the core challenge.",
-      "tier_range": "Medium",
-      "shell_ref": "nonrestrictive-clause"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "no-punctuation",
+      "counts": {
+        "easy": {
+          "MC": 11,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 7,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "a1e0c981",
+        "89ab0d46",
+        "a466679a",
+        "96499989",
+        "b1e8b87f",
+        "603755a5",
+        "6997261f",
+        "eb03096e",
+        "b5ff8f8e",
+        "60dd03bc",
+        "cabe71d4",
+        "be34a3df"
+      ]
     },
     {
       "tag": "period-new-sentence",
-      "weight_pct": 9,
-      "per_batch_20": "1-2",
-      "definition": "The blank ends one sentence and the following sentence continues independently. Key = period (or period + capitalized pronoun/noun). Distractors: comma (comma splice), semicolon (plausible but wrong when the second element starts as a new independent topic with a capital), no punctuation (run-on). Often Easy when the split is obvious; Medium when both a period and semicolon seem viable.",
-      "tier_range": "Easy to Medium",
-      "shell_ref": "period-new-sentence"
+      "weight_pct": 16,
+      "definition": "The blank ends one sentence and the following sentence continues independently. Key = period (or period + capitalized pronoun/noun). Distractors: comma (comma splice), semicolon (plausible but wrong when the second element starts as a new independent topic with a capital), no punctuation (run-on).",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "period-new-sentence",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 10,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "7b950fc2",
+        "eef91a50",
+        "2c84f96a",
+        "67667d72",
+        "01a32c84",
+        "aab74a3b",
+        "2bb7416a",
+        "0fa289a7",
+        "ba8ebf49",
+        "f45ae404",
+        "b15724fc",
+        "a872c60a"
+      ]
     },
     {
-      "tag": "indirect-question-syntax",
-      "weight_pct": 7,
-      "per_batch_20": "1",
-      "definition": "After an introduction (especially a colon or a phrase like 'asks a central question:'), the embedded question must follow declarative word order (subject-verb), not interrogative inversion (verb-subject). Key: declarative syntax (e.g., 'how the traditions will be affected.'). Distractors use inverted syntax ('will the traditions be affected?') or add a question mark on a declarative. Always Hard.",
-      "tier_range": "Hard",
-      "shell_ref": "indirect-question-syntax"
+      "tag": "comma-coordinator",
+      "weight_pct": 12,
+      "definition": "Two independent clauses joined by a FANBOYS coordinator (and, but, so, yet, or, nor, for). The blank falls between the last word of the first clause and the coordinator. Key = 'word, CONJ'. Distractors omit the comma (comma splice risk reversed — missing comma before conjunction), use a semicolon before the coordinator (wrong), or use no punctuation at all.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "comma-coordinator",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "148be4da",
+        "8b002b08",
+        "155239cf",
+        "b6de636f",
+        "083a35dc",
+        "870ae7ec",
+        "6b49f5f1",
+        "a12e3b8a",
+        "b6560e5a",
+        "59094d87",
+        "aecdb820"
+      ]
+    },
+    {
+      "tag": "semicolon-join",
+      "weight_pct": 8,
+      "definition": "Two independent clauses with no coordinator; the correct join is a semicolon. Distractors include comma splice (comma only — wrong), period + capitalized fragment (creates fragment), and comma + conjunctive adverb without semicolon. Moderately difficult because students conflate semicolons with colons.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "semicolon-join",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 4,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1724dac2",
+        "548f4956",
+        "4ba99a6f",
+        "a9e5b788",
+        "790fc366",
+        "c06af4d8",
+        "f78997cf"
+      ]
+    },
+    {
+      "tag": "colon-introduce",
+      "weight_pct": 8,
+      "definition": "An independent clause is followed by a list, example, or explanation. Key = colon after the complete introductory clause. Distractors: semicolon (wrong — doesn't introduce), comma (too weak), no punctuation (run-on).",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "colon-introduce",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c101fc44",
+        "fba5d8d1",
+        "bb4557cf",
+        "e9aee0d8",
+        "3a2d77d7",
+        "c468db1c",
+        "f30a478e"
+      ]
+    },
+    {
+      "tag": "intro-element-comma",
+      "definition": "An opening dependent clause or phrase must be followed by a comma before the main clause.",
+      "shell_ref": "intro-element-comma",
+      "weight_pct": 6,
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "333b2b65",
+        "b35cefb7",
+        "26c8c88c",
+        "9f0ac61d",
+        "a427a52c",
+        "5cc85f01"
+      ]
+    },
+    {
+      "tag": "supplement-phrase-comma",
+      "definition": "A trailing supplementary phrase is set off by a comma, never by a mark that needs a full clause.",
+      "shell_ref": "supplement-phrase-comma",
+      "weight_pct": 5,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c21df211",
+        "8f6d6ae6",
+        "fe41f258",
+        "ac5536c1",
+        "62120607"
+      ]
+    },
+    {
+      "tag": "em-dash-parenthetical",
+      "weight_pct": 4,
+      "definition": "A parenthetical interruption or amplifying aside is set off by em-dash(es). Either: (A) single dash — completing a set already opened in the passage, where the student must recognize the open dash and close it; or (B) a single dash introducing an elaboration at the end of the sentence. Distractors: comma (too weak for the strong interruption), semicolon (wrong here), no punctuation (misses the separation).",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "em-dash-parenthetical",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "40c3589d",
+        "7f226b4b",
+        "109d5bbb",
+        "626a1642"
+      ]
+    },
+    {
+      "tag": "nonrestrictive-clause",
+      "weight_pct": 4,
+      "definition": "A nonrestrictive (non-essential) relative clause or appositive that describes but does not identify the noun must be set off by commas. Key = comma before/after the clause. Distractors: no comma (treating the clause as restrictive), semicolon (wrong), comma + different coordinator (changes meaning). The restrictive-vs-nonrestrictive decision is the core challenge.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "nonrestrictive-clause",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "ea8f4658",
+        "667a0587",
+        "7f48b098",
+        "3ed5ebb4"
+      ]
+    },
+    {
+      "tag": "list-semicolon-separator",
+      "definition": "List items that already contain commas are separated by semicolons.",
+      "shell_ref": "list-semicolon-separator",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c04e9136",
+        "78b88c04",
+        "a8fa749a"
+      ]
+    },
+    {
+      "tag": "interrupter-comma-pair",
+      "definition": "An interrupting element in mid-sentence needs the same mark on both sides.",
+      "shell_ref": "interrupter-comma-pair",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b0a525be",
+        "c8540a5b",
+        "fdb16e20"
+      ]
     },
     {
       "tag": "list-comma-separator",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "Items in a list are separated by commas; the blank falls between a list item and the next. Distinction: semicolons separate list items only when the items themselves contain commas. Distractors: semicolons (wrong for simple lists), no punctuation, or colon mid-list (wrong). Often Easy but Medium when items are long and contain embedded commas.",
-      "tier_range": "Easy to Medium",
-      "shell_ref": "list-comma-separator"
+      "weight_pct": 3,
+      "definition": "Items in a list are separated by commas; the blank falls between a list item and the next. Distinction: semicolons separate list items only when the items themselves contain commas. Distractors: semicolons (wrong for simple lists), no punctuation, or colon mid-list (wrong).",
+      "tier_range": "Easy",
+      "shell_ref": "list-comma-separator",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "6fece68e",
+        "577b09fa",
+        "a7fdf862"
+      ]
+    },
+    {
+      "tag": "relative-clause-word-order",
+      "definition": "Choose the wording that attaches a relative clause correctly, with nothing repeated or left out.",
+      "shell_ref": "relative-clause-word-order",
+      "weight_pct": 2,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "02871a0d",
+        "4b0c7b62"
+      ]
+    },
+    {
+      "tag": "direct-question-syntax",
+      "definition": "A sentence that asks a direct question uses question word order and a question mark.",
+      "shell_ref": "direct-question-syntax",
+      "weight_pct": 2,
+      "tier_range": "Easy",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1f39ab8b",
+        "5aa1fffd"
+      ]
+    },
+    {
+      "tag": "parenthesis-pair",
+      "definition": "An opening parenthesis must be closed at the end of the supplement.",
+      "shell_ref": "parenthesis-pair",
+      "weight_pct": 1,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1aa3f174"
+      ]
+    },
+    {
+      "tag": "indirect-question-syntax",
+      "weight_pct": 1,
+      "definition": "After an introduction (especially a colon or a phrase like 'asks a central question:'), the embedded question must follow declarative word order (subject-verb), not interrogative inversion (verb-subject). Key: declarative syntax (e.g., 'how the traditions will be affected.'). Distractors use inverted syntax ('will the traditions be affected?') or add a question mark on a declarative.",
+      "tier_range": "Easy",
+      "shell_ref": "indirect-question-syntax",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "aab78b25"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -153,29 +530,70 @@
       "OVERMARK": "Uses a stronger mark than the syntax requires (semicolon or colon where only a comma is needed; semicolon before a coordinator; period that creates a fragment)",
       "WRONG-MARK": "Uses the correct category of mark strength but the wrong specific mark for the construction (semicolon where colon is needed; colon where semicolon is needed; dash where comma suffices)",
       "FRAGMENT": "Punctuation that breaks a necessary syntactic bond, creating a dependent clause or phrase masquerading as a sentence (period after a subordinate clause; period that strands a 'which' clause)",
-      "INVERT": "In indirect-question contexts: uses interrogative word order and/or a question mark where declarative syntax is required"
+      "INVERT": "In indirect-question contexts: uses interrogative word order and/or a question mark where declarative syntax is required",
+      "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+      "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs",
+      "MISMATCHED-PAIR": "opens a supplement with one mark and closes it with another, or never closes it",
+      "JOINER": "adds, drops or misplaces a joining word, relative pronoun or adverb",
+      "QUESTION-FORM": "uses statement form for a direct question, or drops the question mark"
     },
     "per_tier_proportions": {
       "easy": {
-        "COMMA-SPLICE": 45,
-        "RUN-ON": 25,
-        "OVERMARK": 20,
-        "FRAGMENT": 10
+        "SPLITS-BOUND": 30,
+        "MISSING-COMMA": 14,
+        "OVERMARK": 13,
+        "FRAGMENT": 10,
+        "INVERT": 9,
+        "JOINER": 8,
+        "QUESTION-FORM": 6,
+        "COMMA-SPLICE": 5,
+        "RUN-ON": 4,
+        "WRONG-MARK": 1
       },
       "medium": {
-        "WRONG-MARK": 35,
-        "COMMA-SPLICE": 30,
-        "OVERMARK": 20,
-        "RUN-ON": 15
+        "MISSING-COMMA": 17,
+        "COMMA-SPLICE": 17,
+        "MISMATCHED-PAIR": 16,
+        "SPLITS-BOUND": 16,
+        "RUN-ON": 12,
+        "OVERMARK": 9,
+        "JOINER": 6,
+        "FRAGMENT": 5,
+        "WRONG-MARK": 2
       },
       "hard": {
-        "WRONG-MARK": 40,
-        "INVERT": 20,
-        "OVERMARK": 20,
-        "COMMA-SPLICE": 20
+        "COMMA-SPLICE": 31,
+        "SPLITS-BOUND": 24,
+        "RUN-ON": 11,
+        "MISSING-COMMA": 9,
+        "JOINER": 8,
+        "MISMATCHED-PAIR": 7,
+        "FRAGMENT": 5,
+        "WRONG-MARK": 4,
+        "OVERMARK": 1
       }
     },
-    "design_implication": "Easy items pair an obvious COMMA-SPLICE trap (comma alone between two ICs) with a RUN-ON (no punctuation). Medium items elevate WRONG-MARK traps — the student sees a plausible-looking semicolon-before-coordinator or a colon where a semicolon belongs. Hard items rely on WRONG-MARK subtlety (comma vs no-mark for a restrictive clause; semicolon vs colon for an introduction) and INVERT (wrong word order in indirect questions). FRAGMENT distractors appear when a period or semicolon would strand a dependent clause."
+    "per_type_proportions": {
+      "comma-coordinator": {
+        "COMMA-SPLICE": 31,
+        "MISSING-COMMA": 27,
+        "RUN-ON": 27,
+        "JOINER": 12,
+        "OVERMARK": 3
+      },
+      "no-punctuation": {
+        "SPLITS-BOUND": 94,
+        "FRAGMENT": 3,
+        "JOINER": 3
+      },
+      "period-new-sentence": {
+        "COMMA-SPLICE": 53,
+        "RUN-ON": 24,
+        "MISSING-COMMA": 16,
+        "JOINER": 7
+      }
+    },
+    "uncoded_pct": 4
   },
   "shells": [
     {
@@ -211,7 +629,7 @@
       "formats": [
         "MC"
       ],
-      "params": "An independent introductory clause followed by a list, explanation, or elaboration. Key = colon after the complete intro clause. Hard variant: options differ in whether what follows the blank is a declarative clause or an inverted question. Standard options: colon (key), semicolon (WRONG-MARK — cannot introduce), comma (COMMA-SPLICE variant — too weak for introduction), no punctuation (RUN-ON).",
+      "params": "An independent introductory clause followed by a list, explanation, or elaboration. Key = colon after the complete intro clause. Standard options: colon (key), semicolon (WRONG-MARK — cannot introduce), comma (COMMA-SPLICE variant — too weak for introduction), no punctuation (RUN-ON).",
       "key": "last word of intro clause + colon (e.g. 'libraries: train')",
       "distractors": {
         "WRONG-MARK": "semicolon (e.g. 'libraries; train') — semicolons join, do not introduce",
@@ -225,7 +643,7 @@
       "formats": [
         "MC"
       ],
-      "params": "The blank falls within a syntactic bond that must not be broken: between a verb and its direct object, within a restrictive relative clause introduced by 'that', between a preposition and its NP, or within a compound predicate sharing a subject. Any inserted mark would create an incorrect interruption. Distractors insert comma (most common trap), semicolon (OVERMARK), or colon (WRONG-MARK).",
+      "params": "The blank falls within a syntactic bond that must not be broken: between a verb and its direct object, within a restrictive relative clause introduced by 'that', between a preposition and its NP, or within a compound predicate sharing a subject. Any inserted mark would create an incorrect interruption.",
       "key": "word with no following punctuation mark (e.g. 'appreciate the')",
       "distractors": {
         "COMMA-SPLICE": "comma inserted between verb and object or within restrictive clause (e.g. 'appreciate, the') — creates an unneeded pause that violates the bond",
@@ -267,7 +685,7 @@
       "formats": [
         "MC"
       ],
-      "params": "A complete independent thought must end before a second, genuinely new independent sentence begins. Key = the completing word + period (capitalization of next word is then set). Options include: period (key); comma (COMMA-SPLICE — joins two ICs with only a comma); semicolon (plausible WRONG-MARK when both are independent but content contrast is strong enough to warrant full stop); no punctuation (RUN-ON). Hard version: semicolon is also grammatical and the distinction requires recognizing a stronger rhetorical boundary.",
+      "params": "A complete independent thought must end before a second, genuinely new independent sentence begins. Key = the completing word + period (capitalization of next word is then set). Options include: period (key); comma (COMMA-SPLICE — joins two ICs with only a comma); semicolon (plausible WRONG-MARK when both are independent but content contrast is strong enough to warrant full stop); no punctuation (RUN-ON).",
       "key": "last word of first sentence + period (e.g. 'classroom.')",
       "distractors": {
         "COMMA-SPLICE": "comma only (e.g. 'classroom,') — fuses two ICs without a coordinator",
@@ -281,7 +699,7 @@
       "formats": [
         "MC"
       ],
-      "params": "The blank follows a colon (or a nominal clause setup) and must complete an embedded indirect question using declarative word order (subject before verb) rather than interrogative inversion (auxiliary before subject). Key = declarative word order + period. Distractors invert the subject-auxiliary order and/or add a question mark. All four options typically contain the same words but in different arrangements or with/without '?'. Always Hard.",
+      "params": "The blank follows a colon (or a nominal clause setup) and must complete an embedded indirect question using declarative word order (subject before verb) rather than interrogative inversion (auxiliary before subject). Key = declarative word order + period. Distractors invert the subject-auxiliary order and/or add a question mark. All four options typically contain the same words but in different arrangements or with/without '?'.",
       "key": "embedded clause in declarative order (e.g. 'will Umuofia\\'s traditions be affected.' with 'how' triggering subject-first: 'how Umuofia\\'s traditions will be affected.')",
       "distractors": {
         "INVERT": "declarative order but adds '?' (e.g. 'Umuofia\\'s traditions will be affected?') — wrong punctuation for an embedded statement",
@@ -294,7 +712,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Three or more items in a list. The blank falls between two of the items. Key = comma between items. If items themselves contain commas, the correct separator upgrades to semicolon (rare Hard variant). Distractors: no punctuation (RUN-ON within list); semicolon between simple items (OVERMARK); colon mid-list (WRONG-MARK — colons do not separate list items).",
+      "params": "Three or more items in a list. The blank falls between two of the items. Key = comma between items. Distractors: no punctuation (RUN-ON within list); semicolon between simple items (OVERMARK); colon mid-list (WRONG-MARK — colons do not separate list items).",
       "key": "list-item word + comma (e.g. 'libraries, train')",
       "distractors": {
         "OVERMARK": "semicolon between simple list items that contain no internal commas (e.g. 'libraries; train') — unnecessary overmark",
@@ -302,33 +720,119 @@
         "WRONG-MARK": "colon between two list items (e.g. 'libraries: train') — colons introduce lists, not separate items within them"
       },
       "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?"
+    },
+    {
+      "tag": "intro-element-comma",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "comma after the full opening element",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "supplement-phrase-comma",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "comma before the supplement",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "interrupter-comma-pair",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "the matching second mark",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "list-semicolon-separator",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "semicolons between items, commas inside them",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "direct-question-syntax",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "inverted order with a question mark",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "relative-clause-word-order",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "one relative pronoun, subject and verb in normal order",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
+    },
+    {
+      "tag": "parenthesis-pair",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "key": "closing parenthesis with no extra mark",
+      "distractors": {
+        "SPLITS-BOUND": "puts a mark between parts that belong together: subject and verb, verb and object, or preposition and object",
+        "COMMA-SPLICE": "Uses only a comma to join two independent clauses where a stronger mark (semicolon, period, or comma + coordinator) is required",
+        "MISSING-COMMA": "leaves out a comma that an opening clause, supplement or coordinator needs"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "20:50:30",
-    "spr_placement": "none — R&W Boundaries is all multiple choice",
+    "difficulty_mix": "34:29:37",
     "constraints": [
       "exactly 4 options A-D, exactly one correct; options differ ONLY in the punctuation mark (and occasionally word order for indirect-question type) — the words in every option are identical except for the mark inserted",
       "passage is a complete self-contained sentence or 2–3 sentences with a single blank; no figures",
       "the blank is always the ONLY edit; the rest of the passage is correct as given",
       "options must be parallel in form: all end at the same word, with the only variation being the mark (comma / semicolon / colon / dash / period / nothing) appended to the fill-in word",
       "never include 'none of the above' or 'all of the above'",
-      "the passage topic should vary across science, history, social science, literature — match corpus breadth",
       "the key must be unambiguously derivable from clause analysis alone, without any outside knowledge"
-    ],
-    "default_blueprint": "20 items: all MC; E4 / M10 / H6; ~4-5 comma-coordinator, 2-3 semicolon-join, 2 colon-introduce, 2 no-punctuation, 2 em-dash-parenthetical, 2 nonrestrictive-clause, 1-2 period-new-sentence, 1 indirect-question-syntax, 1 list-comma-separator"
+    ]
   },
   "phrasing_library": [
-    "Which choice completes the text so that it conforms to the conventions of Standard English?",
-    "Which choice completes the text so that it conforms to the conventions of Standard English? (sole stem phrasing used across entire Boundaries corpus — do not vary)"
+    "Which choice completes the text so that it conforms to the conventions of Standard English?"
   ],
   "skill_boundary_policy": [
     "Boundaries tests PUNCTUATION and SENTENCE STRUCTURE only — do not test verb tense, subject-verb agreement, pronoun case, or modifier placement here; those belong to Form/Structure/Sense.",
     "The 'no-punctuation' type is as common as marked-boundary types — do not omit it; generating only 'add a mark' items creates a biased pool.",
     "Options should differ ONLY in the punctuation (or word order for indirect-question type) — same words, different marks. This is the defining format of Boundaries items.",
     "Nonrestrictive 'which' clauses always require a comma; never test 'that' clauses here (those are restrictive and require no comma — they generate no-punctuation items instead).",
-    "The indirect-question-syntax type (word order after a colon) is rare (~7%) but important — always Hard; include ~1 per 20-item set.",
     "Em-dash parenthetical items often have an open dash already present in the passage; the student must recognize the need to close it. Include this context clue accurately when constructing stems.",
     "Semicolons before FANBOYS coordinators are ALWAYS wrong — this is the OVERMARK trap for comma-coordinator items; include it reliably."
   ],
@@ -387,12 +891,6 @@
       "on_fail": "regenerate"
     },
     {
-      "id": "distractor-archetype-coverage",
-      "applies_to": "MC",
-      "check": "Each item's three distractors must collectively cover at least two distinct archetype codes. No two distractors may commit the identical error for the identical reason.",
-      "on_fail": "repair"
-    },
-    {
       "id": "tier-lever-score",
       "applies_to": "all",
       "check": "Score the 5 levers (0-2 each, sum 0-10); apply overrides. Assert computed tier matches the target slot tier.",
@@ -443,25 +941,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 20,
-      "medium_pct": 50,
-      "hard_pct": 30
+      "easy_pct": 34,
+      "medium_pct": 29,
+      "hard_pct": 37
     },
-    "format_split": "100% MC across all 88 corpus items",
-    "anchors": [
-      "Corpus 1.2 (score 324, Medium): 'fibers, but' — two ICs, contrast coordinator; levers: rule transparent (0), two clear ICs (0), one near-miss comma distractor (1), FANBOYS explicit (0), two options look plausible (1) = sum 2 → Easy/Low-Medium; calibrated Medium by corpus score",
-      "Corpus 1.4 (score 321, Medium): 'advance;' — two ICs no coordinator; levers: moderately obscure semicolon (1), two clear ICs (0), wrong-mark colon distractor plausible (1), no coordinator (1), two options look plausible (1) = sum 4 → Medium",
-      "Corpus 1.18 (score 321, Medium): indirect question after colon 'How will Umuofia's traditions be affected.' — word-order issue added; levers: subtle compound rule (2), embedded syntax (2), three near-miss distractors (2), no coordinator (1), three plausible options (2) = sum 9 → Hard by override",
-      "Corpus 3.17 (score 352, Hard): paired em-dash 'system—analyzing'; levers: subtle paired dash (2), complex sentence (2), three near-miss options (2), no coordinator (1), three plausible (2) = sum 9 → Hard by override",
-      "Corpus 1.1 (score 299, Easy): 'not, aerobic' — modifier after dash; levers: clear comma rule (0), short clause (0), distractors obviously wrong (0), no coordinator (0), one option correct (0) = sum 0 → Easy",
-      "Corpus 2.8 (score 348, Hard): 'ones; even so,' — conjunctive adverb 'even so' requires semicolon before, comma after; subtle WRONG-MARK traps = Hard"
-    ],
-    "hard_engines": [
-      "Engine 1 — Indirect-question word order: after 'how/whether + [stem]', the embedded clause requires subject-verb (declarative) order, not auxiliary-first (interrogative). Students default to interrogative inversion. Corpus instances: 1.18, 1.24, 1.28, 1.30, 2.17, 3.1.",
-      "Engine 2 — Paired em-dash balance: an open dash already in the passage must be closed by another dash at the blank; the student must recognize the paired structure. Comma or semicolon distractors look plausible without reading the full sentence. Corpus instances: 3.17, 3.18, 3.19, 2.8.",
-      "Engine 3 — WRONG-MARK near-misses (semicolon vs colon): both join two independent units; the distinction (introduce vs join) requires knowing that a colon's left side must be a complete IC that sets up the right side. Corpus instances: 3.26, 3.27, 2.15, 1.25.",
-      "Engine 4 — Conjunctive adverb trap: 'however', 'according to', 'though' look like coordinators but require a semicolon BEFORE and a comma AFTER (or a new sentence). The comma-only COMMA-SPLICE trap looks grammatical to many students. Corpus instances: 3.5, 3.6, 3.7, 2.12, 2.27.",
-      "Engine 5 — Restrictive vs nonrestrictive in a long complex sentence: the relative clause is buried inside a long NP; students struggle to determine whether the clause is essential (no comma) or non-essential (comma). Corpus instances: 3.34, 1.17, 1.32, 2.26."
-    ]
+    "format_split": "95 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 32,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 41,
+          "low": 24,
+          "high": 51
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 5
+        },
+        "steps_judged": 1.7
+      },
+      "medium": {
+        "questions": 28,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 48,
+          "low": 36,
+          "high": 58
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 3
+        },
+        "steps_judged": 2.0
+      },
+      "hard": {
+        "questions": 35,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 47,
+          "low": 37,
+          "high": 56
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 4
+        },
+        "steps_judged": 2.4
+      }
+    }
   }
 }

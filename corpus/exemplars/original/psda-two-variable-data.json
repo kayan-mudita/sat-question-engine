@@ -1,0 +1,298 @@
+[
+ {
+  "type_tag": "lobf-predict",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The scatterplot shows the age, in years, and the height, in feet, of 6 trees of the same species. A line of best fit is also shown. Which is closest to the height, in feet, predicted by the line for a tree that is 8 years old?",
+  "options": {
+   "A": "$16$",
+   "B": "$20$",
+   "C": "$24$",
+   "D": "$28$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OR",
+   "C": "OR",
+   "D": "WRONG-POINT"
+  },
+  "figure": {
+   "kind": "data_plot",
+   "type": "scatter",
+   "xLabel": "Age (years)",
+   "yLabel": "Height (feet)",
+   "points": [
+    {
+     "x": 2,
+     "y": 9
+    },
+    {
+     "x": 4,
+     "y": 11
+    },
+    {
+     "x": 5,
+     "y": 15
+    },
+    {
+     "x": 7,
+     "y": 17
+    },
+    {
+     "x": 9,
+     "y": 23
+    },
+    {
+     "x": 10,
+     "y": 23
+    }
+   ],
+   "bestFit": {
+    "type": "line",
+    "anchors": [
+     [
+      0,
+      4
+     ],
+     [
+      10,
+      24
+     ]
+    ]
+   },
+   "xMin": 0,
+   "xMax": 12,
+   "yMin": 0,
+   "yMax": 30
+  },
+  "rationale": "On the line, an age of 8 matches a height of 20."
+ },
+ {
+  "type_tag": "graph-read",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The line graph shows the number of members of a chess club at the end of each year from 2018 to 2022. In which year did the club have the fewest members?",
+  "options": {
+   "A": "2018",
+   "B": "2020",
+   "C": "2021",
+   "D": "2022"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WRONG-POINT",
+   "C": "WRONG-POINT",
+   "D": "REVERSED"
+  },
+  "figure": {
+   "kind": "data_plot",
+   "type": "line",
+   "xLabel": "Year",
+   "yLabel": "Members",
+   "categories": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022"
+   ],
+   "series": [
+    {
+     "name": "Members",
+     "values": [
+      22,
+      26,
+      15,
+      19,
+      31
+     ]
+    }
+   ]
+  },
+  "rationale": "The lowest point on the graph, 15 members, is above 2020."
+ },
+ {
+  "type_tag": "lobf-slope-read",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "The scatterplot shows the number of hours that each of 6 candles burned and the length, in centimeters, of candle left. A line of best fit is also shown. Which is closest to the slope of the line of best fit?",
+  "options": {
+   "A": "$-20$",
+   "B": "$-2$",
+   "C": "$2$",
+   "D": "$20$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "SW",
+   "C": "SR",
+   "D": "SW"
+  },
+  "figure": {
+   "kind": "data_plot",
+   "type": "scatter",
+   "xLabel": "Hours burned",
+   "yLabel": "Length (centimeters)",
+   "points": [
+    {
+     "x": 1,
+     "y": 19
+    },
+    {
+     "x": 2,
+     "y": 15
+    },
+    {
+     "x": 3,
+     "y": 14
+    },
+    {
+     "x": 4,
+     "y": 13
+    },
+    {
+     "x": 5,
+     "y": 9
+    },
+    {
+     "x": 6,
+     "y": 8
+    }
+   ],
+   "bestFit": {
+    "type": "line",
+    "anchors": [
+     [
+      0,
+      20
+     ],
+     [
+      6,
+      8
+     ]
+    ]
+   },
+   "xMin": 0,
+   "xMax": 8,
+   "yMin": 0,
+   "yMax": 24
+  },
+  "rationale": "The line falls from 20 to 8 as the hours go from 0 to 6, so the slope is $\\frac{-12}{6}$."
+ },
+ {
+  "type_tag": "residual",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "The scatterplot shows the number of study hours and the quiz score for each of 5 students. A line of best fit is also shown. For the student who studied 4 hours, the actual score is how many points greater than the score predicted by the line?",
+  "key": "6",
+  "figure": {
+   "kind": "data_plot",
+   "type": "scatter",
+   "xLabel": "Study hours",
+   "yLabel": "Quiz score",
+   "points": [
+    {
+     "x": 1,
+     "y": 63
+    },
+    {
+     "x": 2,
+     "y": 68
+    },
+    {
+     "x": 3,
+     "y": 70
+    },
+    {
+     "x": 4,
+     "y": 84
+    },
+    {
+     "x": 5,
+     "y": 80
+    }
+   ],
+   "bestFit": {
+    "type": "line",
+    "anchors": [
+     [
+      0,
+      58
+     ],
+     [
+      4,
+      78
+     ]
+    ]
+   },
+   "xMin": 0,
+   "xMax": 6,
+   "yMin": 50,
+   "yMax": 100
+  },
+  "rationale": "The student scored 84, and the line predicts 78."
+ },
+ {
+  "type_tag": "slope-interpret",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A scientist recorded the temperature $t$, in degrees Celsius, and the number of chirps per minute, $c$, made by crickets. The equation $c=7.2t-32$ is a line of best fit for the data. Which is the best interpretation of $7.2$ in this context?",
+  "options": {
+   "A": "The predicted increase in degrees Celsius for each additional chirp per minute",
+   "B": "The predicted number of chirps per minute at 0 degrees Celsius",
+   "C": "The predicted increase in chirps per minute for each increase of 1 degree Celsius",
+   "D": "The predicted number of chirps per minute at 1 degree Celsius"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "SW",
+   "B": "SW",
+   "D": "SC"
+  },
+  "rationale": "The slope is the change in $c$ for each one-unit change in $t$."
+ },
+ {
+  "type_tag": "linear-vs-exponential",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "The table shows the number of downloads of an app at the end of each of the first four weeks after its release. Which type of function best models the relationship between the number of weeks and the number of downloads?",
+  "options": {
+   "A": "Increasing exponential",
+   "B": "Increasing linear",
+   "C": "Decreasing linear",
+   "D": "Decreasing exponential"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "MT",
+   "C": "MT",
+   "D": "MT"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Weeks",
+    "Downloads"
+   ],
+   "rows": [
+    [
+     1,
+     400
+    ],
+    [
+     2,
+     600
+    ],
+    [
+     3,
+     900
+    ],
+    [
+     4,
+     1350
+    ]
+   ]
+  },
+  "rationale": "Each count is 1.5 times the one before it, which is a constant ratio, not a constant difference."
+ }
+]

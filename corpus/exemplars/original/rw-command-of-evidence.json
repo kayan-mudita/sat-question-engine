@@ -1,0 +1,196 @@
+[
+ {
+  "type_tag": "quantitative-support-complete",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "A library recorded the number of items borrowed in three categories in 2015 and 2023. The number of audiobooks borrowed rose sharply over this period. Meanwhile, the number of printed novels borrowed changed very little: ______",
+  "stem": "Which choice most effectively uses data from the table to complete the statement?",
+  "options": {
+   "A": "it was 3,100 in 2015 and 18,700 in 2023.",
+   "B": "it was 41,200 in 2015 and 18,700 in 2023.",
+   "C": "it was 41,200 in 2015 and 40,900 in 2023.",
+   "D": "it was lower than the number of films borrowed in 2015."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "MISREAD",
+   "B": "MISREAD",
+   "D": "WRONG-DIRECTION"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Category",
+    "2015",
+    "2023"
+   ],
+   "rows": [
+    [
+     "Printed novels",
+     "41,200",
+     "40,900"
+    ],
+    [
+     "Audiobooks",
+     "3,100",
+     "18,700"
+    ],
+    [
+     "Films",
+     "22,500",
+     "9,800"
+    ]
+   ],
+   "title": "Items Borrowed from a Library"
+  },
+  "rationale": "The row for printed novels shows 41,200 and 40,900, which are nearly the same."
+ },
+ {
+  "type_tag": "finding-hypothesis-support",
+  "format": "MC",
+  "tier": "Easy",
+  "passage": "Gardeners in a coastal town noticed that slugs rarely crossed paths covered with crushed oyster shell. A biology student hypothesized that slugs avoid the shell because its sharp edges irritate their bodies, not because of its smell or color.",
+  "stem": "Which finding, if true, would most directly support the student's hypothesis?",
+  "options": {
+   "A": "Slugs readily crossed oyster shell that had been ground into a smooth, fine powder.",
+   "B": "Slugs were more active on the paths at night than during the day.",
+   "C": "Slugs avoided oyster shell that had been ground into a powder as much as they avoided crushed shell.",
+   "D": "Crushed oyster shell lasted longer on the paths than wood chips did."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "WRONG-TARGET",
+   "C": "CONTRADICTS-CLAIM",
+   "D": "WRONG-TARGET"
+  },
+  "rationale": "Powdered shell keeps the smell and color but loses the sharp edges. If slugs cross it, the edges must be what they avoid."
+ },
+ {
+  "type_tag": "textual-quotation-support",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "\"The Clockmaker's Window\" is a short story about Anselm, an elderly craftsman. Although the story is only a few pages long, it follows Anselm through an entire winter in his shop. In the story, the narrator suggests that Anselm takes more pleasure in the work of repairing clocks than in the praise that his repairs earn him: ______",
+  "stem": "Which quotation from \"The Clockmaker's Window\" most effectively illustrates the claim?",
+  "options": {
+   "A": "\"The shop had stood on the corner so long that people gave directions by it.\"",
+   "B": "\"He kept every letter of thanks in a tin box, and on slow evenings he read them through twice.\"",
+   "C": "\"His hands, though spotted with age, were steadier than those of his young assistant.\"",
+   "D": "\"He nodded at their compliments as one nods at rain, and was already bending toward the next open case, his face bright.\""
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "TANGENTIAL-QUOTE",
+   "B": "CONTRADICTS-CLAIM",
+   "C": "TANGENTIAL-QUOTE"
+  },
+  "rationale": "He barely notices the compliments, but his face is bright as he turns to the next clock."
+ },
+ {
+  "type_tag": "quantitative-support-describe",
+  "format": "MC",
+  "tier": "Medium",
+  "passage": "Researchers compared how well three kinds of roofing kept attics cool on summer afternoons. They measured the mean attic temperature under each kind of roof in two cities. The researchers concluded that a white coating lowers attic temperature more in a hot, dry city than in a cooler, humid one.",
+  "stem": "Which choice best describes data from the table that support the researchers' conclusion?",
+  "options": {
+   "A": "Attics under tile roofs were warmer in the hot, dry city than in the cool, humid city.",
+   "B": "Coated roofs had attics 11°C cooler than uncoated roofs in the hot, dry city but only 4°C cooler in the cool, humid city.",
+   "C": "Attics under coated roofs had a mean temperature of 36°C in the hot, dry city.",
+   "D": "Coated roofs had attics 4°C cooler than uncoated roofs in the hot, dry city but 11°C cooler in the cool, humid city."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WRONG-TARGET",
+   "C": "PARTIAL-SUPPORT",
+   "D": "MISREAD"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Roof",
+    "Hot, dry city (°C)",
+    "Cool, humid city (°C)"
+   ],
+   "rows": [
+    [
+     "Uncoated",
+     "47",
+     "33"
+    ],
+    [
+     "White coating",
+     "36",
+     "29"
+    ],
+    [
+     "Tile",
+     "42",
+     "31"
+    ]
+   ],
+   "title": "Mean Attic Temperature"
+  },
+  "rationale": "The conclusion compares the size of the drop in the two cities, so the evidence must give both differences."
+ },
+ {
+  "type_tag": "finding-hypothesis-support",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "Archaeologists excavating a hill settlement found that its grain pits were dug in two periods. Pits from the earlier period are clustered beside a large central building, while pits from the later period are scattered among the houses. Some archaeologists argue that the change reflects a shift in who controlled the food supply: a central authority managed grain in the earlier period, but individual households stored their own in the later one. Others note that the scattering might mean only that the space beside the central building had been filled.",
+  "stem": "Which finding, if true, would most directly support the claim about a shift in control?",
+  "options": {
+   "A": "The later pits were dug to a greater depth than the earlier pits were and could therefore hold far more grain.",
+   "B": "The earlier pits bear seals of the central building, while the later pits hold jars marked with family signs.",
+   "C": "The ground beside the central building was completely covered by earlier pits and could not be dug again.",
+   "D": "The central building was larger than any other structure found at the settlement in either period."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WRONG-TARGET",
+   "C": "CONTRADICTS-CLAIM",
+   "D": "PARTIAL-SUPPORT"
+  },
+  "rationale": "Marks of ownership on both sets of pits show who controlled the grain in each period, which the location of the pits alone cannot show."
+ },
+ {
+  "type_tag": "quantitative-support-complete",
+  "format": "MC",
+  "tier": "Hard",
+  "passage": "A team tested whether playing recorded reef sounds draws young fish to damaged reefs. The team placed speakers at some damaged sites, placed silent speakers at others, and left a third group without equipment. After 40 days, the team counted the young fish at each site. Because a speaker might attract fish simply by offering shelter, the team argued that the effect of sound itself is best shown by the fact that ______",
+  "stem": "Which choice most effectively uses data from the table to complete the statement?",
+  "options": {
+   "A": "sites with reef sounds had a mean of 118 young fish, compared with 54 at sites with no equipment.",
+   "B": "sites with silent speakers had a mean of 61 young fish, compared with 54 at sites with no equipment.",
+   "C": "sites with silent speakers had a mean of 118 young fish, compared with 61 at sites with reef sounds.",
+   "D": "sites with reef sounds had a mean of 118 young fish, compared with 61 at sites with silent speakers."
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "PARTIAL-SUPPORT",
+   "B": "WRONG-TARGET",
+   "C": "MISREAD"
+  },
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Type of site",
+    "Mean number of young fish"
+   ],
+   "rows": [
+    [
+     "Speakers playing reef sounds",
+     118
+    ],
+    [
+     "Silent speakers",
+     61
+    ],
+    [
+     "No equipment",
+     54
+    ]
+   ],
+   "title": "Young Fish at Damaged Reef Sites After 40 Days"
+  },
+  "rationale": "Silent speakers offer the same shelter without the sound, so only that comparison separates the effect of sound."
+ }
+]

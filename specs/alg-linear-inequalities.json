@@ -4,17 +4,17 @@
     "subsection": "Linear Inequalities",
     "domain": "Algebra",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 46,
     "scope_guard": "single linear inequalities and systems of two or more linear inequalities: writing/modeling, solving for a max/min integer value, compound ranges, satisfying-pair checks, and interpretation. No quadratics, no absolute-value equations, no graphing of solution regions required.",
     "item_code_prefix": "LINEQ",
-    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
+    "corpus_note": "Counts come from 46 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70 (SAT score band ~500+)",
-      "medium": "p 0.45-0.69 (SAT score band ~400-499)",
-      "hard": "p 0.20-0.44 (SAT score band <400)"
+      "easy": "about 2 solving steps, question around 43 words (usually 26-69)",
+      "medium": "about 2.8 solving steps, question around 50 words (usually 23-78)",
+      "hard": "about 3.1 solving steps, question around 70 words (usually 28-96)"
     },
     "levers": [
       {
@@ -52,82 +52,246 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "4-constraint system-model where all four directions must be correct",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "compound range derived from a linear model with decimal/fractional rate (not a simple read-off)",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "solve-max/min where integer result requires ceiling on a strict < (not <=)",
-        "action": "add 1 to lever-5 score"
-      },
-      {
-        "condition": "interpret item with >= 2 terms in expression to interpret",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "model-ineq",
-      "weight_pct": 24,
-      "per_batch_20": "4-5",
-      "definition": "Given a real-world scenario, pick or write the single inequality (or compound inequality) that models the constraint. No solving required — recognizing the correct direction (< vs <=, which variable gets which coefficient) is the key skill.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "model-ineq"
+      "tag": "solve-max-min",
+      "weight_pct": 22,
+      "definition": "Set up or use a given inequality to find the maximum or minimum integer value satisfying the constraint. Key trap: forgetting to floor a strict < result or ceiling a strict > result; off-by-one.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "solve-max-min",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 2
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 3
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b75f7812",
+        "72a5fd28",
+        "4a090a46",
+        "f224df07",
+        "f02b4509",
+        "b78cd5df",
+        "ee2f611f",
+        "1a621af4",
+        "e8f9e117",
+        "b8e73b5b"
+      ]
     },
     {
-      "tag": "solve-max-min",
-      "weight_pct": 24,
-      "per_batch_20": "4-5",
-      "definition": "Set up or use a given inequality to find the maximum or minimum integer value satisfying the constraint. Nearly always SPR. Key trap: forgetting to floor a strict < result or ceiling a strict > result; off-by-one.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "solve-max-min"
+      "tag": "compound-range",
+      "weight_pct": 22,
+      "definition": "Translate a word scenario with a minimum AND maximum into a compound inequality a <= x <= b (or strict). Common scenarios: physical measurements, temperatures, migration distances, parking widths. Key trap: dividing through by a rate without adjusting bounds, or not dividing at all.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "compound-range",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "86f7483f",
+        "f01ef454",
+        "2869fe95",
+        "64c85440",
+        "80da233d",
+        "b31c3117",
+        "e9ef0e6b",
+        "6c71f3ec",
+        "5bf5136d",
+        "963da34c"
+      ]
+    },
+    {
+      "tag": "model-ineq",
+      "weight_pct": 20,
+      "definition": "Given a real-world scenario, pick or write the single inequality (or compound inequality) that models the constraint. No solving required — recognizing the correct direction (< vs <=, which variable gets which coefficient) is the key skill.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "model-ineq",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "2c121b25",
+        "ee439cff",
+        "df32b09c",
+        "84d0d07e",
+        "90bd9ef8",
+        "34aca984",
+        "45cfb9de",
+        "1035faea",
+        "55ea82f3"
+      ]
     },
     {
       "tag": "satisfy-pair",
       "weight_pct": 15,
-      "per_batch_20": "3",
-      "definition": "Given one or two inequalities, identify which ordered pair (x, y) or table of (x, y) values satisfies the inequality / system. Requires substituting values. Table-format variant (choose the entire table where all rows satisfy) adds Medium difficulty.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "satisfy-pair"
-    },
-    {
-      "tag": "compound-range",
-      "weight_pct": 20,
-      "per_batch_20": "3-4",
-      "definition": "Translate a word scenario with a minimum AND maximum into a compound inequality a <= x <= b (or strict). Common scenarios: physical measurements, temperatures, migration distances, parking widths. Key trap: dividing through by a rate without adjusting bounds, or not dividing at all.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "compound-range"
+      "definition": "Given one or two inequalities, identify which ordered pair (x, y) or table of (x, y) values satisfies the inequality / system. Requires substituting values. Table-format variant (choose the entire table where all rows satisfy).",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "satisfy-pair",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 29,
+      "evidence_ids": [
+        "89541f9b",
+        "cfe67646",
+        "968e9e51",
+        "bf5f80c6",
+        "948087f2",
+        "6cb9bf45",
+        "f8ff3249"
+      ]
     },
     {
       "tag": "system-model",
-      "weight_pct": 11,
-      "per_batch_20": "2",
+      "weight_pct": 9,
       "definition": "Pick the system of inequalities (2–4 constraints) that models a multi-condition scenario. Each constraint maps to one condition (quantity, budget, ratio). Key trap: inverting the direction of the total-count vs total-cost constraint, or confusing 'at least' vs 'at most'.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "system-model"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "system-model",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "e744499e",
+        "b1228811",
+        "6daf8d70",
+        "95cad55f"
+      ]
+    },
+    {
+      "tag": "value-in-range",
+      "definition": "Pick a value that satisfies a stated range or combined limit.",
+      "shell_ref": "value-in-range",
+      "weight_pct": 6,
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "563407e5",
+        "915463e0",
+        "0ef4a7b6"
+      ]
     },
     {
       "tag": "interpret",
       "weight_pct": 4,
-      "per_batch_20": "0-1",
       "definition": "Given a displayed inequality in context (perimeter formula, budget formula), identify the best interpretation of a specific term or sub-expression. Pure reading—no computation.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "interpret"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "interpret",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "208626df",
+        "68c5c81a"
+      ]
     },
     {
       "tag": "system-solve",
       "weight_pct": 2,
-      "per_batch_20": "0-1",
       "definition": "Given a system of two linear inequalities, determine the set of values a coordinate (x or y) can take. Requires substituting one constraint into the other and reasoning about the resulting single-variable inequality.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "system-solve"
+      "tier_range": "Hard",
+      "shell_ref": "system-solve",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "830120b0"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -139,25 +303,39 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "OO": 45,
-        "AC": 30,
-        "PU": 15,
-        "OC": 10
+        "OO": 36,
+        "OC": 28,
+        "AC": 23,
+        "PU": 13
       },
       "medium": {
-        "OO": 30,
-        "AC": 25,
-        "PU": 25,
-        "OC": 20
+        "OO": 39,
+        "PU": 32,
+        "AC": 18,
+        "OC": 11
       },
       "hard": {
-        "AC": 30,
-        "PU": 30,
-        "OC": 25,
-        "OO": 15
+        "OO": 41,
+        "PU": 31,
+        "AC": 22,
+        "OC": 6
       }
     },
-    "design_implication": "Direction errors (OO) dominate Easy items — the inequality sign is the only decision point. At Medium and Hard, swap of variable roles (AC) and missing one component of a two-part constraint (PU) become equally important. Hard items should offer the value that results from swapping coefficient assignments or missing a second condition as an AC trap, and the off-by-one integer as OC."
+    "per_type_proportions": {
+      "model-ineq": {
+        "OO": 44,
+        "AC": 30,
+        "OC": 19,
+        "PU": 7
+      },
+      "compound-range": {
+        "PU": 40,
+        "OO": 37,
+        "AC": 13,
+        "OC": 10
+      }
+    },
+    "uncoded_pct": 4
   },
   "shells": [
     {
@@ -272,12 +450,24 @@
         "AC": "uses the boundary value (y > boundary) but uses the wrong boundary (e.g. from x=d/c substituted as equal)",
         "OC": "arithmetic slip in computing a*(d/c)+b"
       }
+    },
+    {
+      "tag": "value-in-range",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which of the following could be {quantity}?",
+      "key": "the only choice inside the computed bounds",
+      "distractors": {
+        "OO": "opposite operation / direction — uses >= when <= is correct or vice versa; divides when should multiply; flips the inequality direction on the wrong side",
+        "PU": "partial understanding — applies the correct operation to only one quantity or reads only one bound of a two-sided constraint",
+        "AC": "attractive confusion — swaps coefficient roles (e.g. rate and flat fee, speed and time), or uses the wrong variable for the right coefficient"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "80:20",
-    "difficulty_mix": "25:55:20",
-    "spr_placement": "SPR appears almost exclusively in solve-max-min (integer answer) and compound-range-solve items; very rare in modeling or satisfy-pair types",
+    "mc_spr_ratio": "87:13",
+    "difficulty_mix": "35:35:30",
     "constraints": [
       "exactly 4 options A-D and exactly one key (MC); one integer value (SPR — no units in grid)",
       "no graphing of solution regions; no shading-of-half-plane questions",
@@ -286,8 +476,7 @@
       "system-model options must each have all constraints listed (not partial systems)",
       "SPR keys must be non-negative integers fitting the 5-column grid; negative answers do not appear as SPR",
       "satisfy-pair items use ordered pairs written as (x,y); table-satisfy items present exactly 3 data rows per table"
-    ],
-    "default_blueprint": "20 items: 16 MC / 4 SPR; E5/M11/H4; types: model-ineq x4-5, solve-max-min x4-5 (mostly SPR), compound-range x3-4, satisfy-pair x3 (includes 1 table-satisfy), system-model x2, interpret x1, system-solve x0-1"
+    ]
   },
   "phrasing_library": [
     "Which inequality represents this situation, where [var] is [quantity]?",
@@ -307,14 +496,11 @@
     "Solving which inequality gives [the score / the value] that will result in [condition]?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: majority of items are word-problem modeling (model-ineq + system-model), not bare-symbol manipulation.",
     "model-ineq uses real-world contexts (speed, budget, weight, temperature, flight hours, cookies, beads) — vary contexts freely but keep coefficient/rate relationships simple.",
     "compound-range items span physical constraints (parking widths, body temp, migration miles) AND formula-derived ranges (heart rate formula, scaling a linear model by a multiplier).",
     "solve-max-min items always ask for an integer answer; the solve step is <= or >= with a fixed cost subtracted first. If the raw division yields a non-integer, floor (max) or ceiling (min) must be applied — this is the primary difficulty lever.",
-    "system-model items may include 2-constraint or 4-constraint versions; 4-constraint is Hard by override.",
     "satisfy-pair and table-satisfy are distinct: satisfy-pair asks for a single (x,y) point; table-satisfy presents four tables each with 3 rows and asks which entire table satisfies.",
     "interpret items are all-MC, require no arithmetic; the expression to interpret always contains both a coefficient and a variable (not a bare coefficient).",
-    "triangle-inequality framing (3.7) is in-scope when it resolves to a simple compound linear range — it tests the same compound-range skill.",
     "do NOT import systems-of-linear-equations solving; no elimination or substitution to find intersection points.",
     "do NOT include absolute-value inequalities, or inequalities involving square roots or exponents."
   ],
@@ -439,27 +625,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 25,
-      "medium_pct": 55,
-      "hard_pct": 20
+      "easy_pct": 35,
+      "medium_pct": 35,
+      "hard_pct": 30
     },
-    "format_split": "37 MC / 9 SPR; SPR ~78% solve-max-min, remainder compound-solve",
-    "anchors": [
-      "1.5 body temp 97.8<=t<=99 read-off -> score 451 -> Easy (direct compound range, no computation)",
-      "1.7 15s+25p<=120 budget model -> score 472 -> Medium (swap-roles AC trap)",
-      "1.3 4 trays 50<=c<=60 -> score 417 -> Medium (must multiply bounds by 4, pick correct compound)",
-      "2.16 event planner $35+$10.25n<=300 max attendees SPR -> score 303 -> Hard (decimal per-unit, floor required)",
-      "3.5 x<=3(-4)-2 SPR greatest value -> score 239 -> Hard (translate then compute, negative result trap)",
-      "2.2 4-constraint system model -> score 830 -> Easy (all four constraints have direct natural-language mapping, no math needed)",
-      "3.6 complex psychology percent inequality -> score 594 -> Easy (word-heavy but single inequality once parsed)",
-      "1.9 Maria boat SPR max hours -> score 312 -> Hard (subtract fixed cost then floor)",
-      "3.4 commission salary compound range -> score 450 -> Medium (fractional coefficients 2/0.11 and 3/0.11)"
-    ],
-    "hard_engines": [
-      "solve-max-min with a non-integer solve requiring floor/ceiling on a strict inequality (off-by-one trap is dominant distractor)",
-      "compound-range derived from substituting into a formula (e.g. heart-rate formula, Ohm's law) where rate multiplier is non-trivial",
-      "4-constraint system-model where student must get all four directions right and at least one direction is counterintuitive (budget at most vs count at least)",
-      "multi-step solve-max-min with two-rate earnings (e.g. hours at rate A then remaining at rate B; 90% savings multiplier) requiring chained arithmetic before applying inequality"
-    ]
+    "format_split": "40 multiple choice, 6 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 16,
+        "typed_answer_pct": 12,
+        "figure_pct": 0,
+        "words": {
+          "median": 43,
+          "low": 26,
+          "high": 69
+        },
+        "choice_words": {
+          "median": 5,
+          "low": 1,
+          "high": 11
+        },
+        "steps_judged": 2
+      },
+      "medium": {
+        "questions": 16,
+        "typed_answer_pct": 6,
+        "figure_pct": 6,
+        "words": {
+          "median": 50,
+          "low": 23,
+          "high": 78
+        },
+        "choice_words": {
+          "median": 5,
+          "low": 1,
+          "high": 16
+        },
+        "steps_judged": 2.8
+      },
+      "hard": {
+        "questions": 14,
+        "typed_answer_pct": 21,
+        "figure_pct": 7,
+        "words": {
+          "median": 70,
+          "low": 28,
+          "high": 96
+        },
+        "choice_words": {
+          "median": 5,
+          "low": 3,
+          "high": 12
+        },
+        "steps_judged": 3.1
+      }
+    }
   }
 }

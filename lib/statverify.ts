@@ -14,7 +14,7 @@
 // null = abstain (can't verify). Conservative — abstains on any ambiguity.
 import type { Item } from "./specpack";
 import { compileExpr, nearlyEqual } from "./mathexpr";
-import { latexToExpr } from "./mathverify";
+import { latexToExpr, questionSentence } from "./mathverify";
 
 function nums(s: string): number[] {
   return (String(s).replace(/\{,\}/g, "").match(/-?\d[\d,]*(?:\.\d+)?/g) ?? []).map((x) => Number(x.replace(/,/g, "")));
@@ -141,43 +141,28 @@ function verifyPercentage(item: Item, stemRaw: string): string | null {
     return null;
   }
 
-  // Numeric percent-of / percent-increase. Only when a number is asked.
-  if (!/how many|how much|what is|total (cost|number|amount)|closest to/i.test(stem)) return null;
-  // Abstain on cases this simple forward model doesn't cover:
-  //  - reverse-percent ("after X% were removed, N remain" -> solve for the original/removed)
-  if (/\bremain(?:s|ing|ed)?\b|were (?:removed|added|taken|left)|original (?:number|amount|price|cost|value|quantity)/i.test(stem)) return null;
-  //  - successive / compound changes (more than one percent, or sequential-change language)
-  const pctCount = new Set([...stem.matchAll(/(\d+(?:\.\d+)?)\s*(?:%|percent)/gi)].map((m) => m[1])).size;
-  if (pctCount > 1 || /first (?:month|year|week|day|quarter)|then (?:increased|decreased|raised|lowered|rose|fell)|each (?:month|year|week|day)/i.test(stem)) return null;
-  //  - "what percent" items (the answer IS a percent) use change/base, not this model
+  // One forward step only: "P% of N", or N increased/decreased by P%. Every number in the stem
+  // must be used, so extra conditions (reverse percents, unit changes, sampling) abstain.
+  const plain = stem.replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
+  const asked = questionSentence(plain);
+  if (!/how many|how much|what (?:is|was|will be)|closest to/i.test(asked)) return null;
+  if (/\b(?:remain\w*|original\w*|before|greater|more|less|fewer|left|other|result\w*|product|sample|random\w*|predict\w*|value of [a-z]\b|at least|at most|per|each|every)\b/i.test(plain)
+    || /what (?:percent|fraction)/i.test(plain)) return null;
   const optStrs = (["A", "B", "C", "D"] as const).map((L) => item.options?.[L]).filter((x): x is string => x != null);
-  if (optStrs.length === 4 && optStrs.every((o) => /%\s*$|percent\s*$/.test(o.trim()))) return null;
-  // Unit-conversion trap: asked unit differs from a unit attached elsewhere — abstain.
-  const asked = stem.match(/how (?:many|much)\s+([a-z]+)/i);
-  if (asked) {
-    const a = asked[1].toLowerCase().replace(/s$/, "");
-    if (CONV_UNITS.includes(a) && CONV_UNITS.some((u) => u !== a && new RegExp(`\\b${u}s?\\b`, "i").test(stem))) return null;
-  }
-  const pctM = stem.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)/);
-  if (!pctM) return null;
-  const P = Number(pctM[1]);
-  const inc = /increase(?:d)? by|sales tax|tax is added|plus a|after (?:a|an).*tax|marked up/i.test(stem);
-  const dec = /decrease(?:d)? by|discount|reduced by|marked down|less a/i.test(stem);
-
-  let N: number | null = null;
-  const ofM = stem.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+\$?([\d,]+(?:\.\d+)?)/i);
-  if (ofM) N = Number(ofM[2].replace(/,/g, ""));
-  else {
-    for (const m of stem.matchAll(/\$?([\d,]+(?:\.\d+)?)\s*(%|percent)?/g)) {
-      if (m[2]) continue; // a percent value
-      const val = Number(m[1].replace(/,/g, ""));
-      if (!Number.isFinite(val) || val === 0) continue;
-      if (Number.isInteger(val) && val >= 1900 && val <= 2099) continue; // a year
-      N = val; break;
-    }
-  }
-  if (N == null) return null;
-  const target = inc ? N * (1 + P / 100) : dec ? N * (1 - P / 100) : (N * P) / 100;
+  if (optStrs.some((o) => /%|percent/.test(o))) return null;
+  const unit = asked.match(/how (?:many|much)\s+([a-z]+)/i)?.[1].toLowerCase().replace(/s$/, "");
+  if (unit && CONV_UNITS.includes(unit) && CONV_UNITS.some((u) => u !== unit && new RegExp(`\\b${u}s?\\b`, "i").test(plain))) return null;
+  const tokens = [...plain.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(%|percent)?/gi)].map((m) => ({ v: Number(m[1]), pct: !!m[2] }));
+  const pcts = tokens.filter((t) => t.pct), amounts = tokens.filter((t) => !t.pct && !(Number.isInteger(t.v) && t.v >= 1900 && t.v <= 2099));
+  if (pcts.length !== 1 || amounts.length !== 1) return null;
+  const P = pcts[0].v, N = amounts[0].v;
+  const inc = /increase(?:d|s)? (?:by|of)|sales tax|tax is added|marked up|raised by/i.test(plain);
+  const dec = /decrease(?:d|s)? (?:by|of)|discount|reduced by|marked down/i.test(plain);
+  if (inc && dec) return null;
+  // "How much is the discount/tax?" asks for the change, not the new amount.
+  const change = (inc || dec) && /\b(?:how much|what) (?:is|was|of)?\s*(?:the |this )?(?:amount of )?(?:the )?(?:discount|increase|decrease|tax|change)\b/i.test(asked);
+  if (!inc && !dec && !/(?:%|percent)\s+of\b/i.test(plain)) return null;
+  const target = change ? (N * P) / 100 : inc ? N * (1 + P / 100) : dec ? N * (1 - P / 100) : (N * P) / 100;
 
   if (item.format === "SPR") {
     const kv = Number(String(item.key).replace(/[$,]/g, "").trim());

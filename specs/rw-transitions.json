@@ -4,17 +4,17 @@
     "subsection": "Transitions",
     "domain": "Expression of Ideas",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 75,
     "scope_guard": "Select the single transition word/phrase that most logically connects two adjacent sentences or clauses in a short passage. The blank is always mid-passage; no grammar or mechanics tested.",
     "item_code_prefix": "TRN",
-    "corpus_note": "Verified against the released CB corpus (75 items). Uniform structure (2-3 sentence passage, one ______ transition blank, four transition options). Answer-correctness is guarded by the independent LLM judge (lib/rwjudge.ts), validated 8/8 on these ground-truth items."
+    "corpus_note": "Counts come from 75 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.9 solving steps, passage around 50 words (usually 41-60)",
+      "medium": "about 2.1 solving steps, passage around 52 words (usually 44-61)",
+      "hard": "about 2.7 solving steps, passage around 58 words (usually 51-62)"
     },
     "levers": [
       {
@@ -52,70 +52,267 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "two options share the same relationship class (e.g., both causal: 'For this reason' and 'As a result') and only subtle directionality or register distinguishes the correct one",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "the passage contains a concession or an ironic reversal that a surface reading would miss",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "blank is inside a semicolon clause and the preceding clause contains an apparent counterargument",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "contrast",
-      "weight_pct": 28,
-      "per_batch_20": "5-6",
+      "weight_pct": 25,
       "definition": "The sentence after the blank contradicts, qualifies, or moves opposite to the sentence before it. Correct answers: However, By contrast, Nevertheless, On the other hand, Yet, But, Though, Granted, Conversely, All the same, That said.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "contrast-shell"
-    },
-    {
-      "tag": "example",
-      "weight_pct": 20,
-      "per_batch_20": "4",
-      "definition": "The sentence after the blank gives a specific instance, illustration, or supporting detail for the claim in the sentence before it. Correct answers: For example, For instance, Specifically, In particular, To illustrate.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "example-shell"
-    },
-    {
-      "tag": "elaboration-addition",
-      "weight_pct": 22,
-      "per_batch_20": "4-5",
-      "definition": "The sentence after the blank adds information consistent with, or building on, the sentence before it without introducing contrast. Correct answers: In addition, Furthermore, Moreover, Additionally, Also, In fact, Indeed, What's more.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "elaboration-shell"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "contrast-shell",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "20733eac",
+        "0ee64efc",
+        "1c36e3e1",
+        "90117366",
+        "bfb4e85e",
+        "c4f7f726",
+        "420dea42",
+        "b5972710",
+        "a40c7aa3",
+        "221ecf0f",
+        "11df9b99",
+        "f8c4591b"
+      ]
     },
     {
       "tag": "cause-effect",
-      "weight_pct": 18,
-      "per_batch_20": "3-4",
+      "weight_pct": 17,
       "definition": "The sentence after the blank presents a result, consequence, or conclusion that follows from the preceding sentence. Correct answers: As a result, Therefore, Thus, Hence, Consequently, Accordingly, For this reason.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "cause-effect-shell"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "cause-effect-shell",
+      "counts": {
+        "easy": {
+          "MC": 9,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "01c8c433",
+        "04ad68ca",
+        "b7571c0a",
+        "2b5e0731",
+        "ac8eb085",
+        "37957752",
+        "7f20374f",
+        "a6155e60",
+        "49ecf985",
+        "0c13dea9",
+        "17e49403",
+        "3fd0ab63"
+      ]
+    },
+    {
+      "tag": "example",
+      "weight_pct": 14,
+      "definition": "The sentence after the blank gives a specific instance, illustration, or supporting detail for the claim in the sentence before it. Correct answers: For example, For instance, Specifically, In particular, To illustrate.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "example-shell",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f07570bb",
+        "db8fe023",
+        "d3898d32",
+        "6916c8e5",
+        "e965fd73",
+        "d10e46a2",
+        "f33f0892",
+        "fc5e83cc",
+        "9e3a215b",
+        "8e9677e6"
+      ]
+    },
+    {
+      "tag": "elaboration-addition",
+      "weight_pct": 13,
+      "definition": "The sentence after the blank adds information consistent with, or building on, the sentence before it without introducing contrast. Correct answers: In addition, Furthermore, Moreover, Additionally, Also, In fact, Indeed, What's more.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "elaboration-shell",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "fc2bcc79",
+        "1b219d14",
+        "660d50dc",
+        "326017ce",
+        "30438650",
+        "eea351c4",
+        "39d1a519",
+        "00e0170f",
+        "47e238be",
+        "7ce14583"
+      ]
     },
     {
       "tag": "sequence-temporal",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
+      "weight_pct": 13,
       "definition": "The sentence after the blank presents the next step, a later event, or a temporal continuation of a process already underway. Correct answers: Next, Then, Subsequently, Afterward, Later, Eventually, Finally, Earlier (for flashback).",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "sequence-shell"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "sequence-shell",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "47547d07",
+        "63c73b50",
+        "3831f2d7",
+        "4154a7a3",
+        "b5a399f1",
+        "c78620ba",
+        "87d8a2ff",
+        "56336696",
+        "a819d8b6",
+        "25361ec6"
+      ]
     },
     {
       "tag": "concession-restatement",
-      "weight_pct": 4,
-      "per_batch_20": "1",
+      "weight_pct": 12,
       "definition": "The sentence after the blank restates the preceding idea in different terms, or acknowledges it while pivoting. Correct answers: In other words, That is, Fittingly, With this in mind, To that end.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "concession-shell"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "concession-shell",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "de0bcf4f",
+        "97e2e364",
+        "7c3f0145",
+        "e3edc138",
+        "2df7b582",
+        "1e31470f",
+        "8112b7e3",
+        "974b5a8c",
+        "f5959727"
+      ]
+    },
+    {
+      "tag": "position-or-alternative",
+      "definition": "The second statement moves in space, or offers another option.",
+      "shell_ref": "position-or-alternative",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "388b45aa",
+        "9502ec65"
+      ]
+    },
+    {
+      "tag": "ultimate-point",
+      "definition": "The second statement gives the overall takeaway of what came before.",
+      "shell_ref": "ultimate-point",
+      "weight_pct": 3,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "00221c00",
+        "6e0c60da"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -127,23 +324,55 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "WC": 60,
-        "WD": 30,
-        "SP": 10
+        "WC": 78,
+        "SP": 14,
+        "WD": 8
       },
       "medium": {
-        "WC": 40,
-        "WD": 35,
-        "NS": 15,
-        "SP": 10
+        "WC": 74,
+        "WD": 18,
+        "NS": 4,
+        "SP": 4
       },
       "hard": {
-        "WD": 40,
-        "NS": 40,
-        "WC": 20
+        "WC": 69,
+        "WD": 19,
+        "NS": 7,
+        "SP": 5
       }
     },
-    "design_implication": "Easy items use WC distractors (clearly different relationship classes). Hard items are dominated by WD and NS — two options feel logically possible; only the precise passage relationship eliminates them. NS distractors appear most at Hard because they belong to the same class as the key but misfit the strength, register, or direction. SP distractors (temporal/sequence words in non-sequence slots) appear at all tiers as a consistent foil."
+    "per_type_proportions": {
+      "contrast": {
+        "WC": 59,
+        "WD": 30,
+        "SP": 9,
+        "NS": 2
+      },
+      "example": {
+        "WC": 86,
+        "SP": 14
+      },
+      "cause-effect": {
+        "WC": 82,
+        "SP": 18
+      },
+      "elaboration-addition": {
+        "WC": 48,
+        "WD": 38,
+        "SP": 7,
+        "NS": 7
+      },
+      "sequence-temporal": {
+        "WC": 93,
+        "WD": 7
+      },
+      "concession-restatement": {
+        "WC": 82,
+        "NS": 11,
+        "SP": 7
+      }
+    },
+    "uncoded_pct": 1
   },
   "shells": [
     {
@@ -165,7 +394,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Passage: sentence A makes a general claim; sentence B (begun by blank) provides a specific case, instance, or supporting detail. Correct key is an example marker. Easy: the word 'example' or 'such as' already appears near the blank. Hard: the general claim in sentence A is abstract; the student must infer that sentence B is particularizing it.",
+      "params": "Passage: sentence A makes a general claim; sentence B (begun by blank) provides a specific case, instance, or supporting detail. Correct key is an example marker.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is a specific instance of the general claim in sentence A → select example marker (For example / For instance / Specifically / In particular / To illustrate)",
       "distractors": {
@@ -179,7 +408,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Passage: sentence A states claim/fact X; sentence B adds information consistent with X (not an example, not a result, not a contrast). Easy: sentence B explicitly adds a new parallel fact. Hard: sentence B appears to contrast superficially but on close reading reinforces and extends A; or sentence B uses 'In fact' to intensify, not contradict.",
+      "params": "Passage: sentence A states claim/fact X; sentence B adds information consistent with X (not an example, not a result, not a contrast).",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B adds compatible, consistent information to sentence A → select addition/elaboration marker (In addition / Furthermore / Moreover / Additionally / In fact / Indeed / What's more / Also)",
       "distractors": {
@@ -193,7 +422,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Passage: sentence A describes a condition, action, or event; sentence B (begun by blank) states the outcome, consequence, or logical conclusion that follows. Easy: the causal chain is explicit ('because X, then Y'). Hard: the causal relationship is inferential; one distractor is a near-synonym from the same class (e.g., 'Hence' vs. 'Therefore'); another distractor is a contrast marker.",
+      "params": "Passage: sentence A describes a condition, action, or event; sentence B (begun by blank) states the outcome, consequence, or logical conclusion that follows.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is the consequence or conclusion of sentence A → select cause-effect marker (As a result / Therefore / Thus / Consequently / Hence / Accordingly / For this reason)",
       "distractors": {
@@ -207,7 +436,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Passage: describes a multi-step process or chronological series; sentence A is one step/event; sentence B (begun by blank) is the immediately next step or a later/earlier event in that series. Easy: 'First... Next... Finally' pattern is explicit. Medium: only 'Then' or 'Subsequently' or 'Earlier' is signaled by the chronological order of facts.",
+      "params": "Passage: describes a multi-step process or chronological series; sentence A is one step/event; sentence B (begun by blank) is the immediately next step or a later/earlier event in that series. Next... Finally' pattern is explicit.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B is the temporally or procedurally next (or prior) step after sentence A → select sequence marker (Next / Then / Subsequently / Afterward / Later / Eventually / Finally / Earlier)",
       "distractors": {
@@ -221,7 +450,7 @@
       "formats": [
         "MC"
       ],
-      "params": "Passage: sentence A acknowledges a qualification, apparent counterpoint, or prior context; sentence B (begun by blank) either restates the idea in other terms OR pivots to the main point ('with this in mind', 'to that end', 'fittingly'). Most common at Medium–Hard. Distinguish from contrast: here sentence B does NOT oppose sentence A — it responds purposefully to it.",
+      "params": "Passage: sentence A acknowledges a qualification, apparent counterpoint, or prior context; sentence B (begun by blank) either restates the idea in other terms OR pivots to the main point ('with this in mind', 'to that end', 'fittingly'). Distinguish from contrast: here sentence B does NOT oppose sentence A — it responds purposefully to it.",
       "stem_template": "Which choice completes the text with the most logical transition?",
       "key": "Sentence B responds purposefully to or rephrases sentence A without contradicting it → select restatement/purpose/fittingness marker (In other words / That is / Fittingly / With this in mind / To that end / Indeed)",
       "distractors": {
@@ -229,22 +458,42 @@
         "WC": "Example marker (e.g., 'For example') — wrong because sentence B is not an illustration",
         "NS": "Cause-effect or addition marker that misses the restatement/purpose nuance (e.g., 'As a result,' 'In addition')"
       }
+    },
+    {
+      "tag": "ultimate-point",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "a transition such as \"Ultimately,\"",
+      "distractors": {
+        "WC": "Wrong Class — transition from an entirely different logical relationship class (e.g., 'For example' when cause-effect is needed)",
+        "WD": "Wrong Direction — transition from the correct relationship class but with opposite polarity (e.g., 'Similarly' when contrast is needed; 'However' when elaboration is needed)",
+        "SP": "Sequence Placeholder — a temporal or enumerative transition inserted where a logical relationship transition is needed (e.g., 'First,' 'Afterward,' 'Meanwhile' in a contrast or cause-effect slot)"
+      }
+    },
+    {
+      "tag": "position-or-alternative",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice completes the text with the most logical transition?",
+      "key": "a transition of place or of alternative",
+      "distractors": {
+        "WC": "Wrong Class — transition from an entirely different logical relationship class (e.g., 'For example' when cause-effect is needed)",
+        "WD": "Wrong Direction — transition from the correct relationship class but with opposite polarity (e.g., 'Similarly' when contrast is needed; 'However' when elaboration is needed)",
+        "SP": "Sequence Placeholder — a temporal or enumerative transition inserted where a logical relationship transition is needed (e.g., 'First,' 'Afterward,' 'Meanwhile' in a contrast or cause-effect slot)"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "25:50:25",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "49:24:27",
     "constraints": [
       "exactly 4 options A–D, exactly one best transition; all options are transition words/phrases followed by a comma (parallel form)",
       "the passage is 2–5 sentences, self-contained, no outside knowledge required",
-      "the blank always appears at the START of a sentence or clause (sentence-initial position or after a semicolon); never inside a noun phrase",
-      "the passage covers topics across science, history, arts, and social science (never exclusively one topic domain per 20-item batch)",
-      "no transition word may appear as both the correct answer in one item and a distractor in another item within the same 20-item batch",
-      "Hard items must have at least one NS or WD distractor from the same relationship class as the answer",
-      "Easy items may not include an NS distractor; all three wrong options must be from clearly different relationship classes"
-    ],
-    "default_blueprint": "20 items: all MC; E5/M10/H5; ~6 contrast, 4 example, 4-5 elaboration, 3-4 cause-effect, 1-2 sequence, 1 concession; topic mix: ~6 science/nature, ~5 history/social studies, ~5 arts/culture, ~4 general"
+      "the blank always appears at the START of a sentence or clause (sentence-initial position or after a semicolon); never inside a noun phrase"
+    ]
   },
   "phrasing_library": [
     "Which choice completes the text with the most logical transition?",
@@ -256,7 +505,6 @@
     "The blank is always a transition word/phrase slot, never a content word slot (that is Words in Context).",
     "Do not test rhetorical effectiveness of the passage as a whole (that is Rhetorical Synthesis).",
     "All four options must be grammatically valid in the slot; the error is always logical, never syntactic.",
-    "Passage topic must be varied across batches: science, history, arts, social science — avoid repeating the same domain twice in a row.",
     "The transition in the correct answer must be derivable purely from the passage text, never from outside knowledge about the topic."
   ],
   "avoid_list": [
@@ -358,23 +606,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 25,
-      "medium_pct": 50,
-      "hard_pct": 25
+      "easy_pct": 49,
+      "medium_pct": 24,
+      "hard_pct": 27
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "Short 2-sentence passage, explicit contradiction signal ('but'), options span all four relationship classes → Easy (e.g., 1.1: land bridge claim then radiocarbon finding challenges it → 'However')",
-      "3-sentence passage, causal chain stated but requires reading the full setup, one NS distractor in same class → Medium (e.g., 1.16: seal dive challenge passage → 'For this reason')",
-      "Multi-clause passage with surface-level elaboration appearance but actual contrast pivot; two plausible options in same class → Hard (e.g., 3.7: Al-Malaika traditional form passage → 'in fact' intensifier vs. contrast; 2.14: Ice Age passage → 'Nevertheless' vs. 'Moreover')",
-      "Sequence item with 'First... [blank]... Finally' frame, all other options are non-sequence → Easy (e.g., 1.8: loggerhead turtle nesting process → 'Next')",
-      "Concession-restatement with 'To that end' or 'Fittingly' where surface reading suggests example → Hard (e.g., 3.15: Peter Nazareth / Elvis anthology → 'To that end')"
-    ],
-    "hard_engines": [
-      "near-class collision — two options belong to the same broad relationship class; only passage directionality or degree separates them (e.g., 'However' vs. 'Nevertheless'; 'As a result' vs. 'For this reason')",
-      "surface-vs-deep reversal — passage appears at surface level to call for elaboration/addition but on deep reading requires contrast or concession",
-      "mid-clause blank — blank appears after a semicolon mid-sentence, requiring matching transition type to syntactic structure AND logical relationship simultaneously",
-      "nuanced-transition vocabulary — correct answer is a low-frequency marker (Granted, Fittingly, Alternatively, Indeed, Admittedly) that students may not know well enough to distinguish from near-synonyms"
-    ]
+    "format_split": "75 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 37,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 50,
+          "low": 41,
+          "high": 60
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 3
+        },
+        "steps_judged": 1.9
+      },
+      "medium": {
+        "questions": 18,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 52,
+          "low": 44,
+          "high": 61
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 2.1
+      },
+      "hard": {
+        "questions": 20,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 58,
+          "low": 51,
+          "high": 62
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 2.7
+      }
+    }
   }
 }

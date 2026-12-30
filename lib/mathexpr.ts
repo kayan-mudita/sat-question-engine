@@ -13,7 +13,7 @@ type Evaluator = (scope: Scope) => number;
 // Only arithmetic AST nodes are accepted. Never compile/evaluate arbitrary JavaScript,
 // assignments, property access, arrays, or user-supplied function names.
 function arithmetic(expr: string, variables: string[]): Evaluator | null {
-  if (typeof expr !== "string" || expr.length > 2048 || variables.length > 3) return null;
+  if (typeof expr !== "string" || expr.length > 2048 || variables.length > 5) return null;
   let count = 0;
   function visit(node: MathNode, depth = 0): Evaluator {
     if (++count > 256 || depth > 32) throw new Error("Expression too complex");
@@ -79,7 +79,8 @@ export function findIntersections(
           if (glo * gm < 0) hi = mid; else { lo = mid; glo = gm; }
         }
         const xr = (lo + hi) / 2;
-        out.push({ x: xr, y: fA(xr) });
+        // A sign change across a vertical asymptote is not a crossing.
+        if (Math.abs(g(xr)) <= Math.max(Math.abs(prevG), Math.abs(gx))) out.push({ x: xr, y: fA(xr) });
       }
     }
     prevX = x; prevG = gx;
@@ -105,7 +106,7 @@ export function compileMulti(expr: string, vars: string[]): ((vals: Record<strin
 
 // Numerically decide whether two expressions are algebraically equivalent by sampling many
 // points. Returns true/false, or null if there isn't enough valid evidence to decide.
-export function expressionsEquivalent(a: string, b: string, vars: string[]): boolean | null {
+export function expressionsEquivalent(a: string, b: string, vars: string[], positive = false): boolean | null {
   if (vars.length === 0 || vars.length > 3) return null;
   const fa = compileMulti(a, vars), fb = compileMulti(b, vars);
   if (!fa || !fb) return null;
@@ -114,7 +115,7 @@ export function expressionsEquivalent(a: string, b: string, vars: string[]): boo
   let valid = 0, agree = 0;
   for (let i = 0; i < S.length; i++) {
     const scope: Record<string, number> = {};
-    vars.forEach((v, k) => (scope[v] = S[(i + k * 5) % S.length]));
+    vars.forEach((v, k) => (scope[v] = positive ? Math.abs(S[(i + k * 5) % S.length]) + 6 : S[(i + k * 5) % S.length]));
     let ya: number, yb: number;
     try { ya = fa(scope); yb = fb(scope); } catch { continue; }
     if (!Number.isFinite(ya) || !Number.isFinite(yb)) continue;

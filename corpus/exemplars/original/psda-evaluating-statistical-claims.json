@@ -1,0 +1,116 @@
+[
+ {
+  "type_tag": "appropriate-inference",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A city chose 400 of its public bus riders at random and asked whether they would use a new weekend route. Of those surveyed, 62% said that they would. Which conclusion is best supported by these results?",
+  "options": {
+   "A": "About 62% of all the city's residents would say that they would use the route.",
+   "B": "About 62% of all the city's public bus riders would say that they would use the route.",
+   "C": "Exactly 62% of all the city's public bus riders will use the route.",
+   "D": "Offering the route will cause 62% of residents to ride the bus."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "OG",
+   "C": "RP",
+   "D": "CC"
+  },
+  "rationale": "The sample was chosen at random from bus riders, so the result estimates the share for that group only."
+ },
+ {
+  "type_tag": "bias-identification",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "To learn how students at a college feel about its dining hall, a researcher surveyed 150 students as they left the dining hall at dinner. Why might the results not represent the views of all students at the college?",
+  "options": {
+   "A": "The researcher should have surveyed every student at the college.",
+   "B": "Students who avoid the dining hall had little chance of being surveyed.",
+   "C": "The survey was done on the campus of the college.",
+   "D": "The researcher surveyed more than 100 students."
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "MR",
+   "C": "MR",
+   "D": "MR"
+  },
+  "rationale": "Choosing only diners leaves out students who may dislike the dining hall most."
+ },
+ {
+  "type_tag": "must-be-true",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A polling group surveyed a random sample of 900 registered voters in a county and found that 48% supported a library bond. The group plans to survey a second random sample of 900 registered voters in the county. Which statement must be true?\nI. Exactly 48% of the second sample will support the bond.\nII. Exactly 48% of all registered voters in the county support the bond.",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "I and II",
+   "D": "Neither I nor II"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "RP",
+   "B": "OG",
+   "C": "RP"
+  },
+  "rationale": "Random samples vary, and a sample gives only an estimate of the share in the whole group."
+ },
+ {
+  "type_tag": "generalize-scope",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A biologist measured the wingspans of 80 moths chosen at random from all the moths of one species in a nature reserve. What is the largest group to which the results can be generalized?",
+  "options": {
+   "A": "All moths of that species in the reserve",
+   "B": "All moths of that species in the world",
+   "C": "All moths of every species in the reserve",
+   "D": "Only the 80 moths that were measured"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "OG",
+   "C": "OG",
+   "D": "UG"
+  },
+  "rationale": "Results extend to the group that the random sample was drawn from, and no further."
+ },
+ {
+  "type_tag": "generalize-scope",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A researcher recruited 240 adults with mild insomnia from one sleep clinic. The adults were assigned at random to follow either a fixed bedtime routine or no routine for six weeks. Adults who followed the routine fell asleep significantly faster. Which conclusion is best supported?",
+  "options": {
+   "A": "The routine will cause faster sleep for all adults.",
+   "B": "The routine was linked to faster sleep, but no cause can be suggested.",
+   "C": "The routine likely caused faster sleep for the adults in the study.",
+   "D": "The routine works only for adults treated at a sleep clinic."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OG",
+   "B": "CC",
+   "D": "UG"
+  },
+  "rationale": "Random assignment supports a cause within the study. The adults were not chosen at random from a wider group, so the result cannot be extended to all adults."
+ },
+ {
+  "type_tag": "bias-identification",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A magazine invited its online subscribers to take a survey about paper magazines, and 3,100 subscribers replied. Of those, 81% said that they never read paper magazines. The editor concluded that 81% of all adults never read paper magazines. Which is the best reason to doubt this conclusion?",
+  "options": {
+   "A": "The number of replies was too small for any conclusion.",
+   "B": "The percentages for the other answers were not reported.",
+   "C": "The replies came from volunteers among people who already read online.",
+   "D": "The survey did not prove why people avoid paper magazines."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "MR",
+   "B": "MR",
+   "D": "CC"
+  },
+  "rationale": "Online subscribers who choose to reply are not a random sample of adults, however many there are."
+ }
+]

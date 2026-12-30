@@ -1,0 +1,115 @@
+[
+ {
+  "type_tag": "point-estimate-count",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "An orchard has 3,600 apple trees. In a random sample of 150 of the trees, 24 showed signs of leaf damage. Based on the sample, what is the best estimate of the number of apple trees in the orchard with signs of leaf damage?",
+  "options": {
+   "A": "$24$",
+   "B": "$384$",
+   "C": "$576$",
+   "D": "$3{,}024$"
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "SS",
+   "B": "SLIP",
+   "D": "CS"
+  },
+  "rationale": "The sample share is $\\frac{24}{150}=0.16$, and $0.16(3{,}600)=576$."
+ },
+ {
+  "type_tag": "moe-interval-interpret",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "From a random sample of the households in a town, it was estimated that 34% of the households own a bicycle, with an associated margin of error of 5%. Which is the most plausible value for the percentage of all households in the town that own a bicycle?",
+  "options": {
+   "A": "$5\\%$",
+   "B": "$37\\%$",
+   "C": "$41\\%$",
+   "D": "$66\\%$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "WRONG-QTY",
+   "C": "OB",
+   "D": "CS"
+  },
+  "rationale": "Plausible values run from 29% to 39%."
+ },
+ {
+  "type_tag": "moe-count-range",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "A random sample of voters in a district was asked about a park proposal. Based on the sample, 55% of the 8,000 voters in the district support the proposal, with an associated margin of error of 3%. Based on these results, what is the greatest plausible number of voters in the district who support the proposal?",
+  "key": "4640",
+  "rationale": "The upper end of the plausible range is 58%, and $0.58(8{,}000)=4{,}640$."
+ },
+ {
+  "type_tag": "moe-interval-interpret",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "A researcher chose a random sample of the trout in a lake and estimated that the mean length of all trout in the lake is 31 centimeters, with an associated margin of error of 2 centimeters. Which is the most appropriate conclusion?",
+  "options": {
+   "A": "It is plausible that the mean length of all trout in the lake is between 29 and 33 centimeters.",
+   "B": "Every trout in the lake is between 29 and 33 centimeters long.",
+   "C": "The mean length of all trout in the lake is exactly 31 centimeters.",
+   "D": "It is plausible that the mean length of all trout in the lake is greater than 33 centimeters."
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "IR",
+   "C": "EX",
+   "D": "ONE-SIDED"
+  },
+  "rationale": "The margin of error gives a plausible range for the mean of the whole group, not for single fish."
+ },
+ {
+  "type_tag": "sample-size-moe",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "Two random samples were chosen from the customers of one bank to estimate the mean number of visits per month. Sample P gave an estimate of 4.2 with a margin of error of 0.9, and sample Q gave an estimate of 4.0 with a margin of error of 0.3. Both margins were calculated with the same method. Which is the most appropriate reason that the margin of error is smaller for sample Q?",
+  "options": {
+   "A": "Sample Q included fewer customers than sample P did.",
+   "B": "Sample Q had a smaller estimate than sample P did.",
+   "C": "Sample Q included more customers than sample P did.",
+   "D": "Sample Q was drawn from customers of another bank."
+  },
+  "key": "C",
+  "mistakes": {
+   "A": "OB",
+   "B": "WRONG-STAT",
+   "D": "OVERGEN"
+  },
+  "rationale": "With the same method and the same population, a larger sample gives a smaller margin of error."
+ },
+ {
+  "type_tag": "table-point-estimate",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "A company with 2,400 employees surveyed a random sample of them about how they get to work. The table shows the results. Based on the sample, how many more employees of the company would be expected to drive than to walk?",
+  "key": "840",
+  "figure": {
+   "kind": "table",
+   "headers": [
+    "Method",
+    "Employees surveyed"
+   ],
+   "rows": [
+    [
+     "Drive",
+     66
+    ],
+    [
+     "Bus",
+     30
+    ],
+    [
+     "Walk",
+     24
+    ]
+   ]
+  },
+  "rationale": "In the sample, 66 drive and 24 walk, which is a difference of $\\frac{42}{120}$ of those surveyed. Then $\\frac{42}{120}(2{,}400)=840$."
+ }
+]

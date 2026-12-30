@@ -2,15 +2,16 @@ import { NextRequest } from "next/server";
 import { randomUUID } from "node:crypto";
 import { editorSession } from "@/lib/auth";
 import { loadSpecPack, type Item } from "@/lib/specpack";
-import { defaultMix, type GenParams } from "@/lib/prompt";
+import type { GenParams } from "@/lib/prompt";
+import { getTally, planItems, recordTally, type Tally } from "@/lib/item-plan";
 import { hasKey } from "@/lib/anthropic";
 import { generateItems, parseParams } from "@/lib/generation";
 import { supportsSourcePassages } from "@/lib/rw-source";
 import { pickPassages, pickPairs, needsPairs } from "@/lib/corpus";
 import { recordRun, getRecentTopics, addRecentTopics } from "@/lib/store";
 import { withdraw } from "@/lib/itembank";
+import { claimUnseen, getSeen, itemFingerprint } from "@/lib/seen-items";
 import { metered, requestHash, RequestError } from "@/lib/quota";
-import { generationPlan } from "@/lib/generation-plan";
 
 export const maxDuration = 60;
 
@@ -50,24 +51,35 @@ export async function POST(req: NextRequest) {
               : pickPassages(n, params.avoid_topics).map((p) => ({ text: p.text, attribution: p.attribution }));
             if (params.source_passages.length < n) warnings.push("Not enough distinct source passages available");
           }
-          const slots = generationPlan(n, params.difficulty_mix ?? defaultMix(sp), params.mc_pct ?? 70, isRW, params.constraints);
-          const items: Item[] = [];
-          for (let i = 0; i < slots.length; i++) {
+          let tally: Tally = {};
+          try { tally = await getTally(session.org, sp.meta.id); }
+          catch { console.error("Question mix history unavailable"); }
+          const plan = planItems(sp, n, { mix: params.difficulty_mix, mc_pct: params.mc_pct, constraints: params.constraints, type_weights: params.type_weights, tally });
+          let items: Item[] = [];
+          let seen = new Set<string>();
+          try { seen = await getSeen(session.org, sp.meta.id); }
+          catch { console.error("Question history unavailable"); warnings.push("Question history unavailable; repeats are possible"); }
+          for (let i = 0; i < plan.length; i++) {
             signal.throwIfAborted();
-            const slot = slots[i];
-            const constraints = { ...params.constraints, tiers: [slot.tier], formats: [slot.format] };
-            const eligible = !useSource && !body.type_weights && !constraints.figure && !constraints.type_tags?.length && !constraints.keyword?.trim();
+            const slot = plan[i];
+            const constraints = { ...params.constraints, tiers: [slot.tier], formats: [slot.format], type_tags: [slot.type] };
+            const eligible = !useSource && !constraints.figure && !constraints.keyword?.trim();
             let batch: Item[] = [];
             if (eligible) {
-              try { batch = await withdraw(sp.meta.id, 1, constraints); }
+              try { batch = await withdraw(sp.meta.id, 1, constraints, (item) => !seen.has(itemFingerprint(item))); }
               catch { console.error("Item pool unavailable"); warnings.push("Item pool unavailable; generated live"); }
             }
-            if (!batch.length) batch = await generateItems(sp, { ...params, count: 1, constraints,
+            if (!batch.length) batch = await generateItems(sp, { ...params, count: 1, plan: [slot], constraints,
               source_passages: params.source_passages?.[i] ? [params.source_passages[i]] : undefined }, signal);
             items.push(...batch.map((item) => ({ ...item, subsection_id: sp.meta.id,
               attribution: item.attribution || params.source_passages?.[i]?.attribution,
               rationale: params.include_rationale === false ? undefined : item.rationale })));
           }
+          // A repeat is dropped and reported as a shortfall, which the set builder already retries.
+          try { items = await claimUnseen(session.org, sp.meta.id, items); }
+          catch { console.error("Question history write failed", { id }); warnings.push("Question history could not be saved"); }
+          try { await recordTally(session.org, sp.meta.id, items); }
+          catch { console.error("Question mix history write failed", { id }); }
           const passed = items.filter((item) => item.qa?.verification === "confirmed").length;
           try {
             await recordRun({ id, org: session.org, subsection_id: sp.meta.id, count: items.length, passed, created_at: new Date().toISOString(), created_by: session.user });

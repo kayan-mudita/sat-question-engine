@@ -22,7 +22,7 @@ it("requires an editor, checks the saved revision and only publishes the reviewe
   await saveBank({org:"private",id:"drafts",created_at:"r1",created_by:"editor",name:"Drafts",params:{},subsection_id:q.subsection_id!,
     items:[{...q,qa:{distractor_archetypes:{B:"test"}}},{...q,item_id:"short",passage:"Much too short."}]});
   const data=await (await GET(query())).json();
-  expect(data.skills["rw-transitions"].reference.median).toBe(53.5);
+  expect(data.skills["rw-transitions"].reference.median).toBe(53);
   expect(data.questions[1].eligible).toBe(false);
   expect((await POST(post({...publish,id:"short"}))).status).toBe(400);
   expect((await POST(post({...publish,revision:"older"}))).status).toBe(409);

@@ -1,0 +1,94 @@
+[
+ {
+  "type_tag": "solve-substitute",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "$y=4x$\n$x+y=35$\nThe solution to the given system of equations is $(x,y)$. What is the value of $x$?",
+  "options": {
+   "A": "$5$",
+   "B": "$7$",
+   "C": "$9$",
+   "D": "$28$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "OC",
+   "D": "PU"
+  },
+  "rationale": "Substituting $4x$ for $y$ gives $5x=35$. The value 28 is $y$."
+ },
+ {
+  "type_tag": "model-system",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "A parking lot holds cars and motorcycles. There are 58 vehicles in the lot, and together they have 200 wheels. Each car has 4 wheels, and each motorcycle has 2 wheels. If $c$ is the number of cars and $m$ is the number of motorcycles, which system of equations represents this situation?",
+  "options": {
+   "A": "$c+m=200$ and $4c+2m=58$",
+   "B": "$c+m=58$ and $2c+4m=200$",
+   "C": "$c-m=58$ and $4c+2m=200$",
+   "D": "$c+m=58$ and $4c+2m=200$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "SWAP",
+   "B": "SWAP",
+   "C": "OO"
+  },
+  "rationale": "One equation counts vehicles, and the other counts wheels."
+ },
+ {
+  "type_tag": "eliminate-and-solve",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "$5x+2y=41$\n$3x-2y=7$\nThe solution to the given system of equations is $(x,y)$. What is the value of $x$?",
+  "key": "6",
+  "rationale": "Adding the equations removes $y$ and gives $8x=48$."
+ },
+ {
+  "type_tag": "solve-expression",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "$2x+5y=19$\n$4x+y=23$\nThe solution to the given system of equations is $(x,y)$. What is the value of $6x+6y$?",
+  "options": {
+   "A": "$4$",
+   "B": "$7$",
+   "C": "$19$",
+   "D": "$42$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "OO",
+   "B": "PU",
+   "C": "AC"
+  },
+  "rationale": "Adding the two equations gives $6x+6y$ directly."
+ },
+ {
+  "type_tag": "no-solution",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "$6x-9y=14$\n$kx+12y=5$\nIn the given system of equations, $k$ is a constant. The system has no solution. What is the value of $k$?",
+  "key": "-8",
+  "rationale": "The lines must be parallel, so $\\frac{k}{6}=\\frac{12}{-9}$."
+ },
+ {
+  "type_tag": "word-setup",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A theater sold 320 tickets for a play. Adult tickets cost $18, and student tickets cost $11. The theater collected $4,920 from these sales. How many more adult tickets than student tickets were sold?",
+  "options": {
+   "A": "$80$",
+   "B": "$120$",
+   "C": "$200$",
+   "D": "$320$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "PU",
+   "D": "AC"
+  },
+  "rationale": "If all tickets were student tickets, sales would be 3,520 dollars. The extra 1,400 dollars means 200 adult tickets, which leaves 120 student tickets."
+ }
+]

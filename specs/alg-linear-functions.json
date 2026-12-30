@@ -4,17 +4,17 @@
     "subsection": "Linear Functions",
     "domain": "Algebra",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 86,
     "scope_guard": "linear functions f(x)=mx+b: evaluate, build from conditions, interpret slope/intercept in context, find intercepts, solve for unknown constants, read graphs and tables. No systems, no quadratics, no absolute value.",
     "item_code_prefix": "LF",
-    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
+    "corpus_note": "Counts come from 86 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.3 solving steps, question around 30 words (usually 17-63)",
+      "medium": "about 1.9 solving steps, question around 37 words (usually 18-61)",
+      "hard": "about 2.5 solving steps, question around 44 words (usually 30-64)"
     },
     "levers": [
       {
@@ -52,98 +52,394 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires interpreting a transformed graph y=f(x)+k or y=f(x-h) and asking for the original function f",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "item requires solving for an unknown constant c in f(cx)=expression form",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item gives only two data points from context (no equation) and asks for a prediction at a third point requiring full slope+intercept derivation",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "intended-hard but equation is given explicitly and target value is a single substitution; fully Desmos-cheatable",
-        "action": "re-tier to Medium or convert to SPR / interpretation format"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "evaluate",
-      "weight_pct": 22,
-      "per_batch_20": "4-5",
+      "weight_pct": 21,
       "definition": "f(x)=mx+b is given explicitly; compute f(a) for a numeric a",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "evaluate"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "evaluate",
+      "counts": {
+        "easy": {
+          "MC": 9,
+          "SPR": 3
+        },
+        "medium": {
+          "MC": 5,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 6,
+      "evidence_ids": [
+        "06fc1726",
+        "bf36c815",
+        "f79fffba",
+        "13909d78",
+        "81390d6c",
+        "1ecaa9c0",
+        "4702da8f",
+        "0d6ab461",
+        "a73a5c22",
+        "a4d6fbec",
+        "7b17f86a",
+        "7fac16fb"
+      ]
     },
     {
       "tag": "define-from-conditions",
-      "weight_pct": 20,
-      "per_batch_20": "4",
+      "weight_pct": 19,
       "definition": "given two points, f(0) and f(1), or a table, identify the equation f(x)=mx+b",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "define-from-conditions"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "define-from-conditions",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 44,
+      "evidence_ids": [
+        "12983c1e",
+        "2eef7e61",
+        "fe6f9678",
+        "b51c173d",
+        "6efcc0a3",
+        "a9039591",
+        "1993561d",
+        "97eab129",
+        "7e3f8363",
+        "c22b5f25",
+        "11e1ab81",
+        "868fc236"
+      ]
     },
     {
       "tag": "model-build",
-      "weight_pct": 17,
-      "per_batch_20": "3-4",
+      "weight_pct": 15,
       "definition": "construct f(x)=mx+b from a word scenario (fixed fee + rate, initial value + growth/decay)",
-      "tier_range": "Easy-Hard",
-      "shell_ref": "model-build"
-    },
-    {
-      "tag": "interpret-slope",
-      "weight_pct": 13,
-      "per_batch_20": "2-3",
-      "definition": "given a linear model or graph, identify what the slope (rate of change) represents in context",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "interpret-slope"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "model-build",
+      "counts": {
+        "easy": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 8,
+      "evidence_ids": [
+        "84664a7c",
+        "de6fe450",
+        "cee5b352",
+        "fe287f7e",
+        "0eae6be1",
+        "a396ed75",
+        "dae126d7",
+        "be9cb6a2",
+        "16889ef3",
+        "a04050d8",
+        "bbf9e5ce",
+        "a309803e"
+      ]
     },
     {
       "tag": "graph-read",
-      "weight_pct": 10,
-      "per_batch_20": "2",
-      "definition": "read a value, slope, or intercept directly from a graph of a linear function; or identify which graph matches an equation",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "graph-read"
-    },
-    {
-      "tag": "find-constant",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "f(x)=mx+b or f(x)=mx+b with one parameter unknown; given f(a)=v, solve for the unknown constant",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "find-constant"
-    },
-    {
-      "tag": "find-intercept",
       "weight_pct": 7,
-      "per_batch_20": "1",
-      "definition": "compute the x-intercept or y-intercept of a linear function algebraically or from a table; includes transformed-function intercept questions",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "find-intercept"
+      "definition": "read a value, slope, or intercept directly from a graph of a linear function; or identify which graph matches an equation",
+      "tier_range": "Easy",
+      "shell_ref": "graph-read",
+      "counts": {
+        "easy": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "3f5375d9",
+        "13294295",
+        "0ea7ef01",
+        "a8e6bd75",
+        "930c2990",
+        "d11910d6"
+      ]
     },
     {
       "tag": "interpret-intercept",
-      "weight_pct": 6,
-      "per_batch_20": "1",
+      "weight_pct": 7,
       "definition": "given a linear model in context, identify what the x-intercept or y-intercept represents (not compute it)",
-      "tier_range": "Medium",
-      "shell_ref": "interpret-intercept"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "interpret-intercept",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "8643d906",
+        "27198699",
+        "9d9fe1e6",
+        "620fe971",
+        "113b938e",
+        "af2ba762"
+      ]
+    },
+    {
+      "tag": "find-intercept",
+      "weight_pct": 6,
+      "definition": "compute the x-intercept or y-intercept of a linear function algebraically or from a table; includes transformed-function intercept questions",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "find-intercept",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 2
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 40,
+      "evidence_ids": [
+        "b2fe7ab6",
+        "a91a2b75",
+        "17d80dc3",
+        "78391fcc"
+      ]
+    },
+    {
+      "tag": "find-constant",
+      "weight_pct": 6,
+      "definition": "f(x)=mx+b or f(x)=mx+b with one parameter unknown; given f(a)=v, solve for the unknown constant",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "find-constant",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 3
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 20,
+      "evidence_ids": [
+        "a1696f3e",
+        "4fe4fd7c",
+        "c01f4a95",
+        "8a6de407",
+        "50f4cb9c"
+      ]
+    },
+    {
+      "tag": "interpret-slope",
+      "weight_pct": 6,
+      "definition": "given a linear model or graph, identify what the slope (rate of change) represents in context",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "interpret-slope",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 40,
+      "evidence_ids": [
+        "6863c7ce",
+        "3462d850",
+        "5cf1bbc9",
+        "f0773a55",
+        "daad7c32"
+      ]
+    },
+    {
+      "tag": "predict-from-two-points",
+      "definition": "Build a linear model from two described data points, then predict another value.",
+      "shell_ref": "predict-from-two-points",
+      "weight_pct": 4,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "3122fc7b",
+        "2b15d65f",
+        "e25f0807"
+      ]
+    },
+    {
+      "tag": "transformed-function",
+      "definition": "A function is defined by shifting or rescaling another linear function; recover an equation, intercept or constant.",
+      "shell_ref": "transformed-function",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "295a41f0",
+        "023c0a8d",
+        "0b0fa68b"
+      ]
+    },
+    {
+      "tag": "solve-for-input",
+      "definition": "Find the input that gives a stated output of a linear function.",
+      "shell_ref": "solve-for-input",
+      "weight_pct": 2,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "255996a6",
+        "0bd33265"
+      ]
+    },
+    {
+      "tag": "rate-of-change",
+      "definition": "Find how much the output changes for a stated change in input. The constant term does not matter.",
+      "shell_ref": "rate-of-change",
+      "weight_pct": 2,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "6989c80a",
+        "b3abf40f"
+      ]
     },
     {
       "tag": "combined-functions",
-      "weight_pct": 3,
-      "per_batch_20": "0-1",
+      "weight_pct": 2,
       "definition": "combine two linear functions (h=f+g, or af(n)+bg(n)) and evaluate or find an intercept of the combined function",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "combined-functions"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "combined-functions",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "042aa429",
+        "b988eeec"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -155,25 +451,45 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 10,
-        "AC": 30,
-        "OO": 25,
-        "OC": 35
+        "AC": 35,
+        "OO": 33,
+        "PU": 17,
+        "OC": 15
       },
       "medium": {
-        "PU": 18,
-        "AC": 30,
-        "OO": 15,
-        "OC": 37
+        "AC": 48,
+        "PU": 21,
+        "OC": 16,
+        "OO": 15
       },
       "hard": {
-        "PU": 25,
-        "AC": 30,
-        "OO": 10,
-        "OC": 35
+        "PU": 36,
+        "AC": 33,
+        "OO": 21,
+        "OC": 10
       }
     },
-    "design_implication": "AC is the dominant trap at all tiers because slope-intercept swap and wrong-variable confusion are universally tempting. In hard items, combine PU (stops at finding m, never computes requested quantity) with a strong AC (the other parameter value or the result of applying wrong intercept). OO is most salient at Easy where sign errors on negative slope dominate."
+    "per_type_proportions": {
+      "model-build": {
+        "OO": 41,
+        "AC": 36,
+        "PU": 15,
+        "OC": 8
+      },
+      "evaluate": {
+        "OO": 36,
+        "AC": 25,
+        "PU": 22,
+        "OC": 17
+      },
+      "define-from-conditions": {
+        "PU": 29,
+        "OO": 27,
+        "AC": 27,
+        "OC": 17
+      }
+    },
+    "uncoded_pct": 6
   },
   "shells": [
     {
@@ -319,12 +635,66 @@
         "AC": "adds slopes instead of evaluating: (m1+m2)*n (forgets b terms)",
         "OC": "arithmetic error when combining fractions or negative coefficients"
       }
+    },
+    {
+      "tag": "predict-from-two-points",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "Based on this model, what is {quantity} when {x} = {k}?",
+      "key": "slope from the two points, then extend",
+      "distractors": {
+        "AC": "attractive confusion — swaps slope and y-intercept roles; or uses the wrong variable (x-intercept when y-intercept asked); or restates a number from the stimulus as the answer",
+        "OO": "opposite operation / sign — negates slope or intercept incorrectly; subtracts when should add",
+        "PU": "partial understanding — stops one step early; e.g. reports slope when intercept asked, or uses only one data point"
+      }
+    },
+    {
+      "tag": "transformed-function",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "Which equation defines {g}?",
+      "key": "undo or apply the shift to every relevant term",
+      "distractors": {
+        "AC": "attractive confusion — swaps slope and y-intercept roles; or uses the wrong variable (x-intercept when y-intercept asked); or restates a number from the stimulus as the answer",
+        "OO": "opposite operation / sign — negates slope or intercept incorrectly; subtracts when should add",
+        "PU": "partial understanding — stops one step early; e.g. reports slope when intercept asked, or uses only one data point"
+      }
+    },
+    {
+      "tag": "solve-for-input",
+      "formats": [
+        "MC",
+        "SPR"
+      ],
+      "stem_template": "For what value of {x} does {f}(x) = {k}?",
+      "key": "set the rule equal to the output and solve",
+      "distractors": {
+        "AC": "attractive confusion — swaps slope and y-intercept roles; or uses the wrong variable (x-intercept when y-intercept asked); or restates a number from the stimulus as the answer",
+        "OO": "opposite operation / sign — negates slope or intercept incorrectly; subtracts when should add",
+        "PU": "partial understanding — stops one step early; e.g. reports slope when intercept asked, or uses only one data point"
+      }
+    },
+    {
+      "tag": "rate-of-change",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "By how much does {output} change when {input} increases by {k}?",
+      "key": "slope times the change",
+      "distractors": {
+        "AC": "attractive confusion — swaps slope and y-intercept roles; or uses the wrong variable (x-intercept when y-intercept asked); or restates a number from the stimulus as the answer",
+        "OO": "opposite operation / sign — negates slope or intercept incorrectly; subtracts when should add",
+        "PU": "partial understanding — stops one step early; e.g. reports slope when intercept asked, or uses only one data point"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "88:12",
-    "difficulty_mix": "25:52:23",
-    "spr_placement": "SPR concentrated in Medium (evaluate with fractional result, find-constant, find-intercept); rare in Easy; absent from interpret types",
+    "mc_spr_ratio": "84:16",
+    "difficulty_mix": "45:33:22",
     "constraints": [
       "exactly 4 options A-D and exactly one key (MC); one accepted value (SPR)",
       "no systems of equations, no quadratics, no piecewise or non-linear content",
@@ -332,8 +702,7 @@
       "model-build items: at least one distractor swaps slope/intercept roles; one distractor omits the fixed fee",
       "interpret items are pure reading — no computation needed; all distractors are plausible contextual misreadings",
       "SPR keys must be gridable: integer or terminating decimal ≤ 5 characters; no units or symbols in the gridded answer"
-    ],
-    "default_blueprint": "20 items: 18 MC / 2 SPR; E5/M10/H5; evaluate x4, define-from-conditions x3, model-build x3, interpret-slope x3, graph-read x2, find-constant x2, find-intercept x1, interpret-intercept x1, combined-functions x1"
+    ]
   },
   "phrasing_library": [
     "The function f is defined by f(x) = [expr]. What is the value of f([a])?",
@@ -354,13 +723,9 @@
     "The function f is defined by f([c]x) = x - [d], where c is a positive constant. If f([a]) = [v], what is the value of c?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: evaluate and define-from-conditions dominate; do not collapse these into fewer items.",
-    "Model-build items use one of three canonical frames: (1) fixed-fee + per-unit-rate, (2) initial-value + constant-growth/decay, (3) proportional rate-only. Include all three across a batch.",
     "Graph-read items must reference a specific visible feature (slope from two labeled points, or y-value at labeled x); do not require estimating between gridlines.",
     "Interpret-slope and interpret-intercept are pure reading items — the numeric value of the slope or intercept should appear in the stem so no computation is needed for the correct answer.",
-    "find-intercept may use a transformed graph y=f(x)+k asking for f, but the transformation must be clearly labeled; this is the primary Hard engine for this type.",
-    "combined-functions items (3% weight) should appear at most once per 20-item batch; do not inflate.",
-    "SPR keys: evaluate and find-constant types are the natural SPR hosts; interpret and graph-read types remain MC always."
+    "find-intercept may use a transformed graph y=f(x)+k asking for f, but the transformation must be clearly labeled; this is the primary Hard engine for this type."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C",
@@ -427,12 +792,6 @@
       "applies_to": "MC",
       "check": "numeric options monotone ascending; equation options in parallel grammatical form",
       "on_fail": "repair"
-    },
-    {
-      "id": "shortcut-audit",
-      "applies_to": "all",
-      "check": "for intended-Hard items: confirm item is not fully solvable by single Desmos substitution; if cheatable, convert to SPR or interpretation format",
-      "on_fail": "flag"
     }
   ],
   "output_schema": [
@@ -475,24 +834,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 25,
-      "medium_pct": 52,
-      "hard_pct": 23
+      "easy_pct": 45,
+      "medium_pct": 33,
+      "hard_pct": 22
     },
-    "format_split": "76 MC / 10 SPR; SPR clustered in Medium (evaluate at fractional x, find-constant); 1-2 Hard SPR for find-intercept",
-    "anchors": [
-      "f(x)=3x+2, find f(5) -> 17 -> Easy (score 0+0+0+0+0=0)",
-      "given f(0)=8, f(1)=12, which equation defines f -> f(x)=4x+8 -> Easy (score 1+0+0+0+0=1)",
-      "graph of y=f(x)-11 shown, which equation defines f -> f(x)=-2x+7 -> Medium (score 1+2+0+1+1=5)",
-      "f(x)=mx+144; f(12)=18, find f(10) -> Medium (score 1+1+1+1+1=5, two-step: find m then evaluate)",
-      "oil production drops 4 to 1.9M barrels 2000-2013; which linear model f(t) -> Hard (score 1+1+2+1+2=7)",
-      "f(cx)=x-8, c positive constant, f(2)=35, find c -> Hard (score 2+2+1+2+2=9 + override)"
-    ],
-    "hard_engines": [
-      "transformed-function intercept: graph of y=f(x)+k shown; must un-shift to find original f's intercept",
-      "find-constant in symbolic form: f(cx)=expr, given f(a)=v solve for c (inverse-function style)",
-      "model-build with two-tier pricing (first-N-units at price P1, each additional at P2): requires piecewise-aware linear formula for n >= N",
-      "combined-functions x-intercept: h=f+g, find x-intercept of h; traps students who evaluate at a point instead of solving h(x)=0"
-    ]
+    "format_split": "72 multiple choice, 14 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 39,
+        "typed_answer_pct": 8,
+        "figure_pct": 23,
+        "words": {
+          "median": 30,
+          "low": 17,
+          "high": 63
+        },
+        "choice_words": {
+          "median": 3,
+          "low": 1,
+          "high": 13
+        },
+        "steps_judged": 1.3
+      },
+      "medium": {
+        "questions": 28,
+        "typed_answer_pct": 25,
+        "figure_pct": 32,
+        "words": {
+          "median": 37,
+          "low": 18,
+          "high": 61
+        },
+        "choice_words": {
+          "median": 4,
+          "low": 1,
+          "high": 7
+        },
+        "steps_judged": 1.9
+      },
+      "hard": {
+        "questions": 19,
+        "typed_answer_pct": 21,
+        "figure_pct": 21,
+        "words": {
+          "median": 44,
+          "low": 30,
+          "high": 64
+        },
+        "choice_words": {
+          "median": 4,
+          "low": 1,
+          "high": 9
+        },
+        "steps_judged": 2.5
+      }
+    }
   }
 }

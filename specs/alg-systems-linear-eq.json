@@ -4,17 +4,17 @@
     "subsection": "Systems of Linear Equations",
     "domain": "Algebra",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 62,
     "scope_guard": "two-variable systems of linear equations only: solve, model, identify solution count, find constant for special solution behavior. No single-variable equations, no quadratics, no inequalities, no three-variable systems.",
     "item_code_prefix": "SYSLE",
-    "corpus_note": "Verified against the released CB corpus. Exemplar bank added from real items. Answer-correctness on computable items is guarded by the math verifiers (mathverify + linverify)."
+    "corpus_note": "Counts come from 62 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 2.0 solving steps, question around 20 words (usually 14-77)",
+      "medium": "about 2.5 solving steps, question around 19 words (usually 17-42)",
+      "hard": "about 3 solving steps, question around 26 words (usually 18-55)"
     },
     "levers": [
       {
@@ -52,110 +52,330 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "find constant for no solution AND equations have fractional coefficients requiring rearrangement",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "two literal constants both required simultaneously (e.g. find a AND b for infinite solutions)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "infinite-solutions system where second equation has literal m and b (both unknowns), ask for b only",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "parametric-point item (find which point lies on every solution line for infinite system)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "intended-hard but system is fully Desmos-graphable with integer intersection and concrete key, and format is MC",
-        "action": "convert to SPR or add expression-ask layer to resist shortcut"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "solve-substitute",
-      "weight_pct": 29,
-      "per_batch_20": "5-6",
+      "weight_pct": 26,
       "definition": "solve a 2-variable system where substitution is the natural method: one equation solved for a variable (x=k, y=k, y=mx+b, x=y+c) or nearly so; find the value of x, y, or ask 'what is the value of y?'",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "solve-substitute"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "solve-substitute",
+      "counts": {
+        "easy": {
+          "MC": 7,
+          "SPR": 1
+        },
+        "medium": {
+          "MC": 7,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "aff28230",
+        "8abed0fb",
+        "ca9bb527",
+        "cd33b015",
+        "0d1dca87",
+        "f5563c26",
+        "317e80f9",
+        "4fb8adf7",
+        "cb8f449f",
+        "f5929f7a",
+        "19fdf387",
+        "5e422ff9"
+      ]
+    },
+    {
+      "tag": "model-system",
+      "weight_pct": 13,
+      "definition": "choose the correct system of equations that models a two-variable scenario (no solving required). Distractors swap variable roles, mix up which constant belongs to which equation, or conflate count with total.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "model-system",
+      "counts": {
+        "easy": {
+          "MC": 7,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b86123af",
+        "dba8d38a",
+        "ece00725",
+        "ee031767",
+        "7d89376f",
+        "17f176ec",
+        "44d65912",
+        "6e50ce28"
+      ]
     },
     {
       "tag": "word-setup",
-      "weight_pct": 24,
-      "per_batch_20": "4-5",
+      "weight_pct": 13,
       "definition": "two-quantity scenario (prices×counts, scores, distances/speeds) yields two constraints; may ask: which system models it, or how many of one item, or what is the total cost. Includes 'which system of equations represents this situation?' and pure solve-from-context items.",
-      "tier_range": "Easy-Hard",
-      "shell_ref": "word-setup"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "word-setup",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "0df106df",
+        "71189542",
+        "c5082ce3",
+        "686b7cad",
+        "70feb725",
+        "d7bf55e1",
+        "1e11190a",
+        "a71b1bc1"
+      ]
     },
     {
       "tag": "no-solution",
       "weight_pct": 11,
-      "per_batch_20": "2",
       "definition": "find the value of a literal constant that makes the system have no solution (parallel lines: equal slopes, unequal y-intercepts). Includes 'which of the following has no solution?' recognition items.",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "no-solution"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "no-solution",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 3
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "e77a76ce",
+        "466b87e3",
+        "e2e3942f",
+        "567ac7ab",
+        "ff501705",
+        "f75bd744",
+        "1e0a46e4"
+      ]
     },
     {
       "tag": "solve-expression",
       "weight_pct": 10,
-      "per_batch_20": "2",
       "definition": "solve the system then evaluate a derived expression (x+y, x-y, 3x+3y, 5x, xy). The asked expression is NOT the same as x alone or y alone — it requires an extra step after solving.",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "solve-expression"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "solve-expression",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "608eeb6e",
+        "ed92fb68",
+        "7efe5495",
+        "bd45df49",
+        "52cb8ea4",
+        "f718c9cf"
+      ]
     },
     {
       "tag": "eliminate-and-solve",
       "weight_pct": 8,
-      "per_batch_20": "1-2",
       "definition": "both equations in standard form ax+by=c; solution requires elimination (multiply one equation, add/subtract). May ask for x, y, or an expression.",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "eliminate-and-solve"
-    },
-    {
-      "tag": "infinite-solutions",
-      "weight_pct": 6,
-      "per_batch_20": "1",
-      "definition": "find the constant(s) that make the system have infinitely many solutions (identical lines: same slope AND same intercept when normalized). May ask for one or both of m and b.",
-      "tier_range": "Medium-Hard",
-      "shell_ref": "infinite-solutions"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "eliminate-and-solve",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "092ad67d",
+        "b544a348",
+        "2875ba81",
+        "d1b66ae6",
+        "adb0c96c"
+      ]
     },
     {
       "tag": "graph-read",
       "weight_pct": 6,
-      "per_batch_20": "1",
       "definition": "a graph of two linear equations in the xy-plane is shown; identify the intersection point (x,y), or identify which system matches the graph. Graph always has a clean integer intersection.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "graph-read"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "graph-read",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "b0fc3166",
+        "e1259a5a",
+        "e6545fa8",
+        "2704399f"
+      ]
     },
     {
-      "tag": "model-system",
+      "tag": "infinite-solutions",
+      "weight_pct": 5,
+      "definition": "find the constant(s) that make the system have infinitely many solutions (identical lines: same slope AND same intercept when normalized). May ask for one or both of m and b.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "infinite-solutions",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "4b76c7f1",
+        "dcc4886a",
+        "e1248a5c"
+      ]
+    },
+    {
+      "tag": "literal-constant-point",
       "weight_pct": 3,
-      "per_batch_20": "0-1",
-      "definition": "choose the correct system of equations that models a two-variable scenario (no solving required). Distractors swap variable roles, mix up which constant belongs to which equation, or conflate count with total.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "model-system"
+      "definition": "a specific intersection point (with one known coordinate) is given; use it to back-solve for a literal constant in one or both equations.",
+      "tier_range": "Hard",
+      "shell_ref": "literal-constant-point",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 1
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "1b1deebe",
+        "fb5e7f59"
+      ]
+    },
+    {
+      "tag": "match-representation",
+      "definition": "Match a system to its graph, or describe the points of a system with infinitely many solutions.",
+      "shell_ref": "match-representation",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "6e6a3241",
+        "f03465dc"
+      ]
     },
     {
       "tag": "intersection-count",
       "weight_pct": 2,
-      "per_batch_20": "0-1",
       "definition": "how many points do two linear equations intersect in the xy-plane? Options: 0, 1, 2, infinitely many. Requires identifying parallel, coincident, or intersecting lines.",
-      "tier_range": "Easy-Medium",
-      "shell_ref": "intersection-count"
-    },
-    {
-      "tag": "literal-constant-point",
-      "weight_pct": 1,
-      "per_batch_20": "0-1",
-      "definition": "a specific intersection point (with one known coordinate) is given; use it to back-solve for a literal constant in one or both equations.",
-      "tier_range": "Hard",
-      "shell_ref": "literal-constant-point"
+      "tier_range": "Medium",
+      "shell_ref": "intersection-count",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "0dd6227f"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -163,29 +383,42 @@
       "PU": "partial understanding — answers an adjacent quantity (x instead of y, y instead of x+y, one variable instead of the expression asked)",
       "AC": "attractive confusion — a number from the stem (a price, a count, a constant from one equation), or the other-condition-type value (value giving inf-sol when no-sol is asked)",
       "OO": "opposite operation / coordinate swap — swaps x and y in the pair, or uses wrong sign when eliminating",
-      "OC": "overcomplicated / arithmetic slip — wrong arithmetic in elimination step, drops a coefficient, or applies the wrong multiplier"
+      "OC": "overcomplicated / arithmetic slip — wrong arithmetic in elimination step, drops a coefficient, or applies the wrong multiplier",
+      "SWAP": "attaches a total or a coefficient to the wrong quantity",
+      "CONCEPT": "wrong idea about the lines, such as calling intersecting lines parallel"
     },
     "per_tier_proportions": {
       "easy": {
-        "PU": 10,
-        "AC": 30,
-        "OO": 35,
-        "OC": 25
+        "PU": 26,
+        "SWAP": 24,
+        "OC": 20,
+        "AC": 15,
+        "OO": 15
       },
       "medium": {
-        "PU": 22,
-        "AC": 20,
-        "OO": 18,
-        "OC": 40
+        "OO": 34,
+        "OC": 25,
+        "AC": 23,
+        "PU": 15,
+        "CONCEPT": 3
       },
       "hard": {
-        "PU": 30,
-        "AC": 22,
-        "OO": 10,
-        "OC": 38
+        "AC": 48,
+        "OO": 19,
+        "CONCEPT": 18,
+        "OC": 11,
+        "PU": 4
       }
     },
-    "design_implication": "Easy items rely on OO (coordinate swap, wrong variable) and AC (reusing a number from the stem). Hard items concentrate PU: the student solves the system correctly but answers x when x+y is asked, or finds the slope-matching constant for no-solution but reports the intercept-matching constant for infinite solutions instead. AC at Hard = the other-condition value (no-sol asks for slope-match; AC is the intercept-match value). OC and arithmetic errors do not carry difficulty on their own."
+    "per_type_proportions": {
+      "solve-substitute": {
+        "OO": 29,
+        "AC": 26,
+        "OC": 24,
+        "PU": 21
+      }
+    },
+    "uncoded_pct": 4
   },
   "shells": [
     {
@@ -344,12 +577,24 @@
         "OO": "sign error when solving for k from the substituted equation",
         "OC": "arithmetic slip in the two-equation back-solve"
       }
+    },
+    {
+      "tag": "match-representation",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which {system/point} matches?",
+      "key": "check both equations, not one",
+      "distractors": {
+        "AC": "attractive confusion — a number from the stem (a price, a count, a constant from one equation), or the other-condition-type value (value giving inf-sol when no-sol is asked)",
+        "OO": "opposite operation / coordinate swap — swaps x and y in the pair, or uses wrong sign when eliminating",
+        "OC": "overcomplicated / arithmetic slip — wrong arithmetic in elimination step, drops a coefficient, or applies the wrong multiplier"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "75:25",
-    "difficulty_mix": "18:52:30",
-    "spr_placement": "SPR concentrated in Medium (word-setup solve, eliminate-and-solve); Hard SPR for no-solution literal and literal-constant-point; minimal Easy SPR",
+    "mc_spr_ratio": "79:21",
+    "difficulty_mix": "34:37:29",
     "constraints": [
       "exactly 4 options A-D and exactly one key (MC); one accepted value plus griddable equivalents (SPR)",
       "no quadratics, no inequalities, no three-variable systems, no matrices",
@@ -358,8 +603,7 @@
       "no-solution and infinite-solutions items: the other-condition value must appear as one distractor (AC)",
       "commas in dollar amounts in stems (e.g. $2,300); never in SPR gridded keys; units only in stem, not in key",
       "eliminate-and-solve: at least one equation in standard form ax+by=c (not y= form)"
-    ],
-    "default_blueprint": "20 items: 15 MC / 5 SPR; E3/M11/H6; types: solve-substitute x5, word-setup x5, no-solution x2, solve-expression x2, eliminate-and-solve x2, infinite-solutions x1, graph-read x1, model-system x1, intersection-count x1; SPR in Medium solve-substitute x2, word-setup x2, Hard no-solution x1"
+    ]
   },
   "phrasing_library": [
     "The solution to the given system of equations is (x, y). What is the value of x?",
@@ -379,16 +623,11 @@
     "For each real number r, which of the following points lies on the graph of each equation in the xy-plane for the given system?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: word-setup dominates (24%) alongside solve-substitute (29%); do not flatten these to equal weights.",
     "graph-read items reference a figure — always include a figure-description note in the generated stem; the intersection must be readable at integer coordinates.",
     "no-solution items range from easy recognition ('which has no solution?' with one clearly parallel pair) to hard literal-constant items requiring fraction rearrangement — keep this full range.",
     "solve-expression items must ask for an expression that is NOT just x or y (x+y, x-y, 3x+3y, 5x, xy are all attested); PU trap is always one of x* or y* alone.",
     "word-setup 'which system?' items are Easy-Medium; word-setup 'solve and find count/cost' items span Easy-Hard based on context complexity.",
-    "infinite-solutions with one literal constant is Medium; with two or with fractional-coefficient rearrangement is Hard.",
-    "literal-constant-point items (find k given intersection y-coordinate) are always Hard; use SPR or MC equally.",
-    "intersection-count recognition items (0/1/inf) are Easy-Medium; do not create 'Exactly two' as a correct answer.",
-    "parametric-point items (3.18 type: for each real r, which point lies on both lines of an inf-sol system) are Hard; keep as a rare variant of infinite-solutions.",
-    "two-store word problems (3.9 type: two stores with different prices for same items) are Hard and use elimination — count under word-setup with Hard tier."
+    "intersection-count recognition items (0/1/inf) are Easy-Medium; do not create 'Exactly two' as a correct answer."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C",
@@ -453,12 +692,6 @@
       "on_fail": "regenerate"
     },
     {
-      "id": "shortcut-audit",
-      "applies_to": "all",
-      "check": "test whether Desmos or direct back-substitution trivially yields key in under 10 seconds; if intended-Hard and fully cheatable, escalate to SPR or add expression-ask layer",
-      "on_fail": "flag"
-    },
-    {
       "id": "rubric-tier",
       "applies_to": "all",
       "check": "score 5 levers plus overrides; assert computed tier equals slot-target tier",
@@ -511,27 +744,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 18,
-      "medium_pct": 52,
-      "hard_pct": 30
+      "easy_pct": 34,
+      "medium_pct": 37,
+      "hard_pct": 29
     },
-    "format_split": "~46 MC / ~16 SPR; SPR ~68% Medium, ~19% Hard, ~13% Easy",
-    "anchors": [
-      "x=10, y=x+21 -> find y -> sub directly -> Easy (p~0.87, score 1)",
-      "y=2x+3, x=1 -> find (x,y) -> Easy (p~0.85, score 1)",
-      "4x+2y=86, 3x+5y=166 -> which system models shirts/pants -> Easy-Medium (p~0.78, score 2)",
-      "x+y=20, 2(x+y)+3y=85 -> find y -> substitution with grouping -> Medium (p~0.53, score 4)",
-      "4x+5y=100, 5x+4y=62 -> find x+y -> elimination then expression -> Medium (p~0.54, score 5)",
-      "7x-5y=4, 4x-8y=9 -> find 3x+3y -> full elimination + expression -> Hard (p~0.32, score 7)",
-      "2x+7y=9, 24x+21y=27 -> infinite sol parametric point -> Hard (p~0.28, score 9 + override)",
-      "(3/2)y-(1/4)x=2/3-(3/2)y, (1/2)x+3/2=py+9/2, no solution, find p -> Hard (p~0.27, score 8 + override)"
-    ],
-    "hard_engines": [
-      "solve-expression where elimination is required first AND expression involves both variables (3x+3y, x-y): solver must not stop at one variable",
-      "no-solution with fractional-coefficient equations requiring rearrangement to slope-intercept: many students match numerators without normalizing",
-      "two-source word problem (two stores, two different prices per item pair): system is implicit in context, not stated; requires building both equations from scratch",
-      "infinite-solutions with two literal constants (m and b in second equation): student must set both slope AND intercept equal simultaneously",
-      "parametric-point on infinite system: student must recognize the system is dependent, parameterize, then identify which point form satisfies both equations for all r"
-    ]
+    "format_split": "49 multiple choice, 13 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 21,
+        "typed_answer_pct": 5,
+        "figure_pct": 14,
+        "words": {
+          "median": 20,
+          "low": 14,
+          "high": 77
+        },
+        "choice_words": {
+          "median": 2,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 2.0
+      },
+      "medium": {
+        "questions": 23,
+        "typed_answer_pct": 13,
+        "figure_pct": 9,
+        "words": {
+          "median": 19,
+          "low": 17,
+          "high": 42
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 2.5
+      },
+      "hard": {
+        "questions": 18,
+        "typed_answer_pct": 50,
+        "figure_pct": 0,
+        "words": {
+          "median": 26,
+          "low": 18,
+          "high": 55
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 2
+        },
+        "steps_judged": 3
+      }
+    }
   }
 }

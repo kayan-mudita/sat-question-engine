@@ -1,0 +1,113 @@
+[
+ {
+  "type_tag": "evaluate",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The function $g$ is defined by $g(x)=4x-9$. What is the value of $g(6)$?",
+  "options": {
+   "A": "$1$",
+   "B": "$15$",
+   "C": "$24$",
+   "D": "$33$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "PU",
+   "C": "PU",
+   "D": "OO"
+  },
+  "rationale": "Multiply 6 by 4, then subtract 9."
+ },
+ {
+  "type_tag": "graph-read",
+  "format": "MC",
+  "tier": "Easy",
+  "stem": "The graph shows the depth of water in a rain barrel, in inches, $x$ hours after a storm began. What was the depth, in inches, when the storm began?",
+  "options": {
+   "A": "$0$",
+   "B": "$2$",
+   "C": "$3$",
+   "D": "$14$"
+  },
+  "key": "B",
+  "mistakes": {
+   "A": "AC",
+   "C": "AC",
+   "D": "OC"
+  },
+  "figure": {
+   "kind": "function_graph",
+   "xRange": [
+    0,
+    6
+   ],
+   "yRange": [
+    0,
+    20
+   ],
+   "xLabel": "Hours",
+   "yLabel": "Depth (inches)",
+   "functions": [
+    {
+     "expr": "3*x+2"
+    }
+   ],
+   "showGrid": true
+  },
+  "rationale": "The storm began at $x=0$, so read the $y$-intercept."
+ },
+ {
+  "type_tag": "define-from-conditions",
+  "format": "MC",
+  "tier": "Medium",
+  "stem": "For the linear function $f$, $f(0)=-6$ and $f(4)=10$. Which equation defines $f$?",
+  "options": {
+   "A": "$f(x)=-6x+4$",
+   "B": "$f(x)=x-6$",
+   "C": "$f(x)=4x+10$",
+   "D": "$f(x)=4x-6$"
+  },
+  "key": "D",
+  "mistakes": {
+   "A": "AC",
+   "B": "OC",
+   "C": "AC"
+  },
+  "rationale": "The slope is $\\frac{10-(-6)}{4}=4$, and $f(0)$ gives the constant $-6$."
+ },
+ {
+  "type_tag": "find-constant",
+  "format": "SPR",
+  "tier": "Medium",
+  "stem": "For the function $h(x)=ax+13$, $a$ is a constant and $h(5)=48$. What is the value of $a$?",
+  "key": "7",
+  "rationale": "Substituting gives $5a+13=48$, so $5a=35$."
+ },
+ {
+  "type_tag": "model-build",
+  "format": "MC",
+  "tier": "Hard",
+  "stem": "A streaming service has 5,200 members at the end of January and gains 350 members every 2 months after that. Which function gives the number of members $m$ months after the end of January?",
+  "options": {
+   "A": "$f(m)=175m+5{,}200$",
+   "B": "$f(m)=350m+5{,}200$",
+   "C": "$f(m)=700m+5{,}200$",
+   "D": "$f(m)=5{,}200m+175$"
+  },
+  "key": "A",
+  "mistakes": {
+   "B": "PU",
+   "C": "OO",
+   "D": "AC"
+  },
+  "rationale": "A gain of 350 every 2 months is 175 members a month."
+ },
+ {
+  "type_tag": "transformed-function",
+  "format": "SPR",
+  "tier": "Hard",
+  "stem": "The function $f$ is defined by $f(x)=5x+8$, and the function $g$ is defined by $g(x)=f(x-3)$. What is the $y$-coordinate of the $y$-intercept of the graph of $y=g(x)$ in the $xy$-plane?",
+  "key": "-7",
+  "rationale": "$g(0)=f(-3)=-15+8$."
+ }
+]

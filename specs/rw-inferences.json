@@ -4,17 +4,17 @@
     "subsection": "Inferences",
     "domain": "Information and Ideas",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 71,
-    "scope_guard": "Inferences: passage ends with a blank; select the choice that most logically completes the text based on the information provided. One stem type only. All MC, no SPR, no figures.",
+    "scope_guard": "Inferences: passage ends with a blank; select the choice that most logically completes the text based on the information provided. One stem type only.",
     "item_code_prefix": "INF",
-    "corpus_note": "Verified against the released CB corpus (71 items). Uniform structure: informational passage ending in a blank; the key is the inference the passage best supports. Answer-correctness is guarded by the R&W LLM judge (lib/rwjudge.ts), which agreed 6/6 on these ground-truth items."
+    "corpus_note": "Counts come from 71 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.9 solving steps, passage around 94 words (usually 72-122)",
+      "medium": "about 2.4 solving steps, passage around 96 words (usually 67-116)",
+      "hard": "about 2.8 solving steps, passage around 96 words (usually 66-111)"
     },
     "levers": [
       {
@@ -52,58 +52,179 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "passage presents a contrast or complication before the blank ('however,' 'but,' 'nevertheless')",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "correct completion requires distinguishing between two valid inferences that differ only in scope or qualifier",
-        "action": "floor at Hard"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "research-finding-completion",
-      "weight_pct": 42,
-      "per_batch_20": "8-9",
-      "definition": "Passage describes a scientific or social-science study and its findings; blank is the conclusion the researchers therefore draw. Correct completion is the minimal, precise conclusion entailed by the stated findings — not a generalization beyond them.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "logical-completion"
+      "tag": "contrast-resolution-completion",
+      "weight_pct": 31,
+      "definition": "Passage presents an expectation (or prior belief) and then a contrasting finding using 'however,' 'but,' or 'nevertheless'; blank resolves the contrast by completing the implication of the contrasting finding. Correct completion honors the direction introduced by the contrast signal.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "logical-completion",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 9,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 10,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "4603d1f7",
+        "9077be25",
+        "1d0b5bf4",
+        "3190835d",
+        "55688b3c",
+        "4e9afd7a",
+        "350e2336",
+        "485962a6",
+        "bcf2f169",
+        "df654a2b",
+        "5105ca38",
+        "6409016a"
+      ]
     },
     {
       "tag": "causal-mechanism-completion",
-      "weight_pct": 22,
-      "per_batch_20": "4",
+      "weight_pct": 27,
       "definition": "Passage presents a phenomenon and proposes an explanatory mechanism; blank identifies what the mechanism implies or predicts. Correct completion follows the causal chain stated in the passage without adding an unstated step.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "logical-completion"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "logical-completion",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 12,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "20000f5f",
+        "25893fc7",
+        "787729be",
+        "4025e00c",
+        "8fbed1cb",
+        "299c5303",
+        "25fc2534",
+        "ce4448b7",
+        "f9bd4e61",
+        "4889580c",
+        "08395130",
+        "cef77aa7"
+      ]
     },
     {
-      "tag": "contrast-resolution-completion",
-      "weight_pct": 18,
-      "per_batch_20": "3-4",
-      "definition": "Passage presents an expectation (or prior belief) and then a contrasting finding using 'however,' 'but,' or 'nevertheless'; blank resolves the contrast by completing the implication of the contrasting finding. Correct completion honors the direction introduced by the contrast signal.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "logical-completion"
+      "tag": "research-finding-completion",
+      "weight_pct": 21,
+      "definition": "Passage describes a scientific or social-science study and its findings; blank is the conclusion the researchers therefore draw. Correct completion is the minimal, precise conclusion entailed by the stated findings — not a generalization beyond them.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "logical-completion",
+      "counts": {
+        "easy": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 4,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "01989d77",
+        "6bc0e595",
+        "8a3ecac6",
+        "493c46bc",
+        "5b4829d2",
+        "db876fd5",
+        "5432d1de",
+        "3882ddf6",
+        "575e67df",
+        "cac82f9b",
+        "7ae8065c",
+        "f1bfbed3"
+      ]
     },
     {
       "tag": "historical-contextual-completion",
-      "weight_pct": 11,
-      "per_batch_20": "2",
+      "weight_pct": 15,
       "definition": "Passage presents a historical, literary, or cultural argument; blank completes an inference about what the evidence suggests about a person, event, or text. Correct completion is the contextually appropriate inference given the passage's framing.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "logical-completion"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "logical-completion",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "c4d43991",
+        "dbbbc5dd",
+        "7a895def",
+        "d748c3fd",
+        "d8b78a2b",
+        "0dccbf17",
+        "22b3da87",
+        "58e9e497",
+        "b5e9f3c2",
+        "65502c46",
+        "5c7e0d62"
+      ]
     },
     {
       "tag": "definitional-outcome-completion",
-      "weight_pct": 7,
-      "per_batch_20": "1",
+      "weight_pct": 6,
       "definition": "Passage defines a concept or explains a principle, then describes a specific case; blank completes what follows for that case given the definition. Correct completion applies the stated principle precisely without over-extending it.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "logical-completion"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "logical-completion",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "3d505895",
+        "7afdcca2",
+        "95dbdf51",
+        "4b3d6062"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -112,27 +233,67 @@
       "WRONG-ASPECT": "Addresses a tangential element of the passage that is mentioned but is not the thread leading to the blank; 'true about the topic, wrong about this conclusion'",
       "CONTRADICTS-EVIDENCE": "Directly reverses the direction of the passage's logical conclusion; most useful at Easy tier as an obvious wrong choice",
       "WRONG-SCOPE": "Correct logical direction but too narrow (applies only to a sub-case) or too broad (generalizes beyond what the passage establishes)",
-      "UNSUPPORTED-CAUSAL": "Invents a causal mechanism not stated or implied in the passage; adds a 'because' that the passage does not provide"
+      "UNSUPPORTED-CAUSAL": "Invents a causal mechanism not stated or implied in the passage; adds a 'because' that the passage does not provide",
+      "UNSUPPORTED": "plausible, but nothing in the text supports it"
     },
     "per_tier_proportions": {
       "easy": {
-        "CONTRADICTS-EVIDENCE": 34,
-        "OVER-INFERENCE": 33,
-        "WRONG-ASPECT": 33
+        "UNSUPPORTED": 33,
+        "CONTRADICTS-EVIDENCE": 22,
+        "UNSUPPORTED-CAUSAL": 16,
+        "WRONG-ASPECT": 16,
+        "OVER-INFERENCE": 13
       },
       "medium": {
-        "OVER-INFERENCE": 34,
-        "WRONG-ASPECT": 33,
-        "WRONG-SCOPE": 22,
-        "CONTRADICTS-EVIDENCE": 11
+        "UNSUPPORTED": 30,
+        "WRONG-ASPECT": 26,
+        "CONTRADICTS-EVIDENCE": 21,
+        "OVER-INFERENCE": 20,
+        "WRONG-SCOPE": 3
       },
       "hard": {
-        "OVER-INFERENCE": 34,
-        "WRONG-SCOPE": 33,
-        "WRONG-ASPECT": 33
+        "CONTRADICTS-EVIDENCE": 33,
+        "WRONG-ASPECT": 24,
+        "UNSUPPORTED": 19,
+        "OVER-INFERENCE": 13,
+        "UNSUPPORTED-CAUSAL": 6,
+        "WRONG-SCOPE": 5
       }
     },
-    "design_implication": "Hard items concentrate OVER-INFERENCE and WRONG-SCOPE: two or three options that are in the right direction but go precisely one step too far or not quite far enough. The correct answer is the most defensible minimal inference — what the evidence actually supports, no more, no less. Easy items include at least one CONTRADICTS-EVIDENCE distractor."
+    "per_type_proportions": {
+      "research-finding-completion": {
+        "UNSUPPORTED": 40,
+        "CONTRADICTS-EVIDENCE": 24,
+        "OVER-INFERENCE": 16,
+        "WRONG-ASPECT": 13,
+        "WRONG-SCOPE": 5,
+        "UNSUPPORTED-CAUSAL": 2
+      },
+      "contrast-resolution-completion": {
+        "WRONG-ASPECT": 29,
+        "CONTRADICTS-EVIDENCE": 21,
+        "OVER-INFERENCE": 21,
+        "UNSUPPORTED": 20,
+        "WRONG-SCOPE": 6,
+        "UNSUPPORTED-CAUSAL": 3
+      },
+      "causal-mechanism-completion": {
+        "CONTRADICTS-EVIDENCE": 33,
+        "WRONG-ASPECT": 30,
+        "UNSUPPORTED": 19,
+        "UNSUPPORTED-CAUSAL": 9,
+        "OVER-INFERENCE": 7,
+        "WRONG-SCOPE": 2
+      },
+      "historical-contextual-completion": {
+        "CONTRADICTS-EVIDENCE": 28,
+        "UNSUPPORTED": 24,
+        "WRONG-ASPECT": 18,
+        "OVER-INFERENCE": 18,
+        "UNSUPPORTED-CAUSAL": 12
+      }
+    },
+    "uncoded_pct": 0
   },
   "shells": [
     {
@@ -153,8 +314,7 @@
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "20:55:25",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "21:31:48",
     "constraints": [
       "exactly 4 options A-D, exactly one best answer",
       "passage always ends with a blank (the phrase 'that ______' or a terminal blank) — never a question about a named claim in the passage",
@@ -162,8 +322,7 @@
       "correct answer is the most logically entailed completion, not merely a plausible or topic-consistent statement",
       "passage must contain sufficient premises to uniquely determine the correct completion without outside knowledge",
       "all four options must complete the passage grammatically and be plausible in isolation"
-    ],
-    "default_blueprint": "20 items: all MC; E4/M11/H5; ~8-9 research-finding, 4 causal-mechanism, 3-4 contrast-resolution, 2 historical-contextual, 1 definitional-outcome"
+    ]
   },
   "phrasing_library": [
     "Which choice most logically completes the text?",
@@ -172,7 +331,6 @@
   "skill_boundary_policy": [
     "Inferences tests logical completion — not main idea identification, vocabulary selection, grammar, or evidence selection.",
     "The blank must be at the end of the passage; it should not interrupt mid-passage.",
-    "Passage topics should span science, social science, history, literary/cultural studies, and philosophy, reflecting the actual corpus distribution.",
     "The premises must uniquely determine the correct completion; do not generate passages where two options are genuinely co-correct.",
     "No figures. The entire item is text-based."
   ],
@@ -257,20 +415,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 20,
-      "medium_pct": 55,
-      "hard_pct": 25
+      "easy_pct": 21,
+      "medium_pct": 31,
+      "hard_pct": 48
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "3-sentence science passage, one premise, blank is direct logical conclusion, one CONTRADICTS-EVIDENCE distractor → Easy",
-      "5-sentence passage with 'however' contrast signal, blank resolves the contrast, one OVER-INFERENCE distractor closely tempting → Medium",
-      "6-sentence passage with multiple premises and two qualifications; correct completion matches precise scope; two OVER-INFERENCE and one WRONG-SCOPE distractor → Hard"
-    ],
-    "hard_engines": [
-      "precision-of-scope — two distractors that are in the right direction but one is too broad and one is too narrow; correct answer hits the exact scope",
-      "contrast-direction — passage uses 'however' or 'but'; the contrasting direction must be followed, and a distractor continues the prior expectation",
-      "qualifier-stacking — correct completion requires holding two qualifiers ('most likely' and 'under these conditions') simultaneously; any distractor that drops one qualifier is tempting"
-    ]
+    "format_split": "71 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 15,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 94,
+          "low": 72,
+          "high": 122
+        },
+        "choice_words": {
+          "median": 14,
+          "low": 8,
+          "high": 19
+        },
+        "steps_judged": 1.9
+      },
+      "medium": {
+        "questions": 22,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 96,
+          "low": 67,
+          "high": 116
+        },
+        "choice_words": {
+          "median": 14,
+          "low": 9,
+          "high": 21
+        },
+        "steps_judged": 2.4
+      },
+      "hard": {
+        "questions": 34,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 96,
+          "low": 66,
+          "high": 111
+        },
+        "choice_words": {
+          "median": 17,
+          "low": 12,
+          "high": 28
+        },
+        "steps_judged": 2.8
+      }
+    }
   }
 }

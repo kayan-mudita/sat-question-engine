@@ -4,17 +4,17 @@
     "subsection": "Rhetorical Synthesis",
     "domain": "Expression of Ideas",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 92,
     "scope_guard": "Given a bulleted list of student notes on a topic, choose the option that best uses the relevant notes to accomplish a stated rhetorical goal. Tests selection and synthesis of information, NOT grammar or transitions.",
     "item_code_prefix": "RS",
-    "corpus_note": "Verified against the released CB corpus. Notes + rhetorical-goal synthesis items; correctness guarded by the R&W LLM judge."
+    "corpus_note": "Counts come from 92 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.6 solving steps, passage around 74 words (usually 56-89)",
+      "medium": "about 2.1 solving steps, passage around 81 words (usually 63-101)",
+      "hard": "about 3.0 solving steps, passage around 92 words (usually 74-106)"
     },
     "levers": [
       {
@@ -39,7 +39,7 @@
         "name": "Audience/purpose modifier",
         "score_0": "no audience modifier in the goal; student simply identifies which bullet content matches the stated descriptive goal",
         "score_1": "goal specifies an audience (e.g., 'to a new audience', 'to an audience already familiar with X'); student must include/exclude background framing accordingly",
-        "score_2": "goal specifies both audience AND a rhetorical purpose (e.g., 'present the study's findings to an audience already familiar with thermal inversions'); both constraints must be satisfied simultaneously to eliminate all distractors"
+        "score_2": "goal specifies both audience AND a rhetorical purpose (e.g., 'present the study's findings to an audience already familiar with the topic'); both constraints must be satisfied simultaneously to eliminate all distractors"
       },
       {
         "name": "Note-set size and complexity",
@@ -52,78 +52,448 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "goal contains both an audience modifier AND a purpose modifier (e.g., 'present the study's findings to an audience already familiar with [concept]')",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "goal asks to 'make and support a generalization' — requires student to identify a claim + evidence synthesis",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "goal asks to use a direct quotation from the notes to accomplish the goal — student must correctly attribute and contextualize the quote",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "specify-detail",
-      "weight_pct": 30,
-      "per_batch_20": "6",
-      "definition": "Goal asks the student to specify, identify, or describe one concrete attribute of the topic (a location, a date, a name, a physical property, a number). Answer draws from 1–2 bullets that directly contain that attribute. Most common and accessible goal type.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "specify-detail-shell"
-    },
-    {
-      "tag": "emphasize-similarity",
-      "weight_pct": 15,
-      "per_batch_20": "3",
-      "definition": "Goal asks the student to emphasize a similarity between two entities/events described in the notes. Answer must name both entities and the shared property. Wrong options typically describe only one entity, describe a difference instead, or omit the shared attribute.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "similarity-shell"
+      "weight_pct": 25,
+      "definition": "Goal asks the student to specify, identify, or describe one concrete attribute of the topic (a location, a date, a name, a physical property, a number). Answer draws from 1–2 bullets that directly contain that attribute.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "specify-detail-shell",
+      "counts": {
+        "easy": {
+          "MC": 12,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 10,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "e2693197",
+        "296801d2",
+        "a3204ab0",
+        "00460c13",
+        "1792fa73",
+        "ff3865b3",
+        "6b5bc97d",
+        "d7f31e68",
+        "25adba4e",
+        "d436a2b2",
+        "00bb356a",
+        "25a197dd"
+      ]
     },
     {
       "tag": "emphasize-difference",
-      "weight_pct": 15,
-      "per_batch_20": "3",
+      "weight_pct": 14,
       "definition": "Goal asks the student to emphasize a difference between two entities/events. Answer must name both entities and the contrasting attributes. Wrong options typically describe only one side, describe a similarity, or omit the key contrasting detail.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "difference-shell"
-    },
-    {
-      "tag": "introduce-subject",
-      "weight_pct": 12,
-      "per_batch_20": "2-3",
-      "definition": "Goal asks the student to introduce a person, work, or concept to a specified audience. Answer must include identifying information (who/what + key defining attribute) appropriate to the audience. Audience-aware framing changes which bullets to include/exclude.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "introduce-shell"
-    },
-    {
-      "tag": "present-findings",
-      "weight_pct": 13,
-      "per_batch_20": "2-3",
-      "definition": "Goal asks the student to present a study's results, findings, or conclusions (or the aim and methodology of a study). Answer must correctly represent the outcome or purpose without conflating it with the method. Wrong options typically describe the methodology instead of the findings, or vice versa.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "findings-shell"
-    },
-    {
-      "tag": "generalize-support",
-      "weight_pct": 8,
-      "per_batch_20": "1-2",
-      "definition": "Goal asks the student to 'make and support a generalization' — the answer must state a general claim AND provide a specific supporting example or data point drawn from the notes. Wrong options typically state only the general claim, only the example, or state an unsupported generalization.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "generalize-shell"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "difference-shell",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "ca4ff52d",
+        "e3484c07",
+        "7f2781fd",
+        "1b94a80a",
+        "56cad44a",
+        "ce282575",
+        "3ea7372e",
+        "835b101b",
+        "ff8d2125",
+        "61c0f7b3",
+        "25755def",
+        "6c9df5d1"
+      ]
     },
     {
       "tag": "overview-explain",
-      "weight_pct": 7,
-      "per_batch_20": "1-2",
+      "weight_pct": 12,
       "definition": "Goal asks the student to provide an overview, explanation, or summary of a multi-part concept or process. Answer must synthesize the key components without omitting the most important defining attribute or adding content not in the notes.",
-      "tier_range": "Hard",
-      "shell_ref": "overview-shell"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "overview-shell",
+      "counts": {
+        "easy": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 6,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "f4b63a04",
+        "064c8999",
+        "49fe306b",
+        "7aac173e",
+        "94f48106",
+        "1773fa73",
+        "5b8b69a2",
+        "db3ad406",
+        "8fe4f4ab",
+        "964c6055",
+        "b07a7634"
+      ]
+    },
+    {
+      "tag": "introduce-subject",
+      "weight_pct": 9,
+      "definition": "Goal asks the student to introduce a person, work, or concept to a specified audience. Answer must include identifying information (who/what + key defining attribute) appropriate to the audience. Audience-aware framing changes which bullets to include/exclude.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "introduce-shell",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "eaded344",
+        "8432a140",
+        "1469d23a",
+        "28a46cb0",
+        "48d0bb34",
+        "58281fc4",
+        "85c0c0f0",
+        "39ccb463"
+      ]
+    },
+    {
+      "tag": "present-findings",
+      "weight_pct": 9,
+      "definition": "Goal asks the student to present a study's results, findings, or conclusions (or the aim and methodology of a study). Answer must correctly represent the outcome or purpose without conflating it with the method. Wrong options typically describe the methodology instead of the findings, or vice versa.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "findings-shell",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 4,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b46e0c8a",
+        "aa7e10d0",
+        "6249b173",
+        "5a5e22b5",
+        "afec1a70",
+        "10cd0327",
+        "5222ffab",
+        "5645f119"
+      ]
+    },
+    {
+      "tag": "emphasize-similarity",
+      "weight_pct": 8,
+      "definition": "Goal asks the student to emphasize a similarity between two entities/events described in the notes. Answer must name both entities and the shared property. Wrong options typically describe only one entity, describe a difference instead, or omit the shared attribute.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "similarity-shell",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "fbffb352",
+        "ba263620",
+        "af76771f",
+        "92dec236",
+        "6de02dfa",
+        "7298633c",
+        "9551ef8b"
+      ]
+    },
+    {
+      "tag": "generalize-support",
+      "weight_pct": 5,
+      "definition": "Goal asks the student to 'make and support a generalization' — the answer must state a general claim AND provide a specific supporting example or data point drawn from the notes. Wrong options typically state only the general claim, only the example, or state an unsupported generalization.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "generalize-shell",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "efc19153",
+        "3dcc7140",
+        "622a351d",
+        "b0620764"
+      ]
+    },
+    {
+      "tag": "explain-with-quotation",
+      "definition": "Use a quotation from the notes to explain or support a point.",
+      "shell_ref": "explain-with-quotation",
+      "weight_pct": 3,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "bce57278",
+        "35507eba",
+        "fdd9a360"
+      ]
+    },
+    {
+      "tag": "define-and-exemplify",
+      "definition": "Define a term and give an example of it.",
+      "shell_ref": "define-and-exemplify",
+      "weight_pct": 3,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "54227b8e",
+        "34e1124f",
+        "64e88c58"
+      ]
+    },
+    {
+      "tag": "emphasize-quality",
+      "definition": "Emphasize one quality of a subject.",
+      "shell_ref": "emphasize-quality",
+      "weight_pct": 2,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "dd11e5ab",
+        "2bf05ae9"
+      ]
+    },
+    {
+      "tag": "explain-significance",
+      "definition": "Explain why a finding or work matters.",
+      "shell_ref": "explain-significance",
+      "weight_pct": 2,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "5d3177aa",
+        "3fa48bf3"
+      ]
+    },
+    {
+      "tag": "emphasize-relative-standing",
+      "definition": "Emphasize how something ranks against others.",
+      "shell_ref": "emphasize-relative-standing",
+      "weight_pct": 2,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "2b89bfe5",
+        "5fa51c86"
+      ]
+    },
+    {
+      "tag": "emphasize-order",
+      "definition": "Emphasize the order in which things happened.",
+      "shell_ref": "emphasize-order",
+      "weight_pct": 2,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "72ae9bca",
+        "146233fc"
+      ]
+    },
+    {
+      "tag": "state-advantage-or-drawback",
+      "definition": "State an advantage or a drawback.",
+      "shell_ref": "state-advantage-or-drawback",
+      "weight_pct": 2,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "84e108cf",
+        "16631d34"
+      ]
+    },
+    {
+      "tag": "frame-for-purpose",
+      "definition": "Turn the notes into a generalization or a story opening.",
+      "shell_ref": "frame-for-purpose",
+      "weight_pct": 2,
+      "tier_range": "Medium to Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "81315093",
+        "af88c47a"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -131,28 +501,66 @@
       "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
       "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
       "OV": "Over-scope — combines too many bullets, introducing bullet content irrelevant or distracting from the stated goal; technically true but does not most effectively accomplish the goal",
-      "IE": "Inverted-Emphasis — the option puts background/contextual information in the main clause and the goal-relevant content in a subordinate position, reversing the required emphasis"
+      "IE": "Inverted-Emphasis — the option puts background/contextual information in the main clause and the goal-relevant content in a subordinate position, reversing the required emphasis",
+      "CONTRADICTS-NOTES": "misstates a fact in the notes",
+      "AUDIENCE": "ignores what the stated audience already knows, or does not know"
     },
     "per_tier_proportions": {
       "easy": {
-        "OG": 55,
-        "PE": 30,
-        "OV": 15
+        "OG": 53,
+        "PE": 45,
+        "CONTRADICTS-NOTES": 2
       },
       "medium": {
-        "OG": 30,
-        "PE": 35,
-        "OV": 20,
-        "IE": 15
+        "PE": 49,
+        "OG": 43,
+        "AUDIENCE": 5,
+        "OV": 1,
+        "IE": 1,
+        "CONTRADICTS-NOTES": 1
       },
       "hard": {
-        "PE": 35,
-        "IE": 35,
-        "OV": 20,
-        "OG": 10
+        "PE": 52,
+        "OG": 30,
+        "CONTRADICTS-NOTES": 11,
+        "IE": 4,
+        "AUDIENCE": 3
       }
     },
-    "design_implication": "Easy items are discriminated by goal-relevance alone (OG distractors are obviously off-target). Hard items require fine discrimination between options that all use relevant bullets: IE distractors bury the goal-relevant content in a subordinate clause; PE distractors omit exactly the one detail the goal specifies. Never write a distractor that introduces content not present in the bullet list."
+    "per_type_proportions": {
+      "specify-detail": {
+        "OG": 59,
+        "PE": 35,
+        "OV": 2,
+        "IE": 2,
+        "AUDIENCE": 1,
+        "CONTRADICTS-NOTES": 1
+      },
+      "emphasize-difference": {
+        "PE": 51,
+        "OG": 38,
+        "IE": 8,
+        "CONTRADICTS-NOTES": 3
+      },
+      "overview-explain": {
+        "PE": 70,
+        "OG": 21,
+        "CONTRADICTS-NOTES": 9
+      },
+      "introduce-subject": {
+        "PE": 50,
+        "OG": 29,
+        "AUDIENCE": 21
+      },
+      "present-findings": {
+        "OG": 42,
+        "PE": 33,
+        "AUDIENCE": 13,
+        "CONTRADICTS-NOTES": 8,
+        "IE": 4
+      }
+    },
+    "uncoded_pct": 0
   },
   "shells": [
     {
@@ -256,12 +664,115 @@
         "OV": "Sentence that lists too many details from the bullets without an overarching claim",
         "IE": "Sentence where the definitional claim is embedded in a relative clause and a minor detail is in the main clause"
       }
+    },
+    {
+      "tag": "define-and-exemplify",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to {explain a term and give an example}. Which choice most effectively uses information from the notes?",
+      "key": "the definition plus one matching example",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "explain-with-quotation",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to use a quotation to {goal}. Which choice does this?",
+      "key": "a quotation that does the stated job",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "emphasize-quality",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to emphasize {quality}. Which choice does this?",
+      "key": "the detail that shows that quality",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "emphasize-order",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to emphasize the order of {events}. Which choice does this?",
+      "key": "explicit sequence words with the right dates",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "explain-significance",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to explain the significance of {finding}. Which choice does this?",
+      "key": "consequence, not description",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "emphasize-relative-standing",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to emphasize {relative size or rank}. Which choice does this?",
+      "key": "the ranking itself, with its comparison group",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "state-advantage-or-drawback",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to explain {an advantage / a disadvantage} of {thing}. Which choice does this?",
+      "key": "the named benefit or cost",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
+    },
+    {
+      "tag": "frame-for-purpose",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "The student wants to {make a generalization / begin a narrative}. Which choice does this?",
+      "key": "the form that the goal names",
+      "distractors": {
+        "PE": "Partial-Evidence — uses the correct bullet(s) for the goal but omits the most important detail needed to fully accomplish the stated goal (e.g., goal is to specify X; option mentions X tangentially but centers on Y)",
+        "OG": "Off-Goal — uses bullet content from the notes but addresses a different goal than the one stated (e.g., goal is to describe shape; option describes origin date)",
+        "CONTRADICTS-NOTES": "misstates a fact in the notes"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "25:50:25",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "24:50:26",
     "constraints": [
       "exactly 4 options A–D, exactly one that most effectively accomplishes the stated goal",
       "all four options must use only information present in the bullet notes — no option may introduce outside facts",
@@ -269,10 +780,8 @@
       "all bullet content must be factually accurate; topics span science, history, arts, and social science",
       "each item has exactly one stated goal in the prompt; the goal uses one of the canonical phrasings in the phrasing library",
       "no option may be grammatically incorrect; all four options must be complete, well-formed sentences",
-      "the correct answer must use the minimum necessary bullets — it should not be longer or more complex than needed to accomplish the goal",
-      "Hard items must include at least one IE (Inverted-Emphasis) or PE (Partial-Evidence) distractor that uses bullet content directly relevant to the goal"
-    ],
-    "default_blueprint": "20 items: all MC; E5/M10/H5; ~6 specify-detail, 3 similarity, 3 difference, 2-3 introduce, 2-3 findings, 1-2 generalize, 1-2 overview; topic mix: ~7 science/nature, ~6 history/social studies, ~7 arts/culture"
+      "the correct answer must use the minimum necessary bullets — it should not be longer or more complex than needed to accomplish the goal"
+    ]
   },
   "phrasing_library": [
     "The student wants to [specify/describe/identify] [attribute]. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
@@ -336,18 +845,6 @@
       "on_fail": "repair"
     },
     {
-      "id": "distractor-type-coverage",
-      "applies_to": "all",
-      "check": "the three wrong options include at least two different archetype types (OG, PE, OV, IE); never all three from the same archetype",
-      "on_fail": "repair"
-    },
-    {
-      "id": "hard-tier-ie-or-pe",
-      "applies_to": "present-findings overview-explain generalize-support introduce-subject",
-      "check": "Hard-tier items include at least one IE or PE distractor that uses the same bullet(s) as the correct answer but accomplishes the goal less effectively",
-      "on_fail": "repair"
-    },
-    {
       "id": "audience-modifier-consistency",
       "applies_to": "introduce-subject present-findings",
       "check": "when the goal specifies an audience already familiar with concept X, the correct answer does not waste words defining X; wrong options that redundantly define X are valid PE or OV distractors",
@@ -406,24 +903,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 25,
+      "easy_pct": 24,
       "medium_pct": 50,
-      "hard_pct": 25
+      "hard_pct": 26
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "Goal = 'specify location of X'; answer draws from a single bullet naming the location; other three options describe date, size, or membership → Easy (e.g., RS1 1.9: specify location of Ctesiphon → 'D. Ctesiphon... was located near present-day Baghdad, Iraq.')",
-      "Goal = 'emphasize a similarity'; answer correctly names both entities with shared property in main clause; one distractor describes only one entity (OG), one describes a difference (PE), one embeds similarity in subordinate clause (IE) → Medium (e.g., RS1 1.11: Beard/Jones both improved existing designs)",
-      "Goal = 'present study's findings to audience familiar with thermal inversions'; correct answer skips definition of thermal inversion and leads with the finding (heat-absorbing metals correlation); wrong options either define thermal inversion (PE for familiar audience) or give methodology instead of finding (OG) → Hard (e.g., RS3 3.7)",
-      "Goal = 'make and support a generalization'; correct answer states general claim AND provides specific data; wrong options give only the claim or only the example → Medium (e.g., RS3 3.11: nissologists' definitions → 'D. Nissologists' different definitions can result in huge disparities...')",
-      "Goal = 'introduce to new audience'; correct answer names who+defining attribute+achievement; IE distractor buries 'best known for' in subordinate clause → Hard (e.g., RS2 2.36: Soo Sunny Park/Unwoven Light)"
-    ],
-    "hard_engines": [
-      "audience-aware framing — goal specifies 'audience already familiar with X': correct answer omits the definition of X; wrong options include it (PE/OV); requires knowing what counts as 'familiar background'",
-      "IE trap — wrong option uses exactly the right bullets but buries the goal-relevant content in a relative clause ('X, which [goal-relevant detail], is…'); correct answer puts it in the main clause",
-      "synthesis gap — goal requires combining 3+ bullets; wrong options each draw from 1–2 bullets that feel plausibly relevant; only the multi-bullet synthesis is complete",
-      "compare-with-precision — similarity/difference goals with notes that contain multiple attributes of two entities; student must identify WHICH shared or contrasting attribute the goal targets, not just that the two entities exist",
-      "quotation integration — notes contain a direct quote; goal asks to use it; correct answer correctly attributes and contextualizes it; wrong options quote without context, misattribute, or bury the quote"
-    ]
+    "format_split": "92 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 22,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 74,
+          "low": 56,
+          "high": 89
+        },
+        "choice_words": {
+          "median": 16,
+          "low": 12,
+          "high": 24
+        },
+        "steps_judged": 1.6
+      },
+      "medium": {
+        "questions": 46,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 81,
+          "low": 63,
+          "high": 101
+        },
+        "choice_words": {
+          "median": 19,
+          "low": 14,
+          "high": 29
+        },
+        "steps_judged": 2.1
+      },
+      "hard": {
+        "questions": 24,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 92,
+          "low": 74,
+          "high": 106
+        },
+        "choice_words": {
+          "median": 20,
+          "low": 15,
+          "high": 29
+        },
+        "steps_judged": 3.0
+      }
+    }
   }
 }

@@ -5,14 +5,19 @@ import type { FigureSpec } from "./figure-spec";
 import { structuralViolations } from "./constraints";
 import type { GenConstraints } from "./constraints";
 import { compileExpr, findIntersections, nearlyEqual } from "./mathexpr";
-import { verifyMathAnswer } from "./mathverify";
+import { latexToExpr, verifyMathAnswer } from "./mathverify";
+import { evaluate, plainMath } from "./solve";
 import { verifyStatAnswer } from "./statverify";
 import { verifyGeoAnswer } from "./geoverify";
 import { verifyRatioAnswer } from "./ratioverify";
 import { verifyStatsAnswer } from "./statsverify";
 import { verifyLinearAnswer } from "./linverify";
-import { verifyFigureAnswer } from "./figverify";
+import { geometryErrors, verifyFigureAnswer } from "./figverify";
+import { verifyScatterAnswer } from "./scatterverify";
 import { judgeRWResults } from "./rwjudge";
+import { solveBlind } from "./mathjudge";
+import { computeErrors } from "./compute";
+import { copyIndex, findCopy } from "./near-copy";
 import { validateItem } from "./item-validation";
 
 // Leaked scratch work / self-correction / answer-rigging that must never appear in a
@@ -70,8 +75,11 @@ function checkGraphedSolution(item: Item): string | null {
   const stem = (item.stem ?? "").toLowerCase();
   if (!/solution|intersect/.test(stem) || !/system/.test(stem)) return null;
   const keyText = item.format === "MC" ? item.options?.[item.key as "A" | "B" | "C" | "D"] : item.key;
-  const nums = String(keyText ?? "").match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-  if (!nums.length) return null;
+  // "(-7/2, 9/2)" and "\left(-\frac{7}{2}, \frac{9}{2}\right)" are read as two values.
+  const pair = String(keyText ?? "").replace(/\$|\\left|\\right|[a-z]\s*=/gi, "").trim().replace(/^\((.*)\)$/s, "$1").split(/,(?!\d{3}(?!\d))/);
+  const values = pair.map((part) => { const expr = latexToExpr(part.trim()); return expr ? evaluate(expr) : null; });
+  if (values.some((v) => v === null)) return null;
+  const nums = values as number[];
 
   const fA = compileExpr(exprs[0]); const fB = compileExpr(exprs[1]);
   if (!fA || !fB) return null;
@@ -105,7 +113,7 @@ function figureNumbers(fig?: FigureSpec): number[] {
 }
 
 function citedNumbers(text: string): number[] {
-  return (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => Number.isFinite(n));
+  return (text.replace(/(\d),(?=\d{3}(?!\d))/g, "$1").match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => Number.isFinite(n));
 }
 
 function nearAny(n: number, vals: number[]): boolean {
@@ -123,6 +131,20 @@ const REFS_UNDERLINE = /\bunderlined\b/i;
 const REFS_BOLD = /\bbold(?:ed|face)?\b/i;
 const HAS_U_MARK = /\[U\][\s\S]*?\[\/U\]/;
 const HAS_B_MARK = /\[B\][\s\S]*?\[\/B\]/;
+
+const GRAMMAR = new Set(["rw-boundaries", "rw-form-structure-sense"]);
+const plainWords = (s: string) => s.toLowerCase().match(/[a-z']+/g) ?? [];
+// A fill-in question needs one blank, choices that don't repeat the words around it, and
+// choices of the same kind. No real question of these skills breaks these rules.
+export function blankErrors(item: Item): string[] {
+  const parts = (item.passage ?? "").split(/_{3,}/), choices = Object.values(item.options ?? {}).map(String);
+  if (parts.length !== 2) return [`fill-in question has ${parts.length - 1} blanks; expected exactly 1`];
+  const before = plainWords(parts[0]).at(-1), after = plainWords(parts[1])[0], out: string[] = [];
+  if (before && choices.filter((c) => plainWords(c)[0] === before).length >= 3 || after && choices.filter((c) => plainWords(c).at(-1) === after).length >= 3) out.push("the choices repeat a word printed next to the blank");
+  const sizes = choices.map((c) => c.split(/\s+/).length).sort((a, b) => a - b);
+  if (sizes.length === 4 && sizes[3] > 2.5 * sizes[2]) out.push("one choice is a different kind of text from the others");
+  return out;
+}
 
 export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}): VerifyResult {
   const notes: string[] = validateItem(item);
@@ -153,6 +175,8 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     if (uCount > 0 && !REFS_UNDERLINE.test(stem) && !quotedMatchesU) notes.push("passage has an [U] marker but the stem never references it");
     if ((HAS_U_MARK.test(stem) || HAS_B_MARK.test(stem))) notes.push("emphasis markers belong in the passage, not the stem");
 
+    if (GRAMMAR.has(sp.meta.id)) notes.push(...blankErrors(item));
+
     // Quantitative Command of Evidence: must carry a data figure, and the correct
     // option's cited numbers must actually appear in that figure (data faithfulness).
     if (sp.meta.id === "rw-command-of-evidence" && /^quantitative/i.test(item.type_tag)) {
@@ -160,7 +184,9 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
       if (!fig || (fig.kind !== "data_plot" && fig.kind !== "table")) {
         notes.push("quantitative Command of Evidence item has no data figure (table/bar/line)");
       } else {
-        const figNums = figureNumbers(fig);
+        // A choice may cite a value from the figure or the difference between two of them.
+        const shown = figureNumbers(fig);
+        const figNums = [...shown, ...shown.flatMap((a, i) => shown.slice(i + 1).map((b) => Math.abs(a - b)))];
         const keyText = item.options?.[item.key as "A" | "B" | "C" | "D"];
         if (figNums.length && keyText) {
           const cited = citedNumbers(keyText);
@@ -200,6 +226,7 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
     if (parseNum(key) === null) notes.push("SPR key not a clean number/fraction");
   }
 
+  notes.push(...geometryErrors(item));
   if (!item.stem || item.stem.trim().length < 5) notes.push("stem too short/empty");
   // find-expression x-trap heuristic
   if (/find-expression|find_expression/.test(item.type_tag) && item.qa?.key_value) {
@@ -213,7 +240,7 @@ export function structuralVerify(item: Item, sp: SpecPack, opts: VerifyOpts = {}
 function parseNum(s: string): number | null {
   if (s == null) return null;
   const t = String(s).replace(/^\$/, "").replace(/,/g, "").trim();
-  if (/^-?\d+(\.\d+)?$/.test(t)) return parseFloat(t);
+  if (/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(t)) return parseFloat(t);
   const frac = t.match(/^(-?\d+)\/(\d+)$/);
   if (frac) return Number(frac[2]) === 0 ? null : parseInt(frac[1]) / parseInt(frac[2]);
   return null;
@@ -238,14 +265,24 @@ export async function symbolicVerify(items: Item[], signal?: AbortSignal): Promi
   }
 }
 
-export const VERIFIER_VERSION = 2;
+// Raised whenever the checks change, so questions stored under older checks are not reused.
+export const VERIFIER_VERSION = 3;
 
-export function answerChecks(item: Item): VerificationCheck[] {
+// Checkers read ASCII math; typographic minus signs and "1,350"-style numbers are normalized once here.
+function readable(item: Item): Item {
+  const text = (s?: string) => s == null ? s : s.replace(/\[\/?[UB]\]/g, "").replace(/[−–](?=\s*[\d$\\.a-zA-Z(])/g, "-");
+  const options = item.options && Object.fromEntries(Object.entries(item.options).map(([k, v]) => [k, text(v)]));
+  return { ...item, stem: text(item.stem)!, options, key: item.format === "SPR" ? plainMath(item.key) : item.key };
+}
+
+export function answerChecks(raw: Item): VerificationCheck[] {
+  const item = readable(raw);
   const checks: [string, (item: Item) => string | null][] = [
     ["graphed-system", checkGraphedSolution], ["math", verifyMathAnswer],
     ["statistical", verifyStatAnswer], ["geometry", verifyGeoAnswer],
     ["ratio", verifyRatioAnswer], ["data", verifyStatsAnswer],
     ["linear", verifyLinearAnswer], ["figure", verifyFigureAnswer],
+    ["scatterplot", verifyScatterAnswer],
   ];
   return checks.map(([checker, check]) => {
     try {
@@ -269,12 +306,17 @@ export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts 
     sym = await symbolicVerify(valid, opts.signal);
     symbolicUnavailable = Object.keys(sym).length === 0;
   }
-  const judgeOn = !opts.skipExternal && process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing"
-    && (sp.meta.domain !== "Standard English Conventions" || !!process.env.SAT_RW_JUDGE_MODEL);
+  const judgeOn = !opts.skipExternal && process.env.SAT_RW_JUDGE !== "0" && sp.meta.test === "Reading and Writing";
   const verdicts = judgeOn ? await judgeRWResults(valid, opts.signal) : {};
-  return items.map((item, index) => {
+  const real = copyIndex();
+  return Promise.all(items.map(async (written, index) => {
     const structure = structural[index];
+    const { compute, ...qa } = written.qa ?? {};
+    const item: Item = { ...written, qa };
     const checks: VerificationCheck[] = structure.pass && sp.meta.test === "Math" ? answerChecks(item) : [];
+    if (structure.pass && compute) checks.push(...computeErrors(written).map((note) => ({ checker: "arithmetic", status: "failed" as const, note })));
+    const copy = structure.pass && real ? findCopy(item, real) : null;
+    if (copy) checks.push({ checker: "near-copy", status: "failed", note: `Too close to real question ${copy.id} (${copy.kind})` });
     const symbolic = sym[item.item_id];
     if (symbolic) checks.push({ checker: "symbolic", status: !symbolic.pass ? "failed"
       : symbolic.notes.some((n) => n.startsWith("symbolic-ok:")) ? "confirmed" : "abstained", note: symbolic.notes.join("; ") });
@@ -282,6 +324,11 @@ export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts 
     const judge = verdicts[item.item_id];
     if (judge) checks.push({ checker: "rw-judge", status: judge.status === "wrong" || judge.status === "ambiguous" ? "failed"
       : judge.status === "confirmed" ? "confirmed" : judge.status === "unavailable" ? "unavailable" : "abstained", note: judge.note });
+    // Pay for the second solver only when nothing has settled the answer yet.
+    if (structure.pass && sp.meta.test === "Math" && !opts.skipExternal && !checks.some((c) => c.status === "failed" || c.status === "confirmed")) {
+      const second = await solveBlind(item, opts.signal);
+      if (second) checks.push(second);
+    }
     const verification = !structure.pass || checks.some((c) => c.status === "failed") ? "failed"
       : checks.some((c) => c.status === "confirmed") ? "confirmed"
       : checks.some((c) => c.status === "unavailable") ? "unavailable" : "unchecked";
@@ -290,5 +337,5 @@ export async function verifyBatch(items: Item[], sp: SpecPack, opts: VerifyOpts 
       verify_pass: verification === "confirmed" ? true : verification === "failed" ? false : undefined,
       verify_notes: [...structure.notes, ...checks.flatMap((c) => c.note ? [c.note] : [])],
     } };
-  });
+  }));
 }

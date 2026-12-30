@@ -4,17 +4,17 @@
     "subsection": "Probability and Conditional Probability",
     "domain": "Problem-Solving and Data Analysis",
     "test": "Math",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 36,
     "scope_guard": "Single-event probability, conditional probability, and relative frequency read from 1-way or 2-way frequency tables (or enumerated lists). No multi-event compound probability, no combinatorics, no Bayes theorem, no geometric probability.",
     "item_code_prefix": "PROB",
-    "corpus_note": "Verified against the released CB corpus (36 items). Basic single-event probability (favorable/total in text) and 'in terms of n' expressions are checked by lib/statverify.ts; frequency/two-way-table items abstain (counts live in a figure)."
+    "corpus_note": "Counts come from 36 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.5 solving steps, question around 39 words (usually 32-53)",
+      "medium": "about 2.2 solving steps, question around 45 words (usually 34-69)",
+      "hard": "about 2.9 solving steps, question around 73 words (usually 46-95)"
     },
     "levers": [
       {
@@ -32,7 +32,7 @@
       {
         "name": "Condition framing",
         "score_0": "no condition — plain 'selected at random from all'",
-        "score_1": "single given condition stated explicitly in prose ('given that the participant is at least 10 years old')",
+        "score_1": "single given condition stated explicitly in prose ('given that the participant belongs to a named age group')",
         "score_2": "condition requires combining multiple rows or columns, OR condition is stated in terms of a probability ratio that must be solved for a missing cell"
       },
       {
@@ -52,82 +52,236 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item requires solving for a missing cell value using a stated conditional probability (back-solve type)",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "table uses percentages (not raw counts) and denominator reconstruction requires knowing group sizes from a ratio given in prose",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "condition is stated as 'given that [event spanning multiple rows or columns]' requiring summation before dividing",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "intended-hard but answer is a direct cell-read with grand-total denominator and no missing cells",
-        "action": "cap at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "simple-1way",
-      "weight_pct": 24,
-      "per_batch_20": "4-5",
+      "weight_pct": 25,
       "definition": "Probability of selecting one category from a 1-way frequency table or enumerated list; denominator is the explicit total or sum of all listed counts.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "simple-1way"
-    },
-    {
-      "tag": "simple-2way",
-      "weight_pct": 20,
-      "per_batch_20": "4",
-      "definition": "Probability of a cell (or marginal row/column total) using the grand total as denominator. Table is 2-way; no conditioning on a subset.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "simple-2way"
+      "tier_range": "Easy to Medium",
+      "shell_ref": "simple-1way",
+      "counts": {
+        "easy": {
+          "MC": 7,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 2
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 33,
+      "evidence_ids": [
+        "1353b86e",
+        "16cea46c",
+        "60caadfd",
+        "e5b5fbdd",
+        "12dbe3de",
+        "4e527894",
+        "0a99e5bb",
+        "2df8f293",
+        "46b2e169"
+      ]
     },
     {
       "tag": "conditional",
-      "weight_pct": 27,
-      "per_batch_20": "5-6",
+      "weight_pct": 22,
       "definition": "Conditional probability: given that the selected item belongs to a stated row or column, what is the probability of a column or row attribute? Denominator is the marginal total of the given condition, not the grand total.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "conditional"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "conditional",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 4
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "912cd125",
+        "f8696cd8",
+        "e29586d5",
+        "6626cac3",
+        "6a715bed",
+        "ecd09c38",
+        "89f20d9e",
+        "014c47ab"
+      ]
+    },
+    {
+      "tag": "simple-2way",
+      "weight_pct": 17,
+      "definition": "Probability of a cell (or marginal row/column total) using the grand total as denominator. Table is 2-way; no conditioning on a subset.",
+      "tier_range": "Easy to Medium",
+      "shell_ref": "simple-2way",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "d89c1513",
+        "ec7b0eb8",
+        "dae79de4",
+        "b1b5300b",
+        "0301c5dc",
+        "e9ed719f"
+      ]
     },
     {
       "tag": "relative-freq",
-      "weight_pct": 12,
-      "per_batch_20": "2",
+      "weight_pct": 14,
       "definition": "Relative frequency or fraction within a subset: 'what fraction of [row/column] are [attribute]?' Functionally identical to conditional probability but phrased as a proportion, not a random-selection scenario.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "relative-freq"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "relative-freq",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "46545dd6",
+        "e1ad3d41",
+        "b6569d0e",
+        "a3384df0",
+        "5dc386fb"
+      ]
     },
     {
       "tag": "back-solve",
-      "weight_pct": 10,
-      "per_batch_20": "2",
+      "weight_pct": 11,
       "definition": "Given a stated probability (or group size implied by probability), back-solve for a missing count, missing cell value, or the value of a variable n. Requires setting up P = part/whole and solving.",
-      "tier_range": "Hard",
-      "shell_ref": "back-solve"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "back-solve",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 1
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 2
+        }
+      },
+      "figure_pct": 25,
+      "evidence_ids": [
+        "1dcea480",
+        "30db8f77",
+        "d4413871",
+        "585de39a"
+      ]
     },
     {
-      "tag": "expression-prob",
+      "tag": "missing-count",
+      "definition": "Find a missing count from totals or a rate, then use it.",
+      "shell_ref": "missing-count",
       "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "Probability expressed as an algebraic fraction in terms of a variable n (e.g., n nonfiction books plus 12 fiction books; express P(nonfiction) in terms of n). Tests whether student uses n/(n+12) vs n/12.",
-      "tier_range": "Medium",
-      "shell_ref": "expression-prob"
+      "tier_range": "Easy to Medium",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "b680e76d",
+        "38a9ac45"
+      ]
     },
     {
       "tag": "complementary",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 3,
       "definition": "Probability of a complement event — 'neither A nor B', 'not [category]', requires identifying which cells satisfy the complement and summing them, then dividing by the total.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "complementary"
+      "tier_range": "Medium",
+      "shell_ref": "complementary",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "0ae37ff3"
+      ]
+    },
+    {
+      "tag": "expression-prob",
+      "weight_pct": 3,
+      "definition": "Probability expressed as an algebraic fraction in terms of a variable n (e.g., n nonfiction books plus 12 fiction books; express P(nonfiction) in terms of n). Tests whether student uses n/(n+12) vs n/12.",
+      "tier_range": "Easy",
+      "shell_ref": "expression-prob",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "2a08d878"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -135,29 +289,31 @@
       "WD": "wrong denominator — uses a row total, column total, or a different cell as the denominator instead of the required scope (grand total vs. conditional total is the dominant trap in this subsection)",
       "WN": "wrong numerator — uses an adjacent cell, the complementary count, or a column/row total instead of the specific intersection cell",
       "RC": "row-column swap — computes P(row | column) instead of P(column | row), or reads from the transposed condition",
-      "OC": "over-computation / arithmetic slip — correct denominator and numerator identified, but arithmetic error (e.g., missing one cell in a sum, or using total-1 instead of marginal total)"
+      "OC": "over-computation / arithmetic slip — correct denominator and numerator identified, but arithmetic error (e.g., missing one cell in a sum, or using total-1 instead of marginal total)",
+      "INCOMPLETE": "leaves out one group when subtracting from the total"
     },
     "per_tier_proportions": {
       "easy": {
-        "WD": 45,
-        "WN": 30,
-        "RC": 10,
-        "OC": 15
+        "WN": 49,
+        "WD": 34,
+        "OC": 12,
+        "INCOMPLETE": 5
       },
       "medium": {
-        "WD": 35,
-        "WN": 20,
-        "RC": 30,
-        "OC": 15
+        "WD": 41,
+        "WN": 26,
+        "OC": 22,
+        "RC": 11
       },
       "hard": {
-        "WD": 25,
-        "WN": 20,
-        "RC": 35,
-        "OC": 20
+        "WD": 34,
+        "OC": 22,
+        "WN": 22,
+        "RC": 22
       }
     },
-    "design_implication": "WD (wrong denominator) is the workhorse distractor across all tiers: offer the row-total and column-total as two of the three wrong denominators. RC (row-column swap) is the dominant HARD distractor: reverse the condition to force students to re-read which group is conditioned on. WN (wrong numerator) catches students who pick an adjacent cell. In Easy items, use a large implausible WD (a row total much larger than the correct denominator) so the trap is obvious; in Hard items, use close-valued alternatives."
+    "per_type_proportions": {},
+    "uncoded_pct": 1
   },
   "shells": [
     {
@@ -260,12 +416,24 @@
         "WN": "count_complement / (count_A + count_B)  [uses the A+B count as denominator]",
         "OC": "(N - count_A) / N  [omits one complement category, partial complement]"
       }
+    },
+    {
+      "tag": "missing-count",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "{How many / What fraction}...?",
+      "key": "subtract every known part from the total",
+      "distractors": {
+        "WN": "wrong numerator — uses an adjacent cell, the complementary count, or a column/row total instead of the specific intersection cell",
+        "WD": "wrong denominator — uses a row total, column total, or a different cell as the denominator instead of the required scope (grand total vs. conditional total is the dominant trap in this subsection)",
+        "OC": "over-computation / arithmetic slip — correct denominator and numerator identified, but arithmetic error (e.g., missing one cell in a sum, or using total-1 instead of marginal total)"
+      }
     }
   ],
   "fidelity": {
-    "mc_spr_ratio": "78:22",
-    "difficulty_mix": "32:41:27",
-    "spr_placement": "SPR items cluster in Medium and Hard; Easy items are almost exclusively MC; conditional and back-solve types are the SPR hosts; SPR phrasing always ends with '(Express your answer as a decimal or fraction, not as a percent.)'",
+    "mc_spr_ratio": "72:28",
+    "difficulty_mix": "39:36:25",
     "constraints": [
       "exactly 4 options A-D and exactly one key (MC); decimal or simplified fraction (SPR)",
       "all probabilities in range (0, 1) exclusive; no P=0 or P=1 items",
@@ -274,8 +442,7 @@
       "options in MC items are presented as fractions with a common or natural denominator; numeric options in ascending order",
       "no complex probability (multi-step, joint with independence, combinations); stay within read-from-table scope",
       "back-solve answers must be non-negative integers or round decimals (no irrational or large-fraction SPR keys)"
-    ],
-    "default_blueprint": "20 items: 16 MC / 4 SPR; E6/M8/H6; types per weights: simple-1way x4-5, simple-2way x4, conditional x5-6, relative-freq x2, back-solve x2, expression-prob x1, complementary x1; SPR from conditional (x2) and back-solve (x2)"
+    ]
   },
   "phrasing_library": [
     "If one of these [items] is selected at random, what is the probability that the selected [item] will be [attribute]?",
@@ -292,15 +459,9 @@
     "To the nearest integer, what is the value of [p / n]?"
   ],
   "skill_boundary_policy": [
-    "Replicate corpus drift: the corpus is dominated by table-read probability; do not invent free-standing combinatorics or multi-event items.",
-    "Two-way table is the canonical format; 1-way tables and plain lists are permitted for Easy items but should not exceed ~25% of a batch.",
     "Conditional probability items must state the condition explicitly in prose ('given that...'); never leave the condition implicit.",
     "Relative-frequency items may be phrased as 'what fraction' or 'what percent'; when phrased as percent, options appear as percents (not decimals) and rounding rules must be specified.",
-    "Back-solve items may present the table with one cell shown as a variable (x) or state the count as a variable in prose (p million); both forms appear in corpus.",
-    "Expression-prob items use a lowercase n for the unknown count; the fixed count is always a small positive integer (corpus shows 12); distractors must include n/k (wrong denominator) and k/(n+k) (probability of the complement).",
-    "Complementary items must name the complement explicitly ('neither...nor' or 'not X'); do not rely on students to infer the complement from a EXCEPT phrasing (avoid-listed).",
-    "Percentage-table items (3.3, 3.6 style) require recovering raw counts from stated ratios; classify as Hard; phrasing specifies 'to the nearest tenth of a percent'.",
-    "Multi-row/column condition items (3.1 style, 'given that the contestant received a score of 5 on one of the three days') require summing across multiple cells before dividing; classify as Hard."
+    "Complementary items must name the complement explicitly ('neither...nor' or 'not X'); do not rely on students to infer the complement from a EXCEPT phrasing (avoid-listed)."
   ],
   "avoid_list": [
     "None/All of the above, Both A and C",
@@ -425,28 +586,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 32,
-      "medium_pct": 41,
-      "hard_pct": 27
+      "easy_pct": 39,
+      "medium_pct": 36,
+      "hard_pct": 25
     },
-    "format_split": "32 MC / 9 SPR across 41 corpus items; SPR items appear in conditional and back-solve types only; SPR phrasing consistently ends with '(Express your answer as a decimal or fraction, not as a percent.)'",
-    "anchors": [
-      "1.1 (marbles, 1-way table, P=10/40) -> lever scores [0,0,0,0,0] = 0 -> Easy",
-      "1.4 (voice types, P=10/25=0.40) -> [0,0,0,0,0] = 0 -> Easy",
-      "1.8 (cell phone 2-way table, P=384/799) -> [1,0,0,0,0] = 1 -> Easy",
-      "2.2 (kittens, conditional: chocolate with deep blue = 12/16) -> [1,1,1,0,1] = 4 -> Medium",
-      "2.6 (rain table, conditional on no-rain: 16/64) -> [1,1,1,0,1] = 4 -> Medium",
-      "1.10 (n nonfiction books, expression P=n/(n+12)) -> [0,1,0,2,1] = 4 -> Medium",
-      "2.9 (presidents, conditional on >=50: count >=60 = 10/34) -> [1,2,2,1,2] = 8 -> Hard",
-      "3.2 (blood type, back-solve for x given P(B|negative)=1/9) -> [2,2,2,2,2] = 10 -> Hard",
-      "3.3 (alumni survey, percentage table with ratio of phone/email responders given) -> [2,2,2,2,2] = 10 -> Hard",
-      "3.6 (state taxes, conditional relative-frequency as percent = 6/45*100 = 13.3%) -> [1,1,1,1,2] = 6 -> Medium"
-    ],
-    "hard_engines": [
-      "back-solve with missing cell — student must recognize that the stated probability defines the denominator of the conditional, then solve a linear equation for the missing cell; the dominant trap is plugging the probability directly into the wrong scope",
-      "percentage-entry table with a prose ratio (e.g., 'email responses were twice the phone responses') — student must recover raw counts before computing a conditional fraction; the dominant trap is dividing the percentages directly",
-      "multi-row/column condition — 'given that the contestant scored 5 on any of the three days' requires summing Day1+Day2+Day3 counts for score=5 as the denominator; the dominant trap is using a single-day total",
-      "conditional where condition and event are on the same axis — student confuses P(A|B) with P(B|A) (RC archetype); strongest at Hard when the two values are numerically close"
-    ]
+    "format_split": "26 multiple choice, 10 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 14,
+        "typed_answer_pct": 0,
+        "figure_pct": 57,
+        "words": {
+          "median": 39,
+          "low": 32,
+          "high": 53
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 1.5
+      },
+      "medium": {
+        "questions": 13,
+        "typed_answer_pct": 31,
+        "figure_pct": 62,
+        "words": {
+          "median": 45,
+          "low": 34,
+          "high": 69
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 2.2
+      },
+      "hard": {
+        "questions": 9,
+        "typed_answer_pct": 67,
+        "figure_pct": 89,
+        "words": {
+          "median": 73,
+          "low": 46,
+          "high": 95
+        },
+        "choice_words": {
+          "median": 1,
+          "low": 1,
+          "high": 1
+        },
+        "steps_judged": 2.9
+      }
+    }
   }
 }

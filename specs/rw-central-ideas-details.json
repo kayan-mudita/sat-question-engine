@@ -4,17 +4,17 @@
     "subsection": "Central Ideas and Details",
     "domain": "Information and Ideas",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 67,
     "scope_guard": "Central Ideas and Details: identify the main idea, a key supporting detail, the primary purpose, or what a passage most strongly suggests. Short passage + 4 MC options, exactly one best. No vocabulary, grammar, or rhetoric.",
     "item_code_prefix": "CID",
-    "corpus_note": "Verified against the released CB corpus. Main-idea and supporting-detail items; correctness guarded by the R&W LLM judge (reliable on meaning-based R&W)."
+    "corpus_note": "Counts come from 67 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.6 solving steps, passage around 87 words (usually 70-114)",
+      "medium": "about 2.1 solving steps, passage around 87 words (usually 75-131)",
+      "hard": "about 2.8 solving steps, passage around 88 words (usually 79-102)"
     },
     "levers": [
       {
@@ -52,66 +52,215 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "passage is poetry or requires reconciling two conflicting scholarly positions",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "stem asks 'most strongly suggests' rather than 'mainly discusses' or 'primarily about'",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "main-idea",
-      "weight_pct": 50,
-      "per_batch_20": "10",
+      "weight_pct": 54,
       "definition": "What is the text mainly about / what does the text primarily discuss? Passage is the unit; correct answer captures the overarching claim, not a detail.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "main-idea"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "main-idea",
+      "counts": {
+        "easy": {
+          "MC": 10,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 15,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 11,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 3,
+      "evidence_ids": [
+        "57485f5e",
+        "2592e0de",
+        "0b696a0c",
+        "23a7038f",
+        "dc5edbf6",
+        "d8758c3b",
+        "0e3b4967",
+        "1e85caa9",
+        "3a1f02b0",
+        "ee41d7e0",
+        "602b47c7",
+        "e677fa6c"
+      ]
     },
     {
       "tag": "specific-detail",
-      "weight_pct": 22,
-      "per_batch_20": "4-5",
+      "weight_pct": 24,
       "definition": "According to the text, which of the following is true about [X]? Tests retrieval of an explicit detail with distractors that misrepresent, over-generalize, or contradict.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "specific-detail"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "specific-detail",
+      "counts": {
+        "easy": {
+          "MC": 8,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 7,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "8a8236e1",
+        "89961e26",
+        "de0a5b4e",
+        "6675c5c3",
+        "7921b86b",
+        "a842db60",
+        "c228bd45",
+        "2edd7ffe",
+        "11a9f635",
+        "659c6c1d",
+        "3cc7d73b",
+        "8c1be131"
+      ]
     },
     {
       "tag": "strong-suggestion",
-      "weight_pct": 11,
-      "per_batch_20": "2",
+      "weight_pct": 15,
       "definition": "Based on the text, what does the [author / researcher / character] most strongly suggest? Passage implies rather than states; answer is the most defensible inference one step beyond the literal.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "strong-suggestion"
-    },
-    {
-      "tag": "purpose-function",
-      "weight_pct": 7,
-      "per_batch_20": "1",
-      "definition": "Which choice best describes the overall structure or primary purpose of the text? Answer characterizes the rhetorical function (e.g., 'presents a finding and explains its implications').",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "purpose-function"
-    },
-    {
-      "tag": "analogy-comparison",
-      "weight_pct": 5,
-      "per_batch_20": "1",
-      "definition": "The author uses [X] as an example of / to illustrate [Y]. Tests whether the student recognizes how a specific element functions within the larger argument.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "analogy-comparison"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "strong-suggestion",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 7,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "41d5c33e",
+        "87aa7bab",
+        "0d81b7d9",
+        "ed314256",
+        "1a2b29c9",
+        "2fdfe002",
+        "d0fbf1ae",
+        "4d3e3c52",
+        "d1b8a9ad",
+        "7812801f"
+      ]
     },
     {
       "tag": "supported-inference",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 3,
       "definition": "Which choice is most directly supported by the text? Requires selecting among four inferential steps, only one of which is textually anchored without over-reading.",
+      "tier_range": "Medium to Hard",
+      "shell_ref": "strong-suggestion",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "95146ebb",
+        "34c2e387"
+      ]
+    },
+    {
+      "tag": "analogy-comparison",
+      "weight_pct": 1,
+      "definition": "The author uses [X] as an example of / to illustrate [Y]. Tests whether the student recognizes how a specific element functions within the larger argument.",
+      "tier_range": "Medium",
+      "shell_ref": "analogy-comparison",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "b7f79059"
+      ]
+    },
+    {
+      "tag": "question-addressed",
+      "definition": "Identify the question that the text mainly answers.",
+      "shell_ref": "question-addressed",
+      "weight_pct": 2,
+      "tier_range": "Medium",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 0,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "11c68ded"
+      ]
+    },
+    {
+      "tag": "purpose-function",
+      "weight_pct": 1,
+      "definition": "Which choice best describes the overall structure or primary purpose of the text? Answer characterizes the rhetorical function (e.g., 'presents a finding and explains its implications').",
       "tier_range": "Hard",
-      "shell_ref": "strong-suggestion"
+      "shell_ref": "purpose-function",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "5eda42a3"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -120,27 +269,55 @@
       "TOO-BROAD": "Over-generalizes beyond what the passage establishes; adds a universal claim the text does not make",
       "OUT-OF-SCOPE": "Introduces information that is adjacent to the topic but not discussed or supported in the passage",
       "NEGATES": "Contradicts a central claim or key detail in the passage; most effective as a distractor at Easy tier",
-      "PARTIAL": "Correctly identifies part of the main idea but omits a crucial qualifier, the second perspective, or the hedging language"
+      "PARTIAL": "Correctly identifies part of the main idea but omits a crucial qualifier, the second perspective, or the hedging language",
+      "DISTORTED": "uses words from the text but changes what they say"
     },
     "per_tier_proportions": {
       "easy": {
-        "NEGATES": 34,
-        "TOO-BROAD": 33,
-        "TOO-NARROW": 33
+        "OUT-OF-SCOPE": 33,
+        "NEGATES": 29,
+        "DISTORTED": 25,
+        "TOO-NARROW": 7,
+        "TOO-BROAD": 6
       },
       "medium": {
-        "TOO-NARROW": 34,
-        "PARTIAL": 33,
-        "OUT-OF-SCOPE": 22,
-        "TOO-BROAD": 11
+        "OUT-OF-SCOPE": 37,
+        "NEGATES": 29,
+        "DISTORTED": 19,
+        "TOO-NARROW": 9,
+        "TOO-BROAD": 4,
+        "PARTIAL": 2
       },
       "hard": {
-        "PARTIAL": 45,
-        "TOO-NARROW": 33,
-        "OUT-OF-SCOPE": 22
+        "NEGATES": 34,
+        "OUT-OF-SCOPE": 29,
+        "DISTORTED": 27,
+        "TOO-BROAD": 5,
+        "PARTIAL": 5
       }
     },
-    "design_implication": "Hard items live on PARTIAL and TOO-NARROW: two answers that partially capture the passage but each omit a key qualification, while the correct answer handles the full nuance. Easy items include at least one NEGATES distractor as a clear wrong answer."
+    "per_type_proportions": {
+      "main-idea": {
+        "NEGATES": 28,
+        "OUT-OF-SCOPE": 27,
+        "DISTORTED": 22,
+        "TOO-NARROW": 10,
+        "TOO-BROAD": 8,
+        "PARTIAL": 5
+      },
+      "specific-detail": {
+        "OUT-OF-SCOPE": 41,
+        "DISTORTED": 33,
+        "NEGATES": 24,
+        "TOO-BROAD": 2
+      },
+      "strong-suggestion": {
+        "NEGATES": 54,
+        "OUT-OF-SCOPE": 31,
+        "DISTORTED": 15
+      }
+    },
+    "uncoded_pct": 5
   },
   "shells": [
     {
@@ -217,21 +394,31 @@
         "OUT-OF-SCOPE": "assigns a purpose the passage does not indicate",
         "PARTIAL": "correct genre of function but wrong target claim"
       }
+    },
+    {
+      "tag": "question-addressed",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which question does the text mainly attempt to answer?",
+      "key": "the question whose answer is the main point",
+      "distractors": {
+        "OUT-OF-SCOPE": "Introduces information that is adjacent to the topic but not discussed or supported in the passage",
+        "NEGATES": "Contradicts a central claim or key detail in the passage; most effective as a distractor at Easy tier",
+        "DISTORTED": "uses words from the text but changes what they say"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "30:45:25",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "29:40:31",
     "constraints": [
       "exactly 4 options A-D, exactly one best answer",
       "passage is self-contained (2-8 sentences for most types); no outside knowledge required",
       "all distractors are passage-plausible — no obviously absurd choices",
       "correct answer is the MOST accurate and complete choice, not merely a true statement",
-      "poetry passages and dual-perspective passages are Hard by default",
       "options must not introduce information absent from the passage"
-    ],
-    "default_blueprint": "20 items: all MC; E6/M9/H5; ~10 main-idea, 4-5 specific-detail, 2 strong-suggestion, 1 purpose-function, 1 analogy-comparison, 1 supported-inference"
+    ]
   },
   "phrasing_library": [
     "Which choice best describes the main idea of the text?",
@@ -253,7 +440,6 @@
     "two genuinely co-correct main-idea answers",
     "answers requiring outside knowledge of the topic",
     "stems that test only literal recall of a single sentence (use specific-detail type instead)",
-    "passages longer than ~120 words for main-idea items",
     "None/All of the above"
   ],
   "verification_rules": [
@@ -328,20 +514,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 30,
-      "medium_pct": 45,
-      "hard_pct": 25
+      "easy_pct": 29,
+      "medium_pct": 40,
+      "hard_pct": 31
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "3-sentence informational passage, explicit main idea in opening sentence, TOO-NARROW and NEGATES distractors → Easy",
-      "6-sentence passage with one contrastive clause ('however'), main idea requires synthesis of two sentences, one PARTIAL distractor → Medium",
-      "Dense scholarly prose or poetry, main idea only inferrable from reconciling two contrasting positions, three PARTIAL distractors → Hard"
-    ],
-    "hard_engines": [
-      "dual-perspective reconciliation — passage presents two views; correct answer integrates both rather than privileging one",
-      "qualifier sensitivity — answer hinges on a single qualifying word ('primarily,' 'not merely,' 'in part') that distractors omit",
-      "genre difficulty — poetry or dense critical prose where the literal meaning requires interpretive unpacking before main-idea identification"
-    ]
+    "format_split": "67 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 19,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 87,
+          "low": 70,
+          "high": 114
+        },
+        "choice_words": {
+          "median": 12,
+          "low": 7,
+          "high": 18
+        },
+        "steps_judged": 1.6
+      },
+      "medium": {
+        "questions": 27,
+        "typed_answer_pct": 0,
+        "figure_pct": 4,
+        "words": {
+          "median": 87,
+          "low": 75,
+          "high": 131
+        },
+        "choice_words": {
+          "median": 15,
+          "low": 9,
+          "high": 22
+        },
+        "steps_judged": 2.1
+      },
+      "hard": {
+        "questions": 21,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 88,
+          "low": 79,
+          "high": 102
+        },
+        "choice_words": {
+          "median": 20,
+          "low": 12,
+          "high": 31
+        },
+        "steps_judged": 2.8
+      }
+    }
   }
 }

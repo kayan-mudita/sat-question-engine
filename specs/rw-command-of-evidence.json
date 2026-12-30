@@ -4,17 +4,17 @@
     "subsection": "Command of Evidence",
     "domain": "Information and Ideas",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 136,
-    "scope_guard": "Command of Evidence: select the quotation, finding, or data point that best supports or weakens a specific claim in the passage. Two sub-formats — Textual (literary/research quotation) and Quantitative (table, bar chart, line graph with numeric data). All MC, no SPR.",
+    "scope_guard": "Command of Evidence: select the quotation, finding, or data point that best supports or weakens a specific claim in the passage. Two sub-formats — Textual (literary/research quotation) and Quantitative (table, bar chart, line graph with numeric data).",
     "item_code_prefix": "COE",
-    "corpus_note": "Verified against the released CB corpus (largest R&W subsection). Text-evidence-support items judged by the LLM judge; quantitative variants reference a figure and rely on the model."
+    "corpus_note": "Counts come from 136 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70",
-      "medium": "p 0.45-0.69",
-      "hard": "p 0.20-0.44"
+      "easy": "about 1.8 solving steps, passage around 69 words (usually 29-104)",
+      "medium": "about 2.7 solving steps, passage around 78 words (usually 41-103)",
+      "hard": "about 3.4 solving steps, passage around 104 words (usually 52-117)"
     },
     "levers": [
       {
@@ -52,62 +52,207 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "task is 'weaken' rather than 'support'",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "figure has three or more data series requiring cross-comparison",
-        "action": "floor at Medium"
-      },
-      {
-        "condition": "claim includes a necessary-but-not-sufficient structure",
-        "action": "floor at Hard"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
-      "tag": "textual-quotation-support",
-      "weight_pct": 28,
-      "per_batch_20": "5-6",
-      "definition": "Passage makes an assertion about a literary work or scholarly text. Stem: 'Which quotation from [work] most effectively illustrates the claim?' Options are four verbatim or near-verbatim excerpts; correct option directly demonstrates the stated characteristic.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "textual-quotation"
-    },
-    {
       "tag": "quantitative-support-complete",
       "weight_pct": 32,
-      "per_batch_20": "6-7",
       "definition": "Passage ends with a blank. Stem: 'Which choice most effectively uses data from the [graph/table] to complete the text?' Options are data descriptions; correct option cites the data point(s) that directly support the passage's conclusion.",
-      "tier_range": "Easy–Hard",
-      "shell_ref": "quantitative-complete"
-    },
-    {
-      "tag": "quantitative-support-describe",
-      "weight_pct": 18,
-      "per_batch_20": "3-4",
-      "definition": "Passage states a conclusion or hypothesis. Stem: 'Which choice best describes data from the [graph/table] that support the [conclusion/hypothesis]?' Options describe patterns in the figure; correct option identifies the data pattern that aligns with the stated claim.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "quantitative-describe"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "quantitative-complete",
+      "counts": {
+        "easy": {
+          "MC": 22,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 13,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 8,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "a9040290",
+        "f452410b",
+        "9debe79a",
+        "30c3aa98",
+        "4042ff0b",
+        "a9ac31e4",
+        "df34b586",
+        "c4bee178",
+        "37a49687",
+        "89f71526",
+        "46e45728",
+        "faaf484f"
+      ]
     },
     {
       "tag": "finding-hypothesis-support",
-      "weight_pct": 13,
-      "per_batch_20": "2-3",
+      "weight_pct": 25,
       "definition": "Passage describes a finding or hypothesis. Stem: 'Which finding, if true, would most directly support [the claim / conclusion / hypothesis]?' Options are hypothetical findings; correct option is the specific finding that would confirm the stated mechanism or pattern.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "finding-support"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "finding-support",
+      "counts": {
+        "easy": {
+          "MC": 10,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 9,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 15,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "85439572",
+        "e7dc27dc",
+        "40578580",
+        "26ee16ba",
+        "7fdba7ad",
+        "c384987b",
+        "ac7166f7",
+        "5f6adeee",
+        "0fc0a773",
+        "73c091d2",
+        "22e4d633",
+        "a13541c0"
+      ]
+    },
+    {
+      "tag": "textual-quotation-support",
+      "weight_pct": 22,
+      "definition": "Passage makes an assertion about a literary work or scholarly text. Stem: 'Which quotation from [work] most effectively illustrates the claim?' Options are four verbatim or near-verbatim excerpts; correct option directly demonstrates the stated characteristic.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "textual-quotation",
+      "counts": {
+        "easy": {
+          "MC": 10,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 12,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 8,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "628e1305",
+        "08b28c1a",
+        "08ff903e",
+        "47f2cddd",
+        "0113152f",
+        "f38b40ac",
+        "7254379e",
+        "6f626ae5",
+        "e1ee5f5c",
+        "6df33868",
+        "5fb6ed10",
+        "c538954d"
+      ]
+    },
+    {
+      "tag": "quantitative-support-describe",
+      "weight_pct": 16,
+      "definition": "Passage states a conclusion or hypothesis. Stem: 'Which choice best describes data from the [graph/table] that support the [conclusion/hypothesis]?' Options describe patterns in the figure; correct option identifies the data pattern that aligns with the stated claim.",
+      "tier_range": "Easy to Hard",
+      "shell_ref": "quantitative-describe",
+      "counts": {
+        "easy": {
+          "MC": 3,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 7,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 12,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 100,
+      "evidence_ids": [
+        "e441da80",
+        "145da981",
+        "ab94d40a",
+        "d83c3d54",
+        "d5b9ed0d",
+        "7edfb2c5",
+        "8a668840",
+        "2df730d0",
+        "1db1a9a6",
+        "f8244f7c",
+        "7a1877be",
+        "be19faa1"
+      ]
     },
     {
       "tag": "finding-hypothesis-weaken",
-      "weight_pct": 9,
-      "per_batch_20": "1-2",
+      "weight_pct": 4,
       "definition": "Passage states an explanation or hypothesis. Stem: 'Which finding, if true, would most directly weaken [the hypothesis / explanation / claim]?' Correct option is the finding that specifically undermines — not merely fails to confirm — the stated explanation.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "finding-weaken"
+      "tier_range": "Medium to Hard",
+      "shell_ref": "finding-weaken",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 3,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "2584bcfb",
+        "73d457b6",
+        "156ff681",
+        "8545ccfe",
+        "0d7f4966"
+      ]
+    },
+    {
+      "tag": "weaken-with-evidence",
+      "definition": "Pick the data point or quotation that weakens a stated claim.",
+      "shell_ref": "weaken-with-evidence",
+      "weight_pct": 1,
+      "tier_range": "Hard",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 50,
+      "evidence_ids": [
+        "a15b3219",
+        "378c66d5"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -122,23 +267,63 @@
     },
     "per_tier_proportions": {
       "easy": {
-        "CONTRADICTS-CLAIM": 34,
-        "WRONG-TARGET": 33,
-        "MISREAD": 33
+        "WRONG-TARGET": 31,
+        "MISREAD": 31,
+        "TANGENTIAL-QUOTE": 21,
+        "WRONG-DIRECTION": 10,
+        "PARTIAL-SUPPORT": 4,
+        "CONTRADICTS-CLAIM": 2,
+        "TOO-SPECIFIC": 1
       },
       "medium": {
-        "WRONG-TARGET": 34,
-        "PARTIAL-SUPPORT": 22,
-        "MISREAD": 22,
-        "WRONG-DIRECTION": 22
+        "WRONG-TARGET": 32,
+        "MISREAD": 23,
+        "PARTIAL-SUPPORT": 19,
+        "TANGENTIAL-QUOTE": 16,
+        "CONTRADICTS-CLAIM": 6,
+        "WRONG-DIRECTION": 3,
+        "TOO-SPECIFIC": 1
       },
       "hard": {
-        "PARTIAL-SUPPORT": 45,
-        "WRONG-TARGET": 33,
-        "TOO-SPECIFIC": 22
+        "WRONG-TARGET": 36,
+        "PARTIAL-SUPPORT": 23,
+        "MISREAD": 15,
+        "CONTRADICTS-CLAIM": 13,
+        "TANGENTIAL-QUOTE": 10,
+        "WRONG-DIRECTION": 3
       }
     },
-    "design_implication": "Hard items cluster on PARTIAL-SUPPORT: two or three options that each get half of the claim right but fail on the second component. The correct answer is the only option that satisfies ALL components of the claim. Easy items include at least one CONTRADICTS-CLAIM distractor."
+    "per_type_proportions": {
+      "finding-hypothesis-support": {
+        "WRONG-TARGET": 65,
+        "CONTRADICTS-CLAIM": 17,
+        "PARTIAL-SUPPORT": 15,
+        "TANGENTIAL-QUOTE": 2,
+        "TOO-SPECIFIC": 1
+      },
+      "quantitative-support-complete": {
+        "MISREAD": 53,
+        "WRONG-TARGET": 23,
+        "WRONG-DIRECTION": 17,
+        "CONTRADICTS-CLAIM": 4,
+        "PARTIAL-SUPPORT": 3
+      },
+      "textual-quotation-support": {
+        "TANGENTIAL-QUOTE": 66,
+        "PARTIAL-SUPPORT": 29,
+        "CONTRADICTS-CLAIM": 3,
+        "WRONG-TARGET": 2
+      },
+      "quantitative-support-describe": {
+        "MISREAD": 39,
+        "WRONG-TARGET": 32,
+        "PARTIAL-SUPPORT": 20,
+        "CONTRADICTS-CLAIM": 6,
+        "WRONG-DIRECTION": 2,
+        "TOO-SPECIFIC": 1
+      }
+    },
+    "uncoded_pct": 5
   },
   "shells": [
     {
@@ -215,12 +400,24 @@
         "PARTIAL-WEAKEN": "weakens an adjacent claim but not the core mechanism stated",
         "CONTRADICTS-WEAKEN": "a finding that would actually support the hypothesis"
       }
+    },
+    {
+      "tag": "weaken-with-evidence",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "Which choice, if true, would most directly weaken the claim?",
+      "key": "evidence against the claim itself, not a side issue",
+      "distractors": {
+        "WRONG-TARGET": "Addresses the passage topic but not the specific claim component being tested; 'true but irrelevant to this claim'",
+        "MISREAD": "For quantitative items: cites a real data value or row/column but misattributes it (wrong condition, wrong group, wrong time point)",
+        "TANGENTIAL-QUOTE": "For textual items: the quotation mentions the character/subject but illustrates a different trait or action than the one claimed"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "20:45:35",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "33:32:35",
     "constraints": [
       "exactly 4 options A-D, exactly one best answer",
       "quantitative items must include an accompanying figure description (bar chart, line graph, or table) in the item stem",
@@ -228,8 +425,7 @@
       "options for textual items must be direct quotations of roughly equal length",
       "for weaken tasks, the correct answer must actively undermine — not merely fail to support — the stated claim",
       "figures may be of kind 'table', 'bar_chart', or 'line_graph'; no figures required for textual-quotation or finding items"
-    ],
-    "default_blueprint": "20 items: all MC; E4/M9/H7; ~6 quantitative-complete, 5-6 textual-quotation, 3-4 quantitative-describe, 2-3 finding-support, 1-2 finding-weaken"
+    ]
   },
   "phrasing_library": [
     "Which quotation from [work] most effectively illustrates the claim?",
@@ -338,22 +534,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 20,
-      "medium_pct": 45,
+      "easy_pct": 33,
+      "medium_pct": 32,
       "hard_pct": 35
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "Simple bar chart with two bars, passage claims one condition is higher; correct answer reads the taller bar directly → Easy",
-      "Line graph with two series, passage claims one group increased more steeply; correct answer requires comparing slopes across both series → Medium",
-      "Table with 4 rows and 3 columns, claim involves necessary-but-not-sufficient condition; correct answer must cite two cells and their relationship → Hard",
-      "Textual quotation: passage asserts a character trait with a strong qualifier ('exaggerated'); correct quote must show both the behavior AND the excess → Hard"
-    ],
-    "hard_engines": [
-      "two-component claim — correct answer must satisfy both components; distractors each satisfy only one",
-      "weaken polarity — correct answer must undermine the mechanism; distractors are irrelevant truths or topic-adjacent misses",
-      "multi-series cross-reference — correct answer requires reading and comparing across three or more data points in the figure",
-      "qualifier precision — claim uses 'most,' 'primarily,' or 'only'; correct evidence must address that degree of exclusivity"
-    ]
+    "format_split": "136 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 45,
+        "typed_answer_pct": 0,
+        "figure_pct": 56,
+        "words": {
+          "median": 69,
+          "low": 29,
+          "high": 104
+        },
+        "choice_words": {
+          "median": 13,
+          "low": 2,
+          "high": 27
+        },
+        "steps_judged": 1.8
+      },
+      "medium": {
+        "questions": 43,
+        "typed_answer_pct": 0,
+        "figure_pct": 47,
+        "words": {
+          "median": 78,
+          "low": 41,
+          "high": 103
+        },
+        "choice_words": {
+          "median": 22,
+          "low": 12,
+          "high": 37
+        },
+        "steps_judged": 2.7
+      },
+      "hard": {
+        "questions": 48,
+        "typed_answer_pct": 0,
+        "figure_pct": 44,
+        "words": {
+          "median": 104,
+          "low": 52,
+          "high": 117
+        },
+        "choice_words": {
+          "median": 25,
+          "low": 14,
+          "high": 38
+        },
+        "steps_judged": 3.4
+      }
+    }
   }
 }

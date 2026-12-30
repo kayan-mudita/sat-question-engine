@@ -33,3 +33,6 @@ scripts/ingest/.build-jm/
 
 # Generated from the build revision
 lib/build-info.json
+
+# Built from real questions; keep out of Git
+private/

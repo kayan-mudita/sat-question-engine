@@ -4,17 +4,17 @@
     "subsection": "Cross-Text Connections",
     "domain": "Craft and Structure",
     "test": "Reading and Writing",
-    "version": "1.0",
+    "version": "2.0",
     "source_corpus_size": 41,
-    "scope_guard": "CTC: compare, contrast, or connect two short passages (Text 1 and Text 2) on a related topic. All items involve synthesizing across both texts — never just one. All MC, no SPR, no figures. Passages are 3–6 sentences each; topics span science, history, social science, and humanities.",
+    "scope_guard": "CTC: compare, contrast, or connect two short passages (Text 1 and Text 2) on a related topic. All items involve synthesizing across both texts — never just one. Passages are 3–6 sentences each; topics span science, history, social science, and humanities.",
     "item_code_prefix": "CTC",
-    "corpus_note": "Verified against the released CB corpus. Paired-text 'how would author X respond' items; correctness guarded by the R&W LLM judge."
+    "corpus_note": "Counts come from 41 real questions with Easy/Medium/Hard labels. Type, step and mistake counts are judgments by AI readers; formats, lengths and difficulty are measured."
   },
   "difficulty": {
     "tier_bands": {
-      "easy": "p >= 0.70 (SAT score ~ 519–560; CTC skews hard — 'easy' items within this subsection are still harder than easy items in other subsections)",
-      "medium": "p 0.45–0.69 (SAT score ~ 561–640)",
-      "hard": "p 0.20–0.44 (SAT score ~ 641–714)"
+      "easy": "about 2 solving steps, passage around 139 words (usually 124-150)",
+      "medium": "about 2.3 solving steps, passage around 142 words (usually 130-151)",
+      "hard": "about 2.6 solving steps, passage around 140 words (usually 124-148)"
     },
     "levers": [
       {
@@ -52,54 +52,161 @@
       "easy_max": 3,
       "medium_max": 6,
       "max_possible": 10
-    },
-    "overrides": [
-      {
-        "condition": "item asks how Text 2 author would respond to an underlined portion of Text 1, and both texts use scholarly register with embedded qualifications",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "the two texts present a subtle agreement-within-apparent-disagreement (or disagreement-within-apparent-agreement) requiring the student to distinguish surface stance from logical implication",
-        "action": "floor at Hard"
-      },
-      {
-        "condition": "item type is 'structural relationship' (how do the two texts relate as a pair)",
-        "action": "floor at Medium"
-      }
-    ]
+    }
   },
   "type_taxonomy": [
     {
       "tag": "text2-responds-to-text1",
-      "weight_pct": 50,
-      "per_batch_20": "10",
+      "weight_pct": 49,
       "definition": "How would the author of Text 2 (or a named researcher/perspective in Text 2) most likely respond to a claim, finding, or underlined portion in Text 1? Requires projecting Text 2's stated position onto Text 1's specific claim. The correct answer accurately characterizes Text 2's stance AND accurately characterizes the claim being responded to.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "text2-responds-to-text1"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "text2-responds-to-text1",
+      "counts": {
+        "easy": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 6,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 8,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "02fd3da7",
+        "835d1ae6",
+        "81da17d3",
+        "22105871",
+        "ed52a093",
+        "eb89dcc8",
+        "f1c9d2c1",
+        "eae66bf9",
+        "27d9bb69",
+        "f52cc78c",
+        "faee8ec7",
+        "9a94eb77"
+      ]
     },
     {
       "tag": "both-agree",
-      "weight_pct": 30,
-      "per_batch_20": "6",
+      "weight_pct": 22,
       "definition": "Both authors would most likely agree with which statement? Requires identifying a proposition that follows logically from both texts — typically implied by both but stated by neither. The correct answer is defensible given both texts; each distractor is contradicted by or unsupported by at least one text.",
-      "tier_range": "Easy–Medium",
-      "shell_ref": "both-agree"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "both-agree",
+      "counts": {
+        "easy": {
+          "MC": 5,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "8d802289",
+        "c68ceeff",
+        "5a4b147c",
+        "7b55e895",
+        "c106b9f7",
+        "7bf79a90",
+        "82c05b34",
+        "97e5bf55",
+        "a87c3925"
+      ]
     },
     {
       "tag": "authors-differ",
-      "weight_pct": 15,
-      "per_batch_20": "3",
+      "weight_pct": 17,
       "definition": "Which best describes a difference in how the authors of Text 1 and Text 2 view [topic]? Or: How would the author of Text 2 most likely regard/characterize the [perspective/claim/approach] presented in Text 1? Requires identifying the specific dimension on which the authors disagree, not merely noting they disagree.",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "authors-differ"
+      "tier_range": "Easy to Hard",
+      "shell_ref": "authors-differ",
+      "counts": {
+        "easy": {
+          "MC": 4,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 2,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "9645f55e",
+        "dc043599",
+        "2c50ed1a",
+        "88bb0f6f",
+        "12d81fc1",
+        "e4e2aeb3",
+        "17bf10de"
+      ]
+    },
+    {
+      "tag": "text1-responds-to-text2",
+      "definition": "Decide how the author of Text 1 would respond to a claim in Text 2.",
+      "shell_ref": "text1-responds-to-text2",
+      "weight_pct": 10,
+      "tier_range": "Easy to Hard",
+      "counts": {
+        "easy": {
+          "MC": 1,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 2,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "159ef46d",
+        "8de51658",
+        "03080769",
+        "f7c02e89"
+      ]
     },
     {
       "tag": "structural-relationship",
-      "weight_pct": 5,
-      "per_batch_20": "1",
+      "weight_pct": 2,
       "definition": "Which choice best describes how Text 1 and Text 2 relate to each other? Requires characterizing the logical/rhetorical relationship between the two texts as paired units (e.g., Text 1 presents X; Text 2 qualifies X by pointing out Y).",
-      "tier_range": "Medium–Hard",
-      "shell_ref": "structural-relationship"
+      "tier_range": "Hard",
+      "shell_ref": "structural-relationship",
+      "counts": {
+        "easy": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "medium": {
+          "MC": 0,
+          "SPR": 0
+        },
+        "hard": {
+          "MC": 1,
+          "SPR": 0
+        }
+      },
+      "figure_pct": 0,
+      "evidence_ids": [
+        "de2c2f57"
+      ]
     }
   ],
   "distractor_archetypes": {
@@ -108,28 +215,53 @@
       "SWAP": "The distractor correctly identifies a claim but attributes it to the wrong text's author, or swaps which author is responding and which is being responded to",
       "REAL-BUT-WRONG": "The distractor cites a real claim from one text accurately but draws a cross-text conclusion that does not follow — e.g., correctly states Text 2's finding but misidentifies what aspect of Text 1 it addresses",
       "ABSENT": "The distractor introduces a claim, action, or implication not present in either text — a plausible-sounding inference that goes beyond what either text says",
-      "PARTIAL-AGREE": "For 'both agree' items: the distractor names something only one text supports, not both"
+      "PARTIAL-AGREE": "For 'both agree' items: the distractor names something only one text supports, not both",
+      "CONTRADICTS": "says something that one of the texts denies",
+      "REVERSED": "gets the relationship between the two views backward"
     },
     "per_tier_proportions": {
       "easy": {
-        "ABSENT": 35,
-        "SWAP": 30,
-        "PARTIAL-AGREE": 35
+        "ABSENT": 66,
+        "OVERREACH": 13,
+        "CONTRADICTS": 11,
+        "REAL-BUT-WRONG": 10
       },
       "medium": {
-        "REAL-BUT-WRONG": 35,
-        "OVERREACH": 30,
-        "ABSENT": 20,
-        "PARTIAL-AGREE": 15
+        "ABSENT": 38,
+        "REAL-BUT-WRONG": 25,
+        "CONTRADICTS": 19,
+        "OVERREACH": 9,
+        "REVERSED": 6,
+        "SWAP": 3
       },
       "hard": {
-        "REAL-BUT-WRONG": 45,
-        "OVERREACH": 30,
-        "SWAP": 15,
-        "ABSENT": 10
+        "REAL-BUT-WRONG": 29,
+        "ABSENT": 29,
+        "OVERREACH": 24,
+        "CONTRADICTS": 9,
+        "REVERSED": 5,
+        "PARTIAL-AGREE": 2,
+        "SWAP": 2
       }
     },
-    "design_implication": "Hard CTC items almost entirely live on REAL-BUT-WRONG and OVERREACH: distractors that use real content from the texts but draw slightly wrong conclusions about the cross-text relationship or slightly overstate the degree of agreement/disagreement. Easy items use ABSENT or SWAP — content that is simply not in either text or that clearly belongs to the wrong author."
+    "per_type_proportions": {
+      "text2-responds-to-text1": {
+        "ABSENT": 43,
+        "REAL-BUT-WRONG": 20,
+        "CONTRADICTS": 18,
+        "OVERREACH": 17,
+        "REVERSED": 2
+      },
+      "both-agree": {
+        "ABSENT": 54,
+        "OVERREACH": 19,
+        "REAL-BUT-WRONG": 11,
+        "CONTRADICTS": 8,
+        "REVERSED": 4,
+        "PARTIAL-AGREE": 4
+      }
+    },
+    "uncoded_pct": 2
   },
   "shells": [
     {
@@ -191,12 +323,24 @@
         "SWAP": "Correctly describes the relationship but assigns the roles to the wrong texts",
         "ABSENT": "Describes a relationship (e.g., one text provides historical background for the other) that is not supported by the texts"
       }
+    },
+    {
+      "tag": "text1-responds-to-text2",
+      "formats": [
+        "MC"
+      ],
+      "stem_template": "How would the author of Text 1 most likely respond to {claim} in Text 2?",
+      "key": "apply the position of Text 1 to that exact claim",
+      "distractors": {
+        "ABSENT": "The distractor introduces a claim, action, or implication not present in either text — a plausible-sounding inference that goes beyond what either text says",
+        "REAL-BUT-WRONG": "The distractor cites a real claim from one text accurately but draws a cross-text conclusion that does not follow — e.g., correctly states Text 2's finding but misidentifies what aspect of Text 1 it addresses",
+        "OVERREACH": "The distractor asserts a stronger agreement or disagreement than either text supports — both authors 'agree' on a claim one text never makes, or Text 2 'disagrees' more absolutely than its actual nuanced position"
+      }
     }
   ],
   "fidelity": {
     "mc_spr_ratio": "100:0",
-    "difficulty_mix": "15:45:40",
-    "spr_placement": "none — R&W is all multiple choice",
+    "difficulty_mix": "39:27:34",
     "constraints": [
       "exactly 4 options A–D, exactly one best answer",
       "Text 1 and Text 2 labels are always explicit in the passage block, separated by a blank line",
@@ -205,10 +349,8 @@
       "no figures or tables — text only",
       "response options for 'text2-responds-to-text1' must all begin with the same grammatical structure: 'By [verb]-ing that...' or '[Agree/Noting/Pointing out/Arguing/Conceding] that...'",
       "options for 'both-agree' and 'authors-differ' are declarative sentences, parallel in form",
-      "Text 1 and Text 2 are each 3–6 sentences; combined passage block is no longer than ~200 words",
       "when a portion of Text 1 is underlined, it must be a complete sentence or clearly bounded claim that can stand alone as the target for Text 2's response"
-    ],
-    "default_blueprint": "20 items: all MC; E3/M9/H8; ~10 text2-responds-to-text1, 6 both-agree, 3 authors-differ, 1 structural-relationship. Topic spread: ~7 science/nature, ~6 history/social science, ~4 humanities/arts, ~3 literary/cultural studies."
+    ]
   },
   "phrasing_library": [
     "Based on the texts, how would the author of Text 2 most likely respond to the discussion in Text 1?",
@@ -340,21 +482,60 @@
   ],
   "calibration": {
     "tier_distribution": {
-      "easy_pct": 15,
-      "medium_pct": 45,
-      "hard_pct": 40
+      "easy_pct": 39,
+      "medium_pct": 27,
+      "hard_pct": 34
     },
-    "format_split": "100% MC",
-    "anchors": [
-      "two texts with an obvious agreement or disagreement stated explicitly, 'both-agree' stem, distractors use ABSENT or PARTIAL content → Easy within CTC (SAT score ~519–560)",
-      "two texts where Text 2 qualifies but does not flatly reject Text 1, 'text2-responds-to-text1' stem without underlined target, one REAL-BUT-WRONG distractor → Medium (SAT score ~561–640)",
-      "two dense scholarly texts, stem targets a specific underlined claim in Text 1 and asks how Text 2 author would respond, two REAL-BUT-WRONG distractors requiring careful projection of Text 2's reasoning → Hard (SAT score ~641–714)"
-    ],
-    "hard_engines": [
-      "nuanced qualification — Text 2 partially agrees with Text 1 but disagrees on scope or implication; distractors offer 'fully agrees' (OVERREACH) and 'fully rejects' (OVERREACH in opposite direction)",
-      "underlined-claim response — stem targets a specific underlined sentence in Text 1; the correct answer requires projecting Text 2's findings onto that exact claim, not Text 1 in general",
-      "subtle agreement — both texts superficially seem to disagree but actually share a common premise; correct 'both-agree' option requires identifying that shared premise",
-      "structural relationship with embedded concession — Text 2 concedes Text 1's main claim but disputes a key detail, making both 'Text 2 agrees' and 'Text 2 disagrees' partially defensible"
-    ]
+    "format_split": "41 multiple choice, 0 typed answer",
+    "by_tier": {
+      "easy": {
+        "questions": 16,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 139,
+          "low": 124,
+          "high": 150
+        },
+        "choice_words": {
+          "median": 15,
+          "low": 8,
+          "high": 26
+        },
+        "steps_judged": 2
+      },
+      "medium": {
+        "questions": 11,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 142,
+          "low": 130,
+          "high": 151
+        },
+        "choice_words": {
+          "median": 17,
+          "low": 11,
+          "high": 24
+        },
+        "steps_judged": 2.3
+      },
+      "hard": {
+        "questions": 14,
+        "typed_answer_pct": 0,
+        "figure_pct": 0,
+        "words": {
+          "median": 140,
+          "low": 124,
+          "high": 148
+        },
+        "choice_words": {
+          "median": 23,
+          "low": 16,
+          "high": 30
+        },
+        "steps_judged": 2.6
+      }
+    }
   }
 }
